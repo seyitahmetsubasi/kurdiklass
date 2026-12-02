@@ -348,144 +348,187 @@ function ALFABE({
     setMatchedPairKeys([]);
     setFeedback(null);
   }, [gameMode, roundIndex, memorySourceSignature, activeMemoryExercise, currentRoundItems]);
-  const registerWrongAttempt = (errMessage) => {
-    setFeedback({ type: 'error', text: errMessage });
-    setLocalHearts((prev) => {
-      const next = Math.max(1, prev - 1);
-      return next;
-    });
-    if (typeof onDeductHeartOrReset === 'function') {
-      onDeductHeartOrReset();
-    }
-  };
-
-  const handleSelectWord = (wordItem) => {
-    if (matchedIds.includes(wordItem.id)) return;
-    setSelectedWordId(wordItem.id);
-    setFeedback(null);
-  };
-
-  const handleSelectImage = (imgItem) => {
-    if (!selectedWordId) {
-      setFeedback({
-        type: 'error',
-        text: ui.alfabe_game_desc
-      });
-      return;
-    }
-    if (matchedIds.includes(imgItem.id)) return;
-
-    if (selectedWordId === imgItem.id) {
-      const nextMatched = [...matchedIds, imgItem.id];
-      setMatchedIds(nextMatched);
-      setSelectedWordId(null);
-      setFeedback({ type: 'ok', text: ui.alfabe_match_ok });
-      if (typeof onAwardXp === 'function') onAwardXp(15);
-
-      if (
-        currentRoundItems.length > 0 &&
-        nextMatched.length === currentRoundItems.length
-      ) {
-        const unitKey = activeCustomRound
-          ? `custom-match-${activeCustomRound.roundTitle}`
-          : `alfabe-round-${roundIndex + 1}`;
-        if (typeof onCompleteUnit === 'function') onCompleteUnit(unitKey);
-      }
-    } else {
-      registerWrongAttempt(ui.alfabe_match_err);
-    }
-  };
-
-  const firstLetterTarget = useMemo(() => {
+  const currentFirstLetterTarget = useMemo(() => {
     if (activeFirstLetterExercise) {
-      const rawAns = String(activeFirstLetterExercise.correct_answer || '')
+      const targetWord =
+        (activeFirstLetterExercise.explanation || '').trim() ||
+        (activeFirstLetterExercise.question_text || '').trim() ||
+        'Agir';
+      const correctLetter = (
+        activeFirstLetterExercise.correct_answer ||
+        inferFirstLetter({ word: targetWord })
+      )
         .trim()
+        .charAt(0)
         .toUpperCase();
-      const targetLetter =
-        rawAns ||
-        inferFirstLetter({ word: activeFirstLetterExercise.question_text });
-      const promptWord =
-        activeFirstLetterExercise.explanation ||
-        activeFirstLetterExercise.question_text ||
-        'Peyv';
-      const imgUrl = activeFirstLetterExercise.image_url || '';
-      const exId = activeFirstLetterExercise.id;
-
-      const distractorPool = KURDISH_LETTERS_POOL.filter(
-        (l) => l !== targetLetter
-      );
-      const customOpts = Array.isArray(activeFirstLetterExercise.options)
-        ? activeFirstLetterExercise.options
-            .map((o) => String(o).trim().toUpperCase())
-            .filter(Boolean)
-        : [];
-
-      const choices =
-        customOpts.length >= 2
-          ? Array.from(new Set([targetLetter, ...customOpts])).slice(0, 6)
-          : [
-              targetLetter,
-              ...distractorPool.slice(
-                (firstLetterIdx * 3) % Math.max(1, distractorPool.length - 4),
-                ((firstLetterIdx * 3) % Math.max(1, distractorPool.length - 4)) +
-                  5
-              )
-            ];
-
+      const opts =
+        Array.isArray(activeFirstLetterExercise.options) &&
+        activeFirstLetterExercise.options.length > 0
+          ? activeFirstLetterExercise.options.map((o) =>
+              String(o).trim().charAt(0).toUpperCase()
+            )
+          : null;
       return {
-        mode: 'exercise',
-        exerciseId: exId,
-        sourceExercise: activeFirstLetterExercise,
-        word: promptWord,
-        image_url: imgUrl,
-        targetLetter,
-        choices: Array.from(new Set(choices))
+        id: activeFirstLetterExercise.id,
+        word: targetWord,
+        image_url: activeFirstLetterExercise.image_url || '',
+        correctLetter,
+        customOptions: opts,
+        customQuestion: activeFirstLetterExercise.question_text || '',
+        sourceExercise: activeFirstLetterExercise
       };
     }
 
     const baseItem =
       currentRoundItems[firstLetterIdx % Math.max(1, currentRoundItems.length)] ||
-      effectiveBank[firstLetterIdx % effectiveBank.length];
-    const targetLetter = inferFirstLetter(baseItem);
-    const distractors = KURDISH_LETTERS_POOL.filter((l) => l !== targetLetter);
-    const picks = [];
-    for (let i = 0; i < 5; i++) {
-      picks.push(distractors[(firstLetterIdx * 5 + i * 3) % distractors.length]);
-    }
-    const combined = Array.from(new Set([targetLetter, ...picks])).slice(0, 6);
-    combined.sort((a, b) => a.localeCompare(b, 'ku'));
-
+      effectiveBank[0];
     return {
-      mode: 'bank',
-      wordItem: baseItem,
+      id: baseItem.id,
       word: baseItem.word,
       image_url: baseItem.image_url || '',
-      targetLetter,
-      choices: combined
+      correctLetter: inferFirstLetter(baseItem),
+      customOptions: null,
+      customQuestion: '',
+      sourceExercise: null
     };
   }, [
     activeFirstLetterExercise,
     currentRoundItems,
-    effectiveBank,
-    firstLetterIdx
+    firstLetterIdx,
+    effectiveBank
   ]);
 
-  const handlePickFirstLetter = (letterChar) => {
+  const firstLetterChoices = useMemo(() => {
+    if (
+      Array.isArray(currentFirstLetterTarget.customOptions) &&
+      currentFirstLetterTarget.customOptions.length > 0
+    ) {
+      return Array.from(new Set(currentFirstLetterTarget.customOptions)).slice(
+        0,
+        6
+      );
+    }
+    const target = currentFirstLetterTarget.correctLetter;
+    const pool = KURDISH_LETTERS_POOL.filter((l) => l !== target);
+    const distractors = [];
+    const seed =
+      (roundIndex * 7 + firstLetterIdx * 3 + target.charCodeAt(0)) %
+      Math.max(1, pool.length);
+    for (let i = 0; i < 5 && distractors.length < 3; i++) {
+      const cand = pool[(seed + i * 5) % pool.length];
+      if (cand && !distractors.includes(cand)) distractors.push(cand);
+    }
+    const combined = [target, ...distractors];
+    combined.sort(
+      (a, b) =>
+        ((a.charCodeAt(0) * 13 + roundIndex) % 17) -
+        ((b.charCodeAt(0) * 13 + roundIndex) % 17)
+    );
+    return combined;
+  }, [currentFirstLetterTarget, roundIndex, firstLetterIdx]);
+
+  const currentMissingTarget = useMemo(() => {
+    if (activeMissingLetterExercise) {
+      const rawWord =
+        (activeMissingLetterExercise.explanation || '').trim() ||
+        (activeMissingLetterExercise.question_text || '').trim() ||
+        'Pirtûk';
+      const hasBlank = rawWord.includes('_');
+      const maskedWord = hasBlank ? rawWord : maskWordLetter(rawWord).masked;
+      const missingChar = (
+        activeMissingLetterExercise.correct_answer ||
+        maskWordLetter(rawWord).missingChar
+      )
+        .trim()
+        .charAt(0);
+      const opts =
+        Array.isArray(activeMissingLetterExercise.options) &&
+        activeMissingLetterExercise.options.length > 0
+          ? activeMissingLetterExercise.options.map((o) => String(o).trim())
+          : null;
+      return {
+        id: activeMissingLetterExercise.id,
+        fullWord: rawWord.replace(/_/g, missingChar),
+        maskedWord,
+        missingChar,
+        image_url: activeMissingLetterExercise.image_url || '',
+        customOptions: opts,
+        customQuestion: activeMissingLetterExercise.question_text || '',
+        sourceExercise: activeMissingLetterExercise
+      };
+    }
+
+    const baseItem =
+      currentRoundItems[missingIdx % Math.max(1, currentRoundItems.length)] ||
+      effectiveBank[0];
+    const { masked, missingChar } = maskWordLetter(baseItem.word);
+    return {
+      id: baseItem.id,
+      fullWord: baseItem.word,
+      maskedWord: masked,
+      missingChar,
+      image_url: baseItem.image_url || '',
+      customOptions: null,
+      customQuestion: '',
+      sourceExercise: null
+    };
+  }, [
+    activeMissingLetterExercise,
+    currentRoundItems,
+    missingIdx,
+    effectiveBank
+  ]);
+
+  const missingLetterChoices = useMemo(() => {
+    if (
+      Array.isArray(currentMissingTarget.customOptions) &&
+      currentMissingTarget.customOptions.length > 0
+    ) {
+      return Array.from(new Set(currentMissingTarget.customOptions)).slice(0, 6);
+    }
+    const target = currentMissingTarget.missingChar;
+    const upperTarget = target.toUpperCase();
+    const pool = KURDISH_LETTERS_POOL.filter((l) => l !== upperTarget);
+    const distractors = [];
+    const seed =
+      (roundIndex * 11 + missingIdx * 5 + upperTarget.charCodeAt(0)) %
+      Math.max(1, pool.length);
+    for (let i = 0; i < 6 && distractors.length < 3; i++) {
+      const candRaw = pool[(seed + i * 4) % pool.length];
+      const cand =
+        target === target.toLowerCase() ? candRaw.toLowerCase() : candRaw;
+      if (cand && cand !== target && !distractors.includes(cand)) {
+        distractors.push(cand);
+      }
+    }
+    const combined = [target, ...distractors];
+    combined.sort(
+      (a, b) =>
+        ((a.charCodeAt(0) * 7 + missingIdx) % 13) -
+        ((b.charCodeAt(0) * 7 + missingIdx) % 13)
+    );
+    return combined;
+  }, [currentMissingTarget, roundIndex, missingIdx]);
+
+  const handlePickFirstLetter = (letterChoice) => {
     if (firstLetterSolved) return;
-    if (letterChar === firstLetterTarget.targetLetter) {
+    if (
+      letterChoice.toUpperCase() ===
+      currentFirstLetterTarget.correctLetter.toUpperCase()
+    ) {
       setFirstLetterSolved(true);
       setFeedback({
         type: 'ok',
-        text: `${ui.learn_correct_msg} (${firstLetterTarget.targetLetter} — ${firstLetterTarget.word})`
+        text: `Rast e! "${currentFirstLetterTarget.word}" bi tîpa "${currentFirstLetterTarget.correctLetter}" dest pê dike.`
       });
-      if (typeof onAwardXp === 'function') onAwardXp(15);
-      if (typeof onCompleteUnit === 'function') {
-        onCompleteUnit(`first-letter-${firstLetterTarget.targetLetter}`);
-      }
+      if (typeof onAwardXp === 'function') onAwardXp(10);
     } else {
-      registerWrongAttempt(
-        `${ui.learn_wrong_prefix} ${firstLetterTarget.targetLetter}`
-      );
+      setLocalHearts((h) => Math.max(0, h - 1));
+      setFeedback({
+        type: 'err',
+        text: `Şaş e! Tîpa "${letterChoice}" ne tîpa pêşîn a "${currentFirstLetterTarget.word}" ye.`
+      });
+      if (typeof onDeductHeartOrReset === 'function') onDeductHeartOrReset();
     }
   };
 
@@ -504,7 +547,6 @@ function ALFABE({
     if (nextFlipped.length === 2) {
       const firstCard = memoryCards.find((c) => c.uid === nextFlipped[0]);
       const secondCard = memoryCards.find((c) => c.uid === nextFlipped[1]);
-
       if (
         firstCard &&
         secondCard &&
@@ -514,17 +556,26 @@ function ALFABE({
         const nextMatched = [...matchedPairKeys, firstCard.pairKey];
         setMatchedPairKeys(nextMatched);
         setFlippedCardIds([]);
-        setFeedback({ type: 'ok', text: ui.alfabe_match_ok });
-        if (typeof onAwardXp === 'function') onAwardXp(20);
+        setFeedback({
+          type: 'ok',
+          text: `Cot hate dîtin: ${firstCard.label} ↔ ${secondCard.label}`
+        });
+        if (typeof onAwardXp === 'function') onAwardXp(10);
 
         const totalPairs = Math.floor(memoryCards.length / 2);
         if (totalPairs > 0 && nextMatched.length === totalPairs) {
-          if (typeof onCompleteUnit === 'function') {
-            onCompleteUnit(`memory-round-${roundIndex + 1}`);
-          }
+          const unitKey =
+            activeMemoryExercise?.unit_title ||
+            `ALFABE-Memory-Ger-${roundIndex + 1}`;
+          if (typeof onCompleteUnit === 'function') onCompleteUnit(unitKey);
         }
       } else {
-        registerWrongAttempt(ui.alfabe_match_err);
+        setLocalHearts((h) => Math.max(0, h - 1));
+        setFeedback({
+          type: 'err',
+          text: 'Li hev nehatin! Dîsa biceribîne.'
+        });
+        if (typeof onDeductHeartOrReset === 'function') onDeductHeartOrReset();
         setTimeout(() => {
           setFlippedCardIds([]);
         }, 750);
@@ -532,181 +583,162 @@ function ALFABE({
     }
   };
 
-  const missingLetterTarget = useMemo(() => {
-    if (activeMissingLetterExercise) {
-      const fullWord = String(
-        activeMissingLetterExercise.explanation ||
-          activeMissingLetterExercise.question_text ||
-          'Pirtûk'
-      ).trim();
-      const ans = String(activeMissingLetterExercise.correct_answer || '').trim();
-      const { masked, missingChar } = fullWord.includes('_')
-        ? {
-            masked: fullWord,
-            missingChar: ans || 'î'
-          }
-        : maskWordLetter(fullWord);
-      const finalMissing = ans || missingChar;
-      const distractors = KURDISH_LETTERS_POOL.map((l) => l.toLowerCase()).filter(
-        (l) => l !== finalMissing.toLowerCase()
-      );
-      const customOpts = Array.isArray(activeMissingLetterExercise.options)
-        ? activeMissingLetterExercise.options
-            .map((o) => String(o).trim())
-            .filter(Boolean)
-        : [];
-      const choices =
-        customOpts.length >= 2
-          ? Array.from(new Set([finalMissing, ...customOpts])).slice(0, 6)
-          : Array.from(
-              new Set([
-                finalMissing,
-                ...distractors.slice(
-                  (missingIdx * 2) % Math.max(1, distractors.length - 4),
-                  ((missingIdx * 2) % Math.max(1, distractors.length - 4)) + 5
-                )
-              ])
-            );
-
-      return {
-        mode: 'exercise',
-        exerciseId: activeMissingLetterExercise.id,
-        sourceExercise: activeMissingLetterExercise,
-        fullWord,
-        maskedWord: masked,
-        missingChar: finalMissing,
-        image_url: activeMissingLetterExercise.image_url || '',
-        choices
-      };
-    }
-
-    const item =
-      currentRoundItems[missingIdx % Math.max(1, currentRoundItems.length)] ||
-      effectiveBank[missingIdx % effectiveBank.length];
-    const { masked, missingChar } = maskWordLetter(item.word);
-    const distractors = KURDISH_LETTERS_POOL.map((l) => l.toLowerCase()).filter(
-      (l) => l !== missingChar.toLowerCase()
-    );
-    const picks = [];
-    for (let i = 0; i < 5; i++) {
-      picks.push(distractors[(missingIdx * 4 + i * 3) % distractors.length]);
-    }
-    const choices = Array.from(new Set([missingChar, ...picks])).slice(0, 6);
-
-    return {
-      mode: 'bank',
-      wordItem: item,
-      fullWord: item.word,
-      maskedWord: masked,
-      missingChar,
-      image_url: item.image_url || '',
-      choices
-    };
-  }, [
-    activeMissingLetterExercise,
-    currentRoundItems,
-    effectiveBank,
-    missingIdx
-  ]);
-
-  const handlePickMissingChar = (charChoice) => {
+  const handlePickMissingLetter = (letterChoice) => {
     if (missingSolved) return;
     if (
-      String(charChoice).toLowerCase() ===
-      String(missingLetterTarget.missingChar).toLowerCase()
+      letterChoice.toLowerCase() ===
+      currentMissingTarget.missingChar.toLowerCase()
     ) {
       setMissingSolved(true);
       setFeedback({
         type: 'ok',
-        text: `${ui.learn_correct_msg} (${missingLetterTarget.fullWord})`
+        text: `Bijî! Peyva rast: "${currentMissingTarget.fullWord}"`
       });
-      if (typeof onAwardXp === 'function') onAwardXp(15);
-      if (typeof onCompleteUnit === 'function') {
-        onCompleteUnit(`missing-letter-${missingLetterTarget.fullWord}`);
+      if (typeof onAwardXp === 'function') onAwardXp(10);
+    } else {
+      setLocalHearts((h) => Math.max(0, h - 1));
+      setFeedback({
+        type: 'err',
+        text: `Şaş e! Tîpa "${letterChoice}" li cihê vala nayê.`
+      });
+      if (typeof onDeductHeartOrReset === 'function') onDeductHeartOrReset();
+    }
+  };
+
+  const handleSelectWord = (id) => {
+    if (matchedIds.includes(id)) return;
+    setSelectedWordId(id);
+    setFeedback(null);
+  };
+
+  const handleSelectImage = (imgItem) => {
+    if (!selectedWordId) return;
+    if (matchedIds.includes(imgItem.id)) return;
+
+    if (selectedWordId === imgItem.id) {
+      const nextMatched = [...matchedIds, imgItem.id];
+      setMatchedIds(nextMatched);
+      setSelectedWordId(null);
+      setFeedback({ type: 'ok', text: ui.alfabe_match_ok });
+      if (typeof onAwardXp === 'function') onAwardXp(10);
+
+      if (nextMatched.length === currentRoundItems.length) {
+        const completedKey =
+          activeCustomRound?.roundTitle || `ALFABE-Ger-${roundIndex + 1}`;
+        if (typeof onCompleteUnit === 'function') {
+          onCompleteUnit(completedKey);
+        }
       }
     } else {
-      registerWrongAttempt(
-        `${ui.learn_wrong_prefix} ${missingLetterTarget.missingChar}`
-      );
+      setLocalHearts((h) => Math.max(0, h - 1));
+      setFeedback({ type: 'err', text: ui.alfabe_match_err });
+      if (typeof onDeductHeartOrReset === 'function') onDeductHeartOrReset();
     }
   };
 
-  const renderInlinePhotoButton = (ctx) => {
-    if (!isAdmin || typeof onTriggerPhotoUpload !== 'function') return null;
-    return (
-      <button
-        type="button"
-        disabled={inlinePhotoSaving}
-        onClick={(e) => onTriggerPhotoUpload(e, ctx)}
-        title={ui.alfabe_add_photo_title}
-        className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/95 hover:bg-red-50 text-red-700 border border-red-200 text-[11px] font-bold shadow-2xs transition cursor-pointer"
-      >
-        <Upload className="w-3 h-3" />
-        <span>{inlinePhotoSaving ? '...' : ui.alfabe_photo_btn}</span>
-      </button>
-    );
+  const handlePrevRound = () => {
+    setRoundIndex((prev) => (prev - 1 + totalRounds) % totalRounds);
   };
 
-  const renderAdminEditButton = (exerciseObj) => {
-    if (!isAdmin || !exerciseObj || typeof onEditGameInAdmin !== 'function') {
-      return null;
-    }
-    return (
-      <button
-        type="button"
-        onClick={() => onEditGameInAdmin(exerciseObj)}
-        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-[11px] font-extrabold transition cursor-pointer"
-      >
-        <Edit3 className="w-3 h-3" />
-        <span>Biguherîne</span>
-      </button>
-    );
+  const handleNextRound = () => {
+    setRoundIndex((prev) => (prev + 1) % totalRounds);
   };
 
-  const getDictionaryHintForWord = (wordStr) => {
-    if (!wordStr || !Array.isArray(dictionaryItems)) return '';
-    const found = dictionaryItems.find(
-      (d) => String(d.word || '').toLowerCase() === String(wordStr).toLowerCase()
-    );
-    if (!found) return '';
+  const renderWordImageVisual = (item, sizeClass = 'w-20 h-20') => {
+    const hasCustomImage =
+      item?.image_url && String(item.image_url).trim().length > 0;
+
     return (
-      found.meanings_i18n?.[selectedLang] ||
-      found.meaning_ku ||
-      found.meaning_tr ||
-      found.meaning_en ||
-      ''
+      <div className="relative inline-flex flex-col items-center gap-1">
+        <div
+          className={`${sizeClass} rounded-xl overflow-hidden border border-slate-200 bg-white flex items-center justify-center shrink-0 shadow-2xs`}
+        >
+          {hasCustomImage ? (
+            <img
+              src={item.image_url}
+              alt={item.word || 'Wêne'}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <span className="text-2xl font-black text-slate-700 select-none">
+              {(item?.word || '?').charAt(0).toUpperCase()}
+            </span>
+          )}
+        </div>
+
+        {isAdmin && typeof onTriggerPhotoUpload === 'function' && (
+          <button
+            type="button"
+            onClick={(e) =>
+              onTriggerPhotoUpload(e, {
+                exerciseId: item?.exerciseId || null,
+                wordItem: item
+              })
+            }
+            disabled={inlinePhotoSaving}
+            title={ui.alfabe_add_photo_title}
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-slate-700 border border-slate-200 transition"
+          >
+            <Upload className="w-2.5 h-2.5" />
+            <span>{inlinePhotoSaving ? '...' : ui.alfabe_photo_btn}</span>
+          </button>
+        )}
+      </div>
     );
   };
 
   return (
     <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-6 shadow-sm">
+      {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
         <div className="space-y-1">
-          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
-            <Sparkles className="w-6 h-6 text-red-700" />
-            <span>{ui.alfabe_game_title}</span>
-          </h2>
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-black text-slate-900">
+              {ui.alfabe_game_title}
+            </h2>
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-red-50 text-red-700 border border-red-200">
+              {effectiveBank.length} {ui.alfabe_letters_suffix}
+            </span>
+            {activeCustomRound && (
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                {activeCustomRound.roundTitle}
+              </span>
+            )}
+          </div>
           <p className="text-xs sm:text-sm text-slate-600">
-            {ui.alfabe_game_desc}
+            {gameMode === 'first_letter'
+              ? ui.first_letter_desc
+              : gameMode === 'memory'
+              ? ui.memory_desc
+              : gameMode === 'missing_letter'
+              ? ui.missing_letter_desc
+              : ui.alfabe_game_desc}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold">
-          <span className="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200">
-            {xpPoints} {ui.learn_xp_label}
+        {/* Round Controls */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handlePrevRound}
+            className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition"
+          >
+            ← {ui.alfabe_prev_btn}
+          </button>
+          <span className="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">
+            {ui.alfabe_round_prefix} {roundIndex + 1} / {totalRounds}
           </span>
-          <span className="px-3 py-1.5 rounded-xl bg-orange-50 text-orange-800 border border-orange-200">
-            {streakDays} {ui.learn_streak_suffix}
-          </span>
-          <span className="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">
-            {completedUnits.length} {ui.learn_done_badge}
-          </span>
-          <span className="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200">
-            ♥ {localHearts}
-          </span>
+          <button
+            type="button"
+            onClick={handleNextRound}
+            className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition"
+          >
+            {ui.alfabe_next_btn} →
+          </button>
         </div>
       </div>
 
+      {/* 4 Game Mode Tabs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
         <button
           type="button"
@@ -757,171 +789,111 @@ function ALFABE({
         </button>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5">
-        <div className="text-xs font-bold text-slate-700 flex items-center gap-2">
-          <span>
-            {activeCustomRound
-              ? activeCustomRound.roundTitle
-              : `${effectiveBank.length} ${ui.alfabe_letters_suffix}`}
-          </span>
-          {activeCustomRound && renderAdminEditButton(activeCustomRound.sourceExercise)}
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() =>
-              setRoundIndex((prev) => (prev - 1 + totalRounds) % totalRounds)
-            }
-            className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-extrabold text-slate-700"
-          >
-            {ui.alfabe_prev_btn}
-          </button>
-          <span className="text-xs font-extrabold text-slate-800 px-2">
-            {ui.alfabe_round_prefix} {roundIndex + 1} / {totalRounds}
-          </span>
-          <button
-            type="button"
-            onClick={() => setRoundIndex((prev) => (prev + 1) % totalRounds)}
-            className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-extrabold text-slate-700"
-          >
-            {ui.alfabe_next_btn}
-          </button>
-        </div>
-      </div>
-
-      {(feedback || exMsg) && (
-        <div className="space-y-2">
-          {feedback && (
-            <div
-              className={`p-3 rounded-xl text-xs font-extrabold flex items-center gap-2 border ${
-                feedback.type === 'ok'
-                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                  : 'bg-rose-50 text-rose-800 border-rose-200'
-              }`}
-            >
-              {feedback.type === 'ok' ? (
-                <CheckCircle2 className="w-4 h-4 shrink-0" />
-              ) : (
-                <AlertCircle className="w-4 h-4 shrink-0" />
-              )}
-              <span>{feedback.text}</span>
-            </div>
-          )}
-          {exMsg && (
-            <div className="p-3 rounded-xl text-xs font-bold bg-sky-50 text-sky-800 border border-sky-200">
-              {exMsg}
-            </div>
-          )}
+      {exMsg && (
+        <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+          {exMsg}
         </div>
       )}
 
+      {feedback && (
+        <div
+          className={`p-3 rounded-xl text-xs font-extrabold border ${
+            feedback.type === 'ok'
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+              : 'bg-rose-50 border-rose-200 text-rose-800'
+          }`}
+        >
+          {feedback.text}
+        </div>
+      )}
+
+      {/* MODE 1: WORD + IMAGE MATCHING */}
       {gameMode === 'match' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Words Column */}
           <div className="space-y-3">
-            <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-              {ui.alfabe_words_col}
+            <div className="flex items-center justify-between">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                {ui.alfabe_words_col}
+              </h3>
+              {isAdmin && activeCustomRound?.sourceExercise && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onEditGameInAdmin &&
+                    onEditGameInAdmin(activeCustomRound.sourceExercise)
+                  }
+                  className="text-[11px] font-bold text-amber-700 hover:underline"
+                >
+                  Admin: Biguherîne
+                </button>
+              )}
             </div>
+
             <div className="space-y-2.5">
               {currentRoundItems.map((item) => {
                 const isMatched = matchedIds.includes(item.id);
                 const isSelected = selectedWordId === item.id;
-                const hintText = getDictionaryHintForWord(item.word);
                 return (
-                  <div
+                  <button
                     key={item.id}
-                    onClick={() => handleSelectWord(item)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') handleSelectWord(item);
-                    }}
-                    className={`p-3.5 rounded-xl border transition flex items-center justify-between gap-3 cursor-pointer ${
+                    type="button"
+                    disabled={isMatched}
+                    onClick={() => handleSelectWord(item.id)}
+                    className={`w-full p-3.5 rounded-xl border text-left flex items-center justify-between transition ${
                       isMatched
-                        ? 'bg-emerald-50 border-emerald-300 text-emerald-900 opacity-80'
+                        ? 'bg-emerald-50 border-emerald-300 text-emerald-900 opacity-75'
                         : isSelected
                         ? 'bg-red-50 border-red-600 text-red-900 ring-2 ring-red-200'
-                        : 'bg-white border-slate-200 hover:border-slate-300 text-slate-900'
+                        : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-900'
                     }`}
                   >
-                    <div>
-                      <div className="font-extrabold text-base">{item.word}</div>
-                      {hintText && (
-                        <div className="text-[11px] text-slate-500 line-clamp-1">
-                          {hintText}
-                        </div>
-                      )}
+                    <div className="flex items-center gap-3">
+                      <span className="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-sm font-black text-red-700">
+                        {inferFirstLetter(item)}
+                      </span>
+                      <span className="text-base font-extrabold">{item.word}</span>
                     </div>
-
-                    <div className="flex items-center gap-2">
-                      {renderInlinePhotoButton(
-                        item.exerciseId
-                          ? { exerciseId: item.exerciseId, word: item.word }
-                          : { mode: 'alfabe_word', wordItem: item }
-                      )}
-                      {isMatched && (
-                        <Check className="w-5 h-5 text-emerald-600 shrink-0" />
-                      )}
-                    </div>
-                  </div>
+                    {isMatched && (
+                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                    )}
+                  </button>
                 );
               })}
             </div>
           </div>
 
+          {/* Images Column */}
           <div className="space-y-3">
-            <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
               {ui.alfabe_images_col}
-            </div>
+            </h3>
+
             <div className="grid grid-cols-2 gap-3">
               {shuffledImages.map((imgItem) => {
                 const isMatched = matchedIds.includes(imgItem.id);
                 return (
                   <div
                     key={`img-${imgItem.id}`}
-                    onClick={() => handleSelectImage(imgItem)}
+                    onClick={() => !isMatched && handleSelectImage(imgItem)}
                     role="button"
                     tabIndex={0}
                     onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') handleSelectImage(imgItem);
+                      if (e.key === 'Enter' && !isMatched) {
+                        handleSelectImage(imgItem);
+                      }
                     }}
-                    className={`group relative aspect-square rounded-2xl border overflow-hidden flex flex-col items-center justify-center p-2 text-center transition cursor-pointer ${
+                    className={`p-3 rounded-xl border flex flex-col items-center justify-center gap-2 cursor-pointer transition ${
                       isMatched
-                        ? 'bg-emerald-50 border-emerald-400'
-                        : 'bg-slate-50 border-slate-200 hover:border-red-400'
+                        ? 'bg-emerald-50 border-emerald-300'
+                        : 'bg-slate-50 hover:bg-slate-100 border-slate-200'
                     }`}
                   >
-                    {imgItem.image_url ? (
-                      <img
-                        src={imgItem.image_url}
-                        alt={imgItem.word}
-                        className="w-full h-full object-cover rounded-xl"
-                      />
-                    ) : (
-                      <div className="space-y-1 px-2">
-                        <div className="text-2xl font-black text-red-700">
-                          {inferFirstLetter(imgItem)}
-                        </div>
-                        <div className="text-xs font-bold text-slate-600">
-                          {imgItem.word}
-                        </div>
-                      </div>
-                    )}
-
-                    <div className="absolute top-2 right-2 flex items-center gap-1">
-                      {renderInlinePhotoButton(
-                        imgItem.exerciseId
-                          ? { exerciseId: imgItem.exerciseId, word: imgItem.word }
-                          : { mode: 'alfabe_word', wordItem: imgItem }
-                      )}
-                    </div>
-
+                    {renderWordImageVisual(imgItem, 'w-20 h-20')}
                     {isMatched && (
-                      <div className="absolute inset-0 bg-emerald-900/20 flex items-center justify-center">
-                        <span className="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold shadow-xs">
-                          ✓ {imgItem.word}
-                        </span>
-                      </div>
+                      <span className="text-xs font-extrabold text-emerald-700">
+                        {imgItem.word}
+                      </span>
                     )}
                   </div>
                 );
@@ -931,124 +903,114 @@ function ALFABE({
         </div>
       )}
 
+      {/* MODE 2: FIRST LETTER GAME */}
       {gameMode === 'first_letter' && (
         <div className="space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="space-y-1">
-              <h3 className="text-base font-extrabold text-slate-900">
+          <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="space-y-1 text-center sm:text-left">
+              <div className="text-xs font-extrabold text-red-700 uppercase">
                 {ui.first_letter_title}
-              </h3>
-              <p className="text-xs text-slate-600">{ui.first_letter_desc}</p>
+              </div>
+              <div className="text-3xl font-black text-slate-900">
+                {currentFirstLetterTarget.customQuestion ||
+                  currentFirstLetterTarget.word}
+              </div>
+              {currentFirstLetterTarget.customQuestion && (
+                <div className="text-sm font-bold text-slate-600">
+                  Peyv: {currentFirstLetterTarget.word}
+                </div>
+              )}
             </div>
-            <div className="flex items-center gap-2">
-              {firstLetterTarget.mode === 'exercise' &&
-                renderAdminEditButton(firstLetterTarget.sourceExercise)}
-              <button
-                type="button"
-                onClick={() => setFirstLetterIdx((prev) => prev + 1)}
-                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-800"
-              >
-                {ui.learn_next_btn}
-              </button>
+
+            <div className="flex items-center gap-3">
+              {renderWordImageVisual(currentFirstLetterTarget, 'w-24 h-24')}
+              {isAdmin && currentFirstLetterTarget.sourceExercise && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onEditGameInAdmin &&
+                    onEditGameInAdmin(currentFirstLetterTarget.sourceExercise)
+                  }
+                  className="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold"
+                >
+                  Biguherîne
+                </button>
+              )}
             </div>
           </div>
 
-          <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center text-center space-y-4">
-            {firstLetterTarget.image_url && (
-              <img
-                src={firstLetterTarget.image_url}
-                alt={firstLetterTarget.word}
-                className="w-36 h-36 object-cover rounded-2xl border border-slate-200 shadow-2xs"
-              />
-            )}
-            <div className="text-3xl font-black text-slate-900 tracking-wide">
-              {firstLetterTarget.word}
-            </div>
-            {renderInlinePhotoButton(
-              firstLetterTarget.mode === 'exercise'
-                ? {
-                    exerciseId: firstLetterTarget.exerciseId,
-                    word: firstLetterTarget.word
-                  }
-                : {
-                    mode: 'alfabe_word',
-                    wordItem: firstLetterTarget.wordItem
-                  }
-            )}
-          </div>
-
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
-            {firstLetterTarget.choices.map((ltr) => (
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {firstLetterChoices.map((ltr) => (
               <button
                 key={ltr}
                 type="button"
                 onClick={() => handlePickFirstLetter(ltr)}
-                className="py-4 rounded-2xl bg-white hover:bg-red-50 border-2 border-slate-200 hover:border-red-600 text-2xl font-black text-slate-900 transition shadow-2xs"
+                className="py-4 rounded-2xl border-2 border-slate-200 hover:border-red-600 bg-white hover:bg-red-50 text-2xl font-black text-slate-900 transition"
               >
                 {ltr}
               </button>
             ))}
           </div>
+
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => setFirstLetterIdx((i) => i + 1)}
+              className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold"
+            >
+              Peyva Din →
+            </button>
+          </div>
         </div>
       )}
 
+      {/* MODE 3: MEMORY GAME (LETTER <-> WORD) */}
       {gameMode === 'memory' && (
-        <div className="space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="space-y-1">
-              <h3 className="text-base font-extrabold text-slate-900">
-                {ui.memory_title}
-              </h3>
-              <p className="text-xs text-slate-600">{ui.memory_desc}</p>
-            </div>
-            <div className="flex items-center gap-2">
-              {activeMemoryExercise && renderAdminEditButton(activeMemoryExercise)}
-              <button
-                type="button"
-                onClick={() => setRoundIndex((prev) => (prev + 1) % totalRounds)}
-                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-800"
-              >
-                {ui.alfabe_next_btn}
-              </button>
-            </div>
+        <div className="space-y-4">
+          <div className="flex items-center justify-between text-xs font-bold text-slate-600">
+            <span>{ui.memory_title}</span>
+            <span>
+              Cot: {matchedPairKeys.length} / {Math.floor(memoryCards.length / 2)}
+            </span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {memoryCards.map((card) => {
-              const isRevealed =
+              const isFlipped =
                 flippedCardIds.includes(card.uid) ||
                 matchedPairKeys.includes(card.pairKey);
               const isMatched = matchedPairKeys.includes(card.pairKey);
+
               return (
                 <button
                   key={card.uid}
                   type="button"
                   onClick={() => handleFlipMemoryCard(card)}
-                  className={`min-h-[112px] p-3 rounded-2xl border-2 flex flex-col items-center justify-center text-center transition ${
+                  className={`min-h-[104px] p-3 rounded-2xl border-2 flex flex-col items-center justify-center text-center transition ${
                     isMatched
                       ? 'bg-emerald-50 border-emerald-400 text-emerald-900'
-                      : isRevealed
-                      ? 'bg-red-50 border-red-600 text-red-950'
-                      : 'bg-slate-900 hover:bg-slate-800 border-slate-900 text-white'
+                      : isFlipped
+                      ? 'bg-white border-red-600 text-slate-900 shadow-xs'
+                      : 'bg-slate-900 border-slate-900 text-white hover:bg-slate-800'
                   }`}
                 >
-                  {isRevealed ? (
+                  {isFlipped ? (
                     <>
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider opacity-70 mb-1">
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">
                         {card.kind === 'letter' ? 'TÎP' : 'PEYV'}
                       </span>
                       <span
                         className={
                           card.kind === 'letter'
-                            ? 'text-3xl font-black'
-                            : 'text-base font-extrabold'
+                            ? 'text-2xl font-black text-red-700'
+                            : 'text-base font-extrabold text-slate-900'
                         }
                       >
                         {card.label}
                       </span>
                     </>
                   ) : (
-                    <span className="text-2xl font-black opacity-80">?</span>
+                    <span className="text-xl font-black">?</span>
                   )}
                 </button>
               );
@@ -1057,64 +1019,63 @@ function ALFABE({
         </div>
       )}
 
+      {/* MODE 4: MISSING LETTER GAME */}
       {gameMode === 'missing_letter' && (
         <div className="space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="space-y-1">
-              <h3 className="text-base font-extrabold text-slate-900">
+          <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="space-y-1 text-center sm:text-left">
+              <div className="text-xs font-extrabold text-red-700 uppercase">
                 {ui.missing_letter_title}
-              </h3>
-              <p className="text-xs text-slate-600">{ui.missing_letter_desc}</p>
+              </div>
+              <div className="text-3xl font-black tracking-widest text-slate-900">
+                {missingSolved
+                  ? currentMissingTarget.fullWord
+                  : currentMissingTarget.maskedWord}
+              </div>
+              {currentMissingTarget.customQuestion && (
+                <div className="text-xs font-bold text-slate-500">
+                  {currentMissingTarget.customQuestion}
+                </div>
+              )}
             </div>
-            <div className="flex items-center gap-2">
-              {missingLetterTarget.mode === 'exercise' &&
-                renderAdminEditButton(missingLetterTarget.sourceExercise)}
-              <button
-                type="button"
-                onClick={() => setMissingIdx((prev) => prev + 1)}
-                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-800"
-              >
-                {ui.learn_next_btn}
-              </button>
+
+            <div className="flex items-center gap-3">
+              {renderWordImageVisual(currentMissingTarget, 'w-24 h-24')}
+              {isAdmin && currentMissingTarget.sourceExercise && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onEditGameInAdmin &&
+                    onEditGameInAdmin(currentMissingTarget.sourceExercise)
+                  }
+                  className="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold"
+                >
+                  Biguherîne
+                </button>
+              )}
             </div>
           </div>
 
-          <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center text-center space-y-4">
-            {missingLetterTarget.image_url && (
-              <img
-                src={missingLetterTarget.image_url}
-                alt={missingLetterTarget.fullWord}
-                className="w-36 h-36 object-cover rounded-2xl border border-slate-200 shadow-2xs"
-              />
-            )}
-            <div className="text-3xl font-black tracking-widest text-slate-900">
-              {missingSolved
-                ? missingLetterTarget.fullWord
-                : missingLetterTarget.maskedWord}
-            </div>
-            {renderInlinePhotoButton(
-              missingLetterTarget.mode === 'exercise'
-                ? {
-                    exerciseId: missingLetterTarget.exerciseId,
-                    word: missingLetterTarget.fullWord
-                  }
-                : {
-                    mode: 'alfabe_word',
-                    wordItem: missingLetterTarget.wordItem
-                  }
-            )}
-          </div>
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
-            {missingLetterTarget.choices.map((ch) => (
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {missingLetterChoices.map((ltr) => (
               <button
-                key={ch}
+                key={ltr}
                 type="button"
-                onClick={() => handlePickMissingChar(ch)}
-                className="py-4 rounded-2xl bg-white hover:bg-red-50 border-2 border-slate-200 hover:border-red-600 text-2xl font-black text-slate-900 transition shadow-2xs"
+                onClick={() => handlePickMissingLetter(ltr)}
+                className="py-4 rounded-2xl border-2 border-slate-200 hover:border-red-600 bg-white hover:bg-red-50 text-2xl font-black text-slate-900 transition"
               >
-                {ch}
+                {ltr}
               </button>
             ))}
+          </div>
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => setMissingIdx((i) => i + 1)}
+              className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold"
+            >
+              Peyva Din →
+            </button>
           </div>
         </div>
       )}
@@ -1387,7 +1348,7 @@ const ADMIN_PASSCODE = 'kurdiklass2026';
 const ACCEPTED_CONTENT_TYPES =
   'video/*,audio/*,application/pdf,.ppt,.pptx,.odp,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.oasis.opendocument.presentation,image/*';
 
-const MAX_UPLOAD_BYTES = 100 * 1024 * 1024;
+const MAX_UPLOAD_BYTES = 500 * 1024 * 1024;
 
 const DEFAULT_CATEGORIES = [
   { slug: 'zarok', name: 'ZAROK' },
@@ -2896,7 +2857,7 @@ export default function App() {
   const uploadFileToStorage = async (file, folder = 'general') => {
     if (!file) return '';
     if (file.size > MAX_UPLOAD_BYTES) {
-      throw new Error('Mezinahiya dosyayê ji 100 MB zêdetir e.');
+      throw new Error('Mezinahiya dosyayê ji 500 MB zêdetir e.');
     }
     const ext = file.name.split('.').pop() || 'bin';
     const safeName = `${Date.now()}-${Math.random()
@@ -4570,7 +4531,7 @@ export default function App() {
                                       <button
                                         type="button"
                                         onClick={() => setEditingUnitTitleKey('')}
-                                        className="px-2 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-bold"
+                                        className="px-2.5 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-bold"
                                       >
                                         Betal
                                       </button>
