@@ -80,6 +80,8 @@ const RED_BG_CATEGORY_LABELS = new Set([
   'ziman',
   'bîrkarî',
   'wêje',
+  'wêjeya kurdî',
+  'huner',
   'zanist',
   'teknolojî'
 ]);
@@ -1318,12 +1320,19 @@ function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
 
 const ADMIN_PASSCODE = 'kurdiklass2026';
 
+const ACCEPTED_CONTENT_TYPES =
+  'video/*,audio/*,application/pdf,.ppt,.pptx,.odp,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.oasis.opendocument.presentation,image/*';
+
+const MAX_UPLOAD_BYTES = 100 * 1024 * 1024;
+
 const DEFAULT_CATEGORIES = [
   { slug: 'zarok', name: 'ZAROK' },
   { slug: 'pirtuk', name: 'PIRTÛK' },
   { slug: 'ziman', name: 'ZIMAN' },
   { slug: 'birkari', name: 'BÎRKARÎ' },
   { slug: 'weje', name: 'WÊJE' },
+  { slug: 'wejeya-kurdi', name: 'WÊJEYA KURDÎ' },
+  { slug: 'huner', name: 'HUNER' },
   { slug: 'zanist', name: 'ZANIST' },
   { slug: 'teknoloji', name: 'TEKNOLOJÎ' },
   { slug: 'ders', name: 'Ders' },
@@ -1337,11 +1346,56 @@ const CATEGORY_I18N = {
   ziman: { KU: 'ZIMAN', ZZA: 'ZIWAN', CKB: 'زمان', TR: 'DİL', EN: 'LANGUAGE', DE: 'SPRACHE', FR: 'LANGUE', IT: 'LINGUA' },
   birkari: { KU: 'BÎRKARÎ', ZZA: 'HÎSAB', CKB: 'بیرکاری', TR: 'MATEMATİK', EN: 'MATH', DE: 'MATHEMATIK', FR: 'MATHS', IT: 'MATEMATICA' },
   weje: { KU: 'WÊJE', ZZA: 'EDEBÎYAT', CKB: 'وێژە', TR: 'EDEBİYAT', EN: 'LITERATURE', DE: 'LITERATUR', FR: 'LITTÉRATURE', IT: 'LETTERATURA' },
-  zanist: { KU: 'ZANIST', ZZA: 'ÎLIM', CKB: 'زانست', TR: 'BİLİM', EN: 'SCIENCE', DE: 'WISSENSCHAFT', FR: 'SCIENCE', IT: 'SCIENZA' },
+  'wejeya-kurdi': {
+    KU: 'WÊJEYA KURDÎ',
+    ZZA: 'EDEBÎYATÊ KURDKÎ',
+    CKB: 'وێژەی کوردی',
+    TR: 'KÜRT EDEBİYATI',
+    EN: 'KURDISH LITERATURE',
+    DE: 'KURDISCHE LITERATUR',
+    FR: 'LITTÉRATURE KURDE',
+    IT: 'LETTERATURA CURDA'
+  },
+  huner: {
+    KU: 'HUNER',
+    ZZA: 'HUNER',
+    CKB: 'هونەر',
+    TR: 'SANAT',
+    EN: 'ART',
+    DE: 'KUNST',
+    FR: 'ART',
+    IT: 'ARTE'
+  },
+  zanist: {
+    KU: 'ZANIST',
+    ZZA: 'ÎLIM',
+    CKB: 'زانست',
+    TR: 'BİLİM',
+    EN: 'SCIENCE',
+    DE: 'WISSENSCHAFT',
+    FR: 'SCIENCE',
+    IT: 'SCIENZA'
+  },
   teknoloji: { KU: 'TEKNOLOJÎ', ZZA: 'TEKNOLOJÎ', CKB: 'تەکنۆلۆژیا', TR: 'TEKNOLOJİ', EN: 'TECHNOLOGY', DE: 'TECHNOLOGIE', FR: 'TECHNOLOGIE', IT: 'TECNOLOGIA' },
   ders: { KU: 'Ders', ZZA: 'Ders', CKB: 'وانە', TR: 'Ders', EN: 'Lesson', DE: 'Lektion', FR: 'Cours', IT: 'Lezione' },
   ferheng: { KU: 'Ferheng', ZZA: 'Ferheng', CKB: 'فەرهەنگ', TR: 'Sözlük', EN: 'Dictionary', DE: 'Wörterbuch', FR: 'Dictionnaire', IT: 'Dizionario' },
   listik: { KU: 'Lîstik', ZZA: 'Kayî', CKB: 'یاری', TR: 'Oyun', EN: 'Game', DE: 'Spiel', FR: 'Jeu', IT: 'Gioco' }
+};
+
+const CATEGORY_NAME_TO_KEY = {
+  huner: 'huner',
+  'wêjeya kurdî': 'wejeya-kurdi',
+  'wejeya kurdi': 'wejeya-kurdi',
+  wêje: 'weje',
+  zanist: 'zanist',
+  zarok: 'zarok',
+  pirtûk: 'pirtuk',
+  ziman: 'ziman',
+  bîrkarî: 'birkari',
+  teknolojî: 'teknoloji',
+  ders: 'ders',
+  ferheng: 'ferheng',
+  lîstik: 'listik'
 };
 
 const DEFAULT_MEDIA_TYPES = [
@@ -1449,6 +1503,19 @@ const UI_FIELD_LABELS = [
   { key: 'ferheng_search_placeholder', label: 'Cihê Lêgerîna Ferhengê' },
   { key: 'ferheng_search_btn', label: 'Bişkojka Lêgerînê (Ferheng)' },
   { key: 'ferheng_empty_text', label: 'Nivîsa Vala ya Ferhengê' },
+  { key: 'admin_add_material_title', label: 'Sernavê Materyal Yükle' },
+  { key: 'admin_edit_material_title', label: 'Sernavê Guherandina Materyalê' },
+  { key: 'admin_field_title', label: 'Etîketa Sernavê Materyalê' },
+  { key: 'admin_field_category', label: 'Etîketa Beşê' },
+  { key: 'admin_field_media_type', label: 'Etîketa Cureyê Medyayê' },
+  { key: 'admin_field_level', label: 'Etîketa Astê' },
+  { key: 'admin_field_grade', label: 'Etîketa Polê' },
+  { key: 'admin_field_description', label: 'Etîketa Şiroveyê' },
+  { key: 'admin_upload_content_btn', label: 'Bişkojka Barkirina Vîdyo/PDF/Slayt' },
+  { key: 'admin_upload_thumb_btn', label: 'Bişkojka Barkirina Bergê' },
+  { key: 'admin_upload_guide_pdf_btn', label: 'Bişkojka Barkirina PDF Rêberê' },
+  { key: 'admin_save_material_btn', label: 'Bişkojka Tomarkirina Materyalê' },
+  { key: 'admin_update_material_btn', label: 'Bişkojka Nûkirina Materyalê' },
   { key: 'footer_text', label: 'Nivîsa Binê Rûpelê (Footer)' }
 ];
 
@@ -1547,6 +1614,19 @@ const UI_TRANSLATIONS = {
     admin_login_desc: 'Şîfreya rêveberiyê binivîse',
     admin_login_btn: 'Têkeve',
     admin_logout_btn: 'Derkeve',
+    admin_add_material_title: 'Materyal Yükle',
+    admin_edit_material_title: 'Materyalê Biguherîne',
+    admin_field_title: 'Sernavê Materyalê',
+    admin_field_category: 'Beş',
+    admin_field_media_type: 'Cureyê Medyayê',
+    admin_field_level: 'Ast',
+    admin_field_grade: 'Pol',
+    admin_field_description: 'Şirove',
+    admin_upload_content_btn: 'Vîdyo / PDF / Slayt / Dosya Bar Bike',
+    admin_upload_thumb_btn: 'Wêneyê Bergê Bar Bike',
+    admin_upload_guide_pdf_btn: 'PDF-ya Rêbera Mamosteyî Bar Bike',
+    admin_save_material_btn: 'Materyalê Tomar Bike',
+    admin_update_material_btn: 'Guherandinê Tomar Bike',
     footer_text: 'KurdiKlass — Platforma Perwerdehiya Kurdî'
   },
   ZZA: {
@@ -1637,6 +1717,19 @@ const UI_TRANSLATIONS = {
     admin_login_desc: 'Şîfreya îdarekarî binuse',
     admin_login_btn: 'Cikewe',
     admin_logout_btn: 'Vecîye',
+    admin_add_material_title: 'Materyal Bar Bike',
+    admin_edit_material_title: 'Materyalî Bivurne',
+    admin_field_title: 'Sernusxeyê Materyalî',
+    admin_field_category: 'Beş',
+    admin_field_media_type: 'Tîpê Medyayî',
+    admin_field_level: 'Sewîye',
+    admin_field_grade: 'Sinif',
+    admin_field_description: 'Şîrove',
+    admin_upload_content_btn: 'Vîdeo / PDF / Slayt / Dosya Bar Bike',
+    admin_upload_thumb_btn: 'Dîmenê Bergî Bar Bike',
+    admin_upload_guide_pdf_btn: 'PDF-yê Rehberî Bar Bike',
+    admin_save_material_btn: 'Materyalî Qeyd Bike',
+    admin_update_material_btn: 'Vurnayîşî Qeyd Bike',
     footer_text: 'KurdiKlass — Platformê Perwerdeyê Kurdkî'
   },
   CKB: {
@@ -1727,6 +1820,19 @@ const UI_TRANSLATIONS = {
     admin_login_desc: 'تێپەڕەوشەی بەڕێوەبەر بنووسە',
     admin_login_btn: 'چوونەژوورەوە',
     admin_logout_btn: 'چوونەدەرەوە',
+    admin_add_material_title: 'بارکردنی کەرەستە',
+    admin_edit_material_title: 'دەستکاریکردنی کەرەستە',
+    admin_field_title: 'ناونیشانی کەرەستە',
+    admin_field_category: 'بەش',
+    admin_field_media_type: 'جۆری میدیا',
+    admin_field_level: 'ئاست',
+    admin_field_grade: 'پۆل',
+    admin_field_description: 'ڕوونکردنەوە',
+    admin_upload_content_btn: 'بارکردنی ڤیدیۆ / PDF / سلاید / فایل',
+    admin_upload_thumb_btn: 'بارکردنی وێنەی بەرگ',
+    admin_upload_guide_pdf_btn: 'بارکردنی PDF ڕێبەری مامۆستا',
+    admin_save_material_btn: 'پاشەکەوتکردنی کەرەستە',
+    admin_update_material_btn: 'پاشەکەوتکردنی گۆڕانکاری',
     footer_text: 'KurdiKlass — پلاتفۆرمی پەروەردەی کوردی'
   },
   TR: {
@@ -1817,6 +1923,19 @@ const UI_TRANSLATIONS = {
     admin_login_desc: 'Yönetici şifresini gir',
     admin_login_btn: 'Giriş Yap',
     admin_logout_btn: 'Çıkış Yap',
+    admin_add_material_title: 'Materyal Yükle',
+    admin_edit_material_title: 'Materyali Düzenle',
+    admin_field_title: 'Materyal Başlığı',
+    admin_field_category: 'Kategori',
+    admin_field_media_type: 'Medya Türü',
+    admin_field_level: 'Seviye',
+    admin_field_grade: 'Sınıf',
+    admin_field_description: 'Açıklama',
+    admin_upload_content_btn: 'Video / PDF / Slayt / Dosya Yükle',
+    admin_upload_thumb_btn: 'Kapak Görseli Yükle',
+    admin_upload_guide_pdf_btn: 'Öğretmen Rehberi PDF Yükle',
+    admin_save_material_btn: 'Materyali Kaydet',
+    admin_update_material_btn: 'Değişikliği Kaydet',
     footer_text: 'KurdiKlass — Kürtçe Eğitim Platformu'
   },
   EN: {
@@ -1907,6 +2026,19 @@ const UI_TRANSLATIONS = {
     admin_login_desc: 'Enter the admin passcode',
     admin_login_btn: 'Sign In',
     admin_logout_btn: 'Sign Out',
+    admin_add_material_title: 'Upload Material',
+    admin_edit_material_title: 'Edit Material',
+    admin_field_title: 'Material Title',
+    admin_field_category: 'Category',
+    admin_field_media_type: 'Media Type',
+    admin_field_level: 'Level',
+    admin_field_grade: 'Grade',
+    admin_field_description: 'Description',
+    admin_upload_content_btn: 'Upload Video / PDF / Slide / File',
+    admin_upload_thumb_btn: 'Upload Thumbnail',
+    admin_upload_guide_pdf_btn: 'Upload Teacher Guide PDF',
+    admin_save_material_btn: 'Save Material',
+    admin_update_material_btn: 'Save Changes',
     footer_text: 'KurdiKlass — Kurdish Educational Platform'
   },
   DE: {
@@ -1997,6 +2129,19 @@ const UI_TRANSLATIONS = {
     admin_login_desc: 'Admin-Passwort eingeben',
     admin_login_btn: 'Anmelden',
     admin_logout_btn: 'Abmelden',
+    admin_add_material_title: 'Material hochladen',
+    admin_edit_material_title: 'Material bearbeiten',
+    admin_field_title: 'Materialtitel',
+    admin_field_category: 'Kategorie',
+    admin_field_media_type: 'Medientyp',
+    admin_field_level: 'Niveau',
+    admin_field_grade: 'Klasse',
+    admin_field_description: 'Beschreibung',
+    admin_upload_content_btn: 'Video / PDF / Folie / Datei hochladen',
+    admin_upload_thumb_btn: 'Vorschaubild hochladen',
+    admin_upload_guide_pdf_btn: 'Lehrerhandreichung PDF laden',
+    admin_save_material_btn: 'Material speichern',
+    admin_update_material_btn: 'Änderungen speichern',
     footer_text: 'KurdiKlass — Kurdische Bildungsplattform'
   },
   FR: {
@@ -2087,6 +2232,19 @@ const UI_TRANSLATIONS = {
     admin_login_desc: 'Entrez le code d’accès admin',
     admin_login_btn: 'Se connecter',
     admin_logout_btn: 'Se déconnecter',
+    admin_add_material_title: 'Importer une ressource',
+    admin_edit_material_title: 'Modifier la ressource',
+    admin_field_title: 'Titre de la ressource',
+    admin_field_category: 'Catégorie',
+    admin_field_media_type: 'Type de média',
+    admin_field_level: 'Niveau',
+    admin_field_grade: 'Classe',
+    admin_field_description: 'Description',
+    admin_upload_content_btn: 'Importer vidéo / PDF / diapo / fichier',
+    admin_upload_thumb_btn: 'Importer miniature',
+    admin_upload_guide_pdf_btn: 'Importer guide PDF enseignant',
+    admin_save_material_btn: 'Enregistrer la ressource',
+    admin_update_material_btn: 'Enregistrer les modifications',
     footer_text: 'KurdiKlass — Plateforme éducative kurde'
   },
   IT: {
@@ -2177,6 +2335,19 @@ const UI_TRANSLATIONS = {
     admin_login_desc: 'Inserisci il codice admin',
     admin_login_btn: 'Accedi',
     admin_logout_btn: 'Esci',
+    admin_add_material_title: 'Carica materiale',
+    admin_edit_material_title: 'Modifica materiale',
+    admin_field_title: 'Titolo materiale',
+    admin_field_category: 'Categoria',
+    admin_field_media_type: 'Tipo di media',
+    admin_field_level: 'Livello',
+    admin_field_grade: 'Classe',
+    admin_field_description: 'Descrizione',
+    admin_upload_content_btn: 'Carica video / PDF / slide / file',
+    admin_upload_thumb_btn: 'Carica copertina',
+    admin_upload_guide_pdf_btn: 'Carica PDF guida docente',
+    admin_save_material_btn: 'Salva materiale',
+    admin_update_material_btn: 'Salva modifiche',
     footer_text: 'KurdiKlass — Piattaforma educativa curda'
   }
 };
@@ -2492,10 +2663,23 @@ export default function App() {
   const [audioStatusMsg, setAudioStatusMsg] = useState('');
 
   const getCategoryName = (slug) => {
-    const mapped = CATEGORY_I18N[slug]?.[selectedLang];
-    if (mapped) return mapped;
-    const found = categories.find((c) => c.slug === slug);
-    return found ? found.name : slug;
+    const rawSlug = String(slug || '').trim();
+    const lowerSlug = rawSlug.toLowerCase();
+    const found = categories.find(
+      (c) =>
+        String(c.slug || '').toLowerCase() === lowerSlug ||
+        String(c.name || '').toLowerCase() === lowerSlug
+    );
+    const candidateName = found?.name || rawSlug;
+    const normalizedKey = CATEGORY_I18N[lowerSlug]
+      ? lowerSlug
+      : CATEGORY_NAME_TO_KEY[lowerSlug] ||
+        CATEGORY_NAME_TO_KEY[String(candidateName).toLowerCase()];
+
+    if (normalizedKey && CATEGORY_I18N[normalizedKey]?.[selectedLang]) {
+      return CATEGORY_I18N[normalizedKey][selectedLang];
+    }
+    return candidateName;
   };
 
   const dynamicMediaTypes = useMemo(
@@ -2778,19 +2962,55 @@ export default function App() {
 
   const handleFileUploadForField = async (e, fieldName, folder) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
+
+    if (file.size > MAX_UPLOAD_BYTES) {
+      setAdminMsg(
+        `Dosya boyutu çok büyük (${(file.size / (1024 * 1024)).toFixed(
+          1
+        )} MB). Maksimum sınır 100 MB.`
+      );
+      return;
+    }
+
     setUploadingField(fieldName);
     setAdminMsg('');
     try {
       const url = await uploadFileToStorage(file, folder);
-      if (url) {
-        if (fieldName === 'content') setContentUrl(url);
-        if (fieldName === 'thumb') setThumbnailUrl(url);
-        if (fieldName === 'guidePdf') setGuidePdfUrl(url);
-        setAdminMsg('Dosya hat barkirin.');
+      if (!url) {
+        throw new Error('Public URL nehat çêkirin.');
       }
+
+      const lowerName = file.name.toLowerCase();
+      if (fieldName === 'content') {
+        setContentUrl(url);
+        if (lowerName.endsWith('.pdf')) {
+          setMediaType('pdf');
+        } else if (
+          lowerName.endsWith('.mp4') ||
+          lowerName.endsWith('.webm') ||
+          lowerName.endsWith('.mov') ||
+          file.type.startsWith('video/')
+        ) {
+          setMediaType('video');
+        } else if (
+          lowerName.endsWith('.ppt') ||
+          lowerName.endsWith('.pptx') ||
+          lowerName.endsWith('.odp')
+        ) {
+          setMediaType('pdf');
+        }
+      }
+      if (fieldName === 'thumb') setThumbnailUrl(url);
+      if (fieldName === 'guidePdf') setGuidePdfUrl(url);
+
+      setAdminMsg(`"${file.name}" başarıyla yüklendi.`);
     } catch (err) {
-      setAdminMsg('Barkirin bi ser neket: ' + err.message);
+      const msg = err?.message || 'Bilinmeyen yükleme hatası';
+      setAdminMsg(
+        `Yükleme başarısız (${file.name}): ${msg}. Supabase Storage "kurdiklass-media" bucket ayarlarını ve MIME/boyut izinlerini kontrol edin.`
+      );
     } finally {
       setUploadingField('');
     }
@@ -2954,7 +3174,12 @@ export default function App() {
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(word);
-        utter.lang = selectedLang === 'TR' ? 'tr-TR' : selectedLang === 'EN' ? 'en-US' : 'ku';
+        utter.lang =
+          selectedLang === 'TR'
+            ? 'tr-TR'
+            : selectedLang === 'EN'
+            ? 'en-US'
+            : 'ku';
         utter.rate = 0.92;
         window.speechSynthesis.speak(utter);
         setAudioStatusMsg(`${ui.pronounce_label}: "${word}"`);
@@ -3889,105 +4114,141 @@ export default function App() {
                       onSubmit={handleSaveMaterial}
                       className="lg:col-span-1 bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3"
                     >
-                      <div className="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+                      <div className="text-sm font-black text-slate-900 flex items-center gap-1.5 border-b border-slate-200 pb-2">
                         <Plus className="w-4 h-4 text-red-700" />
                         <span>
-                          {editingId ? ui.detail_label : ui.btn_open_material}
+                          {editingId
+                            ? ui.admin_edit_material_title
+                            : ui.admin_add_material_title}
                         </span>
                       </div>
 
-                      <input
-                        type="text"
-                        required
-                        value={title}
-                        onChange={(e) => setTitle(e.target.value)}
-                        placeholder={ui.hero_title}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
-                      />
-
-                      <div className="grid grid-cols-2 gap-2">
-                        <select
-                          value={category}
-                          onChange={(e) => setCategory(e.target.value)}
-                          className="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
-                        >
-                          {categories.map((c) => (
-                            <option key={c.slug} value={c.slug}>
-                              {getCategoryName(c.slug)}
-                            </option>
-                          ))}
-                        </select>
-
-                        <select
-                          value={mediaType}
-                          onChange={(e) => setMediaType(e.target.value)}
-                          className="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
-                        >
-                          {dynamicMediaTypes.map((m) => (
-                            <option key={m.id} value={m.id}>
-                              {m.label}
-                            </option>
-                          ))}
-                        </select>
+                      <div>
+                        <label className="block text-[11px] font-extrabold text-slate-700 mb-1">
+                          {ui.admin_field_title}
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={title}
+                          onChange={(e) => setTitle(e.target.value)}
+                          placeholder={ui.admin_field_title}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                        />
                       </div>
 
                       <div className="grid grid-cols-2 gap-2">
-                        <select
-                          value={level}
-                          onChange={(e) => setLevel(e.target.value)}
-                          className="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
-                        >
-                          {dynamicLevels.map((lvl, idx) => (
-                            <option
-                              key={lvl}
-                              value={DEFAULT_LEVELS[idx] || lvl}
-                            >
-                              {lvl}
-                            </option>
-                          ))}
-                        </select>
+                        <div>
+                          <label className="block text-[11px] font-extrabold text-slate-700 mb-1">
+                            {ui.admin_field_category}
+                          </label>
+                          <select
+                            value={category}
+                            onChange={(e) => setCategory(e.target.value)}
+                            className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                          >
+                            {categories.map((c) => (
+                              <option key={c.slug} value={c.slug}>
+                                {getCategoryName(c.slug)}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
 
-                        <select
-                          value={grade}
-                          onChange={(e) => setGrade(e.target.value)}
-                          className="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
-                        >
-                          {dynamicGrades.map((gr, idx) => (
-                            <option
-                              key={gr}
-                              value={DEFAULT_GRADES[idx] || gr}
-                            >
-                              {gr}
-                            </option>
-                          ))}
-                        </select>
+                        <div>
+                          <label className="block text-[11px] font-extrabold text-slate-700 mb-1">
+                            {ui.admin_field_media_type}
+                          </label>
+                          <select
+                            value={mediaType}
+                            onChange={(e) => setMediaType(e.target.value)}
+                            className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                          >
+                            {dynamicMediaTypes.map((m) => (
+                              <option key={m.id} value={m.id}>
+                                {m.label}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
                       </div>
 
-                      <textarea
-                        rows={3}
-                        value={description}
-                        onChange={(e) => setDescription(e.target.value)}
-                        placeholder={ui.hero_subtitle}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
-                      />
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <label className="block text-[11px] font-extrabold text-slate-700 mb-1">
+                            {ui.admin_field_level}
+                          </label>
+                          <select
+                            value={level}
+                            onChange={(e) => setLevel(e.target.value)}
+                            className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                          >
+                            {dynamicLevels.map((lvl, idx) => (
+                              <option
+                                key={lvl}
+                                value={DEFAULT_LEVELS[idx] || lvl}
+                              >
+                                {lvl}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+
+                        <div>
+                          <label className="block text-[11px] font-extrabold text-slate-700 mb-1">
+                            {ui.admin_field_grade}
+                          </label>
+                          <select
+                            value={grade}
+                            onChange={(e) => setGrade(e.target.value)}
+                            className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                          >
+                            {dynamicGrades.map((gr, idx) => (
+                              <option
+                                key={gr}
+                                value={DEFAULT_GRADES[idx] || gr}
+                              >
+                                {gr}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-extrabold text-slate-700 mb-1">
+                          {ui.admin_field_description}
+                        </label>
+                        <textarea
+                          rows={3}
+                          value={description}
+                          onChange={(e) => setDescription(e.target.value)}
+                          placeholder={ui.admin_field_description}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                        />
+                      </div>
 
                       <div className="space-y-1.5">
+                        <label className="block text-[11px] font-extrabold text-slate-700">
+                          {ui.admin_upload_content_btn}
+                        </label>
                         <input
                           type="text"
                           value={contentUrl}
                           onChange={(e) => setContentUrl(e.target.value)}
-                          placeholder="Content URL"
+                          placeholder="https://... (video, PDF, slayt veya dosya URL)"
                           className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
                         />
-                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-bold cursor-pointer">
+                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-red-50 border border-slate-200 text-[11px] font-bold text-slate-800 cursor-pointer">
                           <Upload className="w-3.5 h-3.5 text-red-700" />
                           <span>
                             {uploadingField === 'content'
                               ? '...'
-                              : ui.alfabe_photo_btn}
+                              : ui.admin_upload_content_btn}
                           </span>
                           <input
                             type="file"
+                            accept={ACCEPTED_CONTENT_TYPES}
                             onChange={(e) =>
                               handleFileUploadForField(e, 'content', 'materials')
                             }
@@ -3997,6 +4258,9 @@ export default function App() {
                       </div>
 
                       <div className="space-y-1.5">
+                        <label className="block text-[11px] font-extrabold text-slate-700">
+                          {ui.admin_upload_thumb_btn}
+                        </label>
                         <input
                           type="text"
                           value={thumbnailUrl}
@@ -4004,12 +4268,12 @@ export default function App() {
                           placeholder="Thumbnail URL"
                           className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
                         />
-                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-bold cursor-pointer">
+                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-red-50 border border-slate-200 text-[11px] font-bold text-slate-800 cursor-pointer">
                           <Upload className="w-3.5 h-3.5 text-red-700" />
                           <span>
                             {uploadingField === 'thumb'
                               ? '...'
-                              : ui.alfabe_photo_btn}
+                              : ui.admin_upload_thumb_btn}
                           </span>
                           <input
                             type="file"
@@ -4022,15 +4286,23 @@ export default function App() {
                         </label>
                       </div>
 
-                      <textarea
-                        rows={2}
-                        value={teacherGuide}
-                        onChange={(e) => setTeacherGuide(e.target.value)}
-                        placeholder={ui.guide_heading}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
-                      />
+                      <div>
+                        <label className="block text-[11px] font-extrabold text-slate-700 mb-1">
+                          {ui.guide_heading}
+                        </label>
+                        <textarea
+                          rows={2}
+                          value={teacherGuide}
+                          onChange={(e) => setTeacherGuide(e.target.value)}
+                          placeholder={ui.guide_heading}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                        />
+                      </div>
 
                       <div className="space-y-1.5">
+                        <label className="block text-[11px] font-extrabold text-slate-700">
+                          {ui.admin_upload_guide_pdf_btn}
+                        </label>
                         <input
                           type="text"
                           value={guidePdfUrl}
@@ -4038,12 +4310,12 @@ export default function App() {
                           placeholder="Guide PDF URL"
                           className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
                         />
-                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-bold cursor-pointer">
+                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-red-50 border border-slate-200 text-[11px] font-bold text-slate-800 cursor-pointer">
                           <Upload className="w-3.5 h-3.5 text-red-700" />
                           <span>
                             {uploadingField === 'guidePdf'
                               ? '...'
-                              : ui.guide_download_btn}
+                              : ui.admin_upload_guide_pdf_btn}
                           </span>
                           <input
                             type="file"
@@ -4060,15 +4332,19 @@ export default function App() {
                         <button
                           type="submit"
                           disabled={submitting}
-                          className="flex-1 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                          className="flex-1 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
                         >
-                          {submitting ? '...' : ui.learn_check_btn}
+                          {submitting
+                            ? '...'
+                            : editingId
+                            ? ui.admin_update_material_btn
+                            : ui.admin_save_material_btn}
                         </button>
                         {editingId && (
                           <button
                             type="button"
                             onClick={resetForm}
-                            className="px-3 py-2 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold"
+                            className="px-3 py-2.5 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold"
                           >
                             {ui.reset_filters_btn}
                           </button>
@@ -4368,6 +4644,7 @@ export default function App() {
           </div>
         </div>
       )}
+
       {editingExercise && (
         <AdminGameEditorModal
           exercise={editingExercise}
@@ -4376,6 +4653,7 @@ export default function App() {
           onUploadImage={uploadFileToStorage}
         />
       )}
+
       <footer className="bg-white border-t border-slate-200 mt-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-slate-500">
           <span>{ui.footer_text}</span>
