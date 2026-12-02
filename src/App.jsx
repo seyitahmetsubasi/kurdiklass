@@ -1104,7 +1104,6 @@ function ALFABE({
                   }
             )}
           </div>
-
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
             {missingLetterTarget.choices.map((ch) => (
               <button
@@ -2706,6 +2705,25 @@ export default function App() {
   const [newDictExample, setNewDictExample] = useState('');
   const [dictMsg, setDictMsg] = useState('');
 
+  // Admin: tüm site metinleri, oyun/ünite metinleri ve ferheng kelimelerini düzenleme state'leri
+  const [adminTextScope, setAdminTextScope] = useState('ui');
+  const [allTextSearch, setAllTextSearch] = useState('');
+  const [allTextLang, setAllTextLang] = useState('KU');
+  const [allTextDrafts, setAllTextDrafts] = useState({});
+  const [allTextMsg, setAllTextMsg] = useState('');
+  const [allTextSaving, setAllTextSaving] = useState(false);
+
+  const [editingUnitTitleKey, setEditingUnitTitleKey] = useState('');
+  const [editingUnitTitleVal, setEditingUnitTitleVal] = useState('');
+
+  const [editingDictKey, setEditingDictKey] = useState('');
+  const [editingDictWord, setEditingDictWord] = useState('');
+  const [editingDictPos, setEditingDictPos] = useState('navdêr');
+  const [editingDictKu, setEditingDictKu] = useState('');
+  const [editingDictTr, setEditingDictTr] = useState('');
+  const [editingDictEn, setEditingDictEn] = useState('');
+  const [editingDictExample, setEditingDictExample] = useState('');
+
   const ui = useMemo(() => {
     const base = UI_TRANSLATIONS[selectedLang] || UI_TRANSLATIONS.KU;
     const overrides = customTranslations[selectedLang] || {};
@@ -2727,6 +2745,12 @@ export default function App() {
       overrideVal !== undefined ? overrideVal : baseForEdit[editFieldKey] || ''
     );
   }, [editLang, editFieldKey, customTranslations]);
+
+  useEffect(() => {
+    const baseMap = UI_TRANSLATIONS[allTextLang] || UI_TRANSLATIONS.KU;
+    const overrides = customTranslations[allTextLang] || {};
+    setAllTextDrafts({ ...baseMap, ...overrides });
+  }, [allTextLang, customTranslations]);
 
   useEffect(() => {
     try {
@@ -3141,6 +3165,164 @@ export default function App() {
       setSiteConfigMsg('Xeletiya tomarkirinê: ' + err.message);
     } finally {
       setSiteConfigSaving(false);
+    }
+  };
+
+  const allUiKeys = useMemo(() => {
+    const baseKeys = Object.keys(UI_TRANSLATIONS.KU || {});
+    const overrideKeys = Object.keys(customTranslations[allTextLang] || {});
+    return Array.from(new Set([...baseKeys, ...overrideKeys]));
+  }, [customTranslations, allTextLang]);
+
+  const filteredUiKeys = useMemo(() => {
+    const q = allTextSearch.trim().toLowerCase();
+    if (!q) return allUiKeys;
+    return allUiKeys.filter((k) => {
+      const val = String(allTextDrafts[k] ?? '');
+      return k.toLowerCase().includes(q) || val.toLowerCase().includes(q);
+    });
+  }, [allUiKeys, allTextSearch, allTextDrafts]);
+
+  const handleSaveSingleAllTextKey = async (fieldKey) => {
+    setAllTextSaving(true);
+    setAllTextMsg('');
+    const nextVal = String(allTextDrafts[fieldKey] ?? '');
+    try {
+      const { error } = await supabase.from('site_translations').upsert(
+        [
+          {
+            lang: allTextLang,
+            field_key: fieldKey,
+            field_value: nextVal
+          }
+        ],
+        { onConflict: 'lang,field_key' }
+      );
+      if (error) throw error;
+      setCustomTranslations((prev) => ({
+        ...prev,
+        [allTextLang]: {
+          ...(prev[allTextLang] || {}),
+          [fieldKey]: nextVal
+        }
+      }));
+      setAllTextMsg(`"${fieldKey}" (${allTextLang}) hate tomarkirin.`);
+    } catch (err) {
+      setAllTextMsg('Xeletiya tomarkirinê: ' + err.message);
+    } finally {
+      setAllTextSaving(false);
+    }
+  };
+
+  const handleSaveAllUiTextsForLang = async () => {
+    setAllTextSaving(true);
+    setAllTextMsg('');
+    try {
+      const rows = allUiKeys.map((k) => ({
+        lang: allTextLang,
+        field_key: k,
+        field_value: String(allTextDrafts[k] ?? '')
+      }));
+      const { error } = await supabase
+        .from('site_translations')
+        .upsert(rows, { onConflict: 'lang,field_key' });
+      if (error) throw error;
+      setCustomTranslations((prev) => ({
+        ...prev,
+        [allTextLang]: {
+          ...(prev[allTextLang] || {}),
+          ...allTextDrafts
+        }
+      }));
+      setAllTextMsg(`Hemû nivîsên ${allTextLang} hatin tomarkirin.`);
+    } catch (err) {
+      setAllTextMsg('Xeletiya tomarkirinê: ' + err.message);
+    } finally {
+      setAllTextSaving(false);
+    }
+  };
+
+  const handleRenameUnitTitleAcrossExercises = async (oldTitle, newTitle) => {
+    const cleanNew = String(newTitle || '').trim();
+    if (!cleanNew || cleanNew === oldTitle) {
+      setEditingUnitTitleKey('');
+      return;
+    }
+    setAllTextSaving(true);
+    setAllTextMsg('');
+    try {
+      const { error } = await supabase
+        .from('kurmanci_exercises')
+        .update({ unit_title: cleanNew })
+        .eq('unit_title', oldTitle);
+      if (error) throw error;
+      setEditingUnitTitleKey('');
+      await fetchExercises();
+      setAllTextMsg(`Navê qonaxê bû "${cleanNew}".`);
+    } catch (err) {
+      setAllTextMsg('Xeletiya guherandina navê qonaxê: ' + err.message);
+    } finally {
+      setAllTextSaving(false);
+    }
+  };
+
+  const startEditingDictionaryEntry = (entry) => {
+    setEditingDictKey(entry.id || entry.word);
+    setEditingDictWord(entry.word || '');
+    setEditingDictPos(entry.part_of_speech || 'navdêr');
+    setEditingDictKu(entry.meanings_i18n?.KU || entry.meaning_ku || '');
+    setEditingDictTr(entry.meanings_i18n?.TR || entry.meaning_tr || '');
+    setEditingDictEn(entry.meanings_i18n?.EN || entry.meaning_en || '');
+    setEditingDictExample(
+      entry.examples_i18n?.KU || entry.example_sentence || ''
+    );
+  };
+
+  const handleSaveEditedDictionaryEntry = async (entry) => {
+    if (!editingDictWord.trim()) return;
+    setAllTextSaving(true);
+    setAllTextMsg('');
+    const payload = {
+      word: editingDictWord.trim(),
+      part_of_speech: editingDictPos.trim() || 'navdêr',
+      meaning_ku: editingDictKu.trim(),
+      meaning_tr: editingDictTr.trim(),
+      meaning_en: editingDictEn.trim(),
+      example_sentence: editingDictExample.trim(),
+      meanings_i18n: {
+        ...(entry.meanings_i18n || {}),
+        KU: editingDictKu.trim(),
+        TR: editingDictTr.trim(),
+        EN: editingDictEn.trim()
+      },
+      examples_i18n: {
+        ...(entry.examples_i18n || {}),
+        KU: editingDictExample.trim()
+      }
+    };
+
+    try {
+      const isCustomRow =
+        entry.id && !String(entry.id).startsWith('b-');
+      if (isCustomRow) {
+        const { error } = await supabase
+          .from('dictionary_entries')
+          .update(payload)
+          .eq('id', entry.id);
+        if (error) throw error;
+      } else {
+        const { error } = await supabase
+          .from('dictionary_entries')
+          .upsert([payload], { onConflict: 'word' });
+        if (error) throw error;
+      }
+      setEditingDictKey('');
+      await fetchDictionaryEntries();
+      setAllTextMsg(`Peyva "${payload.word}" hate tomarkirin.`);
+    } catch (err) {
+      setAllTextMsg('Xeletiya tomarkirina peyvê: ' + err.message);
+    } finally {
+      setAllTextSaving(false);
     }
   };
 
@@ -4208,6 +4390,382 @@ export default function App() {
                     <span>{ui.admin_logout_btn}</span>
                   </button>
                 </div>
+
+                {/* Tüm Site Yazılarını Düzenleme Paneli (Arayüz + Oyunlar + Ferheng) */}
+                <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div className="space-y-1">
+                      <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
+                        <Edit3 className="w-5 h-5 text-red-700" />
+                        <span>Hemû Nivîsên Malperê Biguherîne (Arayüz, Lîstik û Ferheng)</span>
+                      </h2>
+                      <p className="text-xs text-slate-600">
+                        Li ser malperê hemû nivîsên naverokê, qonax/pirsên lîstikan û peyvên ferhengê biguherîne.
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setAdminTextScope('ui')}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-extrabold ${
+                          adminTextScope === 'ui'
+                            ? 'bg-red-700 text-white'
+                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        }`}
+                      >
+                        Hemû Nivîsên Rûpelê ({allUiKeys.length})
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setAdminTextScope('games')}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-extrabold ${
+                          adminTextScope === 'games'
+                            ? 'bg-red-700 text-white'
+                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        }`}
+                      >
+                        Nivîsên Lîstik û Qonaxan ({exercises.length})
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setAdminTextScope('ferheng')}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-extrabold ${
+                          adminTextScope === 'ferheng'
+                            ? 'bg-red-700 text-white'
+                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        }`}
+                      >
+                        Nivîsên Ferhengê ({allDictionaryWords.length})
+                      </button>
+                    </div>
+                  </div>
+
+                  {allTextMsg && (
+                    <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900">
+                      {allTextMsg}
+                    </div>
+                  )}
+
+                  {adminTextScope === 'ui' && (
+                    <div className="space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <select
+                            value={allTextLang}
+                            onChange={(e) => setAllTextLang(e.target.value)}
+                            className="px-3 py-2 rounded-xl border border-slate-300 text-xs font-extrabold bg-slate-50"
+                          >
+                            {LANGUAGE_OPTIONS.map((l) => (
+                              <option key={l.code} value={l.code}>
+                                {l.code} — {l.nativeName}
+                              </option>
+                            ))}
+                          </select>
+                          <input
+                            type="text"
+                            value={allTextSearch}
+                            onChange={(e) => setAllTextSearch(e.target.value)}
+                            placeholder="Nivîs an mifte bigere..."
+                            className="px-3 py-2 rounded-xl border border-slate-300 text-xs w-64"
+                          />
+                        </div>
+
+                        <button
+                          type="button"
+                          disabled={allTextSaving}
+                          onClick={handleSaveAllUiTextsForLang}
+                          className="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                        >
+                          {allTextSaving
+                            ? 'Tê tomarkirin...'
+                            : `Hemû Nivîsên ${allTextLang} Tomar Bike`}
+                        </button>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[480px] overflow-y-auto pr-1">
+                        {filteredUiKeys.map((fieldKey) => {
+                          const labelObj = UI_FIELD_LABELS.find(
+                            (f) => f.key === fieldKey
+                          );
+                          return (
+                            <div
+                              key={fieldKey}
+                              className="p-3 rounded-xl border border-slate-200 bg-slate-50/60 space-y-1.5"
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="text-[11px] font-extrabold text-slate-800">
+                                  {labelObj ? labelObj.label : fieldKey}
+                                </span>
+                                <span className="text-[10px] font-mono text-slate-400">
+                                  {fieldKey}
+                                </span>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <input
+                                  type="text"
+                                  value={allTextDrafts[fieldKey] ?? ''}
+                                  onChange={(e) =>
+                                    setAllTextDrafts((prev) => ({
+                                      ...prev,
+                                      [fieldKey]: e.target.value
+                                    }))
+                                  }
+                                  className="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                                />
+                                <button
+                                  type="button"
+                                  disabled={allTextSaving}
+                                  onClick={() => handleSaveSingleAllTextKey(fieldKey)}
+                                  className="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold shrink-0"
+                                >
+                                  Tomar Bike
+                                </button>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {adminTextScope === 'games' && (
+                    <div className="space-y-5">
+                      {unitsList.length > 0 && (
+                        <div className="space-y-2">
+                          <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                            Navê Qonax / Yekîneyên Lîstikan
+                          </h3>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                            {unitsList.map((u) => {
+                              const isEditingThisUnit =
+                                editingUnitTitleKey === u.title;
+                              return (
+                                <div
+                                  key={u.id}
+                                  className="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2"
+                                >
+                                  {isEditingThisUnit ? (
+                                    <>
+                                      <input
+                                        type="text"
+                                        value={editingUnitTitleVal}
+                                        onChange={(e) =>
+                                          setEditingUnitTitleVal(e.target.value)
+                                        }
+                                        className="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold"
+                                      />
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          handleRenameUnitTitleAcrossExercises(
+                                            u.title,
+                                            editingUnitTitleVal
+                                          )
+                                        }
+                                        className="px-2.5 py-1.5 rounded-lg bg-red-700 text-white text-[11px] font-bold"
+                                      >
+                                        Tomar Bike
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() => setEditingUnitTitleKey('')}
+                                        className="px-2 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-bold"
+                                      >
+                                        Betal
+                                      </button>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <span className="text-xs font-extrabold text-slate-800">
+                                        {u.title} ({u.questions.length} pirs)
+                                      </span>
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          setEditingUnitTitleKey(u.title);
+                                          setEditingUnitTitleVal(u.title);
+                                        }}
+                                        className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-[11px] font-bold text-slate-800"
+                                      >
+                                        Navî Biguherîne
+                                      </button>
+                                    </>
+                                  )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+
+                      <div className="space-y-2">
+                        <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                          Hemû Pirs, Vebijêrk û Bersivên Lîstikan
+                        </h3>
+                        {exercises.length === 0 ? (
+                          <p className="text-xs text-slate-500">
+                            Hîn lîstik / pirs nehatine tomarkirin.
+                          </p>
+                        ) : (
+                          <div className="space-y-2 max-h-[360px] overflow-y-auto pr-1">
+                            {exercises.map((ex) => (
+                              <div
+                                key={ex.id}
+                                className="p-3 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-wrap items-center justify-between gap-2 text-xs"
+                              >
+                                <div className="space-y-0.5">
+                                  <div className="font-extrabold text-slate-900">
+                                    [{ex.exercise_type}] {ex.question_text}
+                                  </div>
+                                  <div className="text-[11px] text-slate-500">
+                                    Qonax: {ex.unit_title} | Bersiv: {ex.correct_answer}
+                                  </div>
+                                </div>
+                                <div className="flex items-center gap-1.5">
+                                  <button
+                                    type="button"
+                                    onClick={() => setEditingGameExercise(ex)}
+                                    className="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold"
+                                  >
+                                    Nivîsan Biguherîne
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleDeleteExercise(ex.id)}
+                                    className="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold"
+                                  >
+                                    Jê bibe
+                                  </button>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {adminTextScope === 'ferheng' && (
+                    <div className="space-y-2 max-h-[460px] overflow-y-auto pr-1">
+                      {allDictionaryWords.map((entry) => {
+                        const rowKey = entry.id || entry.word;
+                        const isEditingRow = editingDictKey === rowKey;
+                        return (
+                          <div
+                            key={rowKey}
+                            className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5"
+                          >
+                            {isEditingRow ? (
+                              <div className="space-y-2.5">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                  <input
+                                    type="text"
+                                    value={editingDictWord}
+                                    onChange={(e) =>
+                                      setEditingDictWord(e.target.value)
+                                    }
+                                    placeholder="Peyv"
+                                    className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold"
+                                  />
+                                  <input
+                                    type="text"
+                                    value={editingDictPos}
+                                    onChange={(e) =>
+                                      setEditingDictPos(e.target.value)
+                                    }
+                                    placeholder="Cureyê peyvê (mînak navdêr)"
+                                    className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                                  />
+                                </div>
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                  <input
+                                    type="text"
+                                    value={editingDictKu}
+                                    onChange={(e) =>
+                                      setEditingDictKu(e.target.value)
+                                    }
+                                    placeholder="Wate (KU)"
+                                    className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                                  />
+                                  <input
+                                    type="text"
+                                    value={editingDictTr}
+                                    onChange={(e) =>
+                                      setEditingDictTr(e.target.value)
+                                    }
+                                    placeholder="Wate (TR)"
+                                    className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                                  />
+                                  <input
+                                    type="text"
+                                    value={editingDictEn}
+                                    onChange={(e) =>
+                                      setEditingDictEn(e.target.value)
+                                    }
+                                    placeholder="Wate (EN)"
+                                    className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                                  />
+                                </div>
+                                <input
+                                  type="text"
+                                  value={editingDictExample}
+                                  onChange={(e) =>
+                                    setEditingDictExample(e.target.value)
+                                  }
+                                  placeholder="Hevoka mînak"
+                                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                                />
+                                <div className="flex justify-end gap-2">
+                                  <button
+                                    type="button"
+                                    onClick={() => setEditingDictKey('')}
+                                    className="px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold"
+                                  >
+                                    Betal
+                                  </button>
+                                  <button
+                                    type="button"
+                                    disabled={allTextSaving}
+                                    onClick={() =>
+                                      handleSaveEditedDictionaryEntry(entry)
+                                    }
+                                    className="px-3 py-1.5 rounded-lg bg-red-700 text-white text-xs font-extrabold"
+                                  >
+                                    Peyvê Tomar Bike
+                                  </button>
+                                </div>
+                              </div>
+                            ) : (
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <div className="space-y-0.5">
+                                  <div className="text-sm font-black text-slate-900">
+                                    {entry.word}{' '}
+                                    <span className="text-xs font-normal italic text-slate-500">
+                                      ({entry.part_of_speech || 'navdêr'})
+                                    </span>
+                                  </div>
+                                  <div className="text-xs text-slate-700">
+                                    KU: {entry.meanings_i18n?.KU || entry.meaning_ku} | TR:{' '}
+                                    {entry.meanings_i18n?.TR || entry.meaning_tr} | EN:{' '}
+                                    {entry.meanings_i18n?.EN || entry.meaning_en}
+                                  </div>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => startEditingDictionaryEntry(entry)}
+                                  className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-extrabold text-slate-800"
+                                >
+                                  Biguherîne
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </section>
 
                 {/* Upload Material Form */}
                 <form
