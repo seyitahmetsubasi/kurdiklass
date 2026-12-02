@@ -1041,7 +1041,6 @@ function ALFABE({
             </div>
           </div>
         )}
-
         {feedback && (
           <div
             className={`p-3 rounded-xl text-xs sm:text-sm font-bold ${
@@ -6038,6 +6037,7 @@ export default function App() {
           </div>
         </div>
       )}
+
       <footer className="bg-white border-t border-slate-200 py-5 px-4 sm:px-6 text-center text-xs text-slate-500">
         {ui.footer_text}
       </footer>
