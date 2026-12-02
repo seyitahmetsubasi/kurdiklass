@@ -3725,15 +3725,15 @@ export default function App() {
               </div>
             </section>
 
-            <section className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
+            <section className="bg-red-700 border border-red-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm text-white">
               <div className="flex items-center gap-2 overflow-x-auto pb-1">
                 <button
                   type="button"
                   onClick={() => setSelectedCategory('all')}
                   className={`px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition ${
                     selectedCategory === 'all'
-                      ? 'bg-red-700 text-white ring-2 ring-red-900/30'
-                      : 'bg-red-700 text-white hover:bg-red-800'
+                      ? 'bg-red-900 text-white ring-2 ring-white/40'
+                      : 'bg-red-800/80 text-white hover:bg-red-900'
                   }`}
                 >
                   {ui.all_categories_label}
@@ -3749,11 +3749,11 @@ export default function App() {
                       className={`px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition ${
                         isRed
                           ? isActive
-                            ? 'bg-red-700 text-white ring-2 ring-red-900/30'
-                            : 'bg-red-700 text-white hover:bg-red-800'
+                            ? 'bg-red-900 text-white ring-2 ring-white/40'
+                            : 'bg-red-800/80 text-white hover:bg-red-900'
                           : isActive
-                          ? 'bg-red-700 text-white'
-                          : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          ? 'bg-white text-red-800'
+                          : 'bg-red-600/70 text-white hover:bg-red-800/80'
                       }`}
                     >
                       {cat.name}
@@ -3762,20 +3762,26 @@ export default function App() {
                 })}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-red-600/80">
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 uppercase">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-red-100 uppercase">
                     <Filter className="w-3.5 h-3.5" />
                     <span>{ui.filter_title}</span>
                   </span>
                   <select
                     value={selectedLevel}
                     onChange={(e) => setSelectedLevel(e.target.value)}
-                    className="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700"
+                    className="px-3 py-1.5 rounded-xl border border-red-500/50 bg-red-800/80 text-xs sm:text-sm font-semibold text-white"
                   >
-                    <option value="all">{ui.filter_level_all}</option>
+                    <option value="all" className="text-slate-900 bg-white">
+                      {ui.filter_level_all}
+                    </option>
                     {dynamicLevels.map((lvl) => (
-                      <option key={lvl} value={lvl}>
+                      <option
+                        key={lvl}
+                        value={lvl}
+                        className="text-slate-900 bg-white"
+                      >
                         {lvl}
                       </option>
                     ))}
@@ -3783,11 +3789,17 @@ export default function App() {
                   <select
                     value={selectedMedia}
                     onChange={(e) => setSelectedMedia(e.target.value)}
-                    className="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700"
+                    className="px-3 py-1.5 rounded-xl border border-red-500/50 bg-red-800/80 text-xs sm:text-sm font-semibold text-white"
                   >
-                    <option value="all">{ui.filter_media_all}</option>
+                    <option value="all" className="text-slate-900 bg-white">
+                      {ui.filter_media_all}
+                    </option>
                     {dynamicMediaTypes.map((m) => (
-                      <option key={m.id} value={m.id}>
+                      <option
+                        key={m.id}
+                        value={m.id}
+                        className="text-slate-900 bg-white"
+                      >
                         {m.label}
                       </option>
                     ))}
@@ -3797,7 +3809,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleResetFilters}
-                    className="text-xs font-bold text-red-700 hover:text-red-800 underline"
+                    className="text-xs font-bold text-white hover:text-red-100 underline"
                   >
                     {ui.reset_filters_btn}
                   </button>
@@ -5918,6 +5930,7 @@ export default function App() {
                 {ui.tab_guide}
               </button>
             </div>
+
             {lessonTab === 'content' ? (
               <div className="space-y-4">
                 {renderLessonMediaViewer(activeLesson)}
@@ -5957,6 +5970,7 @@ export default function App() {
           </div>
         </div>
       )}
+
       {selectedWordDetail && (
         <div
           className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4"
@@ -5985,16 +5999,19 @@ export default function App() {
                 <X className="w-5 h-5" />
               </button>
             </div>
+
             {getWordMeaningByLang(selectedWordDetail, selectedLang) && (
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-800">
                 {getWordMeaningByLang(selectedWordDetail, selectedLang)}
               </div>
             )}
+
             {getWordExampleByLang(selectedWordDetail, selectedLang) && (
               <div className="text-xs italic text-slate-600">
                 “{getWordExampleByLang(selectedWordDetail, selectedLang)}”
               </div>
             )}
+
             <div className="flex items-center justify-between pt-2">
               <button
                 type="button"
@@ -6020,6 +6037,7 @@ export default function App() {
           </div>
         </div>
       )}
+
       <footer className="bg-white border-t border-slate-200 py-5 px-4 sm:px-6 text-center text-xs text-slate-500">
         {ui.footer_text}
       </footer>
