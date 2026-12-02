@@ -348,209 +348,325 @@ function ALFABE({
     setMatchedPairKeys([]);
     setFeedback(null);
   }, [gameMode, roundIndex, memorySourceSignature, activeMemoryExercise, currentRoundItems]);
-  const registerWrongAttempt = useCallback(
-    (errText) => {
-      const nextH = localHearts <= 1 ? 5 : localHearts - 1;
-      setLocalHearts(nextH);
-      setFeedback({
-        type: 'err',
-        text:
-          localHearts <= 1
-            ? `${errText} (${ui.learn_replay_btn})`
-            : errText
-      });
-      if (typeof onDeductHeartOrReset === 'function') {
-        onDeductHeartOrReset(nextH);
-      }
-    },
-    [localHearts, onDeductHeartOrReset, ui.learn_replay_btn]
-  );
+  const registerWrongAttempt = (errMessage) => {
+    setFeedback({ type: 'error', text: errMessage });
+    setLocalHearts((prev) => {
+      const next = Math.max(1, prev - 1);
+      return next;
+    });
+    if (typeof onDeductHeartOrReset === 'function') {
+      onDeductHeartOrReset();
+    }
+  };
 
-  const handleSelectWord = (item) => {
-    if (matchedIds.includes(item.id)) return;
-    setSelectedWordId(item.id);
+  const handleSelectWord = (wordItem) => {
+    if (matchedIds.includes(wordItem.id)) return;
+    setSelectedWordId(wordItem.id);
     setFeedback(null);
   };
 
   const handleSelectImage = (imgItem) => {
-    if (!selectedWordId || matchedIds.includes(imgItem.id)) return;
+    if (!selectedWordId) {
+      setFeedback({
+        type: 'error',
+        text: ui.alfabe_game_desc
+      });
+      return;
+    }
+    if (matchedIds.includes(imgItem.id)) return;
+
     if (selectedWordId === imgItem.id) {
       const nextMatched = [...matchedIds, imgItem.id];
       setMatchedIds(nextMatched);
       setSelectedWordId(null);
       setFeedback({ type: 'ok', text: ui.alfabe_match_ok });
-      if (typeof onAwardXp === 'function') onAwardXp(10);
+      if (typeof onAwardXp === 'function') onAwardXp(15);
 
-      if (nextMatched.length === currentRoundItems.length) {
-        const roundKey = activeCustomRound
-          ? activeCustomRound.roundTitle
-          : `ALFABE-${roundIndex + 1}`;
-        if (typeof onCompleteUnit === 'function') onCompleteUnit(roundKey);
+      if (
+        currentRoundItems.length > 0 &&
+        nextMatched.length === currentRoundItems.length
+      ) {
+        const unitKey = activeCustomRound
+          ? `custom-match-${activeCustomRound.roundTitle}`
+          : `alfabe-round-${roundIndex + 1}`;
+        if (typeof onCompleteUnit === 'function') onCompleteUnit(unitKey);
       }
     } else {
       registerWrongAttempt(ui.alfabe_match_err);
     }
   };
 
-  const currentFirstLetterTarget = activeFirstLetterExercise
-    ? {
-        id: `ex-fl-${activeFirstLetterExercise.id}`,
-        exerciseId: activeFirstLetterExercise.id,
-        word:
-          activeFirstLetterExercise.explanation ||
-          activeFirstLetterExercise.question_text ||
-          '',
-        letter:
-          activeFirstLetterExercise.correct_answer ||
-          inferFirstLetter({
-            word:
-              activeFirstLetterExercise.explanation ||
-              activeFirstLetterExercise.question_text
-          }),
-        image_url: activeFirstLetterExercise.image_url || ''
-      }
-    : currentRoundItems[firstLetterIdx % Math.max(1, currentRoundItems.length)] ||
-      effectiveBank[0];
+  const firstLetterTarget = useMemo(() => {
+    if (activeFirstLetterExercise) {
+      const rawAns = String(activeFirstLetterExercise.correct_answer || '')
+        .trim()
+        .toUpperCase();
+      const targetLetter =
+        rawAns ||
+        inferFirstLetter({ word: activeFirstLetterExercise.question_text });
+      const promptWord =
+        activeFirstLetterExercise.explanation ||
+        activeFirstLetterExercise.question_text ||
+        'Peyv';
+      const imgUrl = activeFirstLetterExercise.image_url || '';
+      const exId = activeFirstLetterExercise.id;
 
-  const firstLetterChoices = useMemo(() => {
-    const correctLetter = inferFirstLetter(currentFirstLetterTarget);
-    const distractors = KURDISH_LETTERS_POOL.filter(
-      (l) => l !== correctLetter
-    ).slice(
-      (firstLetterIdx * 3 + roundIndex) % 24,
-      ((firstLetterIdx * 3 + roundIndex) % 24) + 5
-    );
-    const combined = [correctLetter, ...distractors].slice(0, 6);
-    return combined.sort((a, b) => a.localeCompare(b, 'ku'));
-  }, [currentFirstLetterTarget, firstLetterIdx, roundIndex]);
+      const distractorPool = KURDISH_LETTERS_POOL.filter(
+        (l) => l !== targetLetter
+      );
+      const customOpts = Array.isArray(activeFirstLetterExercise.options)
+        ? activeFirstLetterExercise.options
+            .map((o) => String(o).trim().toUpperCase())
+            .filter(Boolean)
+        : [];
 
-  const handlePickFirstLetter = (chosenLetter) => {
-    const correctLetter = inferFirstLetter(currentFirstLetterTarget);
-    if (chosenLetter === correctLetter) {
+      const choices =
+        customOpts.length >= 2
+          ? Array.from(new Set([targetLetter, ...customOpts])).slice(0, 6)
+          : [
+              targetLetter,
+              ...distractorPool.slice(
+                (firstLetterIdx * 3) % Math.max(1, distractorPool.length - 4),
+                ((firstLetterIdx * 3) % Math.max(1, distractorPool.length - 4)) +
+                  5
+              )
+            ];
+
+      return {
+        mode: 'exercise',
+        exerciseId: exId,
+        sourceExercise: activeFirstLetterExercise,
+        word: promptWord,
+        image_url: imgUrl,
+        targetLetter,
+        choices: Array.from(new Set(choices))
+      };
+    }
+
+    const baseItem =
+      currentRoundItems[firstLetterIdx % Math.max(1, currentRoundItems.length)] ||
+      effectiveBank[firstLetterIdx % effectiveBank.length];
+    const targetLetter = inferFirstLetter(baseItem);
+    const distractors = KURDISH_LETTERS_POOL.filter((l) => l !== targetLetter);
+    const picks = [];
+    for (let i = 0; i < 5; i++) {
+      picks.push(distractors[(firstLetterIdx * 5 + i * 3) % distractors.length]);
+    }
+    const combined = Array.from(new Set([targetLetter, ...picks])).slice(0, 6);
+    combined.sort((a, b) => a.localeCompare(b, 'ku'));
+
+    return {
+      mode: 'bank',
+      wordItem: baseItem,
+      word: baseItem.word,
+      image_url: baseItem.image_url || '',
+      targetLetter,
+      choices: combined
+    };
+  }, [
+    activeFirstLetterExercise,
+    currentRoundItems,
+    effectiveBank,
+    firstLetterIdx
+  ]);
+
+  const handlePickFirstLetter = (letterChar) => {
+    if (firstLetterSolved) return;
+    if (letterChar === firstLetterTarget.targetLetter) {
       setFirstLetterSolved(true);
       setFeedback({
         type: 'ok',
-        text: `${ui.learn_correct_msg} (${currentFirstLetterTarget.word} → ${correctLetter})`
+        text: `${ui.learn_correct_msg} (${firstLetterTarget.targetLetter} — ${firstLetterTarget.word})`
       });
-      if (typeof onAwardXp === 'function') onAwardXp(10);
+      if (typeof onAwardXp === 'function') onAwardXp(15);
       if (typeof onCompleteUnit === 'function') {
-        onCompleteUnit(`TIPA-PESIN-${currentFirstLetterTarget.word}`);
+        onCompleteUnit(`first-letter-${firstLetterTarget.targetLetter}`);
       }
     } else {
-      registerWrongAttempt(`${ui.alfabe_match_err} (${chosenLetter})`);
+      registerWrongAttempt(
+        `${ui.learn_wrong_prefix} ${firstLetterTarget.targetLetter}`
+      );
     }
   };
 
   const handleFlipMemoryCard = (card) => {
-    if (matchedPairKeys.includes(card.pairKey)) return;
-    if (flippedCardIds.includes(card.uid)) return;
-    if (flippedCardIds.length >= 2) return;
+    if (
+      matchedPairKeys.includes(card.pairKey) ||
+      flippedCardIds.includes(card.uid) ||
+      flippedCardIds.length >= 2
+    ) {
+      return;
+    }
 
     const nextFlipped = [...flippedCardIds, card.uid];
     setFlippedCardIds(nextFlipped);
 
     if (nextFlipped.length === 2) {
-      const [firstId, secondId] = nextFlipped;
-      const c1 = memoryCards.find((c) => c.uid === firstId);
-      const c2 = memoryCards.find((c) => c.uid === secondId);
-      if (c1 && c2 && c1.pairKey === c2.pairKey && c1.kind !== c2.kind) {
-        const nextMatchedPairs = [...matchedPairKeys, c1.pairKey];
-        setMatchedPairKeys(nextMatchedPairs);
+      const firstCard = memoryCards.find((c) => c.uid === nextFlipped[0]);
+      const secondCard = memoryCards.find((c) => c.uid === nextFlipped[1]);
+
+      if (
+        firstCard &&
+        secondCard &&
+        firstCard.pairKey === secondCard.pairKey &&
+        firstCard.kind !== secondCard.kind
+      ) {
+        const nextMatched = [...matchedPairKeys, firstCard.pairKey];
+        setMatchedPairKeys(nextMatched);
         setFlippedCardIds([]);
-        setFeedback({
-          type: 'ok',
-          text: `${ui.alfabe_match_ok} (${c2.label})`
-        });
-        if (typeof onAwardXp === 'function') onAwardXp(10);
-        if (nextMatchedPairs.length * 2 === memoryCards.length) {
+        setFeedback({ type: 'ok', text: ui.alfabe_match_ok });
+        if (typeof onAwardXp === 'function') onAwardXp(20);
+
+        const totalPairs = Math.floor(memoryCards.length / 2);
+        if (totalPairs > 0 && nextMatched.length === totalPairs) {
           if (typeof onCompleteUnit === 'function') {
-            onCompleteUnit(`BIRE-${roundIndex + 1}`);
+            onCompleteUnit(`memory-round-${roundIndex + 1}`);
           }
         }
       } else {
         registerWrongAttempt(ui.alfabe_match_err);
         setTimeout(() => {
           setFlippedCardIds([]);
-        }, 700);
+        }, 750);
       }
     }
   };
 
-  const currentMissingTarget = activeMissingLetterExercise
-    ? {
-        id: `ex-ml-${activeMissingLetterExercise.id}`,
-        exerciseId: activeMissingLetterExercise.id,
-        word:
-          activeMissingLetterExercise.explanation ||
+  const missingLetterTarget = useMemo(() => {
+    if (activeMissingLetterExercise) {
+      const fullWord = String(
+        activeMissingLetterExercise.explanation ||
           activeMissingLetterExercise.question_text ||
-          '',
-        customMaskIndex: (() => {
-          const firstOpt = Array.isArray(activeMissingLetterExercise.options)
-            ? activeMissingLetterExercise.options[0]
-            : '';
-          const parsed = Number(firstOpt);
-          return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
-        })(),
-        customMissingChar: activeMissingLetterExercise.correct_answer || '',
-        image_url: activeMissingLetterExercise.image_url || ''
-      }
-    : currentRoundItems[missingIdx % Math.max(1, currentRoundItems.length)] ||
-      effectiveBank[0];
+          'Pirtûk'
+      ).trim();
+      const ans = String(activeMissingLetterExercise.correct_answer || '').trim();
+      const { masked, missingChar } = fullWord.includes('_')
+        ? {
+            masked: fullWord,
+            missingChar: ans || 'î'
+          }
+        : maskWordLetter(fullWord);
+      const finalMissing = ans || missingChar;
+      const distractors = KURDISH_LETTERS_POOL.map((l) => l.toLowerCase()).filter(
+        (l) => l !== finalMissing.toLowerCase()
+      );
+      const customOpts = Array.isArray(activeMissingLetterExercise.options)
+        ? activeMissingLetterExercise.options
+            .map((o) => String(o).trim())
+            .filter(Boolean)
+        : [];
+      const choices =
+        customOpts.length >= 2
+          ? Array.from(new Set([finalMissing, ...customOpts])).slice(0, 6)
+          : Array.from(
+              new Set([
+                finalMissing,
+                ...distractors.slice(
+                  (missingIdx * 2) % Math.max(1, distractors.length - 4),
+                  ((missingIdx * 2) % Math.max(1, distractors.length - 4)) + 5
+                )
+              ])
+            );
 
-  const { masked: maskedWordDisplay, missingChar: expectedMissingChar } = useMemo(() => {
-    const clean = String(currentMissingTarget?.word || '').trim();
-    if (!clean) return { masked: '_', missingChar: 'a' };
-    if (
-      typeof currentMissingTarget?.customMaskIndex === 'number' &&
-      currentMissingTarget.customMaskIndex < clean.length
-    ) {
-      const idx = currentMissingTarget.customMaskIndex;
-      const detectedChar = clean.charAt(idx);
-      const forcedChar =
-        String(currentMissingTarget.customMissingChar || '').trim() ||
-        detectedChar;
       return {
-        masked: clean.slice(0, idx) + '_' + clean.slice(idx + 1),
-        missingChar: forcedChar
+        mode: 'exercise',
+        exerciseId: activeMissingLetterExercise.id,
+        sourceExercise: activeMissingLetterExercise,
+        fullWord,
+        maskedWord: masked,
+        missingChar: finalMissing,
+        image_url: activeMissingLetterExercise.image_url || '',
+        choices
       };
     }
-    return maskWordLetter(clean);
-  }, [currentMissingTarget]);
 
-  const missingLetterChoices = useMemo(() => {
-    const targetChar = String(expectedMissingChar || 'a').toLowerCase();
-    const pool = KURDISH_LETTERS_POOL.map((l) => l.toLowerCase()).filter(
-      (c) => c !== targetChar
+    const item =
+      currentRoundItems[missingIdx % Math.max(1, currentRoundItems.length)] ||
+      effectiveBank[missingIdx % effectiveBank.length];
+    const { masked, missingChar } = maskWordLetter(item.word);
+    const distractors = KURDISH_LETTERS_POOL.map((l) => l.toLowerCase()).filter(
+      (l) => l !== missingChar.toLowerCase()
     );
-    const picks = pool.slice(
-      (missingIdx * 2 + roundIndex) % 24,
-      ((missingIdx * 2 + roundIndex) % 24) + 5
-    );
-    return [targetChar, ...picks].slice(0, 6).sort();
-  }, [expectedMissingChar, missingIdx, roundIndex]);
+    const picks = [];
+    for (let i = 0; i < 5; i++) {
+      picks.push(distractors[(missingIdx * 4 + i * 3) % distractors.length]);
+    }
+    const choices = Array.from(new Set([missingChar, ...picks])).slice(0, 6);
 
-  const handlePickMissingChar = (charOption) => {
-    const targetChar = String(expectedMissingChar || '').toLowerCase();
-    if (charOption.toLowerCase() === targetChar) {
+    return {
+      mode: 'bank',
+      wordItem: item,
+      fullWord: item.word,
+      maskedWord: masked,
+      missingChar,
+      image_url: item.image_url || '',
+      choices
+    };
+  }, [
+    activeMissingLetterExercise,
+    currentRoundItems,
+    effectiveBank,
+    missingIdx
+  ]);
+
+  const handlePickMissingChar = (charChoice) => {
+    if (missingSolved) return;
+    if (
+      String(charChoice).toLowerCase() ===
+      String(missingLetterTarget.missingChar).toLowerCase()
+    ) {
       setMissingSolved(true);
       setFeedback({
         type: 'ok',
-        text: `${ui.learn_correct_msg} (${currentMissingTarget.word})`
+        text: `${ui.learn_correct_msg} (${missingLetterTarget.fullWord})`
       });
-      if (typeof onAwardXp === 'function') onAwardXp(10);
+      if (typeof onAwardXp === 'function') onAwardXp(15);
       if (typeof onCompleteUnit === 'function') {
-        onCompleteUnit(`TIPA-KEM-${currentMissingTarget.word}`);
+        onCompleteUnit(`missing-letter-${missingLetterTarget.fullWord}`);
       }
     } else {
-      registerWrongAttempt(`${ui.alfabe_match_err} (${charOption})`);
+      registerWrongAttempt(
+        `${ui.learn_wrong_prefix} ${missingLetterTarget.missingChar}`
+      );
     }
   };
 
-  const resolveWordPreview = (wordText) => {
-    if (!Array.isArray(dictionaryItems)) return '';
-    const clean = String(wordText || '').trim().toLowerCase();
+  const renderInlinePhotoButton = (ctx) => {
+    if (!isAdmin || typeof onTriggerPhotoUpload !== 'function') return null;
+    return (
+      <button
+        type="button"
+        disabled={inlinePhotoSaving}
+        onClick={(e) => onTriggerPhotoUpload(e, ctx)}
+        title={ui.alfabe_add_photo_title}
+        className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/95 hover:bg-red-50 text-red-700 border border-red-200 text-[11px] font-bold shadow-2xs transition cursor-pointer"
+      >
+        <Upload className="w-3 h-3" />
+        <span>{inlinePhotoSaving ? '...' : ui.alfabe_photo_btn}</span>
+      </button>
+    );
+  };
+
+  const renderAdminEditButton = (exerciseObj) => {
+    if (!isAdmin || !exerciseObj || typeof onEditGameInAdmin !== 'function') {
+      return null;
+    }
+    return (
+      <button
+        type="button"
+        onClick={() => onEditGameInAdmin(exerciseObj)}
+        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-[11px] font-extrabold transition cursor-pointer"
+      >
+        <Edit3 className="w-3 h-3" />
+        <span>Biguherîne</span>
+      </button>
+    );
+  };
+
+  const getDictionaryHintForWord = (wordStr) => {
+    if (!wordStr || !Array.isArray(dictionaryItems)) return '';
     const found = dictionaryItems.find(
-      (d) => String(d.word || '').trim().toLowerCase() === clean
+      (d) => String(d.word || '').toLowerCase() === String(wordStr).toLowerCase()
     );
     if (!found) return '';
     return (
@@ -562,499 +678,448 @@ function ALFABE({
     );
   };
 
-  const editableExerciseForCurrentMode =
-    activeCustomRound?.sourceExercise ||
-    (gameMode === 'first_letter' ? activeFirstLetterExercise : null) ||
-    (gameMode === 'memory' ? activeMemoryExercise : null) ||
-    (gameMode === 'missing_letter' ? activeMissingLetterExercise : null) ||
-    exercises[0] ||
-    null;
-
   return (
-    <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-6 shadow-sm">
+    <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-6 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
         <div className="space-y-1">
-          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
             <Sparkles className="w-6 h-6 text-red-700" />
-            <span>{ui.learn_title}</span>
-          </h1>
-          <p className="text-sm text-slate-600">{ui.learn_subtitle}</p>
+            <span>{ui.alfabe_game_title}</span>
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600">
+            {ui.alfabe_game_desc}
+          </p>
         </div>
 
-        <div className="flex items-center gap-2.5 flex-wrap">
-          <div className="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-extrabold">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+          <span className="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200">
             {xpPoints} {ui.learn_xp_label}
-          </div>
-          <div className="px-3 py-1.5 rounded-xl bg-orange-50 border border-orange-200 text-orange-900 text-xs font-extrabold">
+          </span>
+          <span className="px-3 py-1.5 rounded-xl bg-orange-50 text-orange-800 border border-orange-200">
             {streakDays} {ui.learn_streak_suffix}
-          </div>
-          <div className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-extrabold">
+          </span>
+          <span className="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">
             {completedUnits.length} {ui.learn_done_badge}
-          </div>
-          <div className="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs font-extrabold">
+          </span>
+          <span className="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200">
             ♥ {localHearts}
-          </div>
+          </span>
         </div>
       </div>
 
-      {exMsg && (
-        <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
-          {exMsg}
-        </div>
-      )}
-
-      <div className="flex items-center gap-2 overflow-x-auto pb-1">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
         <button
           type="button"
           onClick={() => setGameMode('match')}
-          className={`px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition ${
+          className={`px-3 py-2.5 rounded-xl text-xs font-extrabold border text-left transition ${
             gameMode === 'match'
-              ? 'bg-red-700 text-white'
-              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              ? 'bg-red-700 text-white border-red-700 shadow-xs'
+              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
           }`}
         >
           {ui.mode_match_tab}
         </button>
+
         <button
           type="button"
           onClick={() => setGameMode('first_letter')}
-          className={`px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition ${
+          className={`px-3 py-2.5 rounded-xl text-xs font-extrabold border text-left transition ${
             gameMode === 'first_letter'
-              ? 'bg-red-700 text-white'
-              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              ? 'bg-red-700 text-white border-red-700 shadow-xs'
+              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
           }`}
         >
           {ui.mode_first_letter_tab}
         </button>
+
         <button
           type="button"
           onClick={() => setGameMode('memory')}
-          className={`px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition ${
+          className={`px-3 py-2.5 rounded-xl text-xs font-extrabold border text-left transition ${
             gameMode === 'memory'
-              ? 'bg-red-700 text-white'
-              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              ? 'bg-red-700 text-white border-red-700 shadow-xs'
+              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
           }`}
         >
           {ui.mode_memory_tab}
         </button>
+
         <button
           type="button"
           onClick={() => setGameMode('missing_letter')}
-          className={`px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition ${
+          className={`px-3 py-2.5 rounded-xl text-xs font-extrabold border text-left transition ${
             gameMode === 'missing_letter'
-              ? 'bg-red-700 text-white'
-              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              ? 'bg-red-700 text-white border-red-700 shadow-xs'
+              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
           }`}
         >
           {ui.mode_missing_letter_tab}
         </button>
       </div>
 
-      <div className="bg-slate-50/80 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="text-lg font-extrabold text-slate-900">
-              {gameMode === 'match' &&
-                (activeCustomRound
-                  ? activeCustomRound.roundTitle
-                  : ui.alfabe_game_title)}
-              {gameMode === 'first_letter' &&
-                (activeFirstLetterExercise?.question_text ||
-                  ui.first_letter_title)}
-              {gameMode === 'memory' &&
-                (activeMemoryExercise?.question_text || ui.memory_title)}
-              {gameMode === 'missing_letter' &&
-                (activeMissingLetterExercise?.question_text ||
-                  ui.missing_letter_title)}
-            </h2>
-            <p className="text-xs text-slate-600 mt-0.5">
-              {gameMode === 'match' && ui.alfabe_game_desc}
-              {gameMode === 'first_letter' && ui.first_letter_desc}
-              {gameMode === 'memory' && ui.memory_desc}
-              {gameMode === 'missing_letter' && ui.missing_letter_desc}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2 flex-wrap">
-            {isAdmin && editableExerciseForCurrentMode && (
-              <button
-                type="button"
-                onClick={() =>
-                  typeof onEditGameInAdmin === 'function' &&
-                  onEditGameInAdmin(editableExerciseForCurrentMode)
-                }
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold border border-amber-300"
-              >
-                <Edit3 className="w-3.5 h-3.5" />
-                <span>{ui.nav_admin}</span>
-              </button>
-            )}
-            <span className="text-xs font-bold text-slate-500 px-2.5 py-1 rounded-lg bg-white border border-slate-200">
-              {effectiveBank.length} {ui.alfabe_letters_suffix}
-            </span>
-            <button
-              type="button"
-              onClick={() => setRoundIndex((prev) => Math.max(0, prev - 1))}
-              disabled={roundIndex === 0}
-              className="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 disabled:opacity-40 text-xs font-bold text-slate-700"
-            >
-              {ui.alfabe_prev_btn}
-            </button>
-            <span className="text-xs font-extrabold text-slate-800 px-2">
-              {ui.alfabe_round_prefix} {roundIndex + 1} / {totalRounds}
-            </span>
-            <button
-              type="button"
-              onClick={() =>
-                setRoundIndex((prev) => Math.min(totalRounds - 1, prev + 1))
-              }
-              disabled={roundIndex >= totalRounds - 1}
-              className="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 disabled:opacity-40 text-xs font-bold text-slate-700"
-            >
-              {ui.alfabe_next_btn}
-            </button>
-          </div>
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5">
+        <div className="text-xs font-bold text-slate-700 flex items-center gap-2">
+          <span>
+            {activeCustomRound
+              ? activeCustomRound.roundTitle
+              : `${effectiveBank.length} ${ui.alfabe_letters_suffix}`}
+          </span>
+          {activeCustomRound && renderAdminEditButton(activeCustomRound.sourceExercise)}
         </div>
 
-        {gameMode === 'match' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="space-y-2.5">
-              <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                {ui.alfabe_words_col}
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {currentRoundItems.map((item) => {
-                  const isMatched = matchedIds.includes(item.id);
-                  const isSelected = selectedWordId === item.id;
-                  const meaningHint = resolveWordPreview(item.word);
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      disabled={isMatched}
-                      onClick={() => handleSelectWord(item)}
-                      className={`p-3.5 rounded-xl border text-left transition flex flex-col justify-between gap-1 ${
-                        isMatched
-                          ? 'bg-emerald-50 border-emerald-300 text-emerald-900 opacity-75'
-                          : isSelected
-                          ? 'bg-red-700 border-red-700 text-white shadow-sm'
-                          : 'bg-white border-slate-200 hover:border-red-300 text-slate-900'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-extrabold text-base">
-                          {item.word}
-                        </span>
-                        {item.letter && (
-                          <span
-                            className={`text-xs font-extrabold px-2 py-0.5 rounded-md ${
-                              isSelected
-                                ? 'bg-white/20 text-white'
-                                : 'bg-slate-100 text-slate-700'
-                            }`}
-                          >
-                            {item.letter}
-                          </span>
-                        )}
-                      </div>
-                      {meaningHint && (
-                        <span
-                          className={`text-[11px] line-clamp-1 ${
-                            isSelected ? 'text-red-100' : 'text-slate-500'
-                          }`}
-                        >
-                          {meaningHint}
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() =>
+              setRoundIndex((prev) => (prev - 1 + totalRounds) % totalRounds)
+            }
+            className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-extrabold text-slate-700"
+          >
+            {ui.alfabe_prev_btn}
+          </button>
+          <span className="text-xs font-extrabold text-slate-800 px-2">
+            {ui.alfabe_round_prefix} {roundIndex + 1} / {totalRounds}
+          </span>
+          <button
+            type="button"
+            onClick={() => setRoundIndex((prev) => (prev + 1) % totalRounds)}
+            className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-extrabold text-slate-700"
+          >
+            {ui.alfabe_next_btn}
+          </button>
+        </div>
+      </div>
 
-            <div className="space-y-2.5">
-              <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                {ui.alfabe_images_col}
-              </div>
-              <div className="grid grid-cols-2 gap-2.5">
-                {shuffledImages.map((imgItem) => {
-                  const isMatched = matchedIds.includes(imgItem.id);
-                  return (
-                    <div
-                      key={imgItem.id}
-                      onClick={() => !isMatched && handleSelectImage(imgItem)}
-                      className={`relative min-h-[118px] rounded-xl border p-2.5 flex flex-col items-center justify-center text-center transition ${
-                        isMatched
-                          ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
-                          : selectedWordId
-                          ? 'bg-white border-slate-300 hover:border-red-500 cursor-pointer'
-                          : 'bg-white border-slate-200'
-                      }`}
-                    >
-                      {imgItem.image_url ? (
-                        <img
-                          src={imgItem.image_url}
-                          alt={imgItem.word}
-                          className="w-full h-20 object-contain rounded-lg"
-                        />
-                      ) : (
-                        <div className="text-xs font-bold text-slate-400 px-2">
-                          {imgItem.letter ? `${imgItem.letter} — ` : ''}
-                          {imgItem.word}
-                        </div>
-                      )}
-
-                      {isMatched && (
-                        <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-700">
-                          <Check className="w-3.5 h-3.5" />
-                          <span>{imgItem.word}</span>
-                        </span>
-                      )}
-
-                      {isAdmin && typeof onTriggerPhotoUpload === 'function' && (
-                        <button
-                          type="button"
-                          disabled={inlinePhotoSaving}
-                          onClick={(e) =>
-                            onTriggerPhotoUpload(e, {
-                              wordItem: imgItem,
-                              mode: imgItem.exerciseId ? 'question' : 'alfabe_word',
-                              exerciseId: imgItem.exerciseId
-                            })
-                          }
-                          title={ui.alfabe_add_photo_title}
-                          className="mt-1.5 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 hover:bg-red-50 text-[10px] font-bold text-slate-700 hover:text-red-700"
-                        >
-                          <Upload className="w-3 h-3 text-red-700" />
-                          <span>
-                            {inlinePhotoSaving ? '...' : ui.alfabe_photo_btn}
-                          </span>
-                        </button>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {gameMode === 'first_letter' && currentFirstLetterTarget && (
-          <div className="space-y-4">
-            <div className="p-5 rounded-2xl bg-white border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="space-y-1 text-center sm:text-left">
-                <div className="text-xs font-extrabold text-red-700 uppercase">
-                  {ui.alfabe_round_prefix} {firstLetterIdx + 1} /{' '}
-                  {currentRoundItems.length}
-                </div>
-                <div className="text-2xl font-extrabold text-slate-900">
-                  {currentFirstLetterTarget.word}
-                </div>
-                {resolveWordPreview(currentFirstLetterTarget.word) && (
-                  <div className="text-xs text-slate-500">
-                    {resolveWordPreview(currentFirstLetterTarget.word)}
-                  </div>
-                )}
-              </div>
-
-              {currentFirstLetterTarget.image_url && (
-                <img
-                  src={currentFirstLetterTarget.image_url}
-                  alt={currentFirstLetterTarget.word}
-                  className="w-24 h-24 object-contain rounded-xl border border-slate-100"
-                />
+      {(feedback || exMsg) && (
+        <div className="space-y-2">
+          {feedback && (
+            <div
+              className={`p-3 rounded-xl text-xs font-extrabold flex items-center gap-2 border ${
+                feedback.type === 'ok'
+                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                  : 'bg-rose-50 text-rose-800 border-rose-200'
+              }`}
+            >
+              {feedback.type === 'ok' ? (
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+              ) : (
+                <AlertCircle className="w-4 h-4 shrink-0" />
               )}
+              <span>{feedback.text}</span>
             </div>
-
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
-              {firstLetterChoices.map((ltr) => (
-                <button
-                  key={ltr}
-                  type="button"
-                  onClick={() => handlePickFirstLetter(ltr)}
-                  className="py-3.5 rounded-xl bg-white hover:bg-red-700 hover:text-white border border-slate-200 text-lg font-extrabold text-slate-900 transition"
-                >
-                  {ltr}
-                </button>
-              ))}
+          )}
+          {exMsg && (
+            <div className="p-3 rounded-xl text-xs font-bold bg-sky-50 text-sky-800 border border-sky-200">
+              {exMsg}
             </div>
+          )}
+        </div>
+      )}
 
-            <div className="flex items-center justify-between pt-1">
-              <button
-                type="button"
-                onClick={() =>
-                  setFirstLetterIdx((prev) =>
-                    prev > 0 ? prev - 1 : Math.max(0, currentRoundItems.length - 1)
-                  )
-                }
-                className="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700"
-              >
-                {ui.alfabe_prev_btn}
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  setFirstLetterIdx(
-                    (prev) => (prev + 1) % Math.max(1, currentRoundItems.length)
-                  )
-                }
-                className="px-4 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold"
-              >
-                {firstLetterSolved ? ui.alfabe_next_btn : ui.learn_next_btn}
-              </button>
-            </div>
-          </div>
-        )}
-
-        {gameMode === 'memory' && (
+      {gameMode === 'match' && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-3">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-500">
-              <span>
-                {matchedPairKeys.length} /{' '}
-                {Math.max(1, Math.floor(memoryCards.length / 2))}
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  const copy = [...memoryCards];
-                  for (let i = copy.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [copy[i], copy[j]] = [copy[j], copy[i]];
-                  }
-                  setMemoryCards(copy);
-                  setFlippedCardIds([]);
-                  setMatchedPairKeys([]);
-                  setFeedback(null);
-                }}
-                className="px-3 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
-              >
-                {ui.learn_replay_btn}
-              </button>
+            <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+              {ui.alfabe_words_col}
             </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {memoryCards.map((card) => {
-                const isMatched = matchedPairKeys.includes(card.pairKey);
-                const isFlipped = flippedCardIds.includes(card.uid) || isMatched;
+            <div className="space-y-2.5">
+              {currentRoundItems.map((item) => {
+                const isMatched = matchedIds.includes(item.id);
+                const isSelected = selectedWordId === item.id;
+                const hintText = getDictionaryHintForWord(item.word);
                 return (
-                  <button
-                    key={card.uid}
-                    type="button"
-                    disabled={isMatched}
-                    onClick={() => handleFlipMemoryCard(card)}
-                    className={`min-h-[104px] p-3 rounded-xl border text-center transition flex flex-col items-center justify-center gap-1 ${
+                  <div
+                    key={item.id}
+                    onClick={() => handleSelectWord(item)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') handleSelectWord(item);
+                    }}
+                    className={`p-3.5 rounded-xl border transition flex items-center justify-between gap-3 cursor-pointer ${
                       isMatched
-                        ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
-                        : isFlipped
-                        ? 'bg-white border-red-400 text-slate-900 shadow-xs'
-                        : 'bg-slate-800 hover:bg-slate-700 border-slate-800 text-white'
+                        ? 'bg-emerald-50 border-emerald-300 text-emerald-900 opacity-80'
+                        : isSelected
+                        ? 'bg-red-50 border-red-600 text-red-900 ring-2 ring-red-200'
+                        : 'bg-white border-slate-200 hover:border-slate-300 text-slate-900'
                     }`}
                   >
-                    {isFlipped ? (
-                      <>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-red-700">
-                          {card.kind === 'letter'
-                            ? ui.alfabe_letters_suffix
-                            : ui.alfabe_words_col}
-                        </span>
-                        <span
-                          className={`font-extrabold ${
-                            card.kind === 'letter' ? 'text-2xl' : 'text-base'
-                          }`}
-                        >
-                          {card.label}
-                        </span>
-                      </>
-                    ) : (
-                      <span className="text-xl font-extrabold tracking-widest">?</span>
-                    )}
-                  </button>
+                    <div>
+                      <div className="font-extrabold text-base">{item.word}</div>
+                      {hintText && (
+                        <div className="text-[11px] text-slate-500 line-clamp-1">
+                          {hintText}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      {renderInlinePhotoButton(
+                        item.exerciseId
+                          ? { exerciseId: item.exerciseId, word: item.word }
+                          : { mode: 'alfabe_word', wordItem: item }
+                      )}
+                      {isMatched && (
+                        <Check className="w-5 h-5 text-emerald-600 shrink-0" />
+                      )}
+                    </div>
+                  </div>
                 );
               })}
             </div>
           </div>
-        )}
 
-        {gameMode === 'missing_letter' && currentMissingTarget && (
-          <div className="space-y-4">
-            <div className="p-5 rounded-2xl bg-white border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="space-y-1 text-center sm:text-left">
-                <div className="text-xs font-extrabold text-red-700 uppercase">
-                  {ui.alfabe_round_prefix} {missingIdx + 1} /{' '}
-                  {currentRoundItems.length}
-                </div>
-                <div className="text-2xl font-extrabold tracking-widest text-slate-900">
-                  {missingSolved ? currentMissingTarget.word : maskedWordDisplay}
-                </div>
-                {resolveWordPreview(currentMissingTarget.word) && (
-                  <div className="text-xs text-slate-500">
-                    {resolveWordPreview(currentMissingTarget.word)}
+          <div className="space-y-3">
+            <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+              {ui.alfabe_images_col}
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              {shuffledImages.map((imgItem) => {
+                const isMatched = matchedIds.includes(imgItem.id);
+                return (
+                  <div
+                    key={`img-${imgItem.id}`}
+                    onClick={() => handleSelectImage(imgItem)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') handleSelectImage(imgItem);
+                    }}
+                    className={`group relative aspect-square rounded-2xl border overflow-hidden flex flex-col items-center justify-center p-2 text-center transition cursor-pointer ${
+                      isMatched
+                        ? 'bg-emerald-50 border-emerald-400'
+                        : 'bg-slate-50 border-slate-200 hover:border-red-400'
+                    }`}
+                  >
+                    {imgItem.image_url ? (
+                      <img
+                        src={imgItem.image_url}
+                        alt={imgItem.word}
+                        className="w-full h-full object-cover rounded-xl"
+                      />
+                    ) : (
+                      <div className="space-y-1 px-2">
+                        <div className="text-2xl font-black text-red-700">
+                          {inferFirstLetter(imgItem)}
+                        </div>
+                        <div className="text-xs font-bold text-slate-600">
+                          {imgItem.word}
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="absolute top-2 right-2 flex items-center gap-1">
+                      {renderInlinePhotoButton(
+                        imgItem.exerciseId
+                          ? { exerciseId: imgItem.exerciseId, word: imgItem.word }
+                          : { mode: 'alfabe_word', wordItem: imgItem }
+                      )}
+                    </div>
+
+                    {isMatched && (
+                      <div className="absolute inset-0 bg-emerald-900/20 flex items-center justify-center">
+                        <span className="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold shadow-xs">
+                          ✓ {imgItem.word}
+                        </span>
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
-
-              {currentMissingTarget.image_url && (
-                <img
-                  src={currentMissingTarget.image_url}
-                  alt={currentMissingTarget.word}
-                  className="w-24 h-24 object-contain rounded-xl border border-slate-100"
-                />
-              )}
+                );
+              })}
             </div>
+          </div>
+        </div>
+      )}
 
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
-              {missingLetterChoices.map((ch) => (
+      {gameMode === 'first_letter' && (
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="space-y-1">
+              <h3 className="text-base font-extrabold text-slate-900">
+                {ui.first_letter_title}
+              </h3>
+              <p className="text-xs text-slate-600">{ui.first_letter_desc}</p>
+            </div>
+            <div className="flex items-center gap-2">
+              {firstLetterTarget.mode === 'exercise' &&
+                renderAdminEditButton(firstLetterTarget.sourceExercise)}
+              <button
+                type="button"
+                onClick={() => setFirstLetterIdx((prev) => prev + 1)}
+                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-800"
+              >
+                {ui.learn_next_btn}
+              </button>
+            </div>
+          </div>
+
+          <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center text-center space-y-4">
+            {firstLetterTarget.image_url && (
+              <img
+                src={firstLetterTarget.image_url}
+                alt={firstLetterTarget.word}
+                className="w-36 h-36 object-cover rounded-2xl border border-slate-200 shadow-2xs"
+              />
+            )}
+            <div className="text-3xl font-black text-slate-900 tracking-wide">
+              {firstLetterTarget.word}
+            </div>
+            {renderInlinePhotoButton(
+              firstLetterTarget.mode === 'exercise'
+                ? {
+                    exerciseId: firstLetterTarget.exerciseId,
+                    word: firstLetterTarget.word
+                  }
+                : {
+                    mode: 'alfabe_word',
+                    wordItem: firstLetterTarget.wordItem
+                  }
+            )}
+          </div>
+
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
+            {firstLetterTarget.choices.map((ltr) => (
+              <button
+                key={ltr}
+                type="button"
+                onClick={() => handlePickFirstLetter(ltr)}
+                className="py-4 rounded-2xl bg-white hover:bg-red-50 border-2 border-slate-200 hover:border-red-600 text-2xl font-black text-slate-900 transition shadow-2xs"
+              >
+                {ltr}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {gameMode === 'memory' && (
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="space-y-1">
+              <h3 className="text-base font-extrabold text-slate-900">
+                {ui.memory_title}
+              </h3>
+              <p className="text-xs text-slate-600">{ui.memory_desc}</p>
+            </div>
+            <div className="flex items-center gap-2">
+              {activeMemoryExercise && renderAdminEditButton(activeMemoryExercise)}
+              <button
+                type="button"
+                onClick={() => setRoundIndex((prev) => (prev + 1) % totalRounds)}
+                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-800"
+              >
+                {ui.alfabe_next_btn}
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {memoryCards.map((card) => {
+              const isRevealed =
+                flippedCardIds.includes(card.uid) ||
+                matchedPairKeys.includes(card.pairKey);
+              const isMatched = matchedPairKeys.includes(card.pairKey);
+              return (
                 <button
-                  key={ch}
+                  key={card.uid}
                   type="button"
-                  onClick={() => handlePickMissingChar(ch)}
-                  className="py-3.5 rounded-xl bg-white hover:bg-red-700 hover:text-white border border-slate-200 text-lg font-extrabold text-slate-900 uppercase transition"
+                  onClick={() => handleFlipMemoryCard(card)}
+                  className={`min-h-[112px] p-3 rounded-2xl border-2 flex flex-col items-center justify-center text-center transition ${
+                    isMatched
+                      ? 'bg-emerald-50 border-emerald-400 text-emerald-900'
+                      : isRevealed
+                      ? 'bg-red-50 border-red-600 text-red-950'
+                      : 'bg-slate-900 hover:bg-slate-800 border-slate-900 text-white'
+                  }`}
                 >
-                  {ch}
+                  {isRevealed ? (
+                    <>
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider opacity-70 mb-1">
+                        {card.kind === 'letter' ? 'TÎP' : 'PEYV'}
+                      </span>
+                      <span
+                        className={
+                          card.kind === 'letter'
+                            ? 'text-3xl font-black'
+                            : 'text-base font-extrabold'
+                        }
+                      >
+                        {card.label}
+                      </span>
+                    </>
+                  ) : (
+                    <span className="text-2xl font-black opacity-80">?</span>
+                  )}
                 </button>
-              ))}
-            </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
-            <div className="flex items-center justify-between pt-1">
+      {gameMode === 'missing_letter' && (
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="space-y-1">
+              <h3 className="text-base font-extrabold text-slate-900">
+                {ui.missing_letter_title}
+              </h3>
+              <p className="text-xs text-slate-600">{ui.missing_letter_desc}</p>
+            </div>
+            <div className="flex items-center gap-2">
+              {missingLetterTarget.mode === 'exercise' &&
+                renderAdminEditButton(missingLetterTarget.sourceExercise)}
               <button
                 type="button"
-                onClick={() =>
-                  setMissingIdx((prev) =>
-                    prev > 0 ? prev - 1 : Math.max(0, currentRoundItems.length - 1)
-                  )
-                }
-                className="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700"
+                onClick={() => setMissingIdx((prev) => prev + 1)}
+                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-800"
               >
-                {ui.alfabe_prev_btn}
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  setMissingIdx(
-                    (prev) => (prev + 1) % Math.max(1, currentRoundItems.length)
-                  )
-                }
-                className="px-4 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold"
-              >
-                {missingSolved ? ui.alfabe_next_btn : ui.learn_next_btn}
+                {ui.learn_next_btn}
               </button>
             </div>
           </div>
-        )}
 
-        {feedback && (
-          <div
-            className={`p-3 rounded-xl text-xs sm:text-sm font-bold ${
-              feedback.type === 'ok'
-                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                : 'bg-rose-50 text-rose-800 border border-rose-200'
-            }`}
-          >
-            {feedback.text}
+          <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center text-center space-y-4">
+            {missingLetterTarget.image_url && (
+              <img
+                src={missingLetterTarget.image_url}
+                alt={missingLetterTarget.fullWord}
+                className="w-36 h-36 object-cover rounded-2xl border border-slate-200 shadow-2xs"
+              />
+            )}
+            <div className="text-3xl font-black tracking-widest text-slate-900">
+              {missingSolved
+                ? missingLetterTarget.fullWord
+                : missingLetterTarget.maskedWord}
+            </div>
+            {renderInlinePhotoButton(
+              missingLetterTarget.mode === 'exercise'
+                ? {
+                    exerciseId: missingLetterTarget.exerciseId,
+                    word: missingLetterTarget.fullWord
+                  }
+                : {
+                    mode: 'alfabe_word',
+                    wordItem: missingLetterTarget.wordItem
+                  }
+            )}
           </div>
-        )}
-      </div>
-    </section>
+
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
+            {missingLetterTarget.choices.map((ch) => (
+              <button
+                key={ch}
+                type="button"
+                onClick={() => handlePickMissingChar(ch)}
+                className="py-4 rounded-2xl bg-white hover:bg-red-50 border-2 border-slate-200 hover:border-red-600 text-2xl font-black text-slate-900 transition shadow-2xs"
+              >
+                {ch}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
@@ -1334,10 +1399,7 @@ const DEFAULT_CATEGORIES = [
   { slug: 'wejeya-kurdi', name: 'WÊJEYA KURDÎ' },
   { slug: 'huner', name: 'HUNER' },
   { slug: 'zanist', name: 'ZANIST' },
-  { slug: 'teknoloji', name: 'TEKNOLOJÎ' },
-  { slug: 'ders', name: 'Ders' },
-  { slug: 'ferheng', name: 'Ferheng' },
-  { slug: 'listik', name: 'Lîstik' }
+  { slug: 'teknoloji', name: 'TEKNOLOJÎ' }
 ];
 
 const CATEGORY_I18N = {
@@ -1376,10 +1438,7 @@ const CATEGORY_I18N = {
     FR: 'SCIENCE',
     IT: 'SCIENZA'
   },
-  teknoloji: { KU: 'TEKNOLOJÎ', ZZA: 'TEKNOLOJÎ', CKB: 'تەکنۆلۆژیا', TR: 'TEKNOLOJİ', EN: 'TECHNOLOGY', DE: 'TECHNOLOGIE', FR: 'TECHNOLOGIE', IT: 'TECNOLOGIA' },
-  ders: { KU: 'Ders', ZZA: 'Ders', CKB: 'وانە', TR: 'Ders', EN: 'Lesson', DE: 'Lektion', FR: 'Cours', IT: 'Lezione' },
-  ferheng: { KU: 'Ferheng', ZZA: 'Ferheng', CKB: 'فەرهەنگ', TR: 'Sözlük', EN: 'Dictionary', DE: 'Wörterbuch', FR: 'Dictionnaire', IT: 'Dizionario' },
-  listik: { KU: 'Lîstik', ZZA: 'Kayî', CKB: 'یاری', TR: 'Oyun', EN: 'Game', DE: 'Spiel', FR: 'Jeu', IT: 'Gioco' }
+  teknoloji: { KU: 'TEKNOLOJÎ', ZZA: 'TEKNOLOJÎ', CKB: 'تەکنۆلۆژیا', TR: 'TEKNOLOJİ', EN: 'TECHNOLOGY', DE: 'TECHNOLOGIE', FR: 'TECHNOLOGIE', IT: 'TECNOLOGIA' }
 };
 
 const CATEGORY_NAME_TO_KEY = {
@@ -1392,10 +1451,7 @@ const CATEGORY_NAME_TO_KEY = {
   pirtûk: 'pirtuk',
   ziman: 'ziman',
   bîrkarî: 'birkari',
-  teknolojî: 'teknoloji',
-  ders: 'ders',
-  ferheng: 'ferheng',
-  lîstik: 'listik'
+  teknolojî: 'teknoloji'
 };
 
 const DEFAULT_MEDIA_TYPES = [
@@ -2517,372 +2573,391 @@ const BUILTIN_DICTIONARY = [
 export default function App() {
   const [selectedLang, setSelectedLang] = useState(() => {
     try {
-      const saved = localStorage.getItem('kk_lang');
-      return saved && UI_TRANSLATIONS[saved] ? saved : 'KU';
+      return localStorage.getItem('kurdiklass_lang') || 'KU';
     } catch {
       return 'KU';
     }
   });
 
-  const [customUiTranslations, setCustomUiTranslations] = useState({});
-  const [adminUiEditLang, setAdminUiEditLang] = useState('KU');
-  const [adminUiMsg, setAdminUiMsg] = useState('');
-
-  const ui = useMemo(() => {
-    const base = UI_TRANSLATIONS[selectedLang] || UI_TRANSLATIONS.KU;
-    const custom = customUiTranslations[selectedLang] || {};
-    return { ...base, ...custom };
-  }, [selectedLang, customUiTranslations]);
-
-  const handleSelectLanguage = (code) => {
-    const normalized = String(code || 'KU').toUpperCase();
-    const target = UI_TRANSLATIONS[normalized] ? normalized : 'KU';
-    setSelectedLang(target);
-    try {
-      localStorage.setItem('kk_lang', target);
-    } catch {
-      // ignore storage errors
-    }
-  };
-
-  useEffect(() => {
-    document.documentElement.lang = selectedLang.toLowerCase();
-    document.documentElement.dir = selectedLang === 'CKB' ? 'rtl' : 'ltr';
-  }, [selectedLang]);
-
   const [activeView, setActiveView] = useState('site');
   const [materials, setMaterials] = useState([]);
-  const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
   const [loading, setLoading] = useState(true);
-  const [errorMsg, setErrorMsg] = useState('');
+  const [dbError, setDbError] = useState('');
 
-  const [searchQuery, setSearchQuery] = useState('');
+  const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
+  const [customTranslations, setCustomTranslations] = useState({});
+  const [editLang, setEditLang] = useState('KU');
+  const [editFieldKey, setEditFieldKey] = useState('hero_title');
+  const [editFieldValue, setEditFieldValue] = useState('');
+  const [siteConfigMsg, setSiteConfigMsg] = useState('');
+  const [siteConfigSaving, setSiteConfigSaving] = useState(false);
+
+  const [newCategoryName, setNewCategoryName] = useState('');
+  const [newCategorySlug, setNewCategorySlug] = useState('');
+  const [editingCategoryId, setEditingCategoryId] = useState(null);
+  const [editingCategoryName, setEditingCategoryName] = useState('');
+  const [editingCategorySlug, setEditingCategorySlug] = useState('');
+
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedLevel, setSelectedLevel] = useState('all');
   const [selectedMedia, setSelectedMedia] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
 
   const [activeMaterial, setActiveMaterial] = useState(null);
-  const [modalTab, setModalTab] = useState('content');
+  const [activeMaterialTab, setActiveMaterialTab] = useState('content');
 
   const [isAdmin, setIsAdmin] = useState(false);
   const [passcodeInput, setPasscodeInput] = useState('');
-  const [authError, setAuthError] = useState('');
-  const [adminTab, setAdminTab] = useState('materials');
-  const [editingId, setEditingId] = useState(null);
-  const [adminMsg, setAdminMsg] = useState('');
-  const [submitting, setSubmitting] = useState(false);
+  const [passcodeError, setPasscodeError] = useState('');
 
+  const [editingMaterialId, setEditingMaterialId] = useState(null);
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState('zarok');
-  const [level, setLevel] = useState(DEFAULT_LEVELS[0]);
-  const [grade, setGrade] = useState(DEFAULT_GRADES[0]);
+  const [level, setLevel] = useState('Destpêk (A1-A2)');
+  const [grade, setGrade] = useState('Pola 1-4');
   const [mediaType, setMediaType] = useState('video');
   const [description, setDescription] = useState('');
   const [contentUrl, setContentUrl] = useState('');
   const [thumbnailUrl, setThumbnailUrl] = useState('');
   const [teacherGuide, setTeacherGuide] = useState('');
   const [guidePdfUrl, setGuidePdfUrl] = useState('');
-  const [uploadingField, setUploadingField] = useState('');
 
-  const [newCatName, setNewCatName] = useState('');
-  const [newCatSlug, setNewCatSlug] = useState('');
-  const [catMsg, setCatMsg] = useState('');
-  const [editingCatSlug, setEditingCatSlug] = useState('');
-  const [editingCatName, setEditingCatName] = useState('');
+  const [uploadingContent, setUploadingContent] = useState(false);
+  const [uploadingThumb, setUploadingThumb] = useState(false);
+  const [uploadingGuidePdf, setUploadingGuidePdf] = useState(false);
+  const [uploadPercent, setUploadPercent] = useState(0);
+  const [saving, setSaving] = useState(false);
+  const [formMessage, setFormMessage] = useState('');
 
   const [exercises, setExercises] = useState([]);
+  const [exercisesLoading, setExercisesLoading] = useState(false);
   const [gamesReset, setGamesReset] = useState(false);
-  const [exMsg, setExMsg] = useState('');
-  const [editingExercise, setEditingExercise] = useState(null);
+  const [editingGameExercise, setEditingGameExercise] = useState(null);
 
-  const [alfabeWordBank, setAlfabeWordBank] = useState(() => {
+  const [exUnitTitle, setExUnitTitle] = useState('Yekîne 1: Silav û Nasandin');
+  const [exType, setExType] = useState('choice');
+  const [exQuestion, setExQuestion] = useState('');
+  const [exOptionsRaw, setExOptionsRaw] = useState('');
+  const [exCorrectAnswer, setExCorrectAnswer] = useState('');
+  const [exExplanation, setExExplanation] = useState('');
+  const [exImageUrl, setExImageUrl] = useState('');
+  const [exAudioUrl, setExAudioUrl] = useState('');
+  const [exSaving, setExSaving] = useState(false);
+  const [exUploadingImage, setExUploadingImage] = useState(false);
+  const [exUploadingAudio, setExUploadingAudio] = useState(false);
+  const [exMsg, setExMsg] = useState('');
+
+  const [alfabeWords, setAlfabeWords] = useState(() => {
     try {
-      const ver = localStorage.getItem('kk_alfabe_bank_ver_v1');
-      if (ver !== ALFABE_STORAGE_VERSION) {
-        localStorage.setItem('kk_alfabe_bank_ver_v1', ALFABE_STORAGE_VERSION);
-        localStorage.setItem(
-          'kk_alfabe_bank_v1',
-          JSON.stringify(ALFABE_DEFAULT_WORDS)
-        );
-        return ALFABE_DEFAULT_WORDS;
+      const savedVer = localStorage.getItem('kurdiklass_alfabe_ver');
+      const saved = localStorage.getItem('kurdiklass_alfabe_words');
+      if (savedVer === ALFABE_STORAGE_VERSION && saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
       }
-      const raw = localStorage.getItem('kk_alfabe_bank_v1');
-      const parsed = raw ? JSON.parse(raw) : null;
-      return Array.isArray(parsed) && parsed.length > 0
-        ? parsed
-        : ALFABE_DEFAULT_WORDS;
+    } catch {}
+    return ALFABE_DEFAULT_WORDS;
+  });
+
+  const [newWordLetter, setNewWordLetter] = useState('A');
+  const [newWordText, setNewWordText] = useState('');
+  const [newWordImageUrl, setNewWordImageUrl] = useState('');
+  const [alfabeMsg, setAlfabeMsg] = useState('');
+
+  const inlinePhotoInputRef = useRef(null);
+  const [pendingPhotoContext, setPendingPhotoContext] = useState(null);
+  const [inlinePhotoSaving, setInlinePhotoSaving] = useState(false);
+
+  const [selectedUnit, setSelectedUnit] = useState(null);
+  const [questionIdx, setQuestionIdx] = useState(0);
+  const [selectedOption, setSelectedOption] = useState('');
+  const [sentenceWords, setSentenceWords] = useState([]);
+  const [fillInput, setFillInput] = useState('');
+  const [matchPairs, setMatchPairs] = useState({});
+  const [activeMatchLeft, setActiveMatchLeft] = useState('');
+  const [hearts, setHearts] = useState(5);
+  const [xp, setXp] = useState(() => Number(localStorage.getItem('kurdiklass_xp') || 0));
+  const [streak, setStreak] = useState(() => Number(localStorage.getItem('kurdiklass_streak') || 1));
+  const [completedUnits, setCompletedUnits] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('kurdiklass_completed_units') || '[]');
     } catch {
-      return ALFABE_DEFAULT_WORDS;
+      return [];
     }
   });
+  const [answerStatus, setAnswerStatus] = useState(null);
+  const [unitFinished, setUnitFinished] = useState(false);
+
+  const [dictQuery, setDictQuery] = useState('');
+  const [customDictEntries, setCustomDictEntries] = useState([]);
+  const [favoriteWords, setFavoriteWords] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('kurdiklass_fav_words') || '[]');
+    } catch {
+      return [];
+    }
+  });
+  const [selectedDictWord, setSelectedDictWord] = useState(null);
+  const [newDictWord, setNewDictWord] = useState('');
+  const [newDictPos, setNewDictPos] = useState('navdêr');
+  const [newDictMeaningKu, setNewDictMeaningKu] = useState('');
+  const [newDictMeaningTr, setNewDictMeaningTr] = useState('');
+  const [newDictMeaningEn, setNewDictMeaningEn] = useState('');
+  const [newDictExample, setNewDictExample] = useState('');
+  const [dictMsg, setDictMsg] = useState('');
+
+  const ui = useMemo(() => {
+    const base = UI_TRANSLATIONS[selectedLang] || UI_TRANSLATIONS.KU;
+    const overrides = customTranslations[selectedLang] || {};
+    return { ...base, ...overrides };
+  }, [selectedLang, customTranslations]);
 
   useEffect(() => {
     try {
-      localStorage.setItem(
-        'kk_alfabe_bank_ver_v1',
-        ALFABE_STORAGE_VERSION
-      );
-      localStorage.setItem(
-        'kk_alfabe_bank_v1',
-        JSON.stringify(alfabeWordBank)
-      );
-    } catch {
-      // ignore storage errors
-    }
-  }, [alfabeWordBank]);
+      localStorage.setItem('kurdiklass_lang', selectedLang);
+    } catch {}
+    document.documentElement.dir = selectedLang === 'CKB' ? 'rtl' : 'ltr';
+    document.documentElement.lang = selectedLang.toLowerCase();
+  }, [selectedLang]);
 
-  const inlinePhotoInputRef = useRef(null);
-  const inlinePhotoContextRef = useRef(null);
-  const [inlinePhotoSaving, setInlinePhotoSaving] = useState(false);
-
-  const [xpPoints, setXpPoints] = useState(120);
-  const [streakDays, setStreakDays] = useState(4);
-  const [completedUnits, setCompletedUnits] = useState([]);
-
-  const [dictQuery, setDictQuery] = useState('');
-  const [dictResults, setDictResults] = useState([]);
-  const [dictLoading, setDictLoading] = useState(false);
-  const [dictError, setDictError] = useState('');
-  const [selectedDictWord, setSelectedDictWord] = useState(null);
-  const [favoriteWords, setFavoriteWords] = useState(() => {
-    try {
-      const raw = localStorage.getItem('kk_fav_words_v1');
-      return raw ? JSON.parse(raw) : ['av', 'pirtûk', 'heval'];
-    } catch {
-      return ['av', 'pirtûk', 'heval'];
-    }
-  });
-  const [customDictionary, setCustomDictionary] = useState([]);
-  const [newDictWord, setNewDictWord] = useState('');
-  const [newDictPos, setNewDictPos] = useState('navdêr');
-  const [newDictKu, setNewDictKu] = useState('');
-  const [newDictTr, setNewDictTr] = useState('');
-  const [newDictEn, setNewDictEn] = useState('');
-  const [newDictExample, setNewDictExample] = useState('');
-  const [dictAdminMsg, setDictAdminMsg] = useState('');
-  const [audioStatusMsg, setAudioStatusMsg] = useState('');
-
-  const getCategoryName = (slug) => {
-    const rawSlug = String(slug || '').trim();
-    const lowerSlug = rawSlug.toLowerCase();
-    const found = categories.find(
-      (c) =>
-        String(c.slug || '').toLowerCase() === lowerSlug ||
-        String(c.name || '').toLowerCase() === lowerSlug
+  useEffect(() => {
+    const baseForEdit = UI_TRANSLATIONS[editLang] || UI_TRANSLATIONS.KU;
+    const overrideVal = customTranslations[editLang]?.[editFieldKey];
+    setEditFieldValue(
+      overrideVal !== undefined ? overrideVal : baseForEdit[editFieldKey] || ''
     );
-    const candidateName = found?.name || rawSlug;
-    const normalizedKey = CATEGORY_I18N[lowerSlug]
-      ? lowerSlug
-      : CATEGORY_NAME_TO_KEY[lowerSlug] ||
-        CATEGORY_NAME_TO_KEY[String(candidateName).toLowerCase()];
+  }, [editLang, editFieldKey, customTranslations]);
 
-    if (normalizedKey && CATEGORY_I18N[normalizedKey]?.[selectedLang]) {
-      return CATEGORY_I18N[normalizedKey][selectedLang];
-    }
-    return candidateName;
-  };
+  useEffect(() => {
+    try {
+      localStorage.setItem('kurdiklass_xp', String(xp));
+      localStorage.setItem('kurdiklass_streak', String(streak));
+      localStorage.setItem(
+        'kurdiklass_completed_units',
+        JSON.stringify(completedUnits)
+      );
+    } catch {}
+  }, [xp, streak, completedUnits]);
 
-  const dynamicMediaTypes = useMemo(
-    () =>
-      DEFAULT_MEDIA_TYPES.map((m) => ({
-        ...m,
-        label: MEDIA_LABELS_I18N[m.id]?.[selectedLang] || m.label
-      })),
+  useEffect(() => {
+    try {
+      localStorage.setItem('kurdiklass_fav_words', JSON.stringify(favoriteWords));
+    } catch {}
+  }, [favoriteWords]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('kurdiklass_alfabe_ver', ALFABE_STORAGE_VERSION);
+      localStorage.setItem(
+        'kurdiklass_alfabe_words',
+        JSON.stringify(alfabeWords)
+      );
+    } catch {}
+  }, [alfabeWords]);
+
+  const getCategoryDisplayName = useCallback(
+    (catObj) => {
+      if (!catObj) return '';
+      const rawSlug = (catObj.slug || '').toLowerCase().trim();
+      const rawNameLower = (catObj.name || '').toLowerCase().trim();
+      const mappedKey =
+        CATEGORY_NAME_TO_KEY[rawNameLower] ||
+        CATEGORY_NAME_TO_KEY[rawSlug] ||
+        rawSlug;
+      if (CATEGORY_I18N[mappedKey] && CATEGORY_I18N[mappedKey][selectedLang]) {
+        return CATEGORY_I18N[mappedKey][selectedLang];
+      }
+      return catObj.name;
+    },
     [selectedLang]
   );
 
-  const dynamicLevels = useMemo(() => {
-    if (selectedLang === 'TR') {
-      return ['Başlangıç (A1-A2)', 'Orta (B1-B2)', 'İleri (C1-C2)', 'Çocuk'];
-    }
-    if (selectedLang === 'EN') {
-      return ['Beginner (A1-A2)', 'Intermediate (B1-B2)', 'Advanced (C1-C2)', 'Kids'];
-    }
-    if (selectedLang === 'DE') {
-      return ['Anfänger (A1-A2)', 'Mittelstufe (B1-B2)', 'Fortgeschritten (C1-C2)', 'Kinder'];
-    }
-    if (selectedLang === 'FR') {
-      return ['Débutant (A1-A2)', 'Intermédiaire (B1-B2)', 'Avancé (C1-C2)', 'Enfants'];
-    }
-    if (selectedLang === 'IT') {
-      return ['Principiante (A1-A2)', 'Intermedio (B1-B2)', 'Avanzato (C1-C2)', 'Bambini'];
-    }
-    return DEFAULT_LEVELS;
-  }, [selectedLang]);
+  const getMediaTypeLabel = useCallback(
+    (typeId) => {
+      const found = MEDIA_LABELS_I18N[typeId];
+      if (found && found[selectedLang]) return found[selectedLang];
+      const fallback = DEFAULT_MEDIA_TYPES.find((m) => m.id === typeId);
+      return fallback ? fallback.label : typeId;
+    },
+    [selectedLang]
+  );
 
-  const dynamicGrades = useMemo(() => {
-    if (selectedLang === 'TR') {
-      return ['1-4. Sınıf', '5-8. Sınıf', 'Lise / Üniversite', 'Tüm Seviyeler'];
-    }
-    if (selectedLang === 'EN') {
-      return ['Grades 1-4', 'Grades 5-8', 'High School / University', 'All Levels'];
-    }
-    if (selectedLang === 'DE') {
-      return ['Klassen 1-4', 'Klassen 5-8', 'Gymnasium / Universität', 'Alle Stufen'];
-    }
-    if (selectedLang === 'FR') {
-      return ['Classes 1-4', 'Classes 5-8', 'Lycée / Université', 'Tous niveaux'];
-    }
-    if (selectedLang === 'IT') {
-      return ['Classi 1-4', 'Classi 5-8', 'Scuola sup. / Università', 'Tutti i livelli'];
-    }
-    return DEFAULT_GRADES;
-  }, [selectedLang]);
-
-  const fetchExercises = async () => {
-    try {
-      const { data, error } = await supabase
-        .from('kurmanci_exercises')
-        .select('*')
-        .order('id', { ascending: true });
-      if (error) {
-        console.warn('Exercises fetch:', error.message);
-        return;
-      }
-      if (Array.isArray(data)) {
-        setExercises(data);
-        if (data.length > 0) setGamesReset(false);
-      }
-    } catch (e) {
-      console.warn('Exercises error:', e);
-    }
-  };
-
-  const fetchMaterials = async () => {
+  const fetchMaterials = useCallback(async () => {
     setLoading(true);
-    setErrorMsg('');
+    setDbError('');
     try {
       const { data, error } = await supabase
         .from('materials')
         .select('*')
         .order('created_at', { ascending: false });
-      if (error) throw error;
-      setMaterials(data || []);
+
+      if (error) {
+        setDbError(error.message);
+        setMaterials([]);
+      } else {
+        setMaterials(data || []);
+      }
     } catch (err) {
-      console.error('Supabase fetch error:', err);
-      setErrorMsg(err.message || 'Materyal nehatin barkirin.');
+      setDbError(err.message || 'Xeletiya girêdana databasê');
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
-  const fetchCategories = async () => {
+  const fetchSiteConfig = useCallback(async () => {
     try {
-      const { data, error } = await supabase
+      const { data: catData, error: catErr } = await supabase
         .from('categories')
         .select('*')
-        .order('name', { ascending: true });
-      if (!error && Array.isArray(data) && data.length > 0) {
-        const merged = [...DEFAULT_CATEGORIES];
-        data.forEach((row) => {
-          if (!merged.some((m) => m.slug === row.slug)) {
-            merged.push({ slug: row.slug, name: row.name });
-          }
-        });
-        setCategories(merged);
+        .order('id', { ascending: true });
+
+      if (!catErr && Array.isArray(catData) && catData.length > 0) {
+        const hiddenSlugs = new Set(['ders', 'ferheng', 'listik']);
+        const filteredCats = catData.filter(
+          (c) => !hiddenSlugs.has(String(c.slug || '').toLowerCase().trim())
+        );
+        setCategories(filteredCats.length > 0 ? filteredCats : DEFAULT_CATEGORIES);
       }
-    } catch {
-      // keep default categories
-    }
-  };
+
+      const { data: trData, error: trErr } = await supabase
+        .from('site_translations')
+        .select('*');
+
+      if (!trErr && Array.isArray(trData)) {
+        const grouped = {};
+        trData.forEach((row) => {
+          if (!row.lang || !row.field_key) return;
+          if (!grouped[row.lang]) grouped[row.lang] = {};
+          grouped[row.lang][row.field_key] = row.field_value;
+        });
+        setCustomTranslations(grouped);
+      }
+    } catch {}
+  }, []);
+
+  const fetchExercises = useCallback(async () => {
+    setExercisesLoading(true);
+    try {
+      const { data, error } = await supabase
+        .from('kurmanci_exercises')
+        .select('*')
+        .order('id', { ascending: true });
+      if (!error && data) {
+        setExercises(data);
+        if (data.length > 0) setGamesReset(false);
+      }
+    } catch {}
+    setExercisesLoading(false);
+  }, []);
+
+  const fetchDictionaryEntries = useCallback(async () => {
+    try {
+      const { data, error } = await supabase
+        .from('dictionary_entries')
+        .select('*')
+        .order('word', { ascending: true });
+      if (!error && Array.isArray(data)) {
+        setCustomDictEntries(data);
+      }
+    } catch {}
+  }, []);
 
   useEffect(() => {
     fetchMaterials();
-    fetchCategories();
+    fetchSiteConfig();
     fetchExercises();
-  }, []);
+    fetchDictionaryEntries();
+  }, [fetchMaterials, fetchSiteConfig, fetchExercises, fetchDictionaryEntries]);
 
   const uploadFileToStorage = async (file, folder = 'general') => {
+    if (!file) return '';
+    if (file.size > MAX_UPLOAD_BYTES) {
+      throw new Error('Mezinahiya dosyayê ji 100 MB zêdetir e.');
+    }
     const ext = file.name.split('.').pop() || 'bin';
-    const fileName = `${folder}/${Date.now()}-${Math.random()
+    const safeName = `${Date.now()}-${Math.random()
       .toString(36)
       .slice(2, 8)}.${ext}`;
-    const { error: uploadError } = await supabase.storage
-      .from('kurdiklass-media')
-      .upload(fileName, file, { cacheControl: '3600', upsert: false });
-    if (uploadError) throw uploadError;
-    const { data } = supabase.storage
-      .from('kurdiklass-media')
-      .getPublicUrl(fileName);
-    return data?.publicUrl || '';
+    const filePath = `${folder}/${safeName}`;
+
+    setUploadPercent(25);
+    const { error: upErr } = await supabase.storage
+      .from('materials')
+      .upload(filePath, file, { cacheControl: '3600', upsert: false });
+
+    if (upErr) {
+      setUploadPercent(0);
+      throw upErr;
+    }
+
+    setUploadPercent(85);
+    const { data: pubData } = supabase.storage
+      .from('materials')
+      .getPublicUrl(filePath);
+
+    setUploadPercent(100);
+    setTimeout(() => setUploadPercent(0), 600);
+    return pubData?.publicUrl || '';
   };
 
-  const handleInlinePhotoPicked = async (e) => {
+  const handleContentFileUpload = async (e) => {
     const file = e.target.files?.[0];
-    const ctx = inlinePhotoContextRef.current;
-    e.target.value = '';
-    if (!file || !ctx) return;
-
-    setInlinePhotoSaving(true);
-    setExMsg('');
+    if (!file) return;
+    setUploadingContent(true);
+    setFormMessage('');
     try {
-      const publicUrl = await uploadFileToStorage(file, 'alfabe-inline');
-      if (!publicUrl) throw new Error('URL nehat çêkirin.');
-
-      if (ctx.mode === 'alfabe_word' && ctx.wordItem?.id) {
-        setAlfabeWordBank((prev) =>
-          prev.map((w) =>
-            w.id === ctx.wordItem.id ? { ...w, image_url: publicUrl } : w
-          )
-        );
-        setExMsg(`Wêneya "${ctx.wordItem.word}" hat barkirin.`);
-      } else if (ctx.exerciseId) {
-        const { error } = await supabase
-          .from('kurmanci_exercises')
-          .update({ image_url: publicUrl })
-          .eq('id', ctx.exerciseId);
-        if (error) throw error;
-        await fetchExercises();
-        setExMsg('Wêneya pirsê hat nûkirin.');
-      }
+      const url = await uploadFileToStorage(file, 'contents');
+      setContentUrl(url);
+      if (file.type.startsWith('video/')) setMediaType('video');
+      else if (file.type.startsWith('audio/')) setMediaType('audio');
+      else if (file.type === 'application/pdf') setMediaType('pdf');
+      else if (file.type.startsWith('image/')) setMediaType('image');
+      setFormMessage('Dosya bi serkeftî hate barkirin.');
     } catch (err) {
-      setExMsg('Çewtî di barkirina wêneyî de: ' + err.message);
+      setFormMessage('Xeletiya barkirina dosyayê: ' + err.message);
     } finally {
-      setInlinePhotoSaving(false);
-      inlinePhotoContextRef.current = null;
+      setUploadingContent(false);
     }
   };
 
-  const handleTriggerPhotoUpload = (e, ctx) => {
-    e.stopPropagation();
-    inlinePhotoContextRef.current = ctx;
-    inlinePhotoInputRef.current?.click();
+  const handleThumbFileUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingThumb(true);
+    setFormMessage('');
+    try {
+      const url = await uploadFileToStorage(file, 'thumbnails');
+      setThumbnailUrl(url);
+      setFormMessage('Wêneyê bergê hate barkirin.');
+    } catch (err) {
+      setFormMessage('Xeletiya barkirina bergê: ' + err.message);
+    } finally {
+      setUploadingThumb(false);
+    }
   };
 
-  const filteredMaterials = useMemo(() => {
-    return materials.filter((item) => {
-      if (selectedCategory !== 'all' && item.category !== selectedCategory) {
-        return false;
-      }
-      if (selectedLevel !== 'all' && item.level !== selectedLevel) {
-        return false;
-      }
-      if (selectedMedia !== 'all' && item.media_type !== selectedMedia) {
-        return false;
-      }
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase().trim();
-        const hay = `${item.title || ''} ${item.description || ''} ${
-          item.category || ''
-        } ${item.level || ''} ${item.grade || ''}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-  }, [
-    materials,
-    selectedCategory,
-    selectedLevel,
-    selectedMedia,
-    searchQuery
-  ]);
+  const handleGuidePdfUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingGuidePdf(true);
+    setFormMessage('');
+    try {
+      const url = await uploadFileToStorage(file, 'guides');
+      setGuidePdfUrl(url);
+      setFormMessage('PDF-ya rêbera mamosteyî hate barkirin.');
+    } catch (err) {
+      setFormMessage('Xeletiya barkirina PDF-yê: ' + err.message);
+    } finally {
+      setUploadingGuidePdf(false);
+    }
+  };
 
-  const resetForm = () => {
-    setEditingId(null);
+  const resetMaterialForm = () => {
+    setEditingMaterialId(null);
     setTitle('');
     setCategory('zarok');
-    setLevel(dynamicLevels[0] || DEFAULT_LEVELS[0]);
-    setGrade(dynamicGrades[0] || DEFAULT_GRADES[0]);
+    setLevel('Destpêk (A1-A2)');
+    setGrade('Pola 1-4');
     setMediaType('video');
     setDescription('');
     setContentUrl('');
@@ -2891,499 +2966,473 @@ export default function App() {
     setGuidePdfUrl('');
   };
 
-  const handleEditClick = (item) => {
-    setEditingId(item.id);
+  const handleSaveMaterial = async (e) => {
+    e.preventDefault();
+    if (!title.trim()) return;
+    setSaving(true);
+    setFormMessage('');
+
+    const payload = {
+      title: title.trim(),
+      category,
+      level,
+      grade,
+      media_type: mediaType,
+      description: description.trim(),
+      content_url: contentUrl.trim(),
+      thumbnail_url: thumbnailUrl.trim(),
+      teacher_guide: teacherGuide.trim(),
+      guide_pdf_url: guidePdfUrl.trim()
+    };
+
+    try {
+      if (editingMaterialId) {
+        const { error } = await supabase
+          .from('materials')
+          .update(payload)
+          .eq('id', editingMaterialId);
+        if (error) throw error;
+        setFormMessage('Materyal bi serkeftî hate nûkirin.');
+      } else {
+        const { error } = await supabase.from('materials').insert([payload]);
+        if (error) throw error;
+        setFormMessage('Materyal bi serkeftî hate tomarkirin.');
+      }
+      resetMaterialForm();
+      await fetchMaterials();
+    } catch (err) {
+      setFormMessage('Xeletiya tomarkirinê: ' + err.message);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleEditMaterial = (item) => {
+    setEditingMaterialId(item.id);
     setTitle(item.title || '');
     setCategory(item.category || 'zarok');
-    setLevel(item.level || DEFAULT_LEVELS[0]);
-    setGrade(item.grade || DEFAULT_GRADES[0]);
+    setLevel(item.level || 'Destpêk (A1-A2)');
+    setGrade(item.grade || 'Pola 1-4');
     setMediaType(item.media_type || 'video');
     setDescription(item.description || '');
     setContentUrl(item.content_url || '');
     setThumbnailUrl(item.thumbnail_url || '');
     setTeacherGuide(item.teacher_guide || '');
     setGuidePdfUrl(item.guide_pdf_url || '');
-    setAdminMsg('');
     setActiveView('admin');
-    setAdminTab('materials');
+    setFormMessage('');
   };
 
-  const handleDeleteClick = async (id) => {
-    setAdminMsg('');
+  const handleDeleteMaterial = async (id) => {
     try {
       const { error } = await supabase.from('materials').delete().eq('id', id);
       if (error) throw error;
-      setMaterials((prev) => prev.filter((m) => m.id !== id));
-      setAdminMsg('Materyal hat jêbirin.');
-    } catch (err) {
-      setAdminMsg('Jêbirin bi ser neket: ' + err.message);
-    }
-  };
-
-  const handleSaveMaterial = async (e) => {
-    e.preventDefault();
-    setSubmitting(true);
-    setAdminMsg('');
-    try {
-      const payload = {
-        title: title.trim(),
-        category,
-        level,
-        grade,
-        media_type: mediaType,
-        description: description.trim(),
-        content_url: contentUrl.trim(),
-        thumbnail_url: thumbnailUrl.trim(),
-        teacher_guide: teacherGuide.trim(),
-        guide_pdf_url: guidePdfUrl.trim()
-      };
-
-      if (editingId) {
-        const { error } = await supabase
-          .from('materials')
-          .update(payload)
-          .eq('id', editingId);
-        if (error) throw error;
-        setAdminMsg('Materyal hat nûkirin.');
-      } else {
-        const { error } = await supabase.from('materials').insert([payload]);
-        if (error) throw error;
-        setAdminMsg('Materyala nû hat zêdekirin.');
-      }
-
-      resetForm();
+      if (activeMaterial?.id === id) setActiveMaterial(null);
       await fetchMaterials();
     } catch (err) {
-      setAdminMsg('Tomarkirin bi ser neket: ' + err.message);
-    } finally {
-      setSubmitting(false);
+      setFormMessage('Jêbirin bi ser neket: ' + err.message);
     }
   };
 
-  const handleFileUploadForField = async (e, fieldName, folder) => {
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file) return;
+  const filteredMaterials = useMemo(() => {
+    return materials.filter((m) => {
+      const matchesCat =
+        selectedCategory === 'all' ||
+        (m.category || '').toLowerCase() === selectedCategory.toLowerCase();
+      const matchesLevel =
+        selectedLevel === 'all' || (m.level || '') === selectedLevel;
+      const matchesMedia =
+        selectedMedia === 'all' || (m.media_type || '') === selectedMedia;
+      const q = searchQuery.trim().toLowerCase();
+      const matchesSearch =
+        !q ||
+        (m.title || '').toLowerCase().includes(q) ||
+        (m.description || '').toLowerCase().includes(q) ||
+        (m.category || '').toLowerCase().includes(q);
+      return matchesCat && matchesLevel && matchesMedia && matchesSearch;
+    });
+  }, [materials, selectedCategory, selectedLevel, selectedMedia, searchQuery]);
 
-    if (file.size > MAX_UPLOAD_BYTES) {
-      setAdminMsg(
-        `Dosya boyutu çok büyük (${(file.size / (1024 * 1024)).toFixed(
-          1
-        )} MB). Maksimum sınır 100 MB.`
+  const allDictionaryWords = useMemo(() => {
+    const map = new Map();
+    BUILTIN_DICTIONARY.forEach((entry) => {
+      map.set(entry.word.toLowerCase(), entry);
+    });
+    customDictEntries.forEach((entry) => {
+      if (entry.word) {
+        map.set(entry.word.toLowerCase(), {
+          ...entry,
+          meanings_i18n: entry.meanings_i18n || {
+            KU: entry.meaning_ku || '',
+            TR: entry.meaning_tr || '',
+            EN: entry.meaning_en || ''
+          },
+          examples_i18n: entry.examples_i18n || {
+            KU: entry.example_sentence || ''
+          }
+        });
+      }
+    });
+    return Array.from(map.values());
+  }, [customDictEntries]);
+
+  const filteredDictionaryWords = useMemo(() => {
+    const q = dictQuery.trim().toLowerCase();
+    if (!q) return allDictionaryWords;
+    return allDictionaryWords.filter((item) => {
+      const meaningsText = Object.values(item.meanings_i18n || {}).join(' ');
+      const examplesText = Object.values(item.examples_i18n || {}).join(' ');
+      return (
+        (item.word || '').toLowerCase().includes(q) ||
+        (item.meaning_ku || '').toLowerCase().includes(q) ||
+        (item.meaning_tr || '').toLowerCase().includes(q) ||
+        (item.meaning_en || '').toLowerCase().includes(q) ||
+        meaningsText.toLowerCase().includes(q) ||
+        examplesText.toLowerCase().includes(q)
       );
+    });
+  }, [allDictionaryWords, dictQuery]);
+
+  const speakWord = (wordText) => {
+    if (!wordText || typeof window === 'undefined' || !('speechSynthesis' in window)) {
       return;
     }
-
-    setUploadingField(fieldName);
-    setAdminMsg('');
     try {
-      const url = await uploadFileToStorage(file, folder);
-      if (!url) {
-        throw new Error('Public URL nehat çêkirin.');
-      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(wordText);
+      utter.lang = selectedLang === 'TR' ? 'tr-TR' : 'ku';
+      window.speechSynthesis.speak(utter);
+    } catch {}
+  };
 
-      const lowerName = file.name.toLowerCase();
-      if (fieldName === 'content') {
-        setContentUrl(url);
-        if (lowerName.endsWith('.pdf')) {
-          setMediaType('pdf');
-        } else if (
-          lowerName.endsWith('.mp4') ||
-          lowerName.endsWith('.webm') ||
-          lowerName.endsWith('.mov') ||
-          file.type.startsWith('video/')
-        ) {
-          setMediaType('video');
-        } else if (
-          lowerName.endsWith('.ppt') ||
-          lowerName.endsWith('.pptx') ||
-          lowerName.endsWith('.odp')
-        ) {
-          setMediaType('pdf');
-        }
-      }
-      if (fieldName === 'thumb') setThumbnailUrl(url);
-      if (fieldName === 'guidePdf') setGuidePdfUrl(url);
+  const toggleFavoriteWord = (wordStr) => {
+    setFavoriteWords((prev) =>
+      prev.includes(wordStr)
+        ? prev.filter((w) => w !== wordStr)
+        : [...prev, wordStr]
+    );
+  };
 
-      setAdminMsg(`"${file.name}" başarıyla yüklendi.`);
-    } catch (err) {
-      const msg = err?.message || 'Bilinmeyen yükleme hatası';
-      setAdminMsg(
-        `Yükleme başarısız (${file.name}): ${msg}. Supabase Storage "kurdiklass-media" bucket ayarlarını ve MIME/boyut izinlerini kontrol edin.`
+  const handleSaveTranslationOverride = async (e) => {
+    e.preventDefault();
+    setSiteConfigSaving(true);
+    setSiteConfigMsg('');
+    try {
+      const { error } = await supabase.from('site_translations').upsert(
+        [
+          {
+            lang: editLang,
+            field_key: editFieldKey,
+            field_value: editFieldValue
+          }
+        ],
+        { onConflict: 'lang,field_key' }
       );
+      if (error) throw error;
+      setCustomTranslations((prev) => ({
+        ...prev,
+        [editLang]: {
+          ...(prev[editLang] || {}),
+          [editFieldKey]: editFieldValue
+        }
+      }));
+      setSiteConfigMsg('Werger bi serkeftî hate tomarkirin.');
+    } catch (err) {
+      setSiteConfigMsg('Xeletiya tomarkirinê: ' + err.message);
     } finally {
-      setUploadingField('');
+      setSiteConfigSaving(false);
     }
   };
 
   const handleAddCategory = async (e) => {
     e.preventDefault();
-    setCatMsg('');
-    const cleanName = newCatName.trim();
+    if (!newCategoryName.trim()) return;
     const cleanSlug = (
-      newCatSlug.trim() ||
-      cleanName
+      newCategorySlug.trim() ||
+      newCategoryName
+        .trim()
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)/g, '')
-    ).trim();
-    if (!cleanName || !cleanSlug) return;
+    );
+    try {
+      const { error } = await supabase.from('categories').insert([
+        {
+          name: newCategoryName.trim().toUpperCase(),
+          slug: cleanSlug
+        }
+      ]);
+      if (error) throw error;
+      setNewCategoryName('');
+      setNewCategorySlug('');
+      await fetchSiteConfig();
+      setSiteConfigMsg('Beşa nû hate zêdekirin.');
+    } catch (err) {
+      setSiteConfigMsg('Xeletiya zêdekirina beşê: ' + err.message);
+    }
+  };
 
+  const handleSaveEditedCategory = async (catId) => {
+    if (!editingCategoryName.trim()) return;
     try {
       const { error } = await supabase
         .from('categories')
-        .upsert([{ name: cleanName, slug: cleanSlug }], { onConflict: 'slug' });
+        .update({
+          name: editingCategoryName.trim().toUpperCase(),
+          slug: editingCategorySlug.trim()
+        })
+        .eq('id', catId);
       if (error) throw error;
-      setCategories((prev) => {
-        const exists = prev.some((c) => c.slug === cleanSlug);
-        if (exists) {
-          return prev.map((c) =>
-            c.slug === cleanSlug ? { ...c, name: cleanName } : c
+      setEditingCategoryId(null);
+      await fetchSiteConfig();
+      setSiteConfigMsg('Beş hate nûkirin.');
+    } catch (err) {
+      setSiteConfigMsg('Xeletiya nûkirina beşê: ' + err.message);
+    }
+  };
+
+  const handleDeleteCategory = async (catId) => {
+    try {
+      const { error } = await supabase
+        .from('categories')
+        .delete()
+        .eq('id', catId);
+      if (error) throw error;
+      await fetchSiteConfig();
+      setSiteConfigMsg('Beş hate jêbirin.');
+    } catch (err) {
+      setSiteConfigMsg('Xeletiya jêbirina beşê: ' + err.message);
+    }
+  };
+
+  const handleCreateExercise = async (e) => {
+    e.preventDefault();
+    if (!exQuestion.trim()) return;
+    setExSaving(true);
+    setExMsg('');
+    try {
+      const optionsArray = exOptionsRaw
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean);
+      const { error } = await supabase.from('kurmanci_exercises').insert([
+        {
+          unit_title: exUnitTitle.trim() || 'Yekîne 1',
+          exercise_type: exType,
+          question_text: exQuestion.trim(),
+          options: optionsArray,
+          correct_answer: exCorrectAnswer.trim(),
+          explanation: exExplanation.trim(),
+          image_url: exImageUrl.trim(),
+          audio_url: exAudioUrl.trim()
+        }
+      ]);
+      if (error) throw error;
+      setExQuestion('');
+      setExOptionsRaw('');
+      setExCorrectAnswer('');
+      setExExplanation('');
+      setExImageUrl('');
+      setExAudioUrl('');
+      setExMsg('Pirs / lîstik bi serkeftî hate zêdekirin.');
+      await fetchExercises();
+    } catch (err) {
+      setExMsg('Xeletiya zêdekirina lîstikê: ' + err.message);
+    } finally {
+      setExSaving(false);
+    }
+  };
+
+  const handleDeleteExercise = async (exId) => {
+    try {
+      const { error } = await supabase
+        .from('kurmanci_exercises')
+        .delete()
+        .eq('id', exId);
+      if (error) throw error;
+      await fetchExercises();
+    } catch {}
+  };
+
+  const handleAddAlfabeWord = (e) => {
+    e.preventDefault();
+    if (!newWordText.trim()) return;
+    const item = {
+      id: `alf-${Date.now()}`,
+      letter: (newWordLetter || 'A').toUpperCase(),
+      word: newWordText.trim(),
+      image_url: newWordImageUrl.trim()
+    };
+    setAlfabeWords((prev) => [item, ...prev]);
+    setNewWordText('');
+    setNewWordImageUrl('');
+    setAlfabeMsg('Peyva nû hate zêdekirin.');
+  };
+
+  const handleTriggerPhotoUpload = (e, ctx) => {
+    e.stopPropagation();
+    setPendingPhotoContext(ctx);
+    if (inlinePhotoInputRef.current) {
+      inlinePhotoInputRef.current.value = '';
+      inlinePhotoInputRef.current.click();
+    }
+  };
+
+  const handleInlinePhotoFileSelected = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file || !pendingPhotoContext) return;
+    setInlinePhotoSaving(true);
+    try {
+      const url = await uploadFileToStorage(file, 'alfabe-inline');
+      if (url) {
+        if (pendingPhotoContext.exerciseId) {
+          await supabase
+            .from('kurmanci_exercises')
+            .update({ image_url: url })
+            .eq('id', pendingPhotoContext.exerciseId);
+          await fetchExercises();
+        } else if (pendingPhotoContext.wordItem?.id) {
+          setAlfabeWords((prev) =>
+            prev.map((w) =>
+              w.id === pendingPhotoContext.wordItem.id
+                ? { ...w, image_url: url }
+                : w
+            )
           );
         }
-        return [...prev, { slug: cleanSlug, name: cleanName }];
-      });
-      setNewCatName('');
-      setNewCatSlug('');
-      setCatMsg('Beş hat tomarkirin.');
-    } catch (err) {
-      setCatMsg('Çewtî: ' + err.message);
-    }
+      }
+    } catch {}
+    setInlinePhotoSaving(false);
+    setPendingPhotoContext(null);
   };
 
-  const handleSaveEditedCategory = async (slug) => {
-    if (!editingCatName.trim()) return;
-    setCatMsg('');
-    try {
-      const { error } = await supabase
-        .from('categories')
-        .update({ name: editingCatName.trim() })
-        .eq('slug', slug);
-      if (error) throw error;
-      setCategories((prev) =>
-        prev.map((c) =>
-          c.slug === slug ? { ...c, name: editingCatName.trim() } : c
-        )
-      );
-      setEditingCatSlug('');
-      setEditingCatName('');
-      setCatMsg('Navê beşê hat guhertin.');
-    } catch (err) {
-      setCatMsg('Çewtî: ' + err.message);
-    }
-  };
-
-  const handleDeleteCategory = async (slug) => {
-    setCatMsg('');
-    try {
-      await supabase.from('categories').delete().eq('slug', slug);
-      setCategories((prev) => prev.filter((c) => c.slug !== slug));
-      if (selectedCategory === slug) setSelectedCategory('all');
-      setCatMsg('Beş hat jêbirin.');
-    } catch (err) {
-      setCatMsg('Çewtî: ' + err.message);
-    }
-  };
-
-  const combinedDictionary = useMemo(() => {
+  const unitsList = useMemo(() => {
+    if (!Array.isArray(exercises) || exercises.length === 0) return [];
     const map = new Map();
-    BUILTIN_DICTIONARY.forEach((item) => {
-      map.set(item.word.toLowerCase(), item);
+    exercises.forEach((ex) => {
+      const key = (ex.unit_title || 'Yekîne').trim();
+      if (!map.has(key)) map.set(key, []);
+      map.get(key).push(ex);
     });
-    customDictionary.forEach((item) => {
-      map.set(item.word.toLowerCase(), item);
-    });
-    return Array.from(map.values());
-  }, [customDictionary]);
+    return Array.from(map.entries()).map(([unitName, items], idx) => ({
+      id: `unit-${idx + 1}`,
+      title: unitName,
+      questions: items
+    }));
+  }, [exercises]);
 
-  const runDictionarySearch = useCallback(
-    async (rawQuery) => {
-      const q = String(rawQuery || '').trim().toLowerCase();
-      setDictError('');
-      setDictLoading(true);
-      try {
-        let wikiMatches = [];
-        if (q) {
-          try {
-            const url = `https://ku.wiktionary.org/w/api.php?action=opensearch&search=${encodeURIComponent(
-              q
-            )}&limit=6&namespace=0&format=json&origin=*`;
-            const res = await fetch(url);
-            if (res.ok) {
-              const json = await res.json();
-              const titles = Array.isArray(json?.[1]) ? json[1] : [];
-              const descs = Array.isArray(json?.[2]) ? json[2] : [];
-              const links = Array.isArray(json?.[3]) ? json[3] : [];
-              wikiMatches = titles.map((t, idx) => ({
-                id: `wiki-${t}-${idx}`,
-                word: t,
-                part_of_speech: 'Wîkîferheng',
-                meaning_ku: descs[idx] || 'Pênase li ser Wîkîferhengê heye.',
-                meaning_tr: '',
-                meaning_en: '',
-                example_sentence: '',
-                wiki_url: links[idx] || ''
-              }));
-            }
-          } catch {
-            // ignore network errors from wiktionary
-          }
-        }
+  const activeQuestion = selectedUnit?.questions?.[questionIdx] || null;
 
-        const localMatches = combinedDictionary.filter((entry) => {
-          if (!q) return true;
-          const allMeanings = Object.values(entry.meanings_i18n || {}).join(' ');
-          const blob = `${entry.word} ${entry.part_of_speech || ''} ${
-            entry.meaning_ku || ''
-          } ${entry.meaning_tr || ''} ${entry.meaning_en || ''} ${allMeanings}`.toLowerCase();
-          return blob.includes(q);
-        });
+  const handleStartUnit = (unit) => {
+    setSelectedUnit(unit);
+    setQuestionIdx(0);
+    setSelectedOption('');
+    setSentenceWords([]);
+    setFillInput('');
+    setMatchPairs({});
+    setActiveMatchLeft('');
+    setHearts(5);
+    setAnswerStatus(null);
+    setUnitFinished(false);
+  };
 
-        const merged = [...localMatches];
-        wikiMatches.forEach((wItem) => {
-          if (
-            !merged.some(
-              (m) => m.word.toLowerCase() === wItem.word.toLowerCase()
-            )
-          ) {
-            merged.push(wItem);
-          }
-        });
+  const handleCheckUnitAnswer = () => {
+    if (!activeQuestion) return;
+    let isCorrect = false;
+    const expected = String(activeQuestion.correct_answer || '')
+      .trim()
+      .toLowerCase();
 
-        setDictResults(merged);
-        if (merged.length > 0 && !selectedDictWord) {
-          setSelectedDictWord(merged[0]);
-        }
-      } catch (err) {
-        setDictError(err.message || 'Lêgerîn bi ser neket.');
-      } finally {
-        setDictLoading(false);
-      }
-    },
-    [combinedDictionary, selectedDictWord]
-  );
+    if (activeQuestion.exercise_type === 'sentence') {
+      const built = sentenceWords.join(' ').trim().toLowerCase();
+      isCorrect = built === expected;
+    } else if (activeQuestion.exercise_type === 'fill') {
+      isCorrect = fillInput.trim().toLowerCase() === expected;
+    } else {
+      isCorrect = selectedOption.trim().toLowerCase() === expected;
+    }
 
-  useEffect(() => {
-    runDictionarySearch('');
-  }, [runDictionarySearch]);
-
-  const speakKurdishWord = (word) => {
-    if (!word) return;
-    setAudioStatusMsg('');
-    try {
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(word);
-        utter.lang =
-          selectedLang === 'TR'
-            ? 'tr-TR'
-            : selectedLang === 'EN'
-            ? 'en-US'
-            : 'ku';
-        utter.rate = 0.92;
-        window.speechSynthesis.speak(utter);
-        setAudioStatusMsg(`${ui.pronounce_label}: "${word}"`);
-      } else {
-        setAudioStatusMsg(`${ui.pronounce_label}: "${word}"`);
-      }
-    } catch {
-      setAudioStatusMsg(`${ui.pronounce_label}: "${word}"`);
+    if (isCorrect) {
+      setAnswerStatus({ type: 'ok', text: ui.learn_correct_msg });
+      setXp((prev) => prev + 15);
+    } else {
+      setAnswerStatus({
+        type: 'err',
+        text: `${ui.learn_wrong_prefix} ${activeQuestion.correct_answer || ''}`
+      });
+      setHearts((prev) => Math.max(0, prev - 1));
     }
   };
 
-  const toggleFavoriteWord = (word) => {
-    const clean = String(word || '').trim();
-    if (!clean) return;
-    setFavoriteWords((prev) => {
-      const exists = prev.some((w) => w.toLowerCase() === clean.toLowerCase());
-      const next = exists
-        ? prev.filter((w) => w.toLowerCase() !== clean.toLowerCase())
-        : [clean, ...prev];
-      try {
-        localStorage.setItem('kk_fav_words_v1', JSON.stringify(next));
-      } catch {
-        // ignore
-      }
-      return next;
-    });
+  const handleNextUnitQuestion = () => {
+    if (!selectedUnit) return;
+    if (hearts <= 0) {
+      setUnitFinished(true);
+      return;
+    }
+    if (questionIdx + 1 < selectedUnit.questions.length) {
+      setQuestionIdx((prev) => prev + 1);
+      setSelectedOption('');
+      setSentenceWords([]);
+      setFillInput('');
+      setAnswerStatus(null);
+    } else {
+      setUnitFinished(true);
+      setStreak((prev) => prev + 1);
+      setCompletedUnits((prev) =>
+        prev.includes(selectedUnit.title) ? prev : [...prev, selectedUnit.title]
+      );
+    }
   };
 
-  const handleAddCustomDictEntry = (e) => {
-    e.preventDefault();
-    if (!newDictWord.trim()) return;
-    const entry = {
-      id: `custom-${Date.now()}`,
-      word: newDictWord.trim(),
-      part_of_speech: newDictPos.trim() || 'navdêr',
-      meaning_ku: newDictKu.trim(),
-      meaning_tr: newDictTr.trim(),
-      meaning_en: newDictEn.trim(),
-      example_sentence: newDictExample.trim(),
-      meanings_i18n: {
-        KU: newDictKu.trim(),
-        TR: newDictTr.trim(),
-        EN: newDictEn.trim()
-      }
-    };
-    setCustomDictionary((prev) => [entry, ...prev]);
-    setSelectedDictWord(entry);
-    setDictResults((prev) => [entry, ...prev]);
-    setNewDictWord('');
-    setNewDictKu('');
-    setNewDictTr('');
-    setNewDictEn('');
-    setNewDictExample('');
-    setDictAdminMsg(`"${entry.word}" li ferhengê hat zêdekirin.`);
-  };
-
-  const handleAdminLogin = (e) => {
+  const handlePasscodeLogin = (e) => {
     e.preventDefault();
     if (passcodeInput.trim() === ADMIN_PASSCODE) {
       setIsAdmin(true);
-      setAuthError('');
+      setPasscodeError('');
       setPasscodeInput('');
     } else {
-      setAuthError('Şîfre şaş e.');
+      setPasscodeError('Şîfre şaş e.');
     }
-  };
-
-  const handleAdminLogout = () => {
-    setIsAdmin(false);
-    setAdminMsg('');
-  };
-
-  const renderMaterialPreview = (item) => {
-    if (!item) return null;
-    const url = item.content_url || '';
-    if (item.media_type === 'video' && url) {
-      const ytMatch = url.match(
-        /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/
-      );
-      if (ytMatch?.[1]) {
-        return (
-          <div className="aspect-video w-full rounded-xl overflow-hidden bg-black">
-            <iframe
-              src={`https://www.youtube.com/embed/${ytMatch[1]}`}
-              title={item.title}
-              className="w-full h-full"
-              allowFullScreen
-            />
-          </div>
-        );
-      }
-      return (
-        <video
-          src={url}
-          controls
-          className="w-full max-h-[420px] rounded-xl bg-black"
-        />
-      );
-    }
-
-    if (item.media_type === 'audio' && url) {
-      return (
-        <div className="p-5 rounded-xl bg-slate-100 border border-slate-200 space-y-3">
-          {item.thumbnail_url && (
-            <img
-              src={item.thumbnail_url}
-              alt={item.title}
-              className="w-full max-h-56 object-cover rounded-lg"
-            />
-          )}
-          <audio src={url} controls className="w-full" />
-        </div>
-      );
-    }
-
-    if (item.media_type === 'pdf' && url) {
-      return (
-        <div className="space-y-3">
-          <iframe
-            src={url}
-            title={item.title}
-            className="w-full h-[460px] rounded-xl border border-slate-200"
-          />
-          <a
-            href={url}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-700 text-white text-xs font-bold"
-          >
-            <ExternalLink className="w-4 h-4" />
-            <span>{ui.btn_open_material}</span>
-          </a>
-        </div>
-      );
-    }
-
-    if (item.media_type === 'image' && (url || item.thumbnail_url)) {
-      return (
-        <img
-          src={url || item.thumbnail_url}
-          alt={item.title}
-          className="w-full max-h-[480px] object-contain rounded-xl bg-slate-50 border border-slate-200"
-        />
-      );
-    }
-
-    return (
-      <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-        {item.thumbnail_url && (
-          <img
-            src={item.thumbnail_url}
-            alt={item.title}
-            className="w-full max-h-64 object-cover rounded-lg"
-          />
-        )}
-        <p className="text-sm text-slate-700 leading-relaxed">
-          {item.description}
-        </p>
-        {url && (
-          <a
-            href={url}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-red-700 hover:underline"
-          >
-            <ExternalLink className="w-4 h-4" />
-            <span>{url}</span>
-          </a>
-        )}
-      </div>
-    );
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       <input
         ref={inlinePhotoInputRef}
         type="file"
         accept="image/*"
-        onChange={handleInlinePhotoPicked}
+        onChange={handleInlinePhotoFileSelected}
         className="hidden"
       />
 
-      <header className="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-2xs">
+      {/* Top Navigation */}
+      <header className="bg-white border-b border-slate-200 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <button
             type="button"
-            onClick={() => setActiveView('site')}
+            onClick={() => {
+              setActiveView('site');
+              setActiveMaterial(null);
+            }}
             className="flex items-center gap-2 text-left shrink-0"
           >
-            <div className="w-9 h-9 rounded-xl bg-red-700 text-white font-black flex items-center justify-center text-sm shadow-xs">
-              KK
-            </div>
+            <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-red-700 text-white font-black text-lg">
+              K
+            </span>
             <span className="text-xl font-black tracking-tight text-slate-900">
               {ui.brand_first}
               <span className="text-red-700">{ui.brand_second}</span>
             </span>
           </button>
 
-          <nav className="hidden md:flex items-center gap-1.5">
+          <nav className="flex items-center gap-1 sm:gap-2 overflow-x-auto">
             <button
               type="button"
-              onClick={() => setActiveView('site')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${
+              onClick={() => {
+                setActiveView('site');
+                setActiveMaterial(null);
+              }}
+              className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition ${
                 activeView === 'site'
                   ? 'bg-red-700 text-white'
                   : 'text-slate-700 hover:bg-slate-100'
@@ -3391,10 +3440,11 @@ export default function App() {
             >
               {ui.nav_site}
             </button>
+
             <button
               type="button"
               onClick={() => setActiveView('learn')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${
+              className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition ${
                 activeView === 'learn'
                   ? 'bg-red-700 text-white'
                   : 'text-slate-700 hover:bg-slate-100'
@@ -3402,10 +3452,11 @@ export default function App() {
             >
               {ui.nav_learn}
             </button>
+
             <button
               type="button"
               onClick={() => setActiveView('ferheng')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${
+              className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition ${
                 activeView === 'ferheng'
                   ? 'bg-red-700 text-white'
                   : 'text-slate-700 hover:bg-slate-100'
@@ -3413,10 +3464,11 @@ export default function App() {
             >
               {ui.nav_ferheng}
             </button>
+
             <button
               type="button"
               onClick={() => setActiveView('admin')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${
+              className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition ${
                 activeView === 'admin'
                   ? 'bg-red-700 text-white'
                   : 'text-slate-700 hover:bg-slate-100'
@@ -3426,102 +3478,68 @@ export default function App() {
             </button>
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="relative">
-              <select
-                aria-label="Language"
-                value={selectedLang}
-                onChange={(e) => handleSelectLanguage(e.target.value)}
-                className="appearance-none bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-extrabold pl-3 pr-8 py-2 rounded-xl border border-slate-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-red-600"
+          <div className="flex items-center gap-1 shrink-0">
+            {LANGUAGE_OPTIONS.map((lang) => (
+              <button
+                key={lang.code}
+                type="button"
+                onClick={() => setSelectedLang(lang.code)}
+                title={lang.nativeName}
+                className={`px-2 py-1 rounded-md text-[11px] font-extrabold transition ${
+                  selectedLang === lang.code
+                    ? 'bg-slate-900 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
               >
-                {LANGUAGE_OPTIONS.map((opt) => (
-                  <option key={opt.code} value={opt.code}>
-                    {opt.code} — {opt.nativeName}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className="w-3.5 h-3.5 text-slate-600 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" />
-            </div>
+                {lang.code}
+              </button>
+            ))}
           </div>
         </div>
 
-        <div className="flex md:hidden items-center gap-1.5 px-4 py-2 border-t border-slate-100 bg-slate-50 overflow-x-auto">
-          <button
-            type="button"
-            onClick={() => setActiveView('site')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-extrabold whitespace-nowrap ${
-              activeView === 'site'
-                ? 'bg-red-700 text-white'
-                : 'bg-white text-slate-700 border border-slate-200'
-            }`}
-          >
-            {ui.nav_site}
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveView('learn')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-extrabold whitespace-nowrap ${
-              activeView === 'learn'
-                ? 'bg-red-700 text-white'
-                : 'bg-white text-slate-700 border border-slate-200'
-            }`}
-          >
-            {ui.nav_learn}
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveView('ferheng')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-extrabold whitespace-nowrap ${
-              activeView === 'ferheng'
-                ? 'bg-red-700 text-white'
-                : 'bg-white text-slate-700 border border-slate-200'
-            }`}
-          >
-            {ui.nav_ferheng}
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveView('admin')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-extrabold whitespace-nowrap ${
-              activeView === 'admin'
-                ? 'bg-red-700 text-white'
-                : 'bg-white text-slate-700 border border-slate-200'
-            }`}
-          >
-            {ui.nav_admin}
-          </button>
-        </div>
-
+        {/* Red Category Bar */}
         <div className="bg-red-700 text-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto">
             <button
               type="button"
-              onClick={() => setSelectedCategory('all')}
-              className={`px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wide whitespace-nowrap transition ${
-                selectedCategory === 'all'
-                  ? 'bg-white text-red-700 shadow-2xs'
+              onClick={() => {
+                setActiveView('site');
+                setActiveMaterial(null);
+                setSelectedCategory('all');
+              }}
+              className={`px-3 py-1 rounded-md text-xs font-extrabold whitespace-nowrap transition ${
+                activeView === 'site' && selectedCategory === 'all'
+                  ? 'bg-white text-red-700'
                   : 'text-white/95 hover:bg-red-800'
               }`}
             >
               {ui.all_categories_label}
             </button>
+
             {categories.map((cat) => {
-              const labelText = getCategoryName(cat.slug);
-              const isActive = selectedCategory === cat.slug;
+              const label = getCategoryDisplayName(cat);
+              const isActive =
+                activeView === 'site' &&
+                selectedCategory.toLowerCase() ===
+                  String(cat.slug || cat.name || '').toLowerCase();
               return (
                 <button
-                  key={cat.slug}
+                  key={cat.id || cat.slug || cat.name}
                   type="button"
-                  onClick={() => setSelectedCategory(cat.slug)}
-                  className={`px-3 py-1 rounded-lg text-xs font-extrabold tracking-wide whitespace-nowrap transition ${
+                  onClick={() => {
+                    setActiveView('site');
+                    setActiveMaterial(null);
+                    setSelectedCategory(cat.slug || cat.name);
+                  }}
+                  className={`px-3 py-1 rounded-md text-xs font-extrabold whitespace-nowrap transition ${
                     isActive
-                      ? 'bg-white text-red-700 shadow-2xs'
-                      : isRedCategoryLabel(labelText)
-                      ? 'text-white/95 hover:bg-red-800'
+                      ? 'bg-white text-red-700'
+                      : isRedCategoryLabel(label)
+                      ? 'text-white hover:bg-red-800'
                       : 'text-white/95 hover:bg-red-800'
                   }`}
                 >
-                  {labelText}
+                  {label}
                 </button>
               );
             })}
@@ -3529,73 +3547,179 @@ export default function App() {
         </div>
       </header>
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+      {/* Main Content */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
         {activeView === 'site' && (
           <>
-            <section className="bg-gradient-to-br from-red-500 via-red-600 to-red-700 text-white rounded-3xl p-6 sm:p-10 shadow-sm space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-xs font-extrabold">
+            {/* Light Red Hero Section */}
+            <section className="bg-gradient-to-br from-red-500 via-red-600 to-red-700 text-white rounded-3xl p-6 sm:p-10 shadow-md space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-extrabold tracking-wide">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>{ui.hero_badge}</span>
               </div>
 
-              <div className="max-w-3xl space-y-2.5">
-                <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+              <div className="max-w-3xl space-y-3">
+                <h1 className="text-2xl sm:text-4xl font-black leading-tight">
                   {ui.hero_title}
                 </h1>
-                <p className="text-sm sm:text-base text-red-50/95 leading-relaxed">
+                <p className="text-sm sm:text-base text-white/90 leading-relaxed">
                   {ui.hero_subtitle}
                 </p>
               </div>
 
-              <div className="max-w-2xl relative">
-                <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+              <div className="max-w-xl relative">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={ui.search_placeholder}
-                  className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white text-slate-900 placeholder:text-slate-400 text-sm font-medium shadow-xs focus:outline-none focus:ring-2 focus:ring-white"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-white text-slate-900 placeholder:text-slate-400 text-sm font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-white"
                 />
               </div>
             </section>
 
-            <section className="bg-white border border-slate-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-xs font-extrabold text-slate-700">
-                <Filter className="w-4 h-4 text-red-700" />
-                <span>{ui.filter_title}</span>
-              </div>
+            {/* Active Material Detail Modal / Viewer */}
+            {activeMaterial && (
+              <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-5 shadow-sm">
+                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+                      <span className="px-2.5 py-0.5 rounded-md bg-red-50 text-red-700">
+                        {activeMaterial.category}
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">
+                        {getMediaTypeLabel(activeMaterial.media_type)}
+                      </span>
+                      {activeMaterial.level && (
+                        <span className="text-slate-500">
+                          {ui.meta_level_prefix} {activeMaterial.level}
+                        </span>
+                      )}
+                      {activeMaterial.grade && (
+                        <span className="text-slate-500">
+                          {ui.meta_grade_prefix} {activeMaterial.grade}
+                        </span>
+                      )}
+                    </div>
+                    <h2 className="text-2xl font-black text-slate-900">
+                      {activeMaterial.title}
+                    </h2>
+                  </div>
 
-              <div className="flex flex-wrap items-center gap-2.5">
-                <select
-                  value={selectedLevel}
-                  onChange={(e) => setSelectedLevel(e.target.value)}
-                  className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700"
-                >
-                  <option value="all">{ui.filter_level_all}</option>
-                  {dynamicLevels.map((lvl, idx) => (
-                    <option key={lvl} value={DEFAULT_LEVELS[idx] || lvl}>
-                      {lvl}
-                    </option>
-                  ))}
-                </select>
+                  <button
+                    type="button"
+                    onClick={() => setActiveMaterial(null)}
+                    className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
 
-                <select
-                  value={selectedMedia}
-                  onChange={(e) => setSelectedMedia(e.target.value)}
-                  className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700"
-                >
-                  <option value="all">{ui.filter_media_all}</option>
-                  {dynamicMediaTypes.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.label}
-                    </option>
-                  ))}
-                </select>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setActiveMaterialTab('content')}
+                    className={`px-4 py-2 rounded-xl text-xs font-extrabold transition ${
+                      activeMaterialTab === 'content'
+                        ? 'bg-red-700 text-white'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    }`}
+                  >
+                    {ui.tab_content}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveMaterialTab('guide')}
+                    className={`px-4 py-2 rounded-xl text-xs font-extrabold transition ${
+                      activeMaterialTab === 'guide'
+                        ? 'bg-red-700 text-white'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    }`}
+                  >
+                    {ui.tab_guide}
+                  </button>
+                </div>
 
-                {(selectedCategory !== 'all' ||
-                  selectedLevel !== 'all' ||
-                  selectedMedia !== 'all' ||
-                  searchQuery.trim()) && (
+                {activeMaterialTab === 'content' ? (
+                  <div className="space-y-4">
+                    {activeMaterial.description && (
+                      <p className="text-sm text-slate-700 leading-relaxed">
+                        {activeMaterial.description}
+                      </p>
+                    )}
+
+                    {activeMaterial.media_type === 'video' &&
+                      activeMaterial.content_url && (
+                        <video
+                          src={activeMaterial.content_url}
+                          controls
+                          className="w-full max-h-[480px] rounded-2xl bg-black"
+                        />
+                      )}
+
+                    {activeMaterial.media_type === 'audio' &&
+                      activeMaterial.content_url && (
+                        <audio
+                          src={activeMaterial.content_url}
+                          controls
+                          className="w-full"
+                        />
+                      )}
+
+                    {activeMaterial.media_type === 'image' &&
+                      activeMaterial.content_url && (
+                        <img
+                          src={activeMaterial.content_url}
+                          alt={activeMaterial.title}
+                          className="w-full max-h-[520px] object-contain rounded-2xl border border-slate-200"
+                        />
+                      )}
+
+                    {activeMaterial.content_url && (
+                      <a
+                        href={activeMaterial.content_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold"
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                        <span>{ui.btn_open_material}</span>
+                      </a>
+                    )}
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    <h3 className="text-base font-extrabold text-slate-900">
+                      {ui.guide_heading}
+                    </h3>
+                    <p className="text-sm text-slate-700 whitespace-pre-line leading-relaxed">
+                      {activeMaterial.teacher_guide || ui.guide_empty_text}
+                    </p>
+                    {activeMaterial.guide_pdf_url && (
+                      <a
+                        href={activeMaterial.guide_pdf_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                      >
+                        <Download className="w-4 h-4" />
+                        <span>{ui.guide_download_btn}</span>
+                      </a>
+                    )}
+                  </div>
+                )}
+              </section>
+            )}
+
+            {/* Filters & Materials Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+              <aside className="bg-white border border-slate-200 rounded-2xl p-4 space-y-4 h-fit">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+                    <Filter className="w-4 h-4 text-red-700" />
+                    <span>{ui.filter_title}</span>
+                  </h2>
                   <button
                     type="button"
                     onClick={() => {
@@ -3604,64 +3728,91 @@ export default function App() {
                       setSelectedMedia('all');
                       setSearchQuery('');
                     }}
-                    className="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-extrabold"
+                    className="text-xs font-bold text-red-700 hover:underline"
                   >
                     {ui.reset_filters_btn}
                   </button>
-                )}
-              </div>
-            </section>
-
-            <section className="space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
-                  {selectedCategory === 'all'
-                    ? ui.list_all_title
-                    : getCategoryName(selectedCategory)}
-                </h2>
-                <span className="text-xs font-bold text-slate-500">
-                  {filteredMaterials.length} {ui.list_count_suffix}
-                </span>
-              </div>
-
-              {errorMsg && (
-                <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 shrink-0" />
-                  <span>{errorMsg}</span>
                 </div>
-              )}
 
-              {loading ? (
-                <div className="p-10 rounded-2xl bg-white border border-slate-200 text-center text-sm font-bold text-slate-500">
-                  {ui.loading_text}
-                </div>
-              ) : filteredMaterials.length === 0 ? (
-                <div className="p-10 rounded-2xl bg-white border border-slate-200 text-center space-y-3">
-                  <div className="text-base font-extrabold text-slate-800">
-                    {ui.empty_title}
-                  </div>
-                  <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
-                    {ui.empty_subtitle}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setActiveView('admin')}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-bold text-slate-600">
+                    {ui.admin_field_level}
+                  </label>
+                  <select
+                    value={selectedLevel}
+                    onChange={(e) => setSelectedLevel(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold bg-slate-50"
                   >
-                    <span>{ui.empty_button}</span>
-                  </button>
+                    <option value="all">{ui.filter_level_all}</option>
+                    {DEFAULT_LEVELS.map((lvl) => (
+                      <option key={lvl} value={lvl}>
+                        {lvl}
+                      </option>
+                    ))}
+                  </select>
                 </div>
-              ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {filteredMaterials.map((item) => {
-                    const mediaObj = dynamicMediaTypes.find(
-                      (m) => m.id === item.media_type
-                    );
-                    const MediaIcon = mediaObj?.icon || BookOpen;
-                    return (
+
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-bold text-slate-600">
+                    {ui.admin_field_media_type}
+                  </label>
+                  <select
+                    value={selectedMedia}
+                    onChange={(e) => setSelectedMedia(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold bg-slate-50"
+                  >
+                    <option value="all">{ui.filter_media_all}</option>
+                    {DEFAULT_MEDIA_TYPES.map((mt) => (
+                      <option key={mt.id} value={mt.id}>
+                        {getMediaTypeLabel(mt.id)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </aside>
+
+              <div className="lg:col-span-3 space-y-4">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-lg font-black text-slate-900">
+                    {ui.list_all_title}
+                  </h2>
+                  <span className="text-xs font-bold text-slate-500">
+                    {filteredMaterials.length} {ui.list_count_suffix}
+                  </span>
+                </div>
+
+                {dbError && (
+                  <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900">
+                    {dbError}
+                  </div>
+                )}
+
+                {loading ? (
+                  <div className="p-10 text-center text-sm font-bold text-slate-500 bg-white border border-slate-200 rounded-2xl">
+                    {ui.loading_text}
+                  </div>
+                ) : filteredMaterials.length === 0 ? (
+                  <div className="p-10 text-center bg-white border border-slate-200 rounded-2xl space-y-3">
+                    <h3 className="text-base font-extrabold text-slate-900">
+                      {ui.empty_title}
+                    </h3>
+                    <p className="text-xs text-slate-500 max-w-md mx-auto">
+                      {ui.empty_subtitle}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setActiveView('admin')}
+                      className="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                    >
+                      {ui.empty_button}
+                    </button>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                    {filteredMaterials.map((item) => (
                       <article
                         key={item.id}
-                        className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs hover:shadow-md transition flex flex-col justify-between"
+                        className="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between shadow-2xs hover:shadow-sm transition"
                       >
                         <div>
                           <div className="aspect-video bg-slate-100 relative overflow-hidden">
@@ -3673,993 +3824,752 @@ export default function App() {
                               />
                             ) : (
                               <div className="w-full h-full flex items-center justify-center text-slate-400">
-                                <MediaIcon className="w-10 h-10" />
+                                <BookOpen className="w-8 h-8" />
                               </div>
                             )}
-
-                            <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-900/80 text-white text-[11px] font-extrabold">
-                              {getCategoryName(item.category)}
+                            <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-slate-900/80 text-white text-[10px] font-extrabold">
+                              {getMediaTypeLabel(item.media_type)}
                             </span>
-
                             {(item.teacher_guide || item.guide_pdf_url) && (
-                              <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[10px] font-black">
+                              <span className="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-extrabold">
                                 {ui.card_guide_badge}
                               </span>
                             )}
                           </div>
 
                           <div className="p-4 space-y-2">
-                            <h3 className="font-extrabold text-base text-slate-900 line-clamp-1">
+                            <div className="text-[11px] font-extrabold text-red-700 uppercase">
+                              {item.category}
+                            </div>
+                            <h3 className="text-base font-extrabold text-slate-900 line-clamp-2">
                               {item.title}
                             </h3>
-                            <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
-                              {item.description}
-                            </p>
+                            {item.description && (
+                              <p className="text-xs text-slate-600 line-clamp-2">
+                                {item.description}
+                              </p>
+                            )}
                           </div>
                         </div>
 
                         <div className="px-4 pb-4 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-                          <div className="text-[11px] font-bold text-slate-500 space-x-2">
-                            {item.level && (
-                              <span>
-                                {ui.meta_level_prefix} {item.level}
-                              </span>
-                            )}
-                            {item.grade && (
-                              <span>
-                                {ui.meta_grade_prefix} {item.grade}
-                              </span>
-                            )}
-                          </div>
-
                           <button
                             type="button"
                             onClick={() => {
                               setActiveMaterial(item);
-                              setModalTab('content');
+                              setActiveMaterialTab('content');
                             }}
-                            className="px-3.5 py-1.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold shrink-0"
+                            className="px-3 py-1.5 rounded-lg bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
                           >
                             {ui.btn_open_material}
                           </button>
+
+                          {isAdmin && (
+                            <div className="flex items-center gap-1">
+                              <button
+                                type="button"
+                                onClick={() => handleEditMaterial(item)}
+                                className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700"
+                              >
+                                <Edit3 className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteMaterial(item.id)}
+                                className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          )}
                         </div>
                       </article>
-                    );
-                  })}
-                </div>
-              )}
-            </section>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
           </>
         )}
 
         {activeView === 'learn' && (
-          <ALFABE
-            exercises={exercises}
-            gamesReset={gamesReset}
-            isAdmin={isAdmin}
-            xpPoints={xpPoints}
-            streakDays={streakDays}
-            completedUnits={completedUnits}
-            wordBank={alfabeWordBank}
-            dictionaryItems={combinedDictionary}
-            selectedLang={selectedLang}
-            onAwardXp={(pts) => setXpPoints((prev) => prev + pts)}
-            onDeductHeartOrReset={() => {}}
-            onCompleteUnit={(unitKey) =>
-              setCompletedUnits((prev) =>
-                prev.includes(unitKey) ? prev : [...prev, unitKey]
-              )
-            }
-            onEditGameInAdmin={(ex) => setEditingExercise(ex)}
-            onTriggerPhotoUpload={handleTriggerPhotoUpload}
-            inlinePhotoSaving={inlinePhotoSaving}
-            exMsg={exMsg}
-            ui={ui}
-          />
-        )}
-
-        {activeView === 'ferheng' && (
-          <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-6 shadow-sm">
-            <div className="space-y-1 border-b border-slate-100 pb-4">
-              <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
-                <BookA className="w-6 h-6 text-red-700" />
-                <span>{ui.nav_ferheng}</span>
-              </h1>
+          <div className="space-y-6">
+            <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+              <div className="space-y-1">
+                <h1 className="text-2xl font-black text-slate-900">
+                  {ui.learn_title}
+                </h1>
+                <p className="text-sm text-slate-600">{ui.learn_subtitle}</p>
+              </div>
+              <div className="flex items-center gap-2 text-xs font-extrabold">
+                <span className="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200">
+                  {xp} {ui.learn_xp_label}
+                </span>
+                <span className="px-3 py-1.5 rounded-xl bg-orange-50 text-orange-800 border border-orange-200">
+                  {streak} {ui.learn_streak_suffix}
+                </span>
+              </div>
             </div>
 
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                runDictionarySearch(dictQuery);
-              }}
-              className="flex flex-col sm:flex-row gap-2.5"
-            >
-              <input
-                type="text"
-                value={dictQuery}
-                onChange={(e) => setDictQuery(e.target.value)}
-                placeholder={ui.ferheng_search_placeholder}
-                className="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-600"
-              />
-              <button
-                type="submit"
-                className="px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
-              >
-                {ui.ferheng_search_btn}
-              </button>
-            </form>
+            <ALFABE
+              exercises={exercises}
+              gamesReset={gamesReset}
+              isAdmin={isAdmin}
+              xpPoints={xp}
+              streakDays={streak}
+              completedUnits={completedUnits}
+              wordBank={alfabeWords}
+              dictionaryItems={allDictionaryWords}
+              selectedLang={selectedLang}
+              onAwardXp={(pts) => setXp((prev) => prev + pts)}
+              onDeductHeartOrReset={() => {}}
+              onCompleteUnit={(uKey) =>
+                setCompletedUnits((prev) =>
+                  prev.includes(uKey) ? prev : [...prev, uKey]
+                )
+              }
+              onEditGameInAdmin={(exObj) => setEditingGameExercise(exObj)}
+              onTriggerPhotoUpload={handleTriggerPhotoUpload}
+              inlinePhotoSaving={inlinePhotoSaving}
+              exMsg={exMsg}
+              ui={ui}
+            />
 
-            {audioStatusMsg && (
-              <div className="text-xs font-bold text-red-700 bg-red-50 border border-red-200 px-3.5 py-2 rounded-xl">
-                {audioStatusMsg}
-              </div>
-            )}
-
-            {dictError && (
-              <div className="text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 px-3.5 py-2 rounded-xl">
-                {dictError}
-              </div>
-            )}
-
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <div className="lg:col-span-2 space-y-3">
-                {dictLoading ? (
-                  <div className="p-6 rounded-xl bg-slate-50 text-xs font-bold text-slate-500">
-                    {ui.loading_text}
-                  </div>
-                ) : dictResults.length === 0 ? (
-                  <div className="p-6 rounded-xl bg-slate-50 text-xs font-bold text-slate-500">
-                    {ui.ferheng_empty_text}
-                  </div>
-                ) : (
-                  dictResults.map((entry) => {
-                    const isFav = favoriteWords.some(
-                      (w) => w.toLowerCase() === entry.word.toLowerCase()
-                    );
-                    const localizedMeaning =
-                      entry.meanings_i18n?.[selectedLang] ||
-                      entry.meaning_ku ||
-                      entry.meaning_tr ||
-                      entry.meaning_en ||
-                      '';
-
-                    return (
-                      <div
-                        key={entry.id}
-                        className="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-2.5"
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex items-center gap-2">
-                            <span className="text-lg font-black text-slate-900">
-                              {entry.word}
-                            </span>
-                            {entry.part_of_speech && (
-                              <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-700">
-                                {entry.part_of_speech}
-                              </span>
-                            )}
-                          </div>
-
-                          <div className="flex items-center gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => speakKurdishWord(entry.word)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700"
-                            >
-                              <Volume2 className="w-3.5 h-3.5 text-red-700" />
-                              <span>{ui.pronounce_label}</span>
-                            </button>
-
-                            <button
-                              type="button"
-                              onClick={() => toggleFavoriteWord(entry.word)}
-                              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs font-bold ${
-                                isFav
-                                  ? 'bg-amber-100 border-amber-300 text-amber-900'
-                                  : 'bg-white border-slate-200 text-slate-700'
-                              }`}
-                            >
-                              <Star className="w-3.5 h-3.5" />
-                              <span>
-                                {isFav
-                                  ? ui.in_favorite_label
-                                  : ui.add_favorite_label}
-                              </span>
-                            </button>
-
-                            <button
-                              type="button"
-                              onClick={() => setSelectedDictWord(entry)}
-                              className="px-2.5 py-1.5 rounded-lg bg-red-700 text-white text-xs font-bold"
-                            >
-                              {ui.detail_label}
-                            </button>
-                          </div>
-                        </div>
-
-                        {localizedMeaning && (
-                          <p className="text-sm text-slate-800 font-medium">
-                            {localizedMeaning}
-                          </p>
-                        )}
-                      </div>
-                    );
-                  })
-                )}
-              </div>
-
-              <div className="space-y-4">
-                <div className="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-2">
-                  <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                    {ui.favorite_label} ({favoriteWords.length})
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {favoriteWords.map((fw) => (
+            {unitsList.length > 0 && (
+              <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
+                <h2 className="text-lg font-black text-slate-900">
+                  {ui.learn_stage_prefix}
+                </h2>
+                {!selectedUnit ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {unitsList.map((u) => (
                       <button
-                        key={fw}
+                        key={u.id}
                         type="button"
-                        onClick={() => {
-                          setDictQuery(fw);
-                          runDictionarySearch(fw);
-                        }}
-                        className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-red-400 text-xs font-bold text-slate-800"
+                        onClick={() => handleStartUnit(u)}
+                        className="p-4 rounded-xl border border-slate-200 hover:border-red-600 bg-slate-50 text-left space-y-1 transition"
                       >
-                        {fw}
+                        <div className="text-sm font-extrabold text-slate-900">
+                          {u.title}
+                        </div>
+                        <div className="text-xs text-slate-500">
+                          {u.questions.length} pirs
+                        </div>
                       </button>
                     ))}
                   </div>
-                </div>
-
-                {selectedDictWord && (
-                  <div className="p-4 rounded-2xl border border-slate-200 bg-white space-y-2.5">
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-lg font-black text-slate-900">
-                        {selectedDictWord.word}
-                      </h3>
-                      <span className="text-xs font-bold text-red-700">
-                        {selectedDictWord.part_of_speech}
-                      </span>
+                ) : unitFinished ? (
+                  <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-3">
+                    <h3 className="text-lg font-black text-slate-900">
+                      {hearts > 0 ? ui.learn_win_title : ui.learn_lose_title}
+                    </h3>
+                    <div className="flex justify-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleStartUnit(selectedUnit)}
+                        className="px-4 py-2 rounded-xl bg-red-700 text-white text-xs font-extrabold"
+                      >
+                        {ui.learn_replay_btn}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedUnit(null)}
+                        className="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 text-xs font-extrabold"
+                      >
+                        {ui.learn_back_units_btn}
+                      </button>
                     </div>
-                    {selectedDictWord.meaning_ku && (
-                      <p className="text-xs text-slate-700">
-                        <strong className="font-extrabold">KU:</strong>{' '}
-                        {selectedDictWord.meaning_ku}
-                      </p>
-                    )}
-                    {selectedDictWord.meaning_tr && (
-                      <p className="text-xs text-slate-700">
-                        <strong className="font-extrabold">TR:</strong>{' '}
-                        {selectedDictWord.meaning_tr}
-                      </p>
-                    )}
-                    {selectedDictWord.meaning_en && (
-                      <p className="text-xs text-slate-700">
-                        <strong className="font-extrabold">EN:</strong>{' '}
-                        {selectedDictWord.meaning_en}
-                      </p>
-                    )}
-                    {selectedDictWord.example_sentence && (
-                      <p className="text-xs italic text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-                        "{selectedDictWord.example_sentence}"
-                      </p>
-                    )}
                   </div>
-                )}
-
-                {isAdmin && (
-                  <form
-                    onSubmit={handleAddCustomDictEntry}
-                    className="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-2.5"
-                  >
-                    <div className="text-xs font-extrabold text-slate-800">
-                      + {ui.nav_ferheng}
-                    </div>
-                    {dictAdminMsg && (
-                      <div className="text-xs font-bold text-emerald-700">
-                        {dictAdminMsg}
+                ) : (
+                  activeQuestion && (
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between text-xs font-bold text-slate-500">
+                        <span>
+                          {selectedUnit.title} ({questionIdx + 1}/
+                          {selectedUnit.questions.length})
+                        </span>
+                        <span>♥ {hearts}</span>
                       </div>
-                    )}
-                    <input
-                      type="text"
-                      required
-                      value={newDictWord}
-                      onChange={(e) => setNewDictWord(e.target.value)}
-                      placeholder="Peyv"
-                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white"
-                    />
-                    <input
-                      type="text"
-                      value={newDictPos}
-                      onChange={(e) => setNewDictPos(e.target.value)}
-                      placeholder="Cure (navdêr...)"
-                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white"
-                    />
-                    <input
-                      type="text"
-                      value={newDictKu}
-                      onChange={(e) => setNewDictKu(e.target.value)}
-                      placeholder="Wate (Kurmancî)"
-                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white"
-                    />
-                    <input
-                      type="text"
-                      value={newDictTr}
-                      onChange={(e) => setNewDictTr(e.target.value)}
-                      placeholder="Wate (Türkçe)"
-                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white"
-                    />
-                    <input
-                      type="text"
-                      value={newDictEn}
-                      onChange={(e) => setNewDictEn(e.target.value)}
-                      placeholder="Wate (English)"
-                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white"
-                    />
-                    <input
-                      type="text"
-                      value={newDictExample}
-                      onChange={(e) => setNewDictExample(e.target.value)}
-                      placeholder="Hevoka mînak"
-                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white"
-                    />
-                    <button
-                      type="submit"
-                      className="w-full py-2 rounded-xl bg-red-700 text-white text-xs font-extrabold"
-                    >
-                      +
-                    </button>
-                  </form>
+
+                      <div className="text-base font-extrabold text-slate-900">
+                        {activeQuestion.question_text}
+                      </div>
+
+                      {activeQuestion.exercise_type === 'fill' ? (
+                        <input
+                          type="text"
+                          value={fillInput}
+                          onChange={(e) => setFillInput(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                        />
+                      ) : (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          {(activeQuestion.options || []).map((opt) => (
+                            <button
+                              key={opt}
+                              type="button"
+                              onClick={() => setSelectedOption(opt)}
+                              className={`p-3 rounded-xl border text-left text-xs font-extrabold ${
+                                selectedOption === opt
+                                  ? 'bg-red-50 border-red-600 text-red-900'
+                                  : 'bg-white border-slate-200 text-slate-800'
+                              }`}
+                            >
+                              {opt}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+
+                      {answerStatus && (
+                        <div
+                          className={`p-3 rounded-xl text-xs font-extrabold ${
+                            answerStatus.type === 'ok'
+                              ? 'bg-emerald-50 text-emerald-800'
+                              : 'bg-rose-50 text-rose-800'
+                          }`}
+                        >
+                          {answerStatus.text}
+                        </div>
+                      )}
+
+                      <div className="flex gap-2">
+                        <button
+                          type="button"
+                          onClick={handleCheckUnitAnswer}
+                          className="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold"
+                        >
+                          {ui.learn_check_btn}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleNextUnitQuestion}
+                          className="px-4 py-2 rounded-xl bg-red-700 text-white text-xs font-extrabold"
+                        >
+                          {ui.learn_next_btn}
+                        </button>
+                      </div>
+                    </div>
+                  )
                 )}
               </div>
+            )}
+          </div>
+        )}
+
+        {activeView === 'ferheng' && (
+          <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h1 className="text-2xl font-black text-slate-900 flex items-center gap-2">
+                <BookA className="w-6 h-6 text-red-700" />
+                <span>{ui.nav_ferheng}</span>
+              </h1>
+
+              <div className="flex items-center gap-2 w-full sm:w-auto">
+                <input
+                  type="text"
+                  value={dictQuery}
+                  onChange={(e) => setDictQuery(e.target.value)}
+                  placeholder={ui.ferheng_search_placeholder}
+                  className="flex-1 sm:w-72 px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
+                />
+                <button
+                  type="button"
+                  onClick={() => {}}
+                  className="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                >
+                  {ui.ferheng_search_btn}
+                </button>
+              </div>
             </div>
+
+            {filteredDictionaryWords.length === 0 ? (
+              <p className="text-sm text-slate-500 py-6 text-center">
+                {ui.ferheng_empty_text}
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {filteredDictionaryWords.map((entry) => {
+                  const isFav = favoriteWords.includes(entry.word);
+                  const meaningText =
+                    entry.meanings_i18n?.[selectedLang] ||
+                    entry.meaning_ku ||
+                    entry.meaning_tr ||
+                    entry.meaning_en ||
+                    '';
+                  const exampleText =
+                    entry.examples_i18n?.[selectedLang] ||
+                    entry.examples_i18n?.KU ||
+                    entry.example_sentence ||
+                    '';
+
+                  return (
+                    <div
+                      key={entry.id || entry.word}
+                      className="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-2"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-baseline gap-2">
+                          <span className="text-lg font-black text-slate-900">
+                            {entry.word}
+                          </span>
+                          {entry.part_of_speech && (
+                            <span className="text-xs italic text-slate-500">
+                              ({entry.part_of_speech})
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => speakWord(entry.word)}
+                            className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-700 inline-flex items-center gap-1"
+                          >
+                            <Volume2 className="w-3.5 h-3.5 text-red-700" />
+                            <span>{ui.pronounce_label}</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => toggleFavoriteWord(entry.word)}
+                            className={`px-2.5 py-1 rounded-lg border text-xs font-bold inline-flex items-center gap-1 ${
+                              isFav
+                                ? 'bg-amber-50 border-amber-300 text-amber-800'
+                                : 'bg-white border-slate-200 text-slate-600'
+                            }`}
+                          >
+                            <Star className="w-3.5 h-3.5" />
+                            <span>{ui.favorite_label}</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      {meaningText && (
+                        <p className="text-sm text-slate-800 font-medium">
+                          {meaningText}
+                        </p>
+                      )}
+
+                      {exampleText && (
+                        <p className="text-xs text-slate-500 italic">
+                          “{exampleText}”
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </section>
         )}
 
         {activeView === 'admin' && (
-          <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-6 shadow-sm">
+          <div className="space-y-6">
             {!isAdmin ? (
               <form
-                onSubmit={handleAdminLogin}
-                className="max-w-md mx-auto py-6 space-y-4"
+                onSubmit={handlePasscodeLogin}
+                className="max-w-md mx-auto bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-sm"
               >
-                <div className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
+                <div className="flex items-center gap-2 text-lg font-black text-slate-900">
                   <Lock className="w-5 h-5 text-red-700" />
                   <span>{ui.admin_login_title}</span>
                 </div>
                 <p className="text-xs text-slate-500">{ui.admin_login_desc}</p>
-                {authError && (
-                  <div className="p-3 rounded-xl bg-red-50 text-red-700 text-xs font-bold border border-red-200">
-                    {authError}
-                  </div>
-                )}
                 <input
                   type="password"
                   value={passcodeInput}
                   onChange={(e) => setPasscodeInput(e.target.value)}
-                  placeholder="••••••••"
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
                 />
+                {passcodeError && (
+                  <p className="text-xs font-bold text-red-600">{passcodeError}</p>
+                )}
                 <button
                   type="submit"
-                  className="w-full py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                  className="w-full py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-sm font-extrabold"
                 >
                   {ui.admin_login_btn}
                 </button>
               </form>
             ) : (
-              <div className="space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                  <div className="flex items-center gap-2">
+              <>
+                <div className="flex items-center justify-between bg-white border border-slate-200 rounded-2xl p-4">
+                  <div className="flex items-center gap-2 font-black text-slate-900">
                     <LayoutDashboard className="w-5 h-5 text-red-700" />
-                    <h1 className="text-xl font-extrabold text-slate-900">
-                      {ui.nav_admin}
-                    </h1>
+                    <span>{ui.nav_admin}</span>
                   </div>
-
-                  <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setAdminTab('materials')}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-extrabold ${
-                        adminTab === 'materials'
-                          ? 'bg-red-700 text-white'
-                          : 'bg-slate-100 text-slate-700'
-                      }`}
-                    >
-                      {ui.list_all_title}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setAdminTab('categories')}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-extrabold ${
-                        adminTab === 'categories'
-                          ? 'bg-red-700 text-white'
-                          : 'bg-slate-100 text-slate-700'
-                      }`}
-                    >
-                      {ui.all_categories_label}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setAdminTab('translations')}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-extrabold ${
-                        adminTab === 'translations'
-                          ? 'bg-red-700 text-white'
-                          : 'bg-slate-100 text-slate-700'
-                      }`}
-                    >
-                      <Settings className="w-3.5 h-3.5 inline mr-1" />
-                      <span>I18N</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleAdminLogout}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold"
-                    >
-                      <LogOut className="w-3.5 h-3.5" />
-                      <span>{ui.admin_logout_btn}</span>
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setIsAdmin(false)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    <span>{ui.admin_logout_btn}</span>
+                  </button>
                 </div>
 
-                {adminMsg && (
-                  <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
-                    {adminMsg}
-                  </div>
-                )}
+                {/* Upload Material Form */}
+                <form
+                  onSubmit={handleSaveMaterial}
+                  className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4"
+                >
+                  <h2 className="text-lg font-black text-slate-900">
+                    {editingMaterialId
+                      ? ui.admin_edit_material_title
+                      : ui.admin_add_material_title}
+                  </h2>
 
-                {adminTab === 'materials' && (
-                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <form
-                      onSubmit={handleSaveMaterial}
-                      className="lg:col-span-1 bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3"
-                    >
-                      <div className="text-sm font-black text-slate-900 flex items-center gap-1.5 border-b border-slate-200 pb-2">
-                        <Plus className="w-4 h-4 text-red-700" />
-                        <span>
-                          {editingId
-                            ? ui.admin_edit_material_title
-                            : ui.admin_add_material_title}
-                        </span>
-                      </div>
-
-                      <div>
-                        <label className="block text-[11px] font-extrabold text-slate-700 mb-1">
-                          {ui.admin_field_title}
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={title}
-                          onChange={(e) => setTitle(e.target.value)}
-                          placeholder={ui.admin_field_title}
-                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
-                        />
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-2">
-                        <div>
-                          <label className="block text-[11px] font-extrabold text-slate-700 mb-1">
-                            {ui.admin_field_category}
-                          </label>
-                          <select
-                            value={category}
-                            onChange={(e) => setCategory(e.target.value)}
-                            className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
-                          >
-                            {categories.map((c) => (
-                              <option key={c.slug} value={c.slug}>
-                                {getCategoryName(c.slug)}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-
-                        <div>
-                          <label className="block text-[11px] font-extrabold text-slate-700 mb-1">
-                            {ui.admin_field_media_type}
-                          </label>
-                          <select
-                            value={mediaType}
-                            onChange={(e) => setMediaType(e.target.value)}
-                            className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
-                          >
-                            {dynamicMediaTypes.map((m) => (
-                              <option key={m.id} value={m.id}>
-                                {m.label}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-2">
-                        <div>
-                          <label className="block text-[11px] font-extrabold text-slate-700 mb-1">
-                            {ui.admin_field_level}
-                          </label>
-                          <select
-                            value={level}
-                            onChange={(e) => setLevel(e.target.value)}
-                            className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
-                          >
-                            {dynamicLevels.map((lvl, idx) => (
-                              <option
-                                key={lvl}
-                                value={DEFAULT_LEVELS[idx] || lvl}
-                              >
-                                {lvl}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-
-                        <div>
-                          <label className="block text-[11px] font-extrabold text-slate-700 mb-1">
-                            {ui.admin_field_grade}
-                          </label>
-                          <select
-                            value={grade}
-                            onChange={(e) => setGrade(e.target.value)}
-                            className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
-                          >
-                            {dynamicGrades.map((gr, idx) => (
-                              <option
-                                key={gr}
-                                value={DEFAULT_GRADES[idx] || gr}
-                              >
-                                {gr}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-                      </div>
-
-                      <div>
-                        <label className="block text-[11px] font-extrabold text-slate-700 mb-1">
-                          {ui.admin_field_description}
-                        </label>
-                        <textarea
-                          rows={3}
-                          value={description}
-                          onChange={(e) => setDescription(e.target.value)}
-                          placeholder={ui.admin_field_description}
-                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
-                        />
-                      </div>
-
-                      <div className="space-y-1.5">
-                        <label className="block text-[11px] font-extrabold text-slate-700">
-                          {ui.admin_upload_content_btn}
-                        </label>
-                        <input
-                          type="text"
-                          value={contentUrl}
-                          onChange={(e) => setContentUrl(e.target.value)}
-                          placeholder="https://... (video, PDF, slayt veya dosya URL)"
-                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
-                        />
-                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-red-50 border border-slate-200 text-[11px] font-bold text-slate-800 cursor-pointer">
-                          <Upload className="w-3.5 h-3.5 text-red-700" />
-                          <span>
-                            {uploadingField === 'content'
-                              ? '...'
-                              : ui.admin_upload_content_btn}
-                          </span>
-                          <input
-                            type="file"
-                            accept={ACCEPTED_CONTENT_TYPES}
-                            onChange={(e) =>
-                              handleFileUploadForField(e, 'content', 'materials')
-                            }
-                            className="hidden"
-                          />
-                        </label>
-                      </div>
-
-                      <div className="space-y-1.5">
-                        <label className="block text-[11px] font-extrabold text-slate-700">
-                          {ui.admin_upload_thumb_btn}
-                        </label>
-                        <input
-                          type="text"
-                          value={thumbnailUrl}
-                          onChange={(e) => setThumbnailUrl(e.target.value)}
-                          placeholder="Thumbnail URL"
-                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
-                        />
-                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-red-50 border border-slate-200 text-[11px] font-bold text-slate-800 cursor-pointer">
-                          <Upload className="w-3.5 h-3.5 text-red-700" />
-                          <span>
-                            {uploadingField === 'thumb'
-                              ? '...'
-                              : ui.admin_upload_thumb_btn}
-                          </span>
-                          <input
-                            type="file"
-                            accept="image/*"
-                            onChange={(e) =>
-                              handleFileUploadForField(e, 'thumb', 'thumbnails')
-                            }
-                            className="hidden"
-                          />
-                        </label>
-                      </div>
-
-                      <div>
-                        <label className="block text-[11px] font-extrabold text-slate-700 mb-1">
-                          {ui.guide_heading}
-                        </label>
-                        <textarea
-                          rows={2}
-                          value={teacherGuide}
-                          onChange={(e) => setTeacherGuide(e.target.value)}
-                          placeholder={ui.guide_heading}
-                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
-                        />
-                      </div>
-
-                      <div className="space-y-1.5">
-                        <label className="block text-[11px] font-extrabold text-slate-700">
-                          {ui.admin_upload_guide_pdf_btn}
-                        </label>
-                        <input
-                          type="text"
-                          value={guidePdfUrl}
-                          onChange={(e) => setGuidePdfUrl(e.target.value)}
-                          placeholder="Guide PDF URL"
-                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
-                        />
-                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-red-50 border border-slate-200 text-[11px] font-bold text-slate-800 cursor-pointer">
-                          <Upload className="w-3.5 h-3.5 text-red-700" />
-                          <span>
-                            {uploadingField === 'guidePdf'
-                              ? '...'
-                              : ui.admin_upload_guide_pdf_btn}
-                          </span>
-                          <input
-                            type="file"
-                            accept="application/pdf"
-                            onChange={(e) =>
-                              handleFileUploadForField(e, 'guidePdf', 'guides')
-                            }
-                            className="hidden"
-                          />
-                        </label>
-                      </div>
-
-                      <div className="flex items-center gap-2 pt-1">
-                        <button
-                          type="submit"
-                          disabled={submitting}
-                          className="flex-1 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
-                        >
-                          {submitting
-                            ? '...'
-                            : editingId
-                            ? ui.admin_update_material_btn
-                            : ui.admin_save_material_btn}
-                        </button>
-                        {editingId && (
-                          <button
-                            type="button"
-                            onClick={resetForm}
-                            className="px-3 py-2.5 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold"
-                          >
-                            {ui.reset_filters_btn}
-                          </button>
-                        )}
-                      </div>
-                    </form>
-
-                    <div className="lg:col-span-2 space-y-2.5">
-                      {materials.map((m) => (
-                        <div
-                          key={m.id}
-                          className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 flex items-center justify-between gap-3"
-                        >
-                          <div className="min-w-0">
-                            <div className="font-extrabold text-sm text-slate-900 truncate">
-                              {m.title}
-                            </div>
-                            <div className="text-[11px] font-bold text-slate-500">
-                              {getCategoryName(m.category)} • {m.media_type}
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-1.5 shrink-0">
-                            <button
-                              type="button"
-                              onClick={() => handleEditClick(m)}
-                              className="p-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700"
-                            >
-                              <FolderEdit className="w-4 h-4" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleDeleteClick(m.id)}
-                              className="p-2 rounded-lg bg-white border border-slate-200 hover:bg-red-50 text-red-700"
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </button>
-                          </div>
-                        </div>
-                      ))}
+                  {formMessage && (
+                    <div className="p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs font-bold text-sky-900">
+                      {formMessage}
                     </div>
-                  </div>
-                )}
+                  )}
 
-                {adminTab === 'categories' && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <form
-                      onSubmit={handleAddCategory}
-                      className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3"
-                    >
-                      <div className="text-sm font-extrabold text-slate-900">
-                        {ui.all_categories_label}
-                      </div>
-                      {catMsg && (
-                        <div className="text-xs font-bold text-emerald-700">
-                          {catMsg}
-                        </div>
-                      )}
+                  {uploadPercent > 0 && (
+                    <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                      <div
+                        className="bg-red-700 h-full transition-all"
+                        style={{ width: `${uploadPercent}%` }}
+                      />
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        {ui.admin_field_title}
+                      </label>
                       <input
                         type="text"
                         required
-                        value={newCatName}
-                        onChange={(e) => setNewCatName(e.target.value)}
-                        placeholder="Category Name"
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                        value={title}
+                        onChange={(e) => setTitle(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
                       />
-                      <input
-                        type="text"
-                        value={newCatSlug}
-                        onChange={(e) => setNewCatSlug(e.target.value)}
-                        placeholder="slug (optional)"
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
-                      />
-                      <button
-                        type="submit"
-                        className="px-4 py-2 rounded-xl bg-red-700 text-white text-xs font-extrabold"
-                      >
-                        {ui.learn_check_btn}
-                      </button>
-                    </form>
-
-                    <div className="space-y-2">
-                      {categories.map((cat) => (
-                        <div
-                          key={cat.slug}
-                          className="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-2"
-                        >
-                          {editingCatSlug === cat.slug ? (
-                            <div className="flex items-center gap-2 flex-1">
-                              <input
-                                type="text"
-                                value={editingCatName}
-                                onChange={(e) =>
-                                  setEditingCatName(e.target.value)
-                                }
-                                className="flex-1 px-2.5 py-1 rounded-lg border border-slate-300 text-xs"
-                              />
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  handleSaveEditedCategory(cat.slug)
-                                }
-                                className="px-2.5 py-1 rounded-lg bg-red-700 text-white text-xs font-bold"
-                              >
-                                {ui.learn_check_btn}
-                              </button>
-                            </div>
-                          ) : (
-                            <div>
-                              <span className="text-xs font-extrabold text-slate-900">
-                                {getCategoryName(cat.slug)}
-                              </span>
-                              <span className="ml-2 text-[11px] text-slate-400">
-                                ({cat.slug})
-                              </span>
-                            </div>
-                          )}
-
-                          <div className="flex items-center gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setEditingCatSlug(cat.slug);
-                                setEditingCatName(cat.name);
-                              }}
-                              className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700"
-                            >
-                              <Edit3 className="w-3.5 h-3.5" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleDeleteCategory(cat.slug)}
-                              className="p-1.5 rounded-lg bg-slate-100 hover:bg-red-50 text-red-700"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-                        </div>
-                      ))}
                     </div>
-                  </div>
-                )}
 
-                {adminTab === 'translations' && (
-                  <div className="space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex items-center gap-2">
-                        <ClipboardList className="w-4 h-4 text-red-700" />
-                        <span className="text-sm font-extrabold text-slate-900">
-                          UI Translations
-                        </span>
-                      </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        {ui.admin_field_category}
+                      </label>
                       <select
-                        value={adminUiEditLang}
-                        onChange={(e) => setAdminUiEditLang(e.target.value)}
-                        className="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold"
+                        value={category}
+                        onChange={(e) => setCategory(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
                       >
-                        {LANGUAGE_OPTIONS.map((opt) => (
-                          <option key={opt.code} value={opt.code}>
-                            {opt.code} — {opt.nativeName}
+                        {categories.map((c) => (
+                          <option key={c.slug || c.name} value={c.slug || c.name}>
+                            {getCategoryDisplayName(c)}
                           </option>
                         ))}
                       </select>
                     </div>
 
-                    {adminUiMsg && (
-                      <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-bold">
-                        {adminUiMsg}
-                      </div>
-                    )}
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        {ui.admin_field_media_type}
+                      </label>
+                      <select
+                        value={mediaType}
+                        onChange={(e) => setMediaType(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                      >
+                        {DEFAULT_MEDIA_TYPES.map((mt) => (
+                          <option key={mt.id} value={mt.id}>
+                            {getMediaTypeLabel(mt.id)}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[420px] overflow-y-auto pr-1">
-                      {UI_FIELD_LABELS.map((field) => {
-                        const currentVal =
-                          customUiTranslations[adminUiEditLang]?.[field.key] ??
-                          UI_TRANSLATIONS[adminUiEditLang]?.[field.key] ??
-                          '';
-                        return (
-                          <div
-                            key={field.key}
-                            className="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-1"
-                          >
-                            <label className="block text-[11px] font-bold text-slate-600">
-                              {field.label} ({field.key})
-                            </label>
-                            <input
-                              type="text"
-                              value={currentVal}
-                              onChange={(e) => {
-                                const val = e.target.value;
-                                setCustomUiTranslations((prev) => ({
-                                  ...prev,
-                                  [adminUiEditLang]: {
-                                    ...(prev[adminUiEditLang] || {}),
-                                    [field.key]: val
-                                  }
-                                }));
-                                setAdminUiMsg(
-                                  `${adminUiEditLang}: ${field.key}`
-                                );
-                              }}
-                              className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white"
-                            />
-                          </div>
-                        );
-                      })}
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        {ui.admin_field_level}
+                      </label>
+                      <select
+                        value={level}
+                        onChange={(e) => setLevel(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                      >
+                        {DEFAULT_LEVELS.map((l) => (
+                          <option key={l} value={l}>
+                            {l}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        {ui.admin_field_grade}
+                      </label>
+                      <select
+                        value={grade}
+                        onChange={(e) => setGrade(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                      >
+                        {DEFAULT_GRADES.map((g) => (
+                          <option key={g} value={g}>
+                            {g}
+                          </option>
+                        ))}
+                      </select>
                     </div>
                   </div>
-                )}
-              </div>
-            )}
-          </section>
-        )}
-      </main>
 
-      {activeMaterial && (
-        <div
-          className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4"
-          onClick={() => setActiveMaterial(null)}
-        >
-          <div
-            className="bg-white border border-slate-200 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-5 shadow-xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-3">
-              <div>
-                <div className="text-xs font-extrabold text-red-700 uppercase">
-                  {getCategoryName(activeMaterial.category)}
-                </div>
-                <h2 className="text-xl font-black text-slate-900">
-                  {activeMaterial.title}
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveMaterial(null)}
-                className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                      {ui.admin_field_description}
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={description}
+                      onChange={(e) => setDescription(e.target.value)}
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                    />
+                  </div>
 
-            <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-              <button
-                type="button"
-                onClick={() => setModalTab('content')}
-                className={`px-4 py-1.5 rounded-xl text-xs font-extrabold ${
-                  modalTab === 'content'
-                    ? 'bg-red-700 text-white'
-                    : 'bg-slate-100 text-slate-700'
-                }`}
-              >
-                {ui.tab_content}
-              </button>
-              <button
-                type="button"
-                onClick={() => setModalTab('guide')}
-                className={`px-4 py-1.5 rounded-xl text-xs font-extrabold ${
-                  modalTab === 'guide'
-                    ? 'bg-red-700 text-white'
-                    : 'bg-slate-100 text-slate-700'
-                }`}
-              >
-                {ui.tab_guide}
-              </button>
-            </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="space-y-1.5">
+                      <label className="block text-xs font-bold text-slate-700">
+                        {ui.admin_upload_content_btn}
+                      </label>
+                      <input
+                        type="text"
+                        value={contentUrl}
+                        onChange={(e) => setContentUrl(e.target.value)}
+                        placeholder="https://..."
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      />
+                      <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold cursor-pointer">
+                        <Upload className="w-3.5 h-3.5" />
+                        <span>
+                          {uploadingContent ? '...' : ui.admin_upload_content_btn}
+                        </span>
+                        <input
+                          type="file"
+                          accept={ACCEPTED_CONTENT_TYPES}
+                          onChange={handleContentFileUpload}
+                          className="hidden"
+                        />
+                      </label>
+                    </div>
 
-            {modalTab === 'content' ? (
-              <div className="space-y-4">
-                {renderMaterialPreview(activeMaterial)}
-                {activeMaterial.description && (
-                  <p className="text-sm text-slate-700 leading-relaxed">
-                    {activeMaterial.description}
-                  </p>
-                )}
-              </div>
-            ) : (
-              <div className="space-y-4">
-                <h3 className="text-base font-extrabold text-slate-900">
-                  {ui.guide_heading}
-                </h3>
-                <p className="text-sm text-slate-700 whitespace-pre-line leading-relaxed">
-                  {activeMaterial.teacher_guide || ui.guide_empty_text}
-                </p>
-                {activeMaterial.guide_pdf_url && (
-                  <a
-                    href={activeMaterial.guide_pdf_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-700 text-white text-xs font-extrabold"
+                    <div className="space-y-1.5">
+                      <label className="block text-xs font-bold text-slate-700">
+                        {ui.admin_upload_thumb_btn}
+                      </label>
+                      <input
+                        type="text"
+                        value={thumbnailUrl}
+                        onChange={(e) => setThumbnailUrl(e.target.value)}
+                        placeholder="https://..."
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      />
+                      <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold cursor-pointer">
+                        <Upload className="w-3.5 h-3.5" />
+                        <span>
+                          {uploadingThumb ? '...' : ui.admin_upload_thumb_btn}
+                        </span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={handleThumbFileUpload}
+                          className="hidden"
+                        />
+                      </label>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="block text-xs font-bold text-slate-700">
+                        {ui.admin_upload_guide_pdf_btn}
+                      </label>
+                      <input
+                        type="text"
+                        value={guidePdfUrl}
+                        onChange={(e) => setGuidePdfUrl(e.target.value)}
+                        placeholder="https://..."
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      />
+                      <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold cursor-pointer">
+                        <Upload className="w-3.5 h-3.5" />
+                        <span>
+                          {uploadingGuidePdf
+                            ? '...'
+                            : ui.admin_upload_guide_pdf_btn}
+                        </span>
+                        <input
+                          type="file"
+                          accept="application/pdf"
+                          onChange={handleGuidePdfUpload}
+                          className="hidden"
+                        />
+                      </label>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                      {ui.guide_heading}
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={teacherGuide}
+                      onChange={(e) => setTeacherGuide(e.target.value)}
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                    />
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="submit"
+                      disabled={saving}
+                      className="px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                    >
+                      {saving
+                        ? '...'
+                        : editingMaterialId
+                        ? ui.admin_update_material_btn
+                        : ui.admin_save_material_btn}
+                    </button>
+                    {editingMaterialId && (
+                      <button
+                        type="button"
+                        onClick={resetMaterialForm}
+                        className="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold"
+                      >
+                        Betal
+                      </button>
+                    )}
+                  </div>
+                </form>
+
+                {/* Admin Game Question Creator */}
+                <form
+                  onSubmit={handleCreateExercise}
+                  className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4"
+                >
+                  <h2 className="text-lg font-black text-slate-900">
+                    Lîstik / Pirs Zêde Bike (ALFABE & Hînbûn)
+                  </h2>
+                  {exMsg && (
+                    <div className="p-3 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-bold">
+                      {exMsg}
+                    </div>
+                  )}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input
+                      type="text"
+                      value={exUnitTitle}
+                      onChange={(e) => setExUnitTitle(e.target.value)}
+                      placeholder="Navê Qonaxê / Lîstikê"
+                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                    />
+                    <select
+                      value={exType}
+                      onChange={(e) => setExType(e.target.value)}
+                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                    >
+                      <option value="match">Hevberkirin (Match)</option>
+                      <option value="first_letter">Tîpa Pêşîn Bibîne (First Letter)</option>
+                      <option value="memory">Lîstika Bîrê (Memory Cards)</option>
+                      <option value="missing_letter">Tîpa Kêm Dagire (Missing Letter)</option>
+                      <option value="choice">Hilbijartin (Choice)</option>
+                      <option value="sentence">Hevok (Sentence)</option>
+                      <option value="fill">Valahî Dagirtin (Fill)</option>
+                      <option value="image">Wêne (Image)</option>
+                    </select>
+                  </div>
+                  <input
+                    type="text"
+                    required
+                    value={exQuestion}
+                    onChange={(e) => setExQuestion(e.target.value)}
+                    placeholder="Pirs an Sernav"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                  />
+                  <textarea
+                    rows={3}
+                    value={exOptionsRaw}
+                    onChange={(e) => setExOptionsRaw(e.target.value)}
+                    placeholder="Vebijêrk (her rêzek yek: mînak Peyv=https://...)"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                  />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input
+                      type="text"
+                      value={exCorrectAnswer}
+                      onChange={(e) => setExCorrectAnswer(e.target.value)}
+                      placeholder="Bersiva Rast (mînak A an pirtûk)"
+                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                    />
+                    <input
+                      type="text"
+                      value={exExplanation}
+                      onChange={(e) => setExExplanation(e.target.value)}
+                      placeholder="Peyva Armanc / Ravekirin"
+                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={exSaving}
+                    className="px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
                   >
-                    <Download className="w-4 h-4" />
-                    <span>{ui.guide_download_btn}</span>
-                  </a>
-                )}
-              </div>
+                    {exSaving ? '...' : 'Pirsê Tomar Bike'}
+                  </button>
+
+                  {exercises.length > 0 && (
+                    <div className="space-y-2 pt-3 border-t border-slate-100">
+                      {exercises.map((ex) => (
+                        <div
+                          key={ex.id}
+                          className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 text-xs"
+                        >
+                          <span className="font-bold text-slate-800">
+                            [{ex.exercise_type}] {ex.question_text}
+                          </span>
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => setEditingGameExercise(ex)}
+                              className="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold"
+                            >
+                              Biguherîne
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteExercise(ex.id)}
+                              className="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 font-bold"
+                            >
+                              Jê bibe
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </form>
+              </>
             )}
           </div>
+        )}
+      </main>
+      {/* Footer */}
+      <footer className="bg-white border-t border-slate-200 py-5 mt-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 text-center text-xs font-bold text-slate-500">
+          {ui.footer_text}
         </div>
-      )}
-
-      {editingExercise && (
+      </footer>
+      {editingGameExercise && (
         <AdminGameEditorModal
-          exercise={editingExercise}
-          onClose={() => setEditingExercise(null)}
+          exercise={editingGameExercise}
+          onClose={() => setEditingGameExercise(null)}
           onSaved={fetchExercises}
           onUploadImage={uploadFileToStorage}
         />
       )}
-
-      <footer className="bg-white border-t border-slate-200 mt-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-slate-500">
-          <span>{ui.footer_text}</span>
-          <span>{selectedLang}</span>
-        </div>
-      </footer>
     </div>
   );
 }
