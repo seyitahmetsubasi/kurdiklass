@@ -354,14 +354,14 @@ function ALFABE({
         type: 'err',
         text:
           localHearts <= 1
-            ? `${errText} (Dil nû bûn — dîsa biceribîne!)`
+            ? `${errText} (${ui.learn_replay_btn})`
             : errText
       });
       if (typeof onDeductHeartOrReset === 'function') {
         onDeductHeartOrReset(nextH);
       }
     },
-    [localHearts, onDeductHeartOrReset]
+    [localHearts, onDeductHeartOrReset, ui.learn_replay_btn]
   );
 
   const handleSelectWord = (item) => {
@@ -428,16 +428,14 @@ function ALFABE({
       setFirstLetterSolved(true);
       setFeedback({
         type: 'ok',
-        text: `Rast e! "${currentFirstLetterTarget.word}" bi tîpa "${correctLetter}" dest pê dike.`
+        text: `${ui.learn_correct_msg} (${currentFirstLetterTarget.word} → ${correctLetter})`
       });
       if (typeof onAwardXp === 'function') onAwardXp(10);
       if (typeof onCompleteUnit === 'function') {
         onCompleteUnit(`TIPA-PESIN-${currentFirstLetterTarget.word}`);
       }
     } else {
-      registerWrongAttempt(
-        `Şaş e! Tîpa pêşîn a "${currentFirstLetterTarget.word}" ne "${chosenLetter}" ye.`
-      );
+      registerWrongAttempt(`${ui.alfabe_match_err} (${chosenLetter})`);
     }
   };
 
@@ -459,7 +457,7 @@ function ALFABE({
         setFlippedCardIds([]);
         setFeedback({
           type: 'ok',
-          text: `Li hev hat! Tîp û peyva "${c2.label}" hatin dîtin.`
+          text: `${ui.alfabe_match_ok} (${c2.label})`
         });
         if (typeof onAwardXp === 'function') onAwardXp(10);
         if (nextMatchedPairs.length * 2 === memoryCards.length) {
@@ -468,7 +466,7 @@ function ALFABE({
           }
         }
       } else {
-        registerWrongAttempt('Ev her du kart li hev nehatin — dîsa biceribîne!');
+        registerWrongAttempt(ui.alfabe_match_err);
         setTimeout(() => {
           setFlippedCardIds([]);
         }, 700);
@@ -535,14 +533,14 @@ function ALFABE({
       setMissingSolved(true);
       setFeedback({
         type: 'ok',
-        text: `Bijî! Peyv temam bû: "${currentMissingTarget.word}".`
+        text: `${ui.learn_correct_msg} (${currentMissingTarget.word})`
       });
       if (typeof onAwardXp === 'function') onAwardXp(10);
       if (typeof onCompleteUnit === 'function') {
         onCompleteUnit(`TIPA-KEM-${currentMissingTarget.word}`);
       }
     } else {
-      registerWrongAttempt(`Şaş e! Tîpa "${charOption}" li vê valahiyê nayê.`);
+      registerWrongAttempt(`${ui.alfabe_match_err} (${charOption})`);
     }
   };
 
@@ -613,7 +611,7 @@ function ALFABE({
               : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
           }`}
         >
-          1. Hevberkirin (Peyv + Wêne)
+          {ui.mode_match_tab}
         </button>
         <button
           type="button"
@@ -624,7 +622,7 @@ function ALFABE({
               : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
           }`}
         >
-          2. Tîpa Pêşîn Bibîne
+          {ui.mode_first_letter_tab}
         </button>
         <button
           type="button"
@@ -635,7 +633,7 @@ function ALFABE({
               : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
           }`}
         >
-          3. Lîstika Bîrê (Tîp - Peyv)
+          {ui.mode_memory_tab}
         </button>
         <button
           type="button"
@@ -646,7 +644,7 @@ function ALFABE({
               : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
           }`}
         >
-          4. Tîpa Kêm Dagire
+          {ui.mode_missing_letter_tab}
         </button>
       </div>
 
@@ -660,22 +658,18 @@ function ALFABE({
                   : ui.alfabe_game_title)}
               {gameMode === 'first_letter' &&
                 (activeFirstLetterExercise?.question_text ||
-                  'Lîstika Tîpa Pêşîn: Peyv bi kîjan tîpê dest pê dike?')}
+                  ui.first_letter_title)}
               {gameMode === 'memory' &&
-                (activeMemoryExercise?.question_text ||
-                  'Lîstika Bîrê: Tîpê û peyva wê li hev bîne')}
+                (activeMemoryExercise?.question_text || ui.memory_title)}
               {gameMode === 'missing_letter' &&
                 (activeMissingLetterExercise?.question_text ||
-                  'Lîstika Tîpa Kêm: Tîpa winda hilbijêre û peyvê temam bike')}
+                  ui.missing_letter_title)}
             </h2>
             <p className="text-xs text-slate-600 mt-0.5">
               {gameMode === 'match' && ui.alfabe_game_desc}
-              {gameMode === 'first_letter' &&
-                'Li peyvê an wêneyê binêre û tîpa destpêkê ya rast hilbijêre.'}
-              {gameMode === 'memory' &&
-                'Du kartan veke; heke tîp û peyva li gorî wê tîpê li hev hatin, cot tê dîtin.'}
-              {gameMode === 'missing_letter' &&
-                'Tîpa vala (_) di peyvê de bi tîpa rast dagire.'}
+              {gameMode === 'first_letter' && ui.first_letter_desc}
+              {gameMode === 'memory' && ui.memory_desc}
+              {gameMode === 'missing_letter' && ui.missing_letter_desc}
             </p>
           </div>
 
@@ -690,7 +684,7 @@ function ALFABE({
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold border border-amber-300"
               >
                 <Edit3 className="w-3.5 h-3.5" />
-                <span>Lîstikê Biguherîne (Admin)</span>
+                <span>{ui.nav_admin}</span>
               </button>
             )}
             <span className="text-xs font-bold text-slate-500 px-2.5 py-1 rounded-lg bg-white border border-slate-200">
@@ -848,7 +842,8 @@ function ALFABE({
             <div className="p-5 rounded-2xl bg-white border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="space-y-1 text-center sm:text-left">
                 <div className="text-xs font-extrabold text-red-700 uppercase">
-                  Peyva #{firstLetterIdx + 1} ji {currentRoundItems.length} peyvan
+                  {ui.alfabe_round_prefix} {firstLetterIdx + 1} /{' '}
+                  {currentRoundItems.length}
                 </div>
                 <div className="text-2xl font-extrabold text-slate-900">
                   {currentFirstLetterTarget.word}
@@ -892,7 +887,7 @@ function ALFABE({
                 }
                 className="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700"
               >
-                Peyva Berê
+                {ui.alfabe_prev_btn}
               </button>
               <button
                 type="button"
@@ -903,7 +898,7 @@ function ALFABE({
                 }
                 className="px-4 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold"
               >
-                {firstLetterSolved ? 'Peyva Din →' : 'Derbas Bike'}
+                {firstLetterSolved ? ui.alfabe_next_btn : ui.learn_next_btn}
               </button>
             </div>
           </div>
@@ -913,7 +908,7 @@ function ALFABE({
           <div className="space-y-3">
             <div className="flex items-center justify-between text-xs font-bold text-slate-500">
               <span>
-                Cotên hatî dîtin: {matchedPairKeys.length} /{' '}
+                {matchedPairKeys.length} /{' '}
                 {Math.max(1, Math.floor(memoryCards.length / 2))}
               </span>
               <button
@@ -931,7 +926,7 @@ function ALFABE({
                 }}
                 className="px-3 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
               >
-                Kartên Bîrê Tev Bide
+                {ui.learn_replay_btn}
               </button>
             </div>
 
@@ -956,7 +951,9 @@ function ALFABE({
                     {isFlipped ? (
                       <>
                         <span className="text-[10px] font-bold uppercase tracking-wider text-red-700">
-                          {card.kind === 'letter' ? 'Tîp' : 'Peyv'}
+                          {card.kind === 'letter'
+                            ? ui.alfabe_letters_suffix
+                            : ui.alfabe_words_col}
                         </span>
                         <span
                           className={`font-extrabold ${
@@ -981,7 +978,8 @@ function ALFABE({
             <div className="p-5 rounded-2xl bg-white border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="space-y-1 text-center sm:text-left">
                 <div className="text-xs font-extrabold text-red-700 uppercase">
-                  Peyva #{missingIdx + 1} ji {currentRoundItems.length} peyvan
+                  {ui.alfabe_round_prefix} {missingIdx + 1} /{' '}
+                  {currentRoundItems.length}
                 </div>
                 <div className="text-2xl font-extrabold tracking-widest text-slate-900">
                   {missingSolved ? currentMissingTarget.word : maskedWordDisplay}
@@ -1025,7 +1023,7 @@ function ALFABE({
                 }
                 className="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700"
               >
-                Peyva Berê
+                {ui.alfabe_prev_btn}
               </button>
               <button
                 type="button"
@@ -1036,11 +1034,12 @@ function ALFABE({
                 }
                 className="px-4 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold"
               >
-                {missingSolved ? 'Peyva Din →' : 'Derbas Bike'}
+                {missingSolved ? ui.alfabe_next_btn : ui.learn_next_btn}
               </button>
             </div>
           </div>
         )}
+
         {feedback && (
           <div
             className={`p-3 rounded-xl text-xs sm:text-sm font-bold ${
@@ -1332,12 +1331,32 @@ const DEFAULT_CATEGORIES = [
   { slug: 'listik', name: 'Lîstik' }
 ];
 
+const CATEGORY_I18N = {
+  zarok: { KU: 'ZAROK', ZZA: 'DOMANÎ', CKB: 'منداڵان', TR: 'ÇOCUK', EN: 'KIDS', DE: 'KINDER', FR: 'ENFANTS', IT: 'BAMBINI' },
+  pirtuk: { KU: 'PIRTÛK', ZZA: 'KITABÎ', CKB: 'کتێب', TR: 'KİTAP', EN: 'BOOKS', DE: 'BÜCHER', FR: 'LIVRES', IT: 'LIBRI' },
+  ziman: { KU: 'ZIMAN', ZZA: 'ZIWAN', CKB: 'زمان', TR: 'DİL', EN: 'LANGUAGE', DE: 'SPRACHE', FR: 'LANGUE', IT: 'LINGUA' },
+  birkari: { KU: 'BÎRKARÎ', ZZA: 'HÎSAB', CKB: 'بیرکاری', TR: 'MATEMATİK', EN: 'MATH', DE: 'MATHEMATIK', FR: 'MATHS', IT: 'MATEMATICA' },
+  weje: { KU: 'WÊJE', ZZA: 'EDEBÎYAT', CKB: 'وێژە', TR: 'EDEBİYAT', EN: 'LITERATURE', DE: 'LITERATUR', FR: 'LITTÉRATURE', IT: 'LETTERATURA' },
+  zanist: { KU: 'ZANIST', ZZA: 'ÎLIM', CKB: 'زانست', TR: 'BİLİM', EN: 'SCIENCE', DE: 'WISSENSCHAFT', FR: 'SCIENCE', IT: 'SCIENZA' },
+  teknoloji: { KU: 'TEKNOLOJÎ', ZZA: 'TEKNOLOJÎ', CKB: 'تەکنۆلۆژیا', TR: 'TEKNOLOJİ', EN: 'TECHNOLOGY', DE: 'TECHNOLOGIE', FR: 'TECHNOLOGIE', IT: 'TECNOLOGIA' },
+  ders: { KU: 'Ders', ZZA: 'Ders', CKB: 'وانە', TR: 'Ders', EN: 'Lesson', DE: 'Lektion', FR: 'Cours', IT: 'Lezione' },
+  ferheng: { KU: 'Ferheng', ZZA: 'Ferheng', CKB: 'فەرهەنگ', TR: 'Sözlük', EN: 'Dictionary', DE: 'Wörterbuch', FR: 'Dictionnaire', IT: 'Dizionario' },
+  listik: { KU: 'Lîstik', ZZA: 'Kayî', CKB: 'یاری', TR: 'Oyun', EN: 'Game', DE: 'Spiel', FR: 'Jeu', IT: 'Gioco' }
+};
+
 const DEFAULT_MEDIA_TYPES = [
   { id: 'video', label: 'Vîdyo', icon: Video },
   { id: 'audio', label: 'Deng', icon: Headphones },
   { id: 'pdf', label: 'PDF / Belge', icon: FileText },
   { id: 'image', label: 'Wêne / Infografîk', icon: Eye }
 ];
+
+const MEDIA_LABELS_I18N = {
+  video: { KU: 'Vîdyo', ZZA: 'Vîdeo', CKB: 'ڤیدیۆ', TR: 'Video', EN: 'Video', DE: 'Video', FR: 'Vidéo', IT: 'Video' },
+  audio: { KU: 'Deng', ZZA: 'Veng', CKB: 'دەنگ', TR: 'Ses', EN: 'Audio', DE: 'Audio', FR: 'Audio', IT: 'Audio' },
+  pdf: { KU: 'PDF / Belge', ZZA: 'PDF / Belge', CKB: 'PDF / بەڵگە', TR: 'PDF / Belge', EN: 'PDF / Document', DE: 'PDF / Dokument', FR: 'PDF / Document', IT: 'PDF / Documento' },
+  image: { KU: 'Wêne / Infografîk', ZZA: 'Dîmen / Înfografîk', CKB: 'وێنە / ئینفۆگرافیک', TR: 'Görsel / İnfografik', EN: 'Image / Infographic', DE: 'Bild / Infografik', FR: 'Image / Infographie', IT: 'Immagine / Infografica' }
+};
 
 const DEFAULT_LEVELS = [
   'Destpêk (A1-A2)',
@@ -1489,6 +1508,19 @@ const UI_TRANSLATIONS = {
     learn_type_match: 'Hevberkirin',
     learn_type_fill: 'Dagirtina Valahiyê',
     learn_type_image: 'Naskirina Wêneyî',
+    mode_match_tab: '1. Hevberkirin (Peyv + Wêne)',
+    mode_first_letter_tab: '2. Tîpa Pêşîn Bibîne',
+    mode_memory_tab: '3. Lîstika Bîrê (Tîp - Peyv)',
+    mode_missing_letter_tab: '4. Tîpa Kêm Dagire',
+    first_letter_title: 'Lîstika Tîpa Pêşîn: Peyv bi kîjan tîpê dest pê dike?',
+    first_letter_desc:
+      'Li peyvê an wêneyê binêre û tîpa destpêkê ya rast hilbijêre.',
+    memory_title: 'Lîstika Bîrê: Tîpê û peyva wê li hev bîne',
+    memory_desc:
+      'Du kartan veke; heke tîp û peyva li gorî wê tîpê li hev hatin, cot tê dîtin.',
+    missing_letter_title:
+      'Lîstika Tîpa Kêm: Tîpa winda hilbijêre û peyvê temam bike',
+    missing_letter_desc: 'Tîpa vala (_) di peyvê de bi tîpa rast dagire.',
     alfabe_game_title: 'Lîstika Hevberkirina Peyv û Wêneyan (ALFABE)',
     alfabe_game_desc:
       'Peyvekê hilbijêre û piştre wêneyê li gorî wê yekê bitikîne.',
@@ -1506,7 +1538,196 @@ const UI_TRANSLATIONS = {
       'Peyvekê bi Kurdî, Tirkî an Îngilîzî binivîse...',
     ferheng_search_btn: 'Bigere',
     ferheng_empty_text: 'Peyvek nehat dîtin.',
+    pronounce_label: 'Telaffuz',
+    favorite_label: 'Bijare',
+    add_favorite_label: 'Lê Zêde Bike Bijareyan',
+    in_favorite_label: 'Di Bijareyan de Ye',
+    detail_label: 'Hûrgilî',
+    admin_login_title: 'Têketina Rêveber',
+    admin_login_desc: 'Şîfreya rêveberiyê binivîse',
+    admin_login_btn: 'Têkeve',
+    admin_logout_btn: 'Derkeve',
     footer_text: 'KurdiKlass — Platforma Perwerdehiya Kurdî'
+  },
+  ZZA: {
+    brand_first: 'Kurdi',
+    brand_second: 'Klass',
+    nav_site: 'Site',
+    nav_learn: 'Musayîş / Kayî',
+    nav_ferheng: 'Ferheng',
+    nav_admin: 'Îdarekar',
+    hero_badge: 'Platformê Perwerdeyê Kurdkî (Kirmanckî)',
+    hero_title: 'Materyalî, Dersî, Kayî û Ferhengê Kurdkî Pîya',
+    hero_subtitle:
+      'Qey wendoxan, mamostayan û musayoxanê Kurdkî; vîdeo, veng, kitabî, kayê înteraktîfî û ferhengê vatan.',
+    search_placeholder: 'Ders, materyal ya zi kitaban bigêre...',
+    all_categories_label: 'Pêro Beşî',
+    filter_title: 'Fîltreyî',
+    filter_level_all: 'Pêro Sewîyeyî',
+    filter_media_all: 'Pêro Medyayî',
+    reset_filters_btn: 'Fîltreyan Pak Bike',
+    list_all_title: 'Pêro Materyalî',
+    list_count_suffix: 'materyalî',
+    loading_text: 'Materyalî bar benê...',
+    empty_title: 'Derheqê nê materyalî de çîyêk nêameyê dîyene',
+    empty_subtitle:
+      'Goreyê fîltreyan materyal çîno ya zi hîna nêameyê îlawekerdene.',
+    empty_button: 'Şo Panelê Îdarekarî',
+    card_guide_badge: 'Rehberê Mamostayî',
+    meta_level_prefix: 'Sewîye:',
+    meta_grade_prefix: 'Sinif:',
+    btn_open_material: 'Materyalî Rake',
+    tab_content: 'Tede Estê',
+    tab_guide: 'Rehberê Mamostayî',
+    guide_heading: 'Notî û Rehberê Mamostayî',
+    guide_empty_text: 'Qey nê materyalî hîna notê rehberî nêameyo nuştene.',
+    guide_download_btn: 'PDF-yê Rehberî Ronê War',
+    learn_title: 'Musayîş û Kayê Ziwanî',
+    learn_subtitle:
+      'Bi kayanê pêardişî, herfa verêne, vîr û herfa kemîye vatan û herfanê Kurdkî bimus.',
+    learn_xp_label: 'XP',
+    learn_streak_suffix: 'Roje Rêze',
+    learn_done_badge: 'Merhale Temam Bi',
+    learn_stage_prefix: 'Merhale',
+    learn_win_title: 'Bimbarek bo! To merhale bi serkewtiş temam kerd.',
+    learn_lose_title: 'Canê to qedîyay — reyna biceribne!',
+    learn_replay_btn: 'Reyna Kay Bike',
+    learn_back_units_btn: 'Ageyre Merhaleyan',
+    learn_sentence_placeholder: 'Qey viraştişê cumleyî vatan weçîne...',
+    learn_check_btn: 'Kontrol Bike',
+    learn_next_btn: 'Perso Bîn',
+    learn_correct_msg: 'Zaf weş! Cewabê to raşt o.',
+    learn_wrong_prefix: 'Cewabê raştî:',
+    learn_type_choice: 'Weçînayîşê Zaf-Alternatîfî',
+    learn_type_sentence: 'Viraştişê Cumleyî',
+    learn_type_match: 'Pêardiş',
+    learn_type_fill: 'Pirkerdişê Vengî',
+    learn_type_image: 'Şinasnayîşê Dîmenî',
+    mode_match_tab: '1. Pêardiş (Vate + Dîmen)',
+    mode_first_letter_tab: '2. Herfa Verêne Bivîne',
+    mode_memory_tab: '3. Kayê Vîrî (Herfe - Vate)',
+    mode_missing_letter_tab: '4. Herfa Kemîye Pir Bike',
+    first_letter_title: 'Kayê Herfa Verêne: Vate bi kam herfe dest pêkeno?',
+    first_letter_desc: 'Vate ya dîmenî bivîne û herfa verêne ya raşte weçîne.',
+    memory_title: 'Kayê Vîrî: Herfe û vateya ci pê bîyar',
+    memory_desc: 'Dî qertan rake; herfe û vate pê kewtî, cût beno.',
+    missing_letter_title: 'Kayê Herfa Kemîye: Herfa kemîye weçîne û vateyî temam bike',
+    missing_letter_desc: 'Caê vengî (_) vateyî de bi herfa raşte pir bike.',
+    alfabe_game_title: 'Kayê Pêardişê Vate û Dîmenan (ALFABE)',
+    alfabe_game_desc: 'Vateyêk weçîne û dima dîmenê ci bitikne.',
+    alfabe_letters_suffix: 'herfe/vate',
+    alfabe_prev_btn: 'Pey',
+    alfabe_round_prefix: 'Dor',
+    alfabe_next_btn: 'Ver',
+    alfabe_words_col: 'Vateyî',
+    alfabe_images_col: 'Dîmenî',
+    alfabe_match_ok: 'Raşt o! Vate û dîmen pê kewtî.',
+    alfabe_match_err: 'Şaş o! Reyêna biceribne.',
+    alfabe_add_photo_title: 'Komputerî ra dîmen bar bike',
+    alfabe_photo_btn: 'Dîmen',
+    ferheng_search_placeholder: 'Bi Kurdkî, Tirkî ya zi Îngîlîzkî vateyêk binuse...',
+    ferheng_search_btn: 'Bigêre',
+    ferheng_empty_text: 'Vate nêame dîyene.',
+    pronounce_label: 'Telafuz',
+    favorite_label: 'Hezkirî',
+    add_favorite_label: 'Bixe Hezkirîyan',
+    in_favorite_label: 'Hezkirîyan de Yo',
+    detail_label: 'Kîtekîte',
+    admin_login_title: 'Cikewtişê Îdarekarî',
+    admin_login_desc: 'Şîfreya îdarekarî binuse',
+    admin_login_btn: 'Cikewe',
+    admin_logout_btn: 'Vecîye',
+    footer_text: 'KurdiKlass — Platformê Perwerdeyê Kurdkî'
+  },
+  CKB: {
+    brand_first: 'Kurdi',
+    brand_second: 'Klass',
+    nav_site: 'ماڵپەڕ',
+    nav_learn: 'فێربوون / یاری',
+    nav_ferheng: 'فەرهەنگ',
+    nav_admin: 'بەڕێوەبەر',
+    hero_badge: 'پلاتفۆرمی پەروەردەی کوردی',
+    hero_title: 'کەرەستە، وانە، یاری و فەرهەنگی کوردی لە یەک شوێن',
+    hero_subtitle:
+      'بۆ قوتابیان، مامۆستایان و فێرخوازانی زمانی کوردی؛ ڤیدیۆ، دەنگ، کتێب، یاری کارلێکەر و فەرهەنگ.',
+    search_placeholder: 'گەڕان بەدوای وانە، کەرەستە یان کتێب...',
+    all_categories_label: 'هەموو بەشەکان',
+    filter_title: 'پاڵاوتنەکان',
+    filter_level_all: 'هەموو ئاستەکان',
+    filter_media_all: 'هەموو میدیاکان',
+    reset_filters_btn: 'پاککردنەوەی پاڵاوتنەکان',
+    list_all_title: 'هەموو کەرەستەکان',
+    list_count_suffix: 'کەرەستە',
+    loading_text: 'کەرەستەکان بار دەکرێن...',
+    empty_title: 'هێشتا هیچ کەرەستەیەک نەدۆزراوەتەوە',
+    empty_subtitle:
+      'هیچ کەرەستەیەک لەگەڵ پاڵاوتنەکان ناگونجێت یان هێشتا زیاد نەکراوە.',
+    empty_button: 'بڕۆ بۆ پانێڵی بەڕێوەبەر',
+    card_guide_badge: 'ڕێبەری مامۆستا',
+    meta_level_prefix: 'ئاست:',
+    meta_grade_prefix: 'پۆل:',
+    btn_open_material: 'کردنەوەی کەرەستە',
+    tab_content: 'ناوەڕۆک',
+    tab_guide: 'ڕێبەری مامۆستا',
+    guide_heading: 'تێبینی و ڕێبەری مامۆستا',
+    guide_empty_text: 'بۆ ئەم کەرەستەیە هێشتا تێبینی ڕێبەر نەنووسراوە.',
+    guide_download_btn: 'داگرتنی PDF ڕێبەر',
+    learn_title: 'فێربوون و یارییەکانی زمان',
+    learn_subtitle:
+      'بە یارییەکانی گونجاندن، پیتی یەکەم، یادەوەری و پیتی ونبوو وشە و پیتەکان فێربە.',
+    learn_xp_label: 'XP',
+    learn_streak_suffix: 'ڕۆژ بەدوای یەک',
+    learn_done_badge: 'قۆناغ تەواو بوو',
+    learn_stage_prefix: 'قۆناغ',
+    learn_win_title: 'پیرۆزە! قۆناغەکەت بە سەرکەوتوویی تەواو کرد.',
+    learn_lose_title: 'دڵەکانت تەواو بوون — دووبارە هەوڵ بدە!',
+    learn_replay_btn: 'دووبارە یاری بکە',
+    learn_back_units_btn: 'گەڕانەوە بۆ قۆناغەکان',
+    learn_sentence_placeholder: 'وشەکان هەڵبژێرە بۆ دروستکردنی ڕستە...',
+    learn_check_btn: 'پشکنین',
+    learn_next_btn: 'پرسیاری دواتر',
+    learn_correct_msg: 'نائازا! وەڵامەکەت ڕاستە.',
+    learn_wrong_prefix: 'وەڵامی ڕاست:',
+    learn_type_choice: 'هەڵبژاردنی فرەبژاردە',
+    learn_type_sentence: 'دروستکردنی ڕستە',
+    learn_type_match: 'گونجاندن',
+    learn_type_fill: 'پڕکردنەوەی بۆشایی',
+    learn_type_image: 'ناسینەوەی وێنە',
+    mode_match_tab: '1. گونجاندن (وشە + وێنە)',
+    mode_first_letter_tab: '2. پیتی یەکەم بدۆزەرەوە',
+    mode_memory_tab: '3. یاری یادەوەری (پیت - وشە)',
+    mode_missing_letter_tab: '4. پیتی ونبوو پڕ بکەرەوە',
+    first_letter_title: 'یاری پیتی یەکەم: وشەکە بە چ پیتێک دەست پێدەکات؟',
+    first_letter_desc: 'سەیری وشە یان وێنەکە بکە و پیتی یەکەمی ڕاست هەڵبژێرە.',
+    memory_title: 'یاری یادەوەری: پیت و وشەکەی بگونجێنە',
+    memory_desc: 'دوو کارت هەڵبدەرەوە؛ ئەگەر پیت و وشەکە گونجان دەبێتە جووت.',
+    missing_letter_title: 'یاری پیتی ونبوو: پیتی ونبوو هەڵبژێرە و وشەکە تەواو بکە',
+    missing_letter_desc: 'بۆشایی (_) لە وشەکەدا بە پیتی ڕاست پڕ بکەرەوە.',
+    alfabe_game_title: 'یاری گونجاندنی وشە و وێنە (ALFABE)',
+    alfabe_game_desc: 'وشەیەک هەڵبژێرە و پاشان کلیک لە وێنە گونجاوەکەی بکە.',
+    alfabe_letters_suffix: 'پیت/وشە',
+    alfabe_prev_btn: 'پێشوو',
+    alfabe_round_prefix: 'گەڕ',
+    alfabe_next_btn: 'دواتر',
+    alfabe_words_col: 'وشەکان',
+    alfabe_images_col: 'وێنەکان',
+    alfabe_match_ok: 'ڕاستە! وشە و وێنە گونجان.',
+    alfabe_match_err: 'هەڵەیە! دووبارە هەوڵ بدە.',
+    alfabe_add_photo_title: 'بارکردنی وێنە لە کۆمپیوتەر',
+    alfabe_photo_btn: 'وێنە',
+    ferheng_search_placeholder: 'وشەیەک بە کوردی، تورکی یان ئینگلیزی بنووسە...',
+    ferheng_search_btn: 'گەڕان',
+    ferheng_empty_text: 'هیچ وشەیەک نەدۆزرایەوە.',
+    pronounce_label: 'دەربڕین',
+    favorite_label: 'دڵخواز',
+    add_favorite_label: 'زیادکردن بۆ دڵخوازەکان',
+    in_favorite_label: 'لە دڵخوازەکاندایە',
+    detail_label: 'وردەکاری',
+    admin_login_title: 'چوونەژوورەوەی بەڕێوەبەر',
+    admin_login_desc: 'تێپەڕەوشەی بەڕێوەبەر بنووسە',
+    admin_login_btn: 'چوونەژوورەوە',
+    admin_logout_btn: 'چوونەدەرەوە',
+    footer_text: 'KurdiKlass — پلاتفۆرمی پەروەردەی کوردی'
   },
   TR: {
     brand_first: 'Kurdi',
@@ -1520,7 +1741,7 @@ const UI_TRANSLATIONS = {
     hero_subtitle:
       'Öğrenciler, öğretmenler ve Kürtçe öğrenenler için video, ses, kitap, etkileşimli oyunlar ve kelime sözlüğü.',
     search_placeholder: 'Ders, materyal veya kitap ara...',
-    all_categories_label: 'Hemû Beş',
+    all_categories_label: 'Tüm Bölümler',
     filter_title: 'Filtreler',
     filter_level_all: 'Tüm Seviyeler',
     filter_media_all: 'Tüm Medyalar',
@@ -1562,6 +1783,16 @@ const UI_TRANSLATIONS = {
     learn_type_match: 'Eşleştirme',
     learn_type_fill: 'Boşluk Doldurma',
     learn_type_image: 'Görsel Tanıma',
+    mode_match_tab: '1. Eşleştirme (Kelime + Görsel)',
+    mode_first_letter_tab: '2. İlk Harfi Bul',
+    mode_memory_tab: '3. Hafıza Oyunu (Harf - Kelime)',
+    mode_missing_letter_tab: '4. Eksik Harfi Doldur',
+    first_letter_title: 'İlk Harf Oyunu: Kelime hangi harfle başlıyor?',
+    first_letter_desc: 'Kelimeye veya görsele bak ve doğru başlangıç harfini seç.',
+    memory_title: 'Hafıza Oyunu: Harf ve kelimesini eşleştir',
+    memory_desc: 'İki kart aç; harf ve ilgili kelime eşleşirse çift bulunur.',
+    missing_letter_title: 'Eksik Harf Oyunu: Eksik harfi seç ve kelimeyi tamamla',
+    missing_letter_desc: 'Kelimedeki boşluğu (_) doğru harfle doldur.',
     alfabe_game_title: 'Kelime ve Görsel Eşleştirme Oyunu (ALFABE)',
     alfabe_game_desc: 'Bir kelime seç ve ardından ona uygun görsele tıkla.',
     alfabe_letters_suffix: 'harf/kelime',
@@ -1577,6 +1808,15 @@ const UI_TRANSLATIONS = {
     ferheng_search_placeholder: 'Kürtçe, Türkçe veya İngilizce kelime yaz...',
     ferheng_search_btn: 'Ara',
     ferheng_empty_text: 'Kelime bulunamadı.',
+    pronounce_label: 'Telaffuz',
+    favorite_label: 'Favori',
+    add_favorite_label: 'Favorilere Ekle',
+    in_favorite_label: 'Favorilerde',
+    detail_label: 'Detay',
+    admin_login_title: 'Yönetici Girişi',
+    admin_login_desc: 'Yönetici şifresini gir',
+    admin_login_btn: 'Giriş Yap',
+    admin_logout_btn: 'Çıkış Yap',
     footer_text: 'KurdiKlass — Kürtçe Eğitim Platformu'
   },
   EN: {
@@ -1591,7 +1831,7 @@ const UI_TRANSLATIONS = {
     hero_subtitle:
       'Videos, audio, books, interactive games, and a word dictionary for learners and teachers.',
     search_placeholder: 'Search lessons, materials, or books...',
-    all_categories_label: 'Hemû Beş',
+    all_categories_label: 'All Categories',
     filter_title: 'Filters',
     filter_level_all: 'All Levels',
     filter_media_all: 'All Media',
@@ -1633,6 +1873,16 @@ const UI_TRANSLATIONS = {
     learn_type_match: 'Matching',
     learn_type_fill: 'Fill in the Blank',
     learn_type_image: 'Image Recognition',
+    mode_match_tab: '1. Matching (Word + Image)',
+    mode_first_letter_tab: '2. Find First Letter',
+    mode_memory_tab: '3. Memory Game (Letter - Word)',
+    mode_missing_letter_tab: '4. Fill Missing Letter',
+    first_letter_title: 'First Letter Game: Which letter does the word start with?',
+    first_letter_desc: 'Look at the word or image and pick the right starting letter.',
+    memory_title: 'Memory Game: Match the letter and its word',
+    memory_desc: 'Flip two cards; matching a letter and its word makes a pair.',
+    missing_letter_title: 'Missing Letter Game: Pick the missing letter and complete the word',
+    missing_letter_desc: 'Fill the blank (_) in the word with the right letter.',
     alfabe_game_title: 'Word & Image Matching Game (ALFABE)',
     alfabe_game_desc: 'Select a word and then click its matching image.',
     alfabe_letters_suffix: 'letters/words',
@@ -1648,7 +1898,286 @@ const UI_TRANSLATIONS = {
     ferheng_search_placeholder: 'Type a word in Kurdish, Turkish, or English...',
     ferheng_search_btn: 'Search',
     ferheng_empty_text: 'No word found.',
+    pronounce_label: 'Pronunciation',
+    favorite_label: 'Favorite',
+    add_favorite_label: 'Add to Favorites',
+    in_favorite_label: 'In Favorites',
+    detail_label: 'Details',
+    admin_login_title: 'Admin Sign In',
+    admin_login_desc: 'Enter the admin passcode',
+    admin_login_btn: 'Sign In',
+    admin_logout_btn: 'Sign Out',
     footer_text: 'KurdiKlass — Kurdish Educational Platform'
+  },
+  DE: {
+    brand_first: 'Kurdi',
+    brand_second: 'Klass',
+    nav_site: 'Startseite',
+    nav_learn: 'Lernen / Spiele',
+    nav_ferheng: 'Wörterbuch',
+    nav_admin: 'Admin',
+    hero_badge: 'Kurdische Bildungsplattform (Kurmancî)',
+    hero_title: 'Kurdische Materialien, Lektionen, Spiele & Wörterbuch an einem Ort',
+    hero_subtitle:
+      'Videos, Audio, Bücher, interaktive Spiele und ein Wörterbuch für Lernende und Lehrkräfte.',
+    search_placeholder: 'Nach Lektionen, Materialien oder Büchern suchen...',
+    all_categories_label: 'Alle Kategorien',
+    filter_title: 'Filter',
+    filter_level_all: 'Alle Niveaus',
+    filter_media_all: 'Alle Medien',
+    reset_filters_btn: 'Filter zurücksetzen',
+    list_all_title: 'Alle Materialien',
+    list_count_suffix: 'Materialien',
+    loading_text: 'Materialien werden geladen...',
+    empty_title: 'Noch keine Materialien gefunden',
+    empty_subtitle:
+      'Keine Materialien passen zu den gewählten Filtern oder es wurden noch keine hinzugefügt.',
+    empty_button: 'Zum Admin-Bereich',
+    card_guide_badge: 'Lehrerhandreichung',
+    meta_level_prefix: 'Niveau:',
+    meta_grade_prefix: 'Klasse:',
+    btn_open_material: 'Material öffnen',
+    tab_content: 'Inhalt',
+    tab_guide: 'Lehrerhandreichung',
+    guide_heading: 'Lehrerhandreichung & Notizen',
+    guide_empty_text: 'Für dieses Material wurden noch keine Hinweise hinterlegt.',
+    guide_download_btn: 'Handreichung als PDF laden',
+    learn_title: 'Sprachenlernen & Spiele',
+    learn_subtitle:
+      'Lerne kurdische Buchstaben und Wörter durch Zuordnen, Anfangsbuchstaben, Memory und Lückentext.',
+    learn_xp_label: 'XP',
+    learn_streak_suffix: 'Tage Serie',
+    learn_done_badge: 'Einheiten fertig',
+    learn_stage_prefix: 'Stufe',
+    learn_win_title: 'Geschafft! Du hast die Stufe erfolgreich abgeschlossen.',
+    learn_lose_title: 'Keine Herzen mehr — versuche es erneut!',
+    learn_replay_btn: 'Nochmal spielen',
+    learn_back_units_btn: 'Zurück zu den Stufen',
+    learn_sentence_placeholder: 'Wähle Wörter, um einen Satz zu bilden...',
+    learn_check_btn: 'Prüfen',
+    learn_next_btn: 'Nächste Frage',
+    learn_correct_msg: 'Super! Deine Antwort ist richtig.',
+    learn_wrong_prefix: 'Richtige Antwort:',
+    learn_type_choice: 'Multiple Choice',
+    learn_type_sentence: 'Satzbau',
+    learn_type_match: 'Zuordnung',
+    learn_type_fill: 'Lückentext',
+    learn_type_image: 'Bilderkennung',
+    mode_match_tab: '1. Zuordnung (Wort + Bild)',
+    mode_first_letter_tab: '2. Anfangsbuchstabe finden',
+    mode_memory_tab: '3. Memory-Spiel (Buchstabe - Wort)',
+    mode_missing_letter_tab: '4. Fehlenden Buchstaben ergänzen',
+    first_letter_title: 'Anfangsbuchstaben-Spiel: Mit welchem Buchstaben beginnt das Wort?',
+    first_letter_desc: 'Sieh dir das Wort oder Bild an und wähle den richtigen Anfangsbuchstaben.',
+    memory_title: 'Memory-Spiel: Buchstabe und passendes Wort finden',
+    memory_desc: 'Decke zwei Karten auf; Buchstabe und passendes Wort bilden ein Paar.',
+    missing_letter_title: 'Lückenspiel: Fehlenden Buchstaben wählen und Wort vervollständigen',
+    missing_letter_desc: 'Fülle die Lücke (_) im Wort mit dem richtigen Buchstaben.',
+    alfabe_game_title: 'Wort- & Bild-Zuordnungsspiel (ALFABE)',
+    alfabe_game_desc: 'Wähle ein Wort und klicke dann auf das passende Bild.',
+    alfabe_letters_suffix: 'Buchstaben/Wörter',
+    alfabe_prev_btn: 'Zurück',
+    alfabe_round_prefix: 'Runde',
+    alfabe_next_btn: 'Weiter',
+    alfabe_words_col: 'Wörter',
+    alfabe_images_col: 'Bilder',
+    alfabe_match_ok: 'Richtig! Wort und Bild passen zusammen.',
+    alfabe_match_err: 'Falsch! Versuche es noch einmal.',
+    alfabe_add_photo_title: 'Bild vom Computer hochladen',
+    alfabe_photo_btn: 'Bild',
+    ferheng_search_placeholder: 'Wort auf Kurdisch, Türkisch oder Englisch eingeben...',
+    ferheng_search_btn: 'Suchen',
+    ferheng_empty_text: 'Kein Wort gefunden.',
+    pronounce_label: 'Aussprache',
+    favorite_label: 'Favorit',
+    add_favorite_label: 'Zu Favoriten hinzufügen',
+    in_favorite_label: 'In Favoriten',
+    detail_label: 'Details',
+    admin_login_title: 'Admin-Login',
+    admin_login_desc: 'Admin-Passwort eingeben',
+    admin_login_btn: 'Anmelden',
+    admin_logout_btn: 'Abmelden',
+    footer_text: 'KurdiKlass — Kurdische Bildungsplattform'
+  },
+  FR: {
+    brand_first: 'Kurdi',
+    brand_second: 'Klass',
+    nav_site: 'Accueil',
+    nav_learn: 'Apprendre / Jeux',
+    nav_ferheng: 'Dictionnaire',
+    nav_admin: 'Admin',
+    hero_badge: 'Plateforme éducative kurde (Kurmancî)',
+    hero_title: 'Ressources, cours, jeux et dictionnaire kurdes au même endroit',
+    hero_subtitle:
+      'Vidéos, audio, livres, jeux interactifs et dictionnaire pour apprenants et enseignants.',
+    search_placeholder: 'Rechercher des cours, ressources ou livres...',
+    all_categories_label: 'Toutes les catégories',
+    filter_title: 'Filtres',
+    filter_level_all: 'Tous les niveaux',
+    filter_media_all: 'Tous les médias',
+    reset_filters_btn: 'Réinitialiser les filtres',
+    list_all_title: 'Toutes les ressources',
+    list_count_suffix: 'ressources',
+    loading_text: 'Chargement des ressources...',
+    empty_title: 'Aucune ressource trouvée',
+    empty_subtitle:
+      'Aucune ressource ne correspond aux filtres ou aucune n’a encore été ajoutée.',
+    empty_button: 'Aller au panneau Admin',
+    card_guide_badge: 'Guide enseignant',
+    meta_level_prefix: 'Niveau :',
+    meta_grade_prefix: 'Classe :',
+    btn_open_material: 'Ouvrir la ressource',
+    tab_content: 'Contenu',
+    tab_guide: 'Guide enseignant',
+    guide_heading: 'Guide et notes de l’enseignant',
+    guide_empty_text: 'Aucune note de guide n’a encore été rédigée.',
+    guide_download_btn: 'Télécharger le guide PDF',
+    learn_title: 'Apprentissage des langues et jeux',
+    learn_subtitle:
+      'Apprenez les lettres et mots kurdes avec l’association, la première lettre, la mémoire et la lettre manquante.',
+    learn_xp_label: 'XP',
+    learn_streak_suffix: 'Jours de suite',
+    learn_done_badge: 'Unités terminées',
+    learn_stage_prefix: 'Étape',
+    learn_win_title: 'Bravo ! Vous avez terminé l’étape.',
+    learn_lose_title: 'Plus de vies — réessayez !',
+    learn_replay_btn: 'Rejouer',
+    learn_back_units_btn: 'Retour aux étapes',
+    learn_sentence_placeholder: 'Choisissez des mots pour construire une phrase...',
+    learn_check_btn: 'Vérifier',
+    learn_next_btn: 'Question suivante',
+    learn_correct_msg: 'Bien joué ! Votre réponse est correcte.',
+    learn_wrong_prefix: 'Bonne réponse :',
+    learn_type_choice: 'Choix multiple',
+    learn_type_sentence: 'Construction de phrase',
+    learn_type_match: 'Association',
+    learn_type_fill: 'Texte à trous',
+    learn_type_image: 'Reconnaissance d’image',
+    mode_match_tab: '1. Association (Mot + Image)',
+    mode_first_letter_tab: '2. Trouver la première lettre',
+    mode_memory_tab: '3. Jeu de mémoire (Lettre - Mot)',
+    mode_missing_letter_tab: '4. Compléter la lettre manquante',
+    first_letter_title: 'Jeu de la première lettre : par quelle lettre commence le mot ?',
+    first_letter_desc: 'Regardez le mot ou l’image et choisissez la bonne lettre initiale.',
+    memory_title: 'Jeu de mémoire : associez la lettre et son mot',
+    memory_desc: 'Retournez deux cartes ; la lettre et le mot correspondant forment une paire.',
+    missing_letter_title: 'Jeu de la lettre manquante : choisissez la lettre et complétez le mot',
+    missing_letter_desc: 'Remplissez le blanc (_) dans le mot avec la bonne lettre.',
+    alfabe_game_title: 'Jeu d’association mot et image (ALFABE)',
+    alfabe_game_desc: 'Sélectionnez un mot puis cliquez sur l’image correspondante.',
+    alfabe_letters_suffix: 'lettres/mots',
+    alfabe_prev_btn: 'Préc.',
+    alfabe_round_prefix: 'Manche',
+    alfabe_next_btn: 'Suiv.',
+    alfabe_words_col: 'Mots',
+    alfabe_images_col: 'Images',
+    alfabe_match_ok: 'Correct ! Le mot et l’image correspondent.',
+    alfabe_match_err: 'Incorrect ! Réessayez.',
+    alfabe_add_photo_title: 'Téléverser une image depuis l’ordinateur',
+    alfabe_photo_btn: 'Image',
+    ferheng_search_placeholder: 'Écrire un mot en kurde, turc ou anglais...',
+    ferheng_search_btn: 'Rechercher',
+    ferheng_empty_text: 'Aucun mot trouvé.',
+    pronounce_label: 'Prononciation',
+    favorite_label: 'Favori',
+    add_favorite_label: 'Ajouter aux favoris',
+    in_favorite_label: 'Dans les favoris',
+    detail_label: 'Détails',
+    admin_login_title: 'Connexion Admin',
+    admin_login_desc: 'Entrez le code d’accès admin',
+    admin_login_btn: 'Se connecter',
+    admin_logout_btn: 'Se déconnecter',
+    footer_text: 'KurdiKlass — Plateforme éducative kurde'
+  },
+  IT: {
+    brand_first: 'Kurdi',
+    brand_second: 'Klass',
+    nav_site: 'Sito',
+    nav_learn: 'Impara / Giochi',
+    nav_ferheng: 'Dizionario',
+    nav_admin: 'Admin',
+    hero_badge: 'Piattaforma educativa curda (Kurmancî)',
+    hero_title: 'Materiali, lezioni, giochi e dizionario curdi in un solo posto',
+    hero_subtitle:
+      'Video, audio, libri, giochi interattivi e dizionario per studenti e insegnanti.',
+    search_placeholder: 'Cerca lezioni, materiali o libri...',
+    all_categories_label: 'Tutte le categorie',
+    filter_title: 'Filtri',
+    filter_level_all: 'Tutti i livelli',
+    filter_media_all: 'Tutti i media',
+    reset_filters_btn: 'Reimposta filtri',
+    list_all_title: 'Tutti i materiali',
+    list_count_suffix: 'materiali',
+    loading_text: 'Caricamento materiali...',
+    empty_title: 'Nessun materiale trovato',
+    empty_subtitle:
+      'Nessun materiale corrisponde ai filtri o non è stato ancora aggiunto.',
+    empty_button: 'Vai al pannello Admin',
+    card_guide_badge: 'Guida docente',
+    meta_level_prefix: 'Livello:',
+    meta_grade_prefix: 'Classe:',
+    btn_open_material: 'Apri materiale',
+    tab_content: 'Contenuto',
+    tab_guide: 'Guida docente',
+    guide_heading: 'Guida e note per il docente',
+    guide_empty_text: 'Non sono ancora state inserite note guida per questo materiale.',
+    guide_download_btn: 'Scarica guida PDF',
+    learn_title: 'Apprendimento lingue e giochi',
+    learn_subtitle:
+      'Impara lettere e parole curde con abbinamento, prima lettera, memoria e lettera mancante.',
+    learn_xp_label: 'XP',
+    learn_streak_suffix: 'Giorni di fila',
+    learn_done_badge: 'Unità completate',
+    learn_stage_prefix: 'Fase',
+    learn_win_title: 'Ottimo! Hai completato la fase.',
+    learn_lose_title: 'Cuori esauriti — riprova!',
+    learn_replay_btn: 'Gioca ancora',
+    learn_back_units_btn: 'Torna alle fasi',
+    learn_sentence_placeholder: 'Scegli le parole per formare una frase...',
+    learn_check_btn: 'Controlla',
+    learn_next_btn: 'Prossima domanda',
+    learn_correct_msg: 'Bravo! La risposta è corretta.',
+    learn_wrong_prefix: 'Risposta corretta:',
+    learn_type_choice: 'Scelta multipla',
+    learn_type_sentence: 'Costruzione frase',
+    learn_type_match: 'Abbinamento',
+    learn_type_fill: 'Completa lo spazio',
+    learn_type_image: 'Riconoscimento immagine',
+    mode_match_tab: '1. Abbinamento (Parola + Immagine)',
+    mode_first_letter_tab: '2. Trova la prima lettera',
+    mode_memory_tab: '3. Gioco di memoria (Lettera - Parola)',
+    mode_missing_letter_tab: '4. Completa la lettera mancante',
+    first_letter_title: 'Gioco della prima lettera: con quale lettera inizia la parola?',
+    first_letter_desc: 'Guarda la parola o l’immagine e scegli la lettera iniziale giusta.',
+    memory_title: 'Gioco di memoria: abbina lettera e parola',
+    memory_desc: 'Gira due carte; lettera e parola corrispondente formano una coppia.',
+    missing_letter_title: 'Gioco lettera mancante: scegli la lettera e completa la parola',
+    missing_letter_desc: 'Riempi lo spazio (_) nella parola con la lettera giusta.',
+    alfabe_game_title: 'Gioco di abbinamento parola e immagine (ALFABE)',
+    alfabe_game_desc: 'Seleziona una parola e poi clicca sull’immagine corrispondente.',
+    alfabe_letters_suffix: 'lettere/parole',
+    alfabe_prev_btn: 'Indietro',
+    alfabe_round_prefix: 'Turno',
+    alfabe_next_btn: 'Avanti',
+    alfabe_words_col: 'Parole',
+    alfabe_images_col: 'Immagini',
+    alfabe_match_ok: 'Corretto! Parola e immagine abbinate.',
+    alfabe_match_err: 'Sbagliato! Riprova.',
+    alfabe_add_photo_title: 'Carica immagine dal computer',
+    alfabe_photo_btn: 'Immagine',
+    ferheng_search_placeholder: 'Scrivi una parola in curdo, turco o inglese...',
+    ferheng_search_btn: 'Cerca',
+    ferheng_empty_text: 'Nessuna parola trovata.',
+    pronounce_label: 'Pronuncia',
+    favorite_label: 'Preferito',
+    add_favorite_label: 'Aggiungi ai preferiti',
+    in_favorite_label: 'Nei preferiti',
+    detail_label: 'Dettagli',
+    admin_login_title: 'Accesso Admin',
+    admin_login_desc: 'Inserisci il codice admin',
+    admin_login_btn: 'Accedi',
+    admin_logout_btn: 'Esci',
+    footer_text: 'KurdiKlass — Piattaforma educativa curda'
   }
 };
 
@@ -1814,2002 +2343,1043 @@ const BUILTIN_DICTIONARY = [
     }
   }
 ];
-function normalizeKurdish(str) {
-  if (!str) return '';
-  return String(str)
-    .toLowerCase()
-    .replace(/î/g, 'i')
-    .replace(/ê/g, 'e')
-    .replace(/û/g, 'u')
-    .replace(/ş/g, 's')
-    .replace(/ç/g, 'c')
-    .replace(/ı/g, 'i')
-    .replace(/ğ/g, 'g')
-    .replace(/ü/g, 'u')
-    .replace(/ö/g, 'o')
-    .replace(/[’ʻʼ']/g, '')
-    .trim();
-}
-
-function getYouTubeEmbedUrl(url) {
-  if (!url) return null;
-  const trimmed = url.trim();
-  const match = trimmed.match(
-    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/
-  );
-  if (!match || !match[1]) return null;
-  return `https://www.youtube.com/embed/${match[1]}`;
-}
-
-function cleanWikitextValue(raw) {
-  if (!raw) return '';
-  return String(raw)
-    .replace(/\{\{[^{}]*\}\}/g, ' ')
-    .replace(/\[\[(?:[^|\]]*\|)?([^\]]+)\]\]/g, '$1')
-    .replace(/'''?/g, '')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-async function fetchWiktionaryEntry(word, selectedLang = 'KU') {
-  const cleanWord = String(word || '').trim();
-  if (cleanWord.length < 2) return null;
-
-  const hosts =
-    selectedLang === 'TR'
-      ? ['ku.wiktionary.org', 'tr.wiktionary.org', 'en.wiktionary.org']
-      : ['ku.wiktionary.org', 'en.wiktionary.org'];
-
-  for (const host of hosts) {
-    try {
-      const endpoint = `https://${host}/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&origin=*&titles=${encodeURIComponent(
-        cleanWord
-      )}`;
-      const res = await fetch(endpoint);
-      if (!res.ok) continue;
-      const data = await res.json();
-      const pages = data?.query?.pages || {};
-      const page = Object.values(pages)[0];
-      if (!page || page.missing !== undefined) continue;
-
-      const wikitext =
-        page?.revisions?.[0]?.slots?.main?.['*'] ||
-        page?.revisions?.[0]?.['*'] ||
-        '';
-      if (!wikitext) continue;
-
-      const lines = wikitext
-        .split('\n')
-        .map((l) => l.trim())
-        .filter(
-          (l) => l.startsWith('#') && !l.startsWith('#*') && !l.startsWith('#:')
-        );
-
-      const definitions = lines
-        .slice(0, 4)
-        .map((line) => cleanWikitextValue(line.replace(/^#+\s*/, '')))
-        .filter(Boolean);
-
-      if (definitions.length > 0) {
-        const joinedDef = definitions.join(' • ');
-        return {
-          id: `wiki-${host}-${cleanWord.toLowerCase()}`,
-          word: cleanWord,
-          part_of_speech: 'wîkîferheng',
-          meaning_ku: host.startsWith('ku.') ? joinedDef : '',
-          meaning_tr: host.startsWith('tr.') ? joinedDef : '',
-          meaning_en: host.startsWith('en.') ? joinedDef : '',
-          example_sentence: '',
-          meanings_i18n: {
-            [selectedLang]: joinedDef,
-            KU: host.startsWith('ku.') ? joinedDef : '',
-            TR: host.startsWith('tr.') ? joinedDef : '',
-            EN: host.startsWith('en.') ? joinedDef : ''
-          },
-          examples_i18n: {},
-          sourceType: 'wiktionary'
-        };
-      }
-    } catch {
-      // Sonraki Wiktionary kaynağına geçilir
-    }
-  }
-  return null;
-}
-
 export default function App() {
-  const [viewMode, setViewMode] = useState('student');
   const [selectedLang, setSelectedLang] = useState(() => {
     try {
-      return localStorage.getItem('kk_lang') || 'KU';
+      const saved = localStorage.getItem('kk_lang');
+      return saved && UI_TRANSLATIONS[saved] ? saved : 'KU';
     } catch {
       return 'KU';
     }
   });
-  const [langMenuOpen, setLangMenuOpen] = useState(false);
 
-  const [lessons, setLessons] = useState([]);
+  const [customUiTranslations, setCustomUiTranslations] = useState({});
+  const [adminUiEditLang, setAdminUiEditLang] = useState('KU');
+  const [adminUiMsg, setAdminUiMsg] = useState('');
+
+  const ui = useMemo(() => {
+    const base = UI_TRANSLATIONS[selectedLang] || UI_TRANSLATIONS.KU;
+    const custom = customUiTranslations[selectedLang] || {};
+    return { ...base, ...custom };
+  }, [selectedLang, customUiTranslations]);
+
+  const handleSelectLanguage = (code) => {
+    const normalized = String(code || 'KU').toUpperCase();
+    const target = UI_TRANSLATIONS[normalized] ? normalized : 'KU';
+    setSelectedLang(target);
+    try {
+      localStorage.setItem('kk_lang', target);
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  useEffect(() => {
+    document.documentElement.lang = selectedLang.toLowerCase();
+    document.documentElement.dir = selectedLang === 'CKB' ? 'rtl' : 'ltr';
+  }, [selectedLang]);
+
+  const [activeView, setActiveView] = useState('site');
+  const [materials, setMaterials] = useState([]);
   const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
-  const [exercises, setExercises] = useState([]);
-  const [dictionaryWords, setDictionaryWords] = useState([]);
-  const [totalWordCount, setTotalWordCount] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [errorMsg, setErrorMsg] = useState('');
 
+  const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedLevel, setSelectedLevel] = useState('all');
   const [selectedMedia, setSelectedMedia] = useState('all');
-  const [searchQuery, setSearchQuery] = useState('');
 
-  const [activeLesson, setActiveLesson] = useState(null);
-  const [lessonTab, setLessonTab] = useState('content');
-  const [mediaLoadError, setMediaLoadError] = useState('');
-  const [brokenThumbs, setBrokenThumbs] = useState({});
-  const [brokenExImages, setBrokenExImages] = useState({});
+  const [activeMaterial, setActiveMaterial] = useState(null);
+  const [modalTab, setModalTab] = useState('content');
 
   const [isAdmin, setIsAdmin] = useState(false);
-  const [passwordInput, setPasswordInput] = useState('');
+  const [passcodeInput, setPasscodeInput] = useState('');
   const [authError, setAuthError] = useState('');
-
+  const [adminTab, setAdminTab] = useState('materials');
   const [editingId, setEditingId] = useState(null);
-  const [formData, setFormData] = useState({
-    title: '',
-    category_slug: 'zarok',
-    media_type: 'video',
-    media_url: '',
-    thumbnail_url: '',
-    level: 'Destpêk (A1-A2)',
-    grade_level: 'Pola 1-4',
-    description: '',
-    teacher_guide: '',
-    guide_pdf_url: ''
-  });
-  const [uploadingField, setUploadingField] = useState(null);
-  const [statusMsg, setStatusMsg] = useState({ type: '', text: '' });
+  const [adminMsg, setAdminMsg] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
+  const [title, setTitle] = useState('');
+  const [category, setCategory] = useState('zarok');
+  const [level, setLevel] = useState(DEFAULT_LEVELS[0]);
+  const [grade, setGrade] = useState(DEFAULT_GRADES[0]);
+  const [mediaType, setMediaType] = useState('video');
+  const [description, setDescription] = useState('');
+  const [contentUrl, setContentUrl] = useState('');
+  const [thumbnailUrl, setThumbnailUrl] = useState('');
+  const [teacherGuide, setTeacherGuide] = useState('');
+  const [guidePdfUrl, setGuidePdfUrl] = useState('');
+  const [uploadingField, setUploadingField] = useState('');
 
   const [newCatName, setNewCatName] = useState('');
+  const [newCatSlug, setNewCatSlug] = useState('');
   const [catMsg, setCatMsg] = useState('');
+  const [editingCatSlug, setEditingCatSlug] = useState('');
+  const [editingCatName, setEditingCatName] = useState('');
 
-  const [selectedUnit, setSelectedUnit] = useState(null);
-  const [currentExIndex, setCurrentExIndex] = useState(0);
-  const [selectedOption, setSelectedOption] = useState('');
-  const [builtWords, setBuiltWords] = useState([]);
-  const [answerState, setAnswerState] = useState(null);
-  const [comboCount, setComboCount] = useState(0);
-  const [xpPoints, setXpPoints] = useState(() => {
-    try {
-      return Number(localStorage.getItem('kk_xp') || '0') || 0;
-    } catch {
-      return 0;
-    }
-  });
-  const [streakDays, setStreakDays] = useState(() => {
-    try {
-      return Number(localStorage.getItem('kk_streak') || '0') || 0;
-    } catch {
-      return 0;
-    }
-  });
-  const [hearts, setHearts] = useState(5);
-  const [unitCompleted, setUnitCompleted] = useState(false);
-  const [completedUnits, setCompletedUnits] = useState(() => {
-    try {
-      const raw = localStorage.getItem('kk_completed_units');
-      const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
-  });
-  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
-  const audioPlayerRef = useRef(null);
-
-  const [modalEditingGame, setModalEditingGame] = useState(null);
-  const [editingExId, setEditingExId] = useState(null);
-  const [exForm, setExForm] = useState({
-    unit_title: '',
-    exercise_type: 'choice',
-    question_text: '',
-    options_raw: '',
-    correct_answer: '',
-    explanation: '',
-    image_url: '',
-    audio_url: ''
-  });
-  const [uploadingExImg, setUploadingExImg] = useState(false);
-  const [uploadingExAudio, setUploadingExAudio] = useState(false);
-  const [exMsg, setExMsg] = useState('');
+  const [exercises, setExercises] = useState([]);
   const [gamesReset, setGamesReset] = useState(false);
-  const [adminExUnitFilter, setAdminExUnitFilter] = useState('all');
-  const [adminExSearch, setAdminExSearch] = useState('');
+  const [exMsg, setExMsg] = useState('');
+  const [editingExercise, setEditingExercise] = useState(null);
 
-  const [specialGameForm, setSpecialGameForm] = useState({
-    mode: 'first_letter',
-    unitTitle: 'Lîstikên Taybet - ALFABE',
-    questionText: '',
-    targetWord: '',
-    memoryPairsText: '',
-    missingIndex: '1',
-    correctLetter: '',
-    imageUrl: ''
-  });
-  const [savingSpecialGame, setSavingSpecialGame] = useState(false);
-  const [uploadingSpecialImg, setUploadingSpecialImg] = useState(false);
-
-  const [alfabeWords, setAlfabeWords] = useState(() => {
+  const [alfabeWordBank, setAlfabeWordBank] = useState(() => {
     try {
-      const ver = localStorage.getItem('kk_alfabe_version');
-      const saved = localStorage.getItem('kk_alfabe_words');
-      if (ver === ALFABE_STORAGE_VERSION && saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      const ver = localStorage.getItem('kk_alfabe_bank_ver_v1');
+      if (ver !== ALFABE_STORAGE_VERSION) {
+        localStorage.setItem('kk_alfabe_bank_ver_v1', ALFABE_STORAGE_VERSION);
+        localStorage.setItem(
+          'kk_alfabe_bank_v1',
+          JSON.stringify(ALFABE_DEFAULT_WORDS)
+        );
+        return ALFABE_DEFAULT_WORDS;
       }
-    } catch {}
-    return ALFABE_DEFAULT_WORDS;
+      const raw = localStorage.getItem('kk_alfabe_bank_v1');
+      const parsed = raw ? JSON.parse(raw) : null;
+      return Array.isArray(parsed) && parsed.length > 0
+        ? parsed
+        : ALFABE_DEFAULT_WORDS;
+    } catch {
+      return ALFABE_DEFAULT_WORDS;
+    }
   });
-  const [alfabeEditMsg, setAlfabeEditMsg] = useState('');
 
-  const [alfabeRoundForm, setAlfabeRoundForm] = useState({
-    roundTitle: '',
-    wordsText: ''
-  });
-  const [alfabeRoundFiles, setAlfabeRoundFiles] = useState([]);
-  const [uploadingAlfabeRound, setUploadingAlfabeRound] = useState(false);
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        'kk_alfabe_bank_ver_v1',
+        ALFABE_STORAGE_VERSION
+      );
+      localStorage.setItem(
+        'kk_alfabe_bank_v1',
+        JSON.stringify(alfabeWordBank)
+      );
+    } catch {
+      // ignore storage errors
+    }
+  }, [alfabeWordBank]);
 
-  const [inlinePhotoSaving, setInlinePhotoSaving] = useState(false);
-  const inlinePhotoTargetRef = useRef(null);
   const inlinePhotoInputRef = useRef(null);
+  const inlinePhotoContextRef = useRef(null);
+  const [inlinePhotoSaving, setInlinePhotoSaving] = useState(false);
 
-  const [ferhengQuery, setFerhengQuery] = useState('');
-  const [selectedLetter, setSelectedLetter] = useState('all');
-  const [selectedWordDetail, setSelectedWordDetail] = useState(null);
-  const [wiktionaryResults, setWiktionaryResults] = useState([]);
-  const [searchingDict, setSearchingDict] = useState(false);
+  const [xpPoints, setXpPoints] = useState(120);
+  const [streakDays, setStreakDays] = useState(4);
+  const [completedUnits, setCompletedUnits] = useState([]);
+
+  const [dictQuery, setDictQuery] = useState('');
+  const [dictResults, setDictResults] = useState([]);
+  const [dictLoading, setDictLoading] = useState(false);
+  const [dictError, setDictError] = useState('');
+  const [selectedDictWord, setSelectedDictWord] = useState(null);
   const [favoriteWords, setFavoriteWords] = useState(() => {
     try {
-      const saved = localStorage.getItem('kk_fav_words');
-      return saved ? JSON.parse(saved) : [];
+      const raw = localStorage.getItem('kk_fav_words_v1');
+      return raw ? JSON.parse(raw) : ['av', 'pirtûk', 'heval'];
     } catch {
-      return [];
+      return ['av', 'pirtûk', 'heval'];
     }
   });
-  const [searchHistory, setSearchHistory] = useState(() => {
-    try {
-      const saved = localStorage.getItem('kk_search_history');
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
-
-  const [editingWordId, setEditingWordId] = useState(null);
-  const [wordForm, setWordForm] = useState({
-    word: '',
-    part_of_speech: 'navdêr',
-    meaning_tr: '',
-    meaning_en: '',
-    meaning_ku: '',
-    example_sentence: '',
-    audio_url: '',
-    meanings_i18n: {
-      KU: '',
-      ZZA: '',
-      CKB: '',
-      TR: '',
-      EN: '',
-      DE: '',
-      FR: '',
-      IT: ''
-    },
-    examples_i18n: {}
-  });
-  const [uploadingWordAudio, setUploadingWordAudio] = useState(false);
-  const [wordMsg, setWordMsg] = useState('');
-  const [syncingProgress, setSyncingProgress] = useState('');
-
-  const [rawUi, setRawUi] = useState(() => {
-    try {
-      const saved = localStorage.getItem('kk_ui_texts');
-      return saved ? JSON.parse(saved) : {};
-    } catch {
-      return {};
-    }
-  });
-  const [settingsMsg, setSettingsMsg] = useState('');
-
-  const langDropdownRef = useRef(null);
-
-  const ui = {
-    ...(UI_TRANSLATIONS[selectedLang] || UI_TRANSLATIONS.KU),
-    ...(rawUi || {})
-  };
-
-  const dynamicMediaTypes = DEFAULT_MEDIA_TYPES;
-  const dynamicLevels = DEFAULT_LEVELS;
-  const dynamicGrades = DEFAULT_GRADES;
-  const kurdishAlphabet = KURDISH_LETTERS_POOL;
-
-  const fetchAllData = useCallback(async () => {
-    setLoading(true);
-    try {
-      const [lessonsRes, exercisesRes, dictRes, countRes, settingsRes] =
-        await Promise.all([
-          supabase.from('lessons').select('*').order('id', { ascending: false }),
-          supabase
-            .from('kurmanci_exercises')
-            .select('*')
-            .order('id', { ascending: true }),
-          supabase
-            .from('dictionary')
-            .select('*')
-            .order('word', { ascending: true })
-            .limit(300),
-          supabase
-            .from('dictionary')
-            .select('*', { count: 'exact', head: true }),
-          supabase.from('site_settings').select('*')
-        ]);
-
-      if (!lessonsRes.error && Array.isArray(lessonsRes.data)) {
-        setLessons(lessonsRes.data);
-      }
-      if (!exercisesRes.error && Array.isArray(exercisesRes.data)) {
-        setExercises(exercisesRes.data);
-      }
-      if (!dictRes.error && Array.isArray(dictRes.data)) {
-        setDictionaryWords(dictRes.data);
-      }
-      if (!countRes.error && typeof countRes.count === 'number') {
-        setTotalWordCount(countRes.count);
-      }
-
-      if (!settingsRes.error && Array.isArray(settingsRes.data)) {
-        const map = {};
-        settingsRes.data.forEach((row) => {
-          if (row?.key) map[row.key] = row.value;
-        });
-
-        if (map.categories_json) {
-          try {
-            const parsedCats = JSON.parse(map.categories_json);
-            if (Array.isArray(parsedCats) && parsedCats.length > 0) {
-              setCategories(parsedCats);
-            }
-          } catch {}
-        }
-
-        if (map.ui_texts_json) {
-          try {
-            const parsedUi = JSON.parse(map.ui_texts_json);
-            if (parsedUi && typeof parsedUi === 'object') {
-              setRawUi((prev) => ({ ...prev, ...parsedUi }));
-            }
-          } catch {}
-        }
-
-        if (map.alfabe_words_json) {
-          try {
-            const parsedWords = JSON.parse(map.alfabe_words_json);
-            if (Array.isArray(parsedWords) && parsedWords.length > 0) {
-              setAlfabeWords(parsedWords);
-              localStorage.setItem('kk_alfabe_version', ALFABE_STORAGE_VERSION);
-              localStorage.setItem(
-                'kk_alfabe_words',
-                JSON.stringify(parsedWords)
-              );
-            }
-          } catch {}
-        }
-
-        if (map.xp_points !== undefined) {
-          const xpVal = Number(map.xp_points) || 0;
-          setXpPoints(xpVal);
-          localStorage.setItem('kk_xp', String(xpVal));
-        }
-
-        if (map.streak_days !== undefined) {
-          const stVal = Number(map.streak_days) || 0;
-          setStreakDays(stVal);
-          localStorage.setItem('kk_streak', String(stVal));
-        }
-
-        if (map.completed_units_json) {
-          try {
-            const cuVal = JSON.parse(map.completed_units_json);
-            if (Array.isArray(cuVal)) {
-              setCompletedUnits(cuVal);
-              localStorage.setItem(
-                'kk_completed_units',
-                JSON.stringify(cuVal)
-              );
-            }
-          } catch {}
-        }
-      }
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    fetchAllData();
-  }, [fetchAllData]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('kk_lang', selectedLang);
-    } catch {}
-  }, [selectedLang]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('kk_xp', String(xpPoints));
-    } catch {}
-  }, [xpPoints]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('kk_streak', String(streakDays));
-    } catch {}
-  }, [streakDays]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(
-        'kk_completed_units',
-        JSON.stringify(completedUnits)
-      );
-    } catch {}
-  }, [completedUnits]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('kk_fav_words', JSON.stringify(favoriteWords));
-    } catch {}
-  }, [favoriteWords]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('kk_search_history', JSON.stringify(searchHistory));
-    } catch {}
-  }, [searchHistory]);
-
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setActiveLesson(null);
-        setSelectedWordDetail(null);
-        setModalEditingGame(null);
-        setLangMenuOpen(false);
-      }
-    };
-    const handleClickOutside = (e) => {
-      if (
-        langDropdownRef.current &&
-        !langDropdownRef.current.contains(e.target)
-      ) {
-        setLangMenuOpen(false);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, []);
-
-  const uploadImageToBucket = async (file, folder = 'general') => {
-    const ext = (file.name.split('.').pop() || 'png').toLowerCase();
-    const safeName = `${folder}/${Date.now()}-${Math.random()
-      .toString(36)
-      .slice(2, 7)}.${ext}`;
-    const { error } = await supabase.storage
-      .from('materyal')
-      .upload(safeName, file, { upsert: true });
-    if (error) throw error;
-    const { data } = supabase.storage.from('materyal').getPublicUrl(safeName);
-    return data?.publicUrl || '';
-  };
-
-  const handleSpecialGameImageUpload = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setUploadingSpecialImg(true);
-    try {
-      const publicUrl = await uploadImageToBucket(file, 'special-games');
-      if (publicUrl) {
-        setSpecialGameForm((prev) => ({ ...prev, imageUrl: publicUrl }));
-      }
-    } catch (err) {
-      setExMsg('Wêne nehat barkirin: ' + err.message);
-    } finally {
-      setUploadingSpecialImg(false);
-    }
-  };
-
-  const handleCreateSpecialGameExercise = async (e) => {
-    e.preventDefault();
-    setSavingSpecialGame(true);
-    setExMsg('');
-    try {
-      const mode = specialGameForm.mode;
-      const unitTitle =
-        specialGameForm.unitTitle.trim() || 'Lîstikên Taybet - ALFABE';
-      const cleanWord = specialGameForm.targetWord.trim();
-      let payload = null;
-
-      if (mode === 'first_letter') {
-        const inferred =
-          specialGameForm.correctLetter.trim().toUpperCase() ||
-          inferFirstLetter({ word: cleanWord || specialGameForm.questionText });
-        payload = {
-          unit_title: unitTitle,
-          exercise_type: 'first_letter',
-          question_text:
-            specialGameForm.questionText.trim() ||
-            `Peyva "${cleanWord}" bi kîjan tîpê dest pê dike?`,
-          options: KURDISH_LETTERS_POOL.slice(0, 8),
-          correct_answer: inferred,
-          explanation: cleanWord,
-          image_url: specialGameForm.imageUrl.trim(),
-          audio_url: ''
-        };
-      } else if (mode === 'memory') {
-        const pairLines = specialGameForm.memoryPairsText
-          .split('\n')
-          .map((l) => l.trim())
-          .filter(Boolean)
-          .slice(0, 4);
-        if (pairLines.length === 0) {
-          throw new Error(
-            'Ji kerema xwe herî kêm cotek (mînak: B=Berf) binivîse.'
-          );
-        }
-        payload = {
-          unit_title: unitTitle,
-          exercise_type: 'memory',
-          question_text:
-            specialGameForm.questionText.trim() ||
-            'Lîstika Bîrê: Tîp û peyvan li hev bîne',
-          options: pairLines,
-          correct_answer: pairLines.join(', '),
-          explanation: 'Tîp û peyva lihevhatî bi hev re girê bide.',
-          image_url: specialGameForm.imageUrl.trim(),
-          audio_url: ''
-        };
-      } else {
-        const idxNum = Math.max(0, Number(specialGameForm.missingIndex) || 0);
-        const autoChar =
-          cleanWord && idxNum < cleanWord.length ? cleanWord.charAt(idxNum) : '';
-        const finalMissingChar =
-          specialGameForm.correctLetter.trim() || autoChar || 'a';
-        payload = {
-          unit_title: unitTitle,
-          exercise_type: 'missing_letter',
-          question_text:
-            specialGameForm.questionText.trim() ||
-            'Tîpa winda hilbijêre û peyvê temam bike',
-          options: [String(idxNum)],
-          correct_answer: finalMissingChar,
-          explanation: cleanWord,
-          image_url: specialGameForm.imageUrl.trim(),
-          audio_url: ''
-        };
-      }
-
-      const { error } = await supabase
-        .from('kurmanci_exercises')
-        .insert([payload]);
-      if (error) throw error;
-
-      setGamesReset(false);
-      setSpecialGameForm((prev) => ({
-        ...prev,
-        questionText: '',
-        targetWord: '',
-        memoryPairsText: '',
-        correctLetter: '',
-        imageUrl: ''
-      }));
-      setExMsg(
-        'Pirs / lîstika taybet hat tomarkirin; hem di ALFABE hem jî di Lîstik û Pirs de dikarî biguherînî.'
-      );
-      await fetchAllData();
-    } catch (err) {
-      setExMsg('Tomarkirina lîstika taybet bi ser neket: ' + err.message);
-    } finally {
-      setSavingSpecialGame(false);
-    }
-  };
-
-  const handleInlineAlfabeFieldChange = (id, field, value) => {
-    setAlfabeWords((prev) =>
-      prev.map((w) => (w.id === id ? { ...w, [field]: value } : w))
-    );
-  };
-
-  const handleSaveAllAlfabeWords = async () => {
-    try {
-      localStorage.setItem('kk_alfabe_version', ALFABE_STORAGE_VERSION);
-      localStorage.setItem('kk_alfabe_words', JSON.stringify(alfabeWords));
-      await supabase
-        .from('site_settings')
-        .upsert(
-          [{ key: 'alfabe_words_json', value: JSON.stringify(alfabeWords) }],
-          { onConflict: 'key' }
-        );
-      setAlfabeEditMsg('Hemû tîp û peyvên ALFABE hatin tomarkirin.');
-      setTimeout(() => setAlfabeEditMsg(''), 3000);
-    } catch (err) {
-      setAlfabeEditMsg('Çewtî: ' + err.message);
-    }
-  };
-
-  const handleResetAlfabeDefaultWords = async () => {
-    setAlfabeWords(ALFABE_DEFAULT_WORDS);
-    try {
-      localStorage.setItem('kk_alfabe_version', ALFABE_STORAGE_VERSION);
-      localStorage.setItem(
-        'kk_alfabe_words',
-        JSON.stringify(ALFABE_DEFAULT_WORDS)
-      );
-      await supabase
-        .from('site_settings')
-        .upsert(
-          [
-            {
-              key: 'alfabe_words_json',
-              value: JSON.stringify(ALFABE_DEFAULT_WORDS)
-            }
-          ],
-          { onConflict: 'key' }
-        );
-      setAlfabeEditMsg('Lîsteya standard a ALFABE hat vegerandin.');
-      setTimeout(() => setAlfabeEditMsg(''), 3000);
-    } catch (err) {
-      setAlfabeEditMsg('Çewtî: ' + err.message);
-    }
-  };
-
-  const handleAlfabeRoundFilesChange = (e) => {
-    const files = Array.from(e.target.files || []).slice(0, 4);
-    setAlfabeRoundFiles(files);
-  };
-
-  const handleCreateAlfabeRound = async (e) => {
-    e.preventDefault();
-    const rawWords = alfabeRoundForm.wordsText
-      .split(/[\n,]+/)
-      .map((w) => w.trim())
-      .filter(Boolean)
-      .slice(0, 4);
-
-    if (rawWords.length === 0) {
-      setExMsg('Ji kerema xwe herî kêm peyvekê binivîse.');
-      return;
-    }
-
-    setUploadingAlfabeRound(true);
-    setExMsg('');
-    try {
-      const uploadedUrls = [];
-      for (let i = 0; i < rawWords.length; i++) {
-        const file = alfabeRoundFiles[i];
-        if (file) {
-          const url = await uploadImageToBucket(file, 'alfabe-rounds');
-          uploadedUrls.push(url);
-        } else {
-          uploadedUrls.push('');
-        }
-      }
-
-      const roundTitle =
-        alfabeRoundForm.roundTitle.trim() ||
-        `Lîstika 4 Peyv û 4 Wêneyan #${exercises.length + 1}`;
-
-      const optionsEncoded = rawWords.map(
-        (w, idx) => `${w}=${uploadedUrls[idx] || ''}`
-      );
-
-      const payload = {
-        unit_title: roundTitle,
-        exercise_type: 'match',
-        question_text: `${roundTitle}: Peyv û wêneyan li hev bîne`,
-        options: optionsEncoded,
-        correct_answer: rawWords.join(', '),
-        explanation: 'Her peyvekê bi wêneyê wê yê lihevhatî re hevber bike.',
-        image_url: uploadedUrls[0] || '',
-        audio_url: ''
-      };
-
-      const { error } = await supabase
-        .from('kurmanci_exercises')
-        .insert([payload]);
-      if (error) throw error;
-
-      setAlfabeRoundForm({ roundTitle: '', wordsText: '' });
-      setAlfabeRoundFiles([]);
-      setGamesReset(false);
-      setExMsg(
-        'Lîstika nû ya 4 peyv û 4 wêneyan hat zêdekirin û di Admin panelê de çalak bû.'
-      );
-      await fetchAllData();
-    } catch (err) {
-      setExMsg('Çewtî: ' + err.message);
-    } finally {
-      setUploadingAlfabeRound(false);
-    }
-  };
-
-  const handleTriggerInlinePhotoUpload = (e, target) => {
-    if (e && typeof e.stopPropagation === 'function') {
-      e.stopPropagation();
-    }
-    inlinePhotoTargetRef.current = target;
-    if (inlinePhotoInputRef.current) {
-      inlinePhotoInputRef.current.value = '';
-      inlinePhotoInputRef.current.click();
-    }
-  };
-
-  const handleInlinePhotoFileSelected = async (e) => {
-    const file = e.target.files?.[0];
-    const target = inlinePhotoTargetRef.current;
-    if (!file || !target) return;
-
-    setInlinePhotoSaving(true);
-    try {
-      const publicUrl = await uploadImageToBucket(file, 'inline-photos');
-      if (!publicUrl) return;
-
-      if (target.mode === 'lesson' && target.lessonId) {
-        const { error } = await supabase
-          .from('lessons')
-          .update({ thumbnail_url: publicUrl })
-          .eq('id', target.lessonId);
-        if (error) throw error;
-        setLessons((prev) =>
-          prev.map((l) =>
-            l.id === target.lessonId ? { ...l, thumbnail_url: publicUrl } : l
-          )
-        );
-      } else if (target.mode === 'alfabe_word' && target.wordItem) {
-        const updatedList = alfabeWords.map((w) =>
-          w.id === target.wordItem.id ? { ...w, image_url: publicUrl } : w
-        );
-        setAlfabeWords(updatedList);
-        localStorage.setItem('kk_alfabe_version', ALFABE_STORAGE_VERSION);
-        localStorage.setItem('kk_alfabe_words', JSON.stringify(updatedList));
-        await supabase
-          .from('site_settings')
-          .upsert(
-            [{ key: 'alfabe_words_json', value: JSON.stringify(updatedList) }],
-            { onConflict: 'key' }
-          );
-      } else if (target.mode === 'question' && target.exerciseId) {
-        const targetEx = exercises.find((ex) => ex.id === target.exerciseId);
-        let nextOptions = Array.isArray(targetEx?.options)
-          ? [...targetEx.options]
-          : [];
-        if (target.wordItem?.word && nextOptions.length > 0) {
-          nextOptions = nextOptions.map((optStr) => {
-            const [wPart] = String(optStr).split('=');
-            if ((wPart || '').trim() === target.wordItem.word.trim()) {
-              return `${wPart.trim()}=${publicUrl}`;
-            }
-            return optStr;
-          });
-        }
-        const { error } = await supabase
-          .from('kurmanci_exercises')
-          .update({
-            image_url: publicUrl,
-            ...(nextOptions.length > 0 ? { options: nextOptions } : {})
-          })
-          .eq('id', target.exerciseId);
-        if (error) throw error;
-        await fetchAllData();
-      }
-    } catch (err) {
-      setExMsg('Barkirina wêneyî bi ser neket: ' + err.message);
-    } finally {
-      setInlinePhotoSaving(false);
-      inlinePhotoTargetRef.current = null;
-    }
-  };
-
-  const handleSelectLanguage = (code) => {
-    setSelectedLang(code);
-    setLangMenuOpen(false);
-  };
+  const [customDictionary, setCustomDictionary] = useState([]);
+  const [newDictWord, setNewDictWord] = useState('');
+  const [newDictPos, setNewDictPos] = useState('navdêr');
+  const [newDictKu, setNewDictKu] = useState('');
+  const [newDictTr, setNewDictTr] = useState('');
+  const [newDictEn, setNewDictEn] = useState('');
+  const [newDictExample, setNewDictExample] = useState('');
+  const [dictAdminMsg, setDictAdminMsg] = useState('');
+  const [audioStatusMsg, setAudioStatusMsg] = useState('');
 
   const getCategoryName = (slug) => {
+    const mapped = CATEGORY_I18N[slug]?.[selectedLang];
+    if (mapped) return mapped;
     const found = categories.find((c) => c.slug === slug);
     return found ? found.name : slug;
   };
 
-  const handleOpenLesson = (lesson) => {
-    setActiveLesson(lesson);
-    setLessonTab('content');
-    setMediaLoadError('');
-  };
+  const dynamicMediaTypes = useMemo(
+    () =>
+      DEFAULT_MEDIA_TYPES.map((m) => ({
+        ...m,
+        label: MEDIA_LABELS_I18N[m.id]?.[selectedLang] || m.label
+      })),
+    [selectedLang]
+  );
 
-  const renderLessonMediaViewer = (lesson) => {
-    const url = (lesson.media_url || '').trim();
-    if (!url) {
-      return (
-        <div className="p-6 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
-          Ji bo vê materyalê hîn lînka medyayê nehatiye zêdekirin.
-        </div>
-      );
+  const dynamicLevels = useMemo(() => {
+    if (selectedLang === 'TR') {
+      return ['Başlangıç (A1-A2)', 'Orta (B1-B2)', 'İleri (C1-C2)', 'Çocuk'];
     }
-
-    const ytEmbed = getYouTubeEmbedUrl(url);
-    if (ytEmbed) {
-      return (
-        <div className="aspect-video w-full rounded-xl overflow-hidden bg-black">
-          <iframe
-            src={ytEmbed}
-            title={lesson.title}
-            className="w-full h-full"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
-        </div>
-      );
+    if (selectedLang === 'EN') {
+      return ['Beginner (A1-A2)', 'Intermediate (B1-B2)', 'Advanced (C1-C2)', 'Kids'];
     }
-
-    if (lesson.media_type === 'video' || /\.(mp4|webm|ogg)(\?|$)/i.test(url)) {
-      return (
-        <div className="space-y-2">
-          <video
-            src={url}
-            controls
-            onError={() => setMediaLoadError('Vîdyo nehat vekirin.')}
-            className="w-full max-h-[460px] rounded-xl bg-black"
-          />
-          {mediaLoadError && (
-            <p className="text-xs text-red-600 font-semibold">
-              {mediaLoadError}
-            </p>
-          )}
-        </div>
-      );
+    if (selectedLang === 'DE') {
+      return ['Anfänger (A1-A2)', 'Mittelstufe (B1-B2)', 'Fortgeschritten (C1-C2)', 'Kinder'];
     }
-
-    if (lesson.media_type === 'audio' || /\.(mp3|wav|ogg|m4a)(\?|$)/i.test(url)) {
-      return (
-        <div className="p-6 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-          <audio
-            src={url}
-            controls
-            onError={() => setMediaLoadError('Pelê dengî nehat vekirin.')}
-            className="w-full"
-          />
-          {mediaLoadError && (
-            <p className="text-xs text-red-600 font-semibold">
-              {mediaLoadError}
-            </p>
-          )}
-        </div>
-      );
+    if (selectedLang === 'FR') {
+      return ['Débutant (A1-A2)', 'Intermédiaire (B1-B2)', 'Avancé (C1-C2)', 'Enfants'];
     }
-
-    if (/\.pdf(\?|$)/i.test(url)) {
-      return (
-        <div className="space-y-3">
-          <iframe
-            src={url}
-            title={lesson.title}
-            className="w-full h-[480px] rounded-xl border"
-          />
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-red-700 hover:underline"
-          >
-            <ExternalLink className="w-3.5 h-3.5" />
-            <span>Di pencereya nû de veke</span>
-          </a>
-        </div>
-      );
+    if (selectedLang === 'IT') {
+      return ['Principiante (A1-A2)', 'Intermedio (B1-B2)', 'Avanzato (C1-C2)', 'Bambini'];
     }
+    return DEFAULT_LEVELS;
+  }, [selectedLang]);
 
-    return (
-      <div className="p-6 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-4 flex-wrap">
-        <span className="text-sm text-slate-700 break-all">{url}</span>
-        <a
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-700 text-white text-xs font-bold"
-        >
-          <ExternalLink className="w-3.5 h-3.5" />
-          <span>{ui.btn_open_material}</span>
-        </a>
-      </div>
-    );
-  };
+  const dynamicGrades = useMemo(() => {
+    if (selectedLang === 'TR') {
+      return ['1-4. Sınıf', '5-8. Sınıf', 'Lise / Üniversite', 'Tüm Seviyeler'];
+    }
+    if (selectedLang === 'EN') {
+      return ['Grades 1-4', 'Grades 5-8', 'High School / University', 'All Levels'];
+    }
+    if (selectedLang === 'DE') {
+      return ['Klassen 1-4', 'Klassen 5-8', 'Gymnasium / Universität', 'Alle Stufen'];
+    }
+    if (selectedLang === 'FR') {
+      return ['Classes 1-4', 'Classes 5-8', 'Lycée / Université', 'Tous niveaux'];
+    }
+    if (selectedLang === 'IT') {
+      return ['Classi 1-4', 'Classi 5-8', 'Scuola sup. / Università', 'Tutti i livelli'];
+    }
+    return DEFAULT_GRADES;
+  }, [selectedLang]);
 
-  const filteredLessons = lessons.filter((item) => {
-    const matchesCat =
-      selectedCategory === 'all' || item.category_slug === selectedCategory;
-    const matchesLvl = selectedLevel === 'all' || item.level === selectedLevel;
-    const matchesMedia =
-      selectedMedia === 'all' || item.media_type === selectedMedia;
-    const q = searchQuery.trim().toLowerCase();
-    const matchesSearch =
-      !q ||
-      (item.title && item.title.toLowerCase().includes(q)) ||
-      (item.description && item.description.toLowerCase().includes(q)) ||
-      (item.grade_level && item.grade_level.toLowerCase().includes(q));
-    return matchesCat && matchesLvl && matchesMedia && matchesSearch;
-  });
-
-  const hasActiveFilters =
-    selectedCategory !== 'all' ||
-    selectedLevel !== 'all' ||
-    selectedMedia !== 'all' ||
-    searchQuery.trim() !== '';
-
-  const handleResetFilters = () => {
-    setSelectedCategory('all');
-    setSelectedLevel('all');
-    setSelectedMedia('all');
-    setSearchQuery('');
-  };
-
-  const handleAdminLogin = (e) => {
-    e.preventDefault();
-    if (passwordInput.trim() === ADMIN_PASSCODE) {
-      setIsAdmin(true);
-      setAuthError('');
-      setPasswordInput('');
-    } else {
-      setAuthError('Şîfre şaş e! Ji kerema xwe dîsa biceribîne.');
+  const fetchExercises = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('kurmanci_exercises')
+        .select('*')
+        .order('id', { ascending: true });
+      if (error) {
+        console.warn('Exercises fetch:', error.message);
+        return;
+      }
+      if (Array.isArray(data)) {
+        setExercises(data);
+        if (data.length > 0) setGamesReset(false);
+      }
+    } catch (e) {
+      console.warn('Exercises error:', e);
     }
   };
 
-  const handleLogout = () => {
-    setIsAdmin(false);
-    setEditingId(null);
-    setEditingExId(null);
-    setEditingWordId(null);
-    setModalEditingGame(null);
+  const fetchMaterials = async () => {
+    setLoading(true);
+    setErrorMsg('');
+    try {
+      const { data, error } = await supabase
+        .from('materials')
+        .select('*')
+        .order('created_at', { ascending: false });
+      if (error) throw error;
+      setMaterials(data || []);
+    } catch (err) {
+      console.error('Supabase fetch error:', err);
+      setErrorMsg(err.message || 'Materyal nehatin barkirin.');
+    } finally {
+      setLoading(false);
+    }
   };
+
+  const fetchCategories = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('categories')
+        .select('*')
+        .order('name', { ascending: true });
+      if (!error && Array.isArray(data) && data.length > 0) {
+        const merged = [...DEFAULT_CATEGORIES];
+        data.forEach((row) => {
+          if (!merged.some((m) => m.slug === row.slug)) {
+            merged.push({ slug: row.slug, name: row.name });
+          }
+        });
+        setCategories(merged);
+      }
+    } catch {
+      // keep default categories
+    }
+  };
+
+  useEffect(() => {
+    fetchMaterials();
+    fetchCategories();
+    fetchExercises();
+  }, []);
+
+  const uploadFileToStorage = async (file, folder = 'general') => {
+    const ext = file.name.split('.').pop() || 'bin';
+    const fileName = `${folder}/${Date.now()}-${Math.random()
+      .toString(36)
+      .slice(2, 8)}.${ext}`;
+    const { error: uploadError } = await supabase.storage
+      .from('kurdiklass-media')
+      .upload(fileName, file, { cacheControl: '3600', upsert: false });
+    if (uploadError) throw uploadError;
+    const { data } = supabase.storage
+      .from('kurdiklass-media')
+      .getPublicUrl(fileName);
+    return data?.publicUrl || '';
+  };
+
+  const handleInlinePhotoPicked = async (e) => {
+    const file = e.target.files?.[0];
+    const ctx = inlinePhotoContextRef.current;
+    e.target.value = '';
+    if (!file || !ctx) return;
+
+    setInlinePhotoSaving(true);
+    setExMsg('');
+    try {
+      const publicUrl = await uploadFileToStorage(file, 'alfabe-inline');
+      if (!publicUrl) throw new Error('URL nehat çêkirin.');
+
+      if (ctx.mode === 'alfabe_word' && ctx.wordItem?.id) {
+        setAlfabeWordBank((prev) =>
+          prev.map((w) =>
+            w.id === ctx.wordItem.id ? { ...w, image_url: publicUrl } : w
+          )
+        );
+        setExMsg(`Wêneya "${ctx.wordItem.word}" hat barkirin.`);
+      } else if (ctx.exerciseId) {
+        const { error } = await supabase
+          .from('kurmanci_exercises')
+          .update({ image_url: publicUrl })
+          .eq('id', ctx.exerciseId);
+        if (error) throw error;
+        await fetchExercises();
+        setExMsg('Wêneya pirsê hat nûkirin.');
+      }
+    } catch (err) {
+      setExMsg('Çewtî di barkirina wêneyî de: ' + err.message);
+    } finally {
+      setInlinePhotoSaving(false);
+      inlinePhotoContextRef.current = null;
+    }
+  };
+
+  const handleTriggerPhotoUpload = (e, ctx) => {
+    e.stopPropagation();
+    inlinePhotoContextRef.current = ctx;
+    inlinePhotoInputRef.current?.click();
+  };
+
+  const filteredMaterials = useMemo(() => {
+    return materials.filter((item) => {
+      if (selectedCategory !== 'all' && item.category !== selectedCategory) {
+        return false;
+      }
+      if (selectedLevel !== 'all' && item.level !== selectedLevel) {
+        return false;
+      }
+      if (selectedMedia !== 'all' && item.media_type !== selectedMedia) {
+        return false;
+      }
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase().trim();
+        const hay = `${item.title || ''} ${item.description || ''} ${
+          item.category || ''
+        } ${item.level || ''} ${item.grade || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [
+    materials,
+    selectedCategory,
+    selectedLevel,
+    selectedMedia,
+    searchQuery
+  ]);
 
   const resetForm = () => {
     setEditingId(null);
-    setFormData({
-      title: '',
-      category_slug: categories[0]?.slug || 'zarok',
-      media_type: dynamicMediaTypes[0]?.id || 'video',
-      media_url: '',
-      thumbnail_url: '',
-      level: dynamicLevels[0] || 'Destpêk (A1-A2)',
-      grade_level: dynamicGrades[0] || 'Pola 1-4',
-      description: '',
-      teacher_guide: '',
-      guide_pdf_url: ''
-    });
+    setTitle('');
+    setCategory('zarok');
+    setLevel(dynamicLevels[0] || DEFAULT_LEVELS[0]);
+    setGrade(dynamicGrades[0] || DEFAULT_GRADES[0]);
+    setMediaType('video');
+    setDescription('');
+    setContentUrl('');
+    setThumbnailUrl('');
+    setTeacherGuide('');
+    setGuidePdfUrl('');
   };
 
-  const handleFileUpload = async (e, fieldName) => {
+  const handleEditClick = (item) => {
+    setEditingId(item.id);
+    setTitle(item.title || '');
+    setCategory(item.category || 'zarok');
+    setLevel(item.level || DEFAULT_LEVELS[0]);
+    setGrade(item.grade || DEFAULT_GRADES[0]);
+    setMediaType(item.media_type || 'video');
+    setDescription(item.description || '');
+    setContentUrl(item.content_url || '');
+    setThumbnailUrl(item.thumbnail_url || '');
+    setTeacherGuide(item.teacher_guide || '');
+    setGuidePdfUrl(item.guide_pdf_url || '');
+    setAdminMsg('');
+    setActiveView('admin');
+    setAdminTab('materials');
+  };
+
+  const handleDeleteClick = async (id) => {
+    setAdminMsg('');
+    try {
+      const { error } = await supabase.from('materials').delete().eq('id', id);
+      if (error) throw error;
+      setMaterials((prev) => prev.filter((m) => m.id !== id));
+      setAdminMsg('Materyal hat jêbirin.');
+    } catch (err) {
+      setAdminMsg('Jêbirin bi ser neket: ' + err.message);
+    }
+  };
+
+  const handleSaveMaterial = async (e) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setAdminMsg('');
+    try {
+      const payload = {
+        title: title.trim(),
+        category,
+        level,
+        grade,
+        media_type: mediaType,
+        description: description.trim(),
+        content_url: contentUrl.trim(),
+        thumbnail_url: thumbnailUrl.trim(),
+        teacher_guide: teacherGuide.trim(),
+        guide_pdf_url: guidePdfUrl.trim()
+      };
+
+      if (editingId) {
+        const { error } = await supabase
+          .from('materials')
+          .update(payload)
+          .eq('id', editingId);
+        if (error) throw error;
+        setAdminMsg('Materyal hat nûkirin.');
+      } else {
+        const { error } = await supabase.from('materials').insert([payload]);
+        if (error) throw error;
+        setAdminMsg('Materyala nû hat zêdekirin.');
+      }
+
+      resetForm();
+      await fetchMaterials();
+    } catch (err) {
+      setAdminMsg('Tomarkirin bi ser neket: ' + err.message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleFileUploadForField = async (e, fieldName, folder) => {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploadingField(fieldName);
-    setStatusMsg({ type: '', text: '' });
+    setAdminMsg('');
     try {
-      const publicUrl = await uploadImageToBucket(file, 'lessons');
-      if (publicUrl) {
-        setFormData((prev) => ({ ...prev, [fieldName]: publicUrl }));
-        setStatusMsg({
-          type: 'success',
-          text: 'Pel bi serkeftî hat barkirin.'
-        });
+      const url = await uploadFileToStorage(file, folder);
+      if (url) {
+        if (fieldName === 'content') setContentUrl(url);
+        if (fieldName === 'thumb') setThumbnailUrl(url);
+        if (fieldName === 'guidePdf') setGuidePdfUrl(url);
+        setAdminMsg('Dosya hat barkirin.');
       }
     } catch (err) {
-      setStatusMsg({
-        type: 'error',
-        text: 'Barkirina pelê bi ser neket: ' + err.message
-      });
+      setAdminMsg('Barkirin bi ser neket: ' + err.message);
     } finally {
-      setUploadingField(null);
+      setUploadingField('');
     }
   };
 
-  const handleSaveLesson = async (e) => {
+  const handleAddCategory = async (e) => {
     e.preventDefault();
-    setStatusMsg({ type: '', text: '' });
-    try {
-      if (editingId) {
-        const { error } = await supabase
-          .from('lessons')
-          .update(formData)
-          .eq('id', editingId);
-        if (error) throw error;
-        setStatusMsg({
-          type: 'success',
-          text: 'Materyal bi serkeftî hat nûkirin.'
-        });
-      } else {
-        const { error } = await supabase.from('lessons').insert([formData]);
-        if (error) throw error;
-        setStatusMsg({
-          type: 'success',
-          text: 'Materyala nû hat tomarkirin.'
-        });
-      }
-      resetForm();
-      await fetchAllData();
-    } catch (err) {
-      setStatusMsg({ type: 'error', text: 'Çewtî çêbû: ' + err.message });
-    }
-  };
-
-  const startEditing = (lesson) => {
-    setEditingId(lesson.id);
-    setFormData({
-      title: lesson.title || '',
-      category_slug: lesson.category_slug || 'zarok',
-      media_type: lesson.media_type || 'video',
-      media_url: lesson.media_url || '',
-      thumbnail_url: lesson.thumbnail_url || '',
-      level: lesson.level || 'Destpêk (A1-A2)',
-      grade_level: lesson.grade_level || 'Pola 1-4',
-      description: lesson.description || '',
-      teacher_guide: lesson.teacher_guide || '',
-      guide_pdf_url: lesson.guide_pdf_url || ''
-    });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleDeleteLesson = async (id) => {
-    try {
-      const { error } = await supabase.from('lessons').delete().eq('id', id);
-      if (error) throw error;
-      setLessons((prev) => prev.filter((item) => item.id !== id));
-      setStatusMsg({ type: 'success', text: 'Materyal hat jêbirin.' });
-    } catch (err) {
-      setStatusMsg({
-        type: 'error',
-        text: 'Jêbirin bi ser neket: ' + err.message
-      });
-    }
-  };
-
-  const handleUpdateCategoryName = (slug, newName) => {
-    setCategories((prev) =>
-      prev.map((c) => (c.slug === slug ? { ...c, name: newName } : c))
-    );
-  };
-
-  const handleAddCategory = (e) => {
-    e.preventDefault();
-    const clean = newCatName.trim();
-    if (!clean) return;
-    const slug =
-      normalizeKurdish(clean)
+    setCatMsg('');
+    const cleanName = newCatName.trim();
+    const cleanSlug = (
+      newCatSlug.trim() ||
+      cleanName
+        .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '') || `bes-${Date.now()}`;
-    if (categories.some((c) => c.slug === slug)) return;
-    setCategories((prev) => [...prev, { slug, name: clean }]);
-    setNewCatName('');
-  };
+        .replace(/(^-|-$)/g, '')
+    ).trim();
+    if (!cleanName || !cleanSlug) return;
 
-  const handleDeleteCategory = (slug) => {
-    setCategories((prev) => prev.filter((c) => c.slug !== slug));
-  };
-
-  const handleSaveCategories = async () => {
     try {
-      await supabase
-        .from('site_settings')
-        .upsert(
-          [{ key: 'categories_json', value: JSON.stringify(categories) }],
-          { onConflict: 'key' }
-        );
-      setCatMsg('Beş hatin tomarkirin.');
-      setTimeout(() => setCatMsg(''), 3000);
+      const { error } = await supabase
+        .from('categories')
+        .upsert([{ name: cleanName, slug: cleanSlug }], { onConflict: 'slug' });
+      if (error) throw error;
+      setCategories((prev) => {
+        const exists = prev.some((c) => c.slug === cleanSlug);
+        if (exists) {
+          return prev.map((c) =>
+            c.slug === cleanSlug ? { ...c, name: cleanName } : c
+          );
+        }
+        return [...prev, { slug: cleanSlug, name: cleanName }];
+      });
+      setNewCatName('');
+      setNewCatSlug('');
+      setCatMsg('Beş hat tomarkirin.');
     } catch (err) {
       setCatMsg('Çewtî: ' + err.message);
     }
   };
 
-  const effectiveExercises = gamesReset ? [] : exercises;
-  const exerciseUnits = [
-    ...new Set(effectiveExercises.map((ex) => ex.unit_title).filter(Boolean))
-  ];
-  const unitExercises = selectedUnit
-    ? effectiveExercises.filter((ex) => ex.unit_title === selectedUnit)
-    : [];
-  const currentExercise = unitExercises[currentExIndex] || null;
-
-  const stopAudio = () => {
-    if (audioPlayerRef.current) {
-      audioPlayerRef.current.pause();
-      audioPlayerRef.current.currentTime = 0;
-      audioPlayerRef.current = null;
-    }
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
-    setIsPlayingAudio(false);
-  };
-
-  const playCurrentAudio = (url) => {
-    stopAudio();
-    if (!url) return;
-    const audio = new Audio(url);
-    audioPlayerRef.current = audio;
-    setIsPlayingAudio(true);
-    audio.onended = () => setIsPlayingAudio(false);
-    audio.onerror = () => setIsPlayingAudio(false);
-    audio.play().catch(() => setIsPlayingAudio(false));
-  };
-
-  const startUnit = (unitTitle) => {
-    stopAudio();
-    setSelectedUnit(unitTitle);
-    setCurrentExIndex(0);
-    setSelectedOption('');
-    setBuiltWords([]);
-    setAnswerState(null);
-    setComboCount(0);
-    setHearts(5);
-    setUnitCompleted(false);
-  };
-
-  const exitUnit = () => {
-    stopAudio();
-    const wasZarok =
-      selectedUnit && selectedUnit.toUpperCase().startsWith('ZAROK:');
-    setSelectedUnit(null);
-    setCurrentExIndex(0);
-    setSelectedOption('');
-    setBuiltWords([]);
-    setAnswerState(null);
-    setUnitCompleted(false);
-    if (wasZarok) {
-      setViewMode('student');
-      setSelectedCategory('zarok');
-    }
-  };
-
-  const handleToggleWordToken = (token) => {
-    setBuiltWords((prev) => [...prev, token]);
-  };
-
-  const handleRemoveBuiltWord = (idx) => {
-    setBuiltWords((prev) => prev.filter((_, i) => i !== idx));
-  };
-
-  const persistProgress = async (nextXp, nextStreak, nextUnits) => {
-    try {
-      await supabase.from('site_settings').upsert(
-        [
-          { key: 'xp_points', value: String(nextXp) },
-          { key: 'streak_days', value: String(nextStreak) },
-          { key: 'completed_units_json', value: JSON.stringify(nextUnits) }
-        ],
-        { onConflict: 'key' }
-      );
-    } catch {}
-  };
-
-  const handleCheckAnswer = () => {
-    if (!currentExercise) return;
-    let candidate = '';
-    if (currentExercise.exercise_type === 'sentence') {
-      candidate = builtWords.join(' ').trim();
-    } else {
-      candidate = selectedOption.trim();
-    }
-    const isRight =
-      currentExercise.exercise_type === 'match' ||
-      candidate.toLowerCase() ===
-        String(currentExercise.correct_answer || '').trim().toLowerCase();
-
-    if (isRight) {
-      const nextCombo = comboCount + 1;
-      const earned = 15 + Math.min(nextCombo * 2, 10);
-      const nextXp = xpPoints + earned;
-      setComboCount(nextCombo);
-      setXpPoints(nextXp);
-      setAnswerState({
-        correct: true,
-        message: `${ui.learn_correct_msg} (+${earned} XP)`
-      });
-      persistProgress(nextXp, streakDays, completedUnits);
-    } else {
-      const nextHearts = Math.max(0, hearts - 1);
-      setComboCount(0);
-      setHearts(nextHearts);
-      setAnswerState({
-        correct: false,
-        message: `${ui.learn_wrong_prefix} ${currentExercise.correct_answer}`
-      });
-    }
-  };
-
-  const handleNextExercise = () => {
-    stopAudio();
-    setAnswerState(null);
-    setSelectedOption('');
-    setBuiltWords([]);
-    if (hearts <= 0) {
-      setUnitCompleted(true);
-      return;
-    }
-    if (currentExIndex + 1 < unitExercises.length) {
-      setCurrentExIndex((i) => i + 1);
-    } else {
-      const nextUnits =
-        selectedUnit && !completedUnits.includes(selectedUnit)
-          ? [...completedUnits, selectedUnit]
-          : completedUnits;
-      const nextStreak = streakDays + 1;
-      setCompletedUnits(nextUnits);
-      setStreakDays(nextStreak);
-      setUnitCompleted(true);
-      persistProgress(xpPoints, nextStreak, nextUnits);
-    }
-  };
-
-  const resetExForm = () => {
-    setEditingExId(null);
-    setExForm({
-      unit_title: '',
-      exercise_type: 'choice',
-      question_text: '',
-      options_raw: '',
-      correct_answer: '',
-      explanation: '',
-      image_url: '',
-      audio_url: ''
-    });
-  };
-
-  const handleExImageUpload = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setUploadingExImg(true);
-    try {
-      const publicUrl = await uploadImageToBucket(file, 'exercises');
-      if (publicUrl) setExForm((prev) => ({ ...prev, image_url: publicUrl }));
-    } catch (err) {
-      setExMsg('Wêne nehat barkirin: ' + err.message);
-    } finally {
-      setUploadingExImg(false);
-    }
-  };
-
-  const handleExAudioUpload = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setUploadingExAudio(true);
-    try {
-      const ext = file.name.split('.').pop() || 'mp3';
-      const path = `exercises/aud-${Date.now()}.${ext}`;
-      const { error } = await supabase.storage
-        .from('materyal')
-        .upload(path, file, { upsert: true });
-      if (error) throw error;
-      const { data } = supabase.storage.from('materyal').getPublicUrl(path);
-      if (data?.publicUrl)
-        setExForm((prev) => ({ ...prev, audio_url: data.publicUrl }));
-    } catch (err) {
-      setExMsg('Deng nehat barkirin: ' + err.message);
-    } finally {
-      setUploadingExAudio(false);
-    }
-  };
-
-  const handleSaveExercise = async (e) => {
-    e.preventDefault();
-    const optionsArray = exForm.options_raw
-      .split('\n')
-      .map((s) => s.trim())
-      .filter(Boolean);
-    const payload = {
-      unit_title: exForm.unit_title.trim(),
-      exercise_type: exForm.exercise_type,
-      question_text: exForm.question_text.trim(),
-      options: optionsArray,
-      correct_answer: exForm.correct_answer.trim(),
-      explanation: exForm.explanation.trim(),
-      image_url: exForm.image_url.trim(),
-      audio_url: exForm.audio_url.trim()
-    };
-    try {
-      if (editingExId) {
-        const { error } = await supabase
-          .from('kurmanci_exercises')
-          .update(payload)
-          .eq('id', editingExId);
-        if (error) throw error;
-        setExMsg('Lîstik / pirs bi serkeftî hat nûkirin.');
-      } else {
-        const { error } = await supabase
-          .from('kurmanci_exercises')
-          .insert([payload]);
-        if (error) throw error;
-        setExMsg('Lîstik / pirs bi serkeftî hat zêdekirin.');
-      }
-      setGamesReset(false);
-      resetExForm();
-      await fetchAllData();
-    } catch (err) {
-      setExMsg('Çewtî: ' + err.message);
-    }
-  };
-
-  const startEditingExercise = (ex) => {
-    setEditingExId(ex.id);
-    setExForm({
-      unit_title: ex.unit_title || '',
-      exercise_type: ex.exercise_type || 'choice',
-      question_text: ex.question_text || '',
-      options_raw: Array.isArray(ex.options) ? ex.options.join('\n') : '',
-      correct_answer: ex.correct_answer || '',
-      explanation: ex.explanation || '',
-      image_url: ex.image_url || '',
-      audio_url: ex.audio_url || ''
-    });
-  };
-
-  const handleEditGameInAdmin = (ex) => {
-    if (!ex || !isAdmin) return;
-    setModalEditingGame(ex);
-    startEditingExercise(ex);
-  };
-
-  const handleDeleteExercise = async (id) => {
+  const handleSaveEditedCategory = async (slug) => {
+    if (!editingCatName.trim()) return;
+    setCatMsg('');
     try {
       const { error } = await supabase
-        .from('kurmanci_exercises')
-        .delete()
-        .eq('id', id);
+        .from('categories')
+        .update({ name: editingCatName.trim() })
+        .eq('slug', slug);
       if (error) throw error;
-      setExercises((prev) => prev.filter((item) => item.id !== id));
-      if (editingExId === id) resetExForm();
-      if (modalEditingGame?.id === id) setModalEditingGame(null);
-      setExMsg('Lîstik / pirs hat jêbirin.');
+      setCategories((prev) =>
+        prev.map((c) =>
+          c.slug === slug ? { ...c, name: editingCatName.trim() } : c
+        )
+      );
+      setEditingCatSlug('');
+      setEditingCatName('');
+      setCatMsg('Navê beşê hat guhertin.');
     } catch (err) {
-      setExMsg('Jêbirin bi ser neket: ' + err.message);
+      setCatMsg('Çewtî: ' + err.message);
     }
   };
 
-  const handleResetAllGames = async () => {
+  const handleDeleteCategory = async (slug) => {
+    setCatMsg('');
     try {
-      await supabase.from('kurmanci_exercises').delete().neq('id', 0);
-      setExercises([]);
-      setGamesReset(true);
-      setSelectedUnit(null);
-      setModalEditingGame(null);
-      setXpPoints(0);
-      setStreakDays(0);
-      setCompletedUnits([]);
-      localStorage.setItem('kk_xp', '0');
-      localStorage.setItem('kk_streak', '0');
-      localStorage.setItem('kk_completed_units', '[]');
-      await persistProgress(0, 0, []);
-      setExMsg('Hemû lîstik û pêşketin hatin sifirkirin.');
+      await supabase.from('categories').delete().eq('slug', slug);
+      setCategories((prev) => prev.filter((c) => c.slug !== slug));
+      if (selectedCategory === slug) setSelectedCategory('all');
+      setCatMsg('Beş hat jêbirin.');
     } catch (err) {
-      setExMsg('Sifirkirin bi ser neket: ' + err.message);
+      setCatMsg('Çewtî: ' + err.message);
     }
-  };
-
-  const getWordMeaningByLang = (item, lang = 'KU') => {
-    if (!item) return '';
-    if (item.meanings_i18n && item.meanings_i18n[lang]) {
-      return item.meanings_i18n[lang];
-    }
-    if (lang === 'TR')
-      return item.meaning_tr || item.meaning_en || item.meaning_ku || '';
-    if (lang === 'EN')
-      return item.meaning_en || item.meaning_tr || item.meaning_ku || '';
-    if (lang === 'KU')
-      return item.meaning_ku || item.meaning_tr || item.meaning_en || '';
-    return (
-      item.meaning_tr ||
-      item.meaning_en ||
-      item.meaning_ku ||
-      (item.meanings_i18n
-        ? Object.values(item.meanings_i18n).find(Boolean)
-        : '') ||
-      ''
-    );
-  };
-
-  const getWordExampleByLang = (item, lang = 'KU') => {
-    if (!item) return '';
-    if (item.examples_i18n && item.examples_i18n[lang]) {
-      return item.examples_i18n[lang];
-    }
-    return item.example_sentence || '';
   };
 
   const combinedDictionary = useMemo(() => {
     const map = new Map();
-    BUILTIN_DICTIONARY.forEach((b) => {
-      map.set(normalizeKurdish(b.word), {
-        ...b,
-        sourceType: b.sourceType || 'builtin'
-      });
+    BUILTIN_DICTIONARY.forEach((item) => {
+      map.set(item.word.toLowerCase(), item);
     });
-    dictionaryWords.forEach((d) => {
-      const key = normalizeKurdish(d.word);
-      const prev = map.get(key) || {};
-      map.set(key, {
-        ...prev,
-        ...d,
-        meanings_i18n: {
-          ...(prev.meanings_i18n || {}),
-          ...(d.meanings_i18n || {})
-        },
-        examples_i18n: {
-          ...(prev.examples_i18n || {}),
-          ...(d.examples_i18n || {})
-        },
-        sourceType: 'db'
-      });
+    customDictionary.forEach((item) => {
+      map.set(item.word.toLowerCase(), item);
     });
-    wiktionaryResults.forEach((w) => {
-      const key = normalizeKurdish(w.word);
-      if (!map.has(key)) {
-        map.set(key, { ...w, sourceType: 'wiktionary' });
-      }
-    });
-    return Array.from(map.values()).sort((a, b) =>
-      String(a.word || '').localeCompare(String(b.word || ''), 'ku')
-    );
-  }, [dictionaryWords, wiktionaryResults]);
+    return Array.from(map.values());
+  }, [customDictionary]);
 
-  const filteredDictionary = combinedDictionary.filter((item) => {
-    const q = normalizeKurdish(ferhengQuery);
-    if (q) {
-      const wordMatch = normalizeKurdish(item.word || '').includes(q);
-      const meaningAll = [
-        item.meaning_tr,
-        item.meaning_en,
-        item.meaning_ku,
-        ...Object.values(item.meanings_i18n || {})
-      ]
-        .filter(Boolean)
-        .join(' ');
-      const meaningMatch = normalizeKurdish(meaningAll).includes(q);
-      return wordMatch || meaningMatch;
-    }
-    if (selectedLetter && selectedLetter !== 'all') {
-      const firstChar = normalizeKurdish((item.word || '').trim().charAt(0));
-      return firstChar === normalizeKurdish(selectedLetter);
-    }
-    return true;
-  });
+  const runDictionarySearch = useCallback(
+    async (rawQuery) => {
+      const q = String(rawQuery || '').trim().toLowerCase();
+      setDictError('');
+      setDictLoading(true);
+      try {
+        let wikiMatches = [];
+        if (q) {
+          try {
+            const url = `https://ku.wiktionary.org/w/api.php?action=opensearch&search=${encodeURIComponent(
+              q
+            )}&limit=6&namespace=0&format=json&origin=*`;
+            const res = await fetch(url);
+            if (res.ok) {
+              const json = await res.json();
+              const titles = Array.isArray(json?.[1]) ? json[1] : [];
+              const descs = Array.isArray(json?.[2]) ? json[2] : [];
+              const links = Array.isArray(json?.[3]) ? json[3] : [];
+              wikiMatches = titles.map((t, idx) => ({
+                id: `wiki-${t}-${idx}`,
+                word: t,
+                part_of_speech: 'Wîkîferheng',
+                meaning_ku: descs[idx] || 'Pênase li ser Wîkîferhengê heye.',
+                meaning_tr: '',
+                meaning_en: '',
+                example_sentence: '',
+                wiki_url: links[idx] || ''
+              }));
+            }
+          } catch {
+            // ignore network errors from wiktionary
+          }
+        }
+
+        const localMatches = combinedDictionary.filter((entry) => {
+          if (!q) return true;
+          const allMeanings = Object.values(entry.meanings_i18n || {}).join(' ');
+          const blob = `${entry.word} ${entry.part_of_speech || ''} ${
+            entry.meaning_ku || ''
+          } ${entry.meaning_tr || ''} ${entry.meaning_en || ''} ${allMeanings}`.toLowerCase();
+          return blob.includes(q);
+        });
+
+        const merged = [...localMatches];
+        wikiMatches.forEach((wItem) => {
+          if (
+            !merged.some(
+              (m) => m.word.toLowerCase() === wItem.word.toLowerCase()
+            )
+          ) {
+            merged.push(wItem);
+          }
+        });
+
+        setDictResults(merged);
+        if (merged.length > 0 && !selectedDictWord) {
+          setSelectedDictWord(merged[0]);
+        }
+      } catch (err) {
+        setDictError(err.message || 'Lêgerîn bi ser neket.');
+      } finally {
+        setDictLoading(false);
+      }
+    },
+    [combinedDictionary, selectedDictWord]
+  );
 
   useEffect(() => {
-    const trimmed = ferhengQuery.trim();
-    if (!trimmed || trimmed.length < 2) {
-      setWiktionaryResults([]);
-      setSearchingDict(false);
-      return;
-    }
+    runDictionarySearch('');
+  }, [runDictionarySearch]);
 
-    let cancelled = false;
-    setSearchingDict(true);
-    const timer = setTimeout(async () => {
-      try {
-        const entry = await fetchWiktionaryEntry(trimmed, selectedLang);
-        if (!cancelled) {
-          setWiktionaryResults(entry ? [entry] : []);
-        }
-      } catch {
-        if (!cancelled) setWiktionaryResults([]);
-      } finally {
-        if (!cancelled) setSearchingDict(false);
-      }
-    }, 300);
-
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-    };
-  }, [ferhengQuery, selectedLang]);
-
-  const handleDictionarySearchSubmit = async (e) => {
-    e.preventDefault();
-    const clean = ferhengQuery.trim();
-    if (!clean) return;
-    setSearchHistory((prev) =>
-      [clean, ...prev.filter((t) => t !== clean)].slice(0, 8)
-    );
-    setSearchingDict(true);
+  const speakKurdishWord = (word) => {
+    if (!word) return;
+    setAudioStatusMsg('');
     try {
-      const entry = await fetchWiktionaryEntry(clean, selectedLang);
-      if (entry) {
-        setWiktionaryResults((prev) => {
-          const filtered = prev.filter(
-            (item) =>
-              normalizeKurdish(item.word) !== normalizeKurdish(entry.word)
-          );
-          return [entry, ...filtered];
-        });
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(word);
+        utter.lang = selectedLang === 'TR' ? 'tr-TR' : selectedLang === 'EN' ? 'en-US' : 'ku';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+        setAudioStatusMsg(`${ui.pronounce_label}: "${word}"`);
+      } else {
+        setAudioStatusMsg(`${ui.pronounce_label}: "${word}"`);
       }
-    } finally {
-      setSearchingDict(false);
+    } catch {
+      setAudioStatusMsg(`${ui.pronounce_label}: "${word}"`);
     }
   };
 
   const toggleFavoriteWord = (word) => {
-    setFavoriteWords((prev) =>
-      prev.includes(word) ? prev.filter((w) => w !== word) : [word, ...prev]
+    const clean = String(word || '').trim();
+    if (!clean) return;
+    setFavoriteWords((prev) => {
+      const exists = prev.some((w) => w.toLowerCase() === clean.toLowerCase());
+      const next = exists
+        ? prev.filter((w) => w.toLowerCase() !== clean.toLowerCase())
+        : [clean, ...prev];
+      try {
+        localStorage.setItem('kk_fav_words_v1', JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
+
+  const handleAddCustomDictEntry = (e) => {
+    e.preventDefault();
+    if (!newDictWord.trim()) return;
+    const entry = {
+      id: `custom-${Date.now()}`,
+      word: newDictWord.trim(),
+      part_of_speech: newDictPos.trim() || 'navdêr',
+      meaning_ku: newDictKu.trim(),
+      meaning_tr: newDictTr.trim(),
+      meaning_en: newDictEn.trim(),
+      example_sentence: newDictExample.trim(),
+      meanings_i18n: {
+        KU: newDictKu.trim(),
+        TR: newDictTr.trim(),
+        EN: newDictEn.trim()
+      }
+    };
+    setCustomDictionary((prev) => [entry, ...prev]);
+    setSelectedDictWord(entry);
+    setDictResults((prev) => [entry, ...prev]);
+    setNewDictWord('');
+    setNewDictKu('');
+    setNewDictTr('');
+    setNewDictEn('');
+    setNewDictExample('');
+    setDictAdminMsg(`"${entry.word}" li ferhengê hat zêdekirin.`);
+  };
+
+  const handleAdminLogin = (e) => {
+    e.preventDefault();
+    if (passcodeInput.trim() === ADMIN_PASSCODE) {
+      setIsAdmin(true);
+      setAuthError('');
+      setPasscodeInput('');
+    } else {
+      setAuthError('Şîfre şaş e.');
+    }
+  };
+
+  const handleAdminLogout = () => {
+    setIsAdmin(false);
+    setAdminMsg('');
+  };
+
+  const renderMaterialPreview = (item) => {
+    if (!item) return null;
+    const url = item.content_url || '';
+    if (item.media_type === 'video' && url) {
+      const ytMatch = url.match(
+        /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/
+      );
+      if (ytMatch?.[1]) {
+        return (
+          <div className="aspect-video w-full rounded-xl overflow-hidden bg-black">
+            <iframe
+              src={`https://www.youtube.com/embed/${ytMatch[1]}`}
+              title={item.title}
+              className="w-full h-full"
+              allowFullScreen
+            />
+          </div>
+        );
+      }
+      return (
+        <video
+          src={url}
+          controls
+          className="w-full max-h-[420px] rounded-xl bg-black"
+        />
+      );
+    }
+
+    if (item.media_type === 'audio' && url) {
+      return (
+        <div className="p-5 rounded-xl bg-slate-100 border border-slate-200 space-y-3">
+          {item.thumbnail_url && (
+            <img
+              src={item.thumbnail_url}
+              alt={item.title}
+              className="w-full max-h-56 object-cover rounded-lg"
+            />
+          )}
+          <audio src={url} controls className="w-full" />
+        </div>
+      );
+    }
+
+    if (item.media_type === 'pdf' && url) {
+      return (
+        <div className="space-y-3">
+          <iframe
+            src={url}
+            title={item.title}
+            className="w-full h-[460px] rounded-xl border border-slate-200"
+          />
+          <a
+            href={url}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-700 text-white text-xs font-bold"
+          >
+            <ExternalLink className="w-4 h-4" />
+            <span>{ui.btn_open_material}</span>
+          </a>
+        </div>
+      );
+    }
+
+    if (item.media_type === 'image' && (url || item.thumbnail_url)) {
+      return (
+        <img
+          src={url || item.thumbnail_url}
+          alt={item.title}
+          className="w-full max-h-[480px] object-contain rounded-xl bg-slate-50 border border-slate-200"
+        />
+      );
+    }
+
+    return (
+      <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+        {item.thumbnail_url && (
+          <img
+            src={item.thumbnail_url}
+            alt={item.title}
+            className="w-full max-h-64 object-cover rounded-lg"
+          />
+        )}
+        <p className="text-sm text-slate-700 leading-relaxed">
+          {item.description}
+        </p>
+        {url && (
+          <a
+            href={url}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-red-700 hover:underline"
+          >
+            <ExternalLink className="w-4 h-4" />
+            <span>{url}</span>
+          </a>
+        )}
+      </div>
     );
   };
 
-  const playDictionaryPronunciation = (item) => {
-    stopAudio();
-    if (item?.audio_url) {
-      const audio = new Audio(item.audio_url);
-      audioPlayerRef.current = audio;
-      setIsPlayingAudio(true);
-      audio.onended = () => setIsPlayingAudio(false);
-      audio.onerror = () => setIsPlayingAudio(false);
-      audio.play().catch(() => setIsPlayingAudio(false));
-      return;
-    }
-    if (
-      typeof window !== 'undefined' &&
-      'speechSynthesis' in window &&
-      item?.word
-    ) {
-      const utter = new SpeechSynthesisUtterance(item.word);
-      utter.lang = 'ku';
-      utter.onstart = () => setIsPlayingAudio(true);
-      utter.onend = () => setIsPlayingAudio(false);
-      utter.onerror = () => setIsPlayingAudio(false);
-      window.speechSynthesis.speak(utter);
-    }
-  };
-
-  const resetWordForm = () => {
-    setEditingWordId(null);
-    setWordForm({
-      word: '',
-      part_of_speech: 'navdêr',
-      meaning_tr: '',
-      meaning_en: '',
-      meaning_ku: '',
-      example_sentence: '',
-      audio_url: '',
-      meanings_i18n: {
-        KU: '',
-        ZZA: '',
-        CKB: '',
-        TR: '',
-        EN: '',
-        DE: '',
-        FR: '',
-        IT: ''
-      },
-      examples_i18n: {}
-    });
-  };
-
-  const handleWordAudioUpload = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setUploadingWordAudio(true);
-    try {
-      const ext = file.name.split('.').pop() || 'mp3';
-      const path = `dictionary/aud-${Date.now()}.${ext}`;
-      const { error } = await supabase.storage
-        .from('materyal')
-        .upload(path, file, { upsert: true });
-      if (error) throw error;
-      const { data } = supabase.storage.from('materyal').getPublicUrl(path);
-      if (data?.publicUrl)
-        setWordForm((prev) => ({ ...prev, audio_url: data.publicUrl }));
-    } catch (err) {
-      setWordMsg('Deng nehat barkirin: ' + err.message);
-    } finally {
-      setUploadingWordAudio(false);
-    }
-  };
-
-  const handleSaveWord = async (e) => {
-    e.preventDefault();
-    const activeMeaning =
-      wordForm.meanings_i18n?.[selectedLang] ||
-      wordForm.meaning_tr ||
-      wordForm.meaning_en ||
-      wordForm.meaning_ku ||
-      '';
-    const payload = {
-      word: wordForm.word.trim(),
-      part_of_speech: wordForm.part_of_speech.trim() || 'navdêr',
-      meaning_tr:
-        wordForm.meanings_i18n?.TR || wordForm.meaning_tr || activeMeaning,
-      meaning_en:
-        wordForm.meanings_i18n?.EN || wordForm.meaning_en || activeMeaning,
-      meaning_ku:
-        wordForm.meanings_i18n?.KU || wordForm.meaning_ku || activeMeaning,
-      example_sentence:
-        wordForm.examples_i18n?.[selectedLang] ||
-        wordForm.example_sentence ||
-        '',
-      audio_url: wordForm.audio_url || '',
-      meanings_i18n: {
-        ...(wordForm.meanings_i18n || {}),
-        [selectedLang]: activeMeaning
-      },
-      examples_i18n: wordForm.examples_i18n || {}
-    };
-    try {
-      if (editingWordId) {
-        const { error } = await supabase
-          .from('dictionary')
-          .update(payload)
-          .eq('id', editingWordId);
-        if (error) throw error;
-        setWordMsg('Peyv hat nûkirin.');
-      } else {
-        const { error } = await supabase.from('dictionary').insert([payload]);
-        if (error) throw error;
-        setWordMsg('Peyv hat zêdekirin.');
-      }
-      resetWordForm();
-      await fetchAllData();
-    } catch (err) {
-      setWordMsg('Çewtî: ' + err.message);
-    }
-  };
-
-  const startEditingWord = (wItem) => {
-    setEditingWordId(wItem.id);
-    setWordForm({
-      word: wItem.word || '',
-      part_of_speech: wItem.part_of_speech || 'navdêr',
-      meaning_tr: wItem.meaning_tr || '',
-      meaning_en: wItem.meaning_en || '',
-      meaning_ku: wItem.meaning_ku || '',
-      example_sentence: wItem.example_sentence || '',
-      audio_url: wItem.audio_url || '',
-      meanings_i18n: {
-        KU: wItem.meaning_ku || '',
-        ZZA: '',
-        CKB: '',
-        TR: wItem.meaning_tr || '',
-        EN: wItem.meaning_en || '',
-        DE: '',
-        FR: '',
-        IT: '',
-        ...(wItem.meanings_i18n || {})
-      },
-      examples_i18n: wItem.examples_i18n || {}
-    });
-  };
-
-  const handleDeleteWord = async (id) => {
-    try {
-      const { error } = await supabase.from('dictionary').delete().eq('id', id);
-      if (error) throw error;
-      setDictionaryWords((prev) => prev.filter((w) => w.id !== id));
-      setWordMsg('Peyv hat jêbirin.');
-    } catch (err) {
-      setWordMsg('Jêbirin bi ser neket: ' + err.message);
-    }
-  };
-
-  const handleBulkImportDictionary = async () => {
-    setSyncingProgress('Peyvên bingehîn tên barkirin...');
-    try {
-      const existingKeys = new Set(
-        dictionaryWords.map((d) => normalizeKurdish(d.word))
-      );
-      const rows = BUILTIN_DICTIONARY.filter(
-        (b) => !existingKeys.has(normalizeKurdish(b.word))
-      ).map(({ id, sourceType, ...rest }) => rest);
-
-      if (rows.length === 0) {
-        setWordMsg('Hemû peyvên bingehîn jixwe di ferhengê de ne.');
-        return;
-      }
-
-      const { error } = await supabase.from('dictionary').insert(rows);
-      if (error) throw error;
-      setWordMsg(`${rows.length} peyvên bingehîn hatin barkirin.`);
-      await fetchAllData();
-    } catch (err) {
-      setWordMsg('Barkirin bi ser neket: ' + err.message);
-    } finally {
-      setSyncingProgress('');
-    }
-  };
-
-  const handleSaveAllUiTexts = async (e) => {
-    e.preventDefault();
-    try {
-      localStorage.setItem('kk_ui_texts', JSON.stringify(ui));
-      await supabase
-        .from('site_settings')
-        .upsert([{ key: 'ui_texts_json', value: JSON.stringify(ui) }], {
-          onConflict: 'key'
-        });
-      setSettingsMsg('Hemû nivîs hatin tomarkirin.');
-      setTimeout(() => setSettingsMsg(''), 3000);
-    } catch (err) {
-      setSettingsMsg('Çewtî: ' + err.message);
-    }
-  };
-
-  const adminExerciseUnits = [
-    ...new Set(exercises.map((ex) => ex.unit_title).filter(Boolean))
-  ];
-  const filteredAdminExercises = exercises.filter((ex) => {
-    const matchesUnit =
-      adminExUnitFilter === 'all' || ex.unit_title === adminExUnitFilter;
-    const q = adminExSearch.trim().toLowerCase();
-    const matchesSearch =
-      !q ||
-      (ex.question_text && ex.question_text.toLowerCase().includes(q)) ||
-      (ex.unit_title && ex.unit_title.toLowerCase().includes(q)) ||
-      (ex.correct_answer && ex.correct_answer.toLowerCase().includes(q));
-    return matchesUnit && matchesSearch;
-  });
-
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <input
         ref={inlinePhotoInputRef}
         type="file"
         accept="image/*"
-        onChange={handleInlinePhotoFileSelected}
+        onChange={handleInlinePhotoPicked}
         className="hidden"
       />
 
-      {isAdmin && modalEditingGame && (
-        <AdminGameEditorModal
-          exercise={modalEditingGame}
-          onClose={() => setModalEditingGame(null)}
-          onSaved={async () => {
-            setExMsg('Guherandina lîstikê hat tomarkirin.');
-            await fetchAllData();
-          }}
-          onUploadImage={uploadImageToBucket}
-        />
-      )}
-
-      <header className="bg-white border-b border-slate-200 sticky top-0 z-30">
+      <header className="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-2xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <button
             type="button"
-            onClick={() => {
-              setViewMode('student');
-              setActiveLesson(null);
-            }}
-            className="flex items-center gap-2.5 text-left"
+            onClick={() => setActiveView('site')}
+            className="flex items-center gap-2 text-left shrink-0"
           >
-            <div className="w-9 h-9 rounded-xl bg-red-700 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
-              K
+            <div className="w-9 h-9 rounded-xl bg-red-700 text-white font-black flex items-center justify-center text-sm shadow-xs">
+              KK
             </div>
-            <span className="text-xl font-extrabold tracking-tight text-slate-900">
+            <span className="text-xl font-black tracking-tight text-slate-900">
               {ui.brand_first}
               <span className="text-red-700">{ui.brand_second}</span>
             </span>
           </button>
 
-          <nav className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+          <nav className="hidden md:flex items-center gap-1.5">
             <button
               type="button"
-              onClick={() => {
-                setViewMode('student');
-                setActiveLesson(null);
-              }}
-              className={`px-3 py-2 rounded-xl text-sm font-semibold transition ${
-                viewMode === 'student'
+              onClick={() => setActiveView('site')}
+              className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${
+                activeView === 'site'
                   ? 'bg-red-700 text-white'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  : 'text-slate-700 hover:bg-slate-100'
               }`}
             >
               {ui.nav_site}
             </button>
             <button
               type="button"
-              onClick={() => {
-                setViewMode('learn');
-                setActiveLesson(null);
-              }}
-              className={`px-3 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 ${
-                viewMode === 'learn'
+              onClick={() => setActiveView('learn')}
+              className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${
+                activeView === 'learn'
                   ? 'bg-red-700 text-white'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  : 'text-slate-700 hover:bg-slate-100'
               }`}
             >
-              <Sparkles className="w-4 h-4" />
-              <span>{ui.nav_learn}</span>
+              {ui.nav_learn}
             </button>
             <button
               type="button"
-              onClick={() => {
-                setViewMode('ferheng');
-                setActiveLesson(null);
-              }}
-              className={`px-3 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 ${
-                viewMode === 'ferheng'
+              onClick={() => setActiveView('ferheng')}
+              className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${
+                activeView === 'ferheng'
                   ? 'bg-red-700 text-white'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  : 'text-slate-700 hover:bg-slate-100'
               }`}
             >
-              <BookA className="w-4 h-4" />
-              <span>{ui.nav_ferheng}</span>
+              {ui.nav_ferheng}
             </button>
             <button
               type="button"
-              onClick={() => {
-                setViewMode('admin');
-                setActiveLesson(null);
-              }}
-              className={`px-3 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 ${
-                viewMode === 'admin'
-                  ? 'bg-slate-900 text-white'
-                  : 'text-slate-600 hover:bg-slate-100'
+              onClick={() => setActiveView('admin')}
+              className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${
+                activeView === 'admin'
+                  ? 'bg-red-700 text-white'
+                  : 'text-slate-700 hover:bg-slate-100'
               }`}
             >
-              <Lock className="w-3.5 h-3.5" />
-              <span>{ui.nav_admin}</span>
+              {ui.nav_admin}
             </button>
-
-            <div className="relative" ref={langDropdownRef}>
-              <button
-                type="button"
-                onClick={() => setLangMenuOpen((prev) => !prev)}
-                className="px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 flex items-center gap-1"
-                title="Ziman hilbijêre"
-              >
-                <span>{selectedLang}</span>
-                <ChevronDown className="w-3.5 h-3.5" />
-              </button>
-              {langMenuOpen && (
-                <div className="absolute right-0 mt-1.5 w-48 bg-white border border-slate-200 rounded-xl shadow-lg py-1 z-40">
-                  {LANGUAGE_OPTIONS.map((opt) => (
-                    <button
-                      key={opt.code}
-                      type="button"
-                      onClick={() => handleSelectLanguage(opt.code)}
-                      className={`w-full px-3 py-2 text-left text-xs flex items-center justify-between hover:bg-slate-50 ${
-                        selectedLang === opt.code
-                          ? 'font-bold text-red-700 bg-red-50/50'
-                          : 'text-slate-700'
-                      }`}
-                    >
-                      <span>{opt.nativeName}</span>
-                      {selectedLang === opt.code && (
-                        <Check className="w-3.5 h-3.5" />
-                      )}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
           </nav>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="relative">
+              <select
+                aria-label="Language"
+                value={selectedLang}
+                onChange={(e) => handleSelectLanguage(e.target.value)}
+                className="appearance-none bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-extrabold pl-3 pr-8 py-2 rounded-xl border border-slate-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-red-600"
+              >
+                {LANGUAGE_OPTIONS.map((opt) => (
+                  <option key={opt.code} value={opt.code}>
+                    {opt.code} — {opt.nativeName}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="w-3.5 h-3.5 text-slate-600 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" />
+            </div>
+          </div>
+        </div>
+
+        <div className="flex md:hidden items-center gap-1.5 px-4 py-2 border-t border-slate-100 bg-slate-50 overflow-x-auto">
+          <button
+            type="button"
+            onClick={() => setActiveView('site')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-extrabold whitespace-nowrap ${
+              activeView === 'site'
+                ? 'bg-red-700 text-white'
+                : 'bg-white text-slate-700 border border-slate-200'
+            }`}
+          >
+            {ui.nav_site}
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveView('learn')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-extrabold whitespace-nowrap ${
+              activeView === 'learn'
+                ? 'bg-red-700 text-white'
+                : 'bg-white text-slate-700 border border-slate-200'
+            }`}
+          >
+            {ui.nav_learn}
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveView('ferheng')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-extrabold whitespace-nowrap ${
+              activeView === 'ferheng'
+                ? 'bg-red-700 text-white'
+                : 'bg-white text-slate-700 border border-slate-200'
+            }`}
+          >
+            {ui.nav_ferheng}
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveView('admin')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-extrabold whitespace-nowrap ${
+              activeView === 'admin'
+                ? 'bg-red-700 text-white'
+                : 'bg-white text-slate-700 border border-slate-200'
+            }`}
+          >
+            {ui.nav_admin}
+          </button>
+        </div>
+
+        <div className="bg-red-700 text-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto">
+            <button
+              type="button"
+              onClick={() => setSelectedCategory('all')}
+              className={`px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wide whitespace-nowrap transition ${
+                selectedCategory === 'all'
+                  ? 'bg-white text-red-700 shadow-2xs'
+                  : 'text-white/95 hover:bg-red-800'
+              }`}
+            >
+              {ui.all_categories_label}
+            </button>
+            {categories.map((cat) => {
+              const labelText = getCategoryName(cat.slug);
+              const isActive = selectedCategory === cat.slug;
+              return (
+                <button
+                  key={cat.slug}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat.slug)}
+                  className={`px-3 py-1 rounded-lg text-xs font-extrabold tracking-wide whitespace-nowrap transition ${
+                    isActive
+                      ? 'bg-white text-red-700 shadow-2xs'
+                      : isRedCategoryLabel(labelText)
+                      ? 'text-white/95 hover:bg-red-800'
+                      : 'text-white/95 hover:bg-red-800'
+                  }`}
+                >
+                  {labelText}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </header>
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
-        {viewMode === 'student' && (
-          <div className="space-y-8">
-            <section className="bg-gradient-to-br from-red-500 via-red-600 to-red-700 text-white rounded-3xl p-6 sm:p-10 shadow-sm">
-              <div className="max-w-3xl space-y-4">
-                <span className="inline-block text-xs font-bold tracking-wider uppercase bg-white/15 text-white px-3 py-1 rounded-full">
-                  {ui.hero_badge}
-                </span>
-                <h1 className="text-2xl sm:text-4xl font-extrabold leading-tight">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+        {activeView === 'site' && (
+          <>
+            <section className="bg-gradient-to-br from-red-500 via-red-600 to-red-700 text-white rounded-3xl p-6 sm:p-10 shadow-sm space-y-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-xs font-extrabold">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>{ui.hero_badge}</span>
+              </div>
+
+              <div className="max-w-3xl space-y-2.5">
+                <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
                   {ui.hero_title}
                 </h1>
-                <p className="text-red-50 text-sm sm:text-base leading-relaxed">
+                <p className="text-sm sm:text-base text-red-50/95 leading-relaxed">
                   {ui.hero_subtitle}
                 </p>
-                <div className="pt-2 relative">
-                  <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 mt-1" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder={ui.search_placeholder}
-                    className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white text-slate-900 placeholder-slate-400 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-red-300"
-                  />
-                </div>
+              </div>
+
+              <div className="max-w-2xl relative">
+                <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={ui.search_placeholder}
+                  className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white text-slate-900 placeholder:text-slate-400 text-sm font-medium shadow-xs focus:outline-none focus:ring-2 focus:ring-white"
+                />
               </div>
             </section>
 
-            <section className="bg-red-700 border border-red-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm text-white">
-              <div className="flex items-center gap-2 overflow-x-auto pb-1">
-                <button
-                  type="button"
-                  onClick={() => setSelectedCategory('all')}
-                  className={`px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition ${
-                    selectedCategory === 'all'
-                      ? 'bg-red-900 text-white ring-2 ring-white/40'
-                      : 'bg-red-800/80 text-white hover:bg-red-900'
-                  }`}
-                >
-                  {ui.all_categories_label}
-                </button>
-                {categories.map((cat) => {
-                  const isRed = isRedCategoryLabel(cat.name);
-                  const isActive = selectedCategory === cat.slug;
-                  return (
-                    <button
-                      key={cat.slug}
-                      type="button"
-                      onClick={() => setSelectedCategory(cat.slug)}
-                      className={`px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition ${
-                        isRed
-                          ? isActive
-                            ? 'bg-red-900 text-white ring-2 ring-white/40'
-                            : 'bg-red-800/80 text-white hover:bg-red-900'
-                          : isActive
-                          ? 'bg-white text-red-800'
-                          : 'bg-red-600/70 text-white hover:bg-red-800/80'
-                      }`}
-                    >
-                      {cat.name}
-                    </button>
-                  );
-                })}
+            <section className="bg-white border border-slate-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-xs font-extrabold text-slate-700">
+                <Filter className="w-4 h-4 text-red-700" />
+                <span>{ui.filter_title}</span>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-red-600/80">
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-red-100 uppercase">
-                    <Filter className="w-3.5 h-3.5" />
-                    <span>{ui.filter_title}</span>
-                  </span>
-                  <select
-                    value={selectedLevel}
-                    onChange={(e) => setSelectedLevel(e.target.value)}
-                    className="px-3 py-1.5 rounded-xl border border-red-500/50 bg-red-800/80 text-xs sm:text-sm font-semibold text-white"
-                  >
-                    <option value="all" className="text-slate-900 bg-white">
-                      {ui.filter_level_all}
+              <div className="flex flex-wrap items-center gap-2.5">
+                <select
+                  value={selectedLevel}
+                  onChange={(e) => setSelectedLevel(e.target.value)}
+                  className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700"
+                >
+                  <option value="all">{ui.filter_level_all}</option>
+                  {dynamicLevels.map((lvl, idx) => (
+                    <option key={lvl} value={DEFAULT_LEVELS[idx] || lvl}>
+                      {lvl}
                     </option>
-                    {dynamicLevels.map((lvl) => (
-                      <option
-                        key={lvl}
-                        value={lvl}
-                        className="text-slate-900 bg-white"
-                      >
-                        {lvl}
-                      </option>
-                    ))}
-                  </select>
-                  <select
-                    value={selectedMedia}
-                    onChange={(e) => setSelectedMedia(e.target.value)}
-                    className="px-3 py-1.5 rounded-xl border border-red-500/50 bg-red-800/80 text-xs sm:text-sm font-semibold text-white"
-                  >
-                    <option value="all" className="text-slate-900 bg-white">
-                      {ui.filter_media_all}
+                  ))}
+                </select>
+
+                <select
+                  value={selectedMedia}
+                  onChange={(e) => setSelectedMedia(e.target.value)}
+                  className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700"
+                >
+                  <option value="all">{ui.filter_media_all}</option>
+                  {dynamicMediaTypes.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.label}
                     </option>
-                    {dynamicMediaTypes.map((m) => (
-                      <option
-                        key={m.id}
-                        value={m.id}
-                        className="text-slate-900 bg-white"
-                      >
-                        {m.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                {hasActiveFilters && (
+                  ))}
+                </select>
+
+                {(selectedCategory !== 'all' ||
+                  selectedLevel !== 'all' ||
+                  selectedMedia !== 'all' ||
+                  searchQuery.trim()) && (
                   <button
                     type="button"
-                    onClick={handleResetFilters}
-                    className="text-xs font-bold text-white hover:text-red-100 underline"
+                    onClick={() => {
+                      setSelectedCategory('all');
+                      setSelectedLevel('all');
+                      setSelectedMedia('all');
+                      setSearchQuery('');
+                    }}
+                    className="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-extrabold"
                   >
                     {ui.reset_filters_btn}
                   </button>
@@ -3819,127 +3389,114 @@ export default function App() {
 
             <section className="space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="text-xl font-extrabold text-slate-900">
+                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
                   {selectedCategory === 'all'
                     ? ui.list_all_title
                     : getCategoryName(selectedCategory)}
                 </h2>
-                <span className="text-sm font-semibold text-slate-500">
-                  {filteredLessons.length} {ui.list_count_suffix}
+                <span className="text-xs font-bold text-slate-500">
+                  {filteredMaterials.length} {ui.list_count_suffix}
                 </span>
               </div>
 
+              {errorMsg && (
+                <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{errorMsg}</span>
+                </div>
+              )}
+
               {loading ? (
-                <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center text-slate-500">
+                <div className="p-10 rounded-2xl bg-white border border-slate-200 text-center text-sm font-bold text-slate-500">
                   {ui.loading_text}
                 </div>
-              ) : filteredLessons.length === 0 ? (
-                <div className="bg-white border border-dashed border-slate-300 rounded-2xl p-12 text-center space-y-3">
-                  <BookOpen className="w-10 h-10 text-slate-300 mx-auto" />
-                  <h3 className="text-lg font-bold text-slate-800">
+              ) : filteredMaterials.length === 0 ? (
+                <div className="p-10 rounded-2xl bg-white border border-slate-200 text-center space-y-3">
+                  <div className="text-base font-extrabold text-slate-800">
                     {ui.empty_title}
-                  </h3>
-                  <p className="text-sm text-slate-500 max-w-md mx-auto">
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
                     {ui.empty_subtitle}
                   </p>
                   <button
                     type="button"
-                    onClick={() => setViewMode('admin')}
-                    className="mt-2 inline-flex items-center gap-2 bg-red-700 hover:bg-red-800 text-white text-sm font-bold px-4 py-2.5 rounded-xl"
+                    onClick={() => setActiveView('admin')}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
                   >
-                    <Lock className="w-4 h-4" />
                     <span>{ui.empty_button}</span>
                   </button>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {filteredLessons.map((lesson) => {
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {filteredMaterials.map((item) => {
                     const mediaObj = dynamicMediaTypes.find(
-                      (m) => m.id === lesson.media_type
+                      (m) => m.id === item.media_type
                     );
-                    const MediaIcon = mediaObj?.icon || FileText;
-                    const showThumb =
-                      lesson.thumbnail_url && !brokenThumbs[lesson.id];
+                    const MediaIcon = mediaObj?.icon || BookOpen;
                     return (
                       <article
-                        key={lesson.id}
-                        onClick={() => handleOpenLesson(lesson)}
-                        className="group bg-white border border-slate-200 hover:border-red-300 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer flex flex-col"
+                        key={item.id}
+                        className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs hover:shadow-md transition flex flex-col justify-between"
                       >
-                        <div className="relative h-44 bg-white flex items-center justify-center overflow-hidden border-b border-slate-100">
-                          {showThumb ? (
-                            <img
-                              src={lesson.thumbnail_url}
-                              alt={lesson.title}
-                              onError={() =>
-                                setBrokenThumbs((prev) => ({
-                                  ...prev,
-                                  [lesson.id]: true
-                                }))
-                              }
-                              className="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
-                            />
-                          ) : (
-                            <div className="flex flex-col items-center justify-center text-slate-400 gap-2">
-                              <MediaIcon className="w-10 h-10" />
-                              <span className="text-xs font-bold uppercase tracking-wider">
-                                {mediaObj?.label || lesson.media_type}
-                              </span>
-                            </div>
-                          )}
-                          <div className="absolute top-3 left-3 flex items-center gap-1.5 flex-wrap">
-                            <span className="bg-slate-900/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
-                              {getCategoryName(lesson.category_slug)}
+                        <div>
+                          <div className="aspect-video bg-slate-100 relative overflow-hidden">
+                            {item.thumbnail_url ? (
+                              <img
+                                src={item.thumbnail_url}
+                                alt={item.title}
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center text-slate-400">
+                                <MediaIcon className="w-10 h-10" />
+                              </div>
+                            )}
+
+                            <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-900/80 text-white text-[11px] font-extrabold">
+                              {getCategoryName(item.category)}
                             </span>
-                            {lesson.teacher_guide && (
-                              <span className="bg-amber-500 text-slate-950 text-[10px] font-extrabold px-2 py-1 rounded-lg">
+
+                            {(item.teacher_guide || item.guide_pdf_url) && (
+                              <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[10px] font-black">
                                 {ui.card_guide_badge}
                               </span>
                             )}
                           </div>
-                          {isAdmin && (
-                            <button
-                              type="button"
-                              disabled={inlinePhotoSaving}
-                              onClick={(e) =>
-                                handleTriggerInlinePhotoUpload(e, {
-                                  lessonId: lesson.id,
-                                  mode: 'lesson'
-                                })
-                              }
-                              title="Wêneyê materyalê ji komputerê bar bike"
-                              className="absolute bottom-3 right-3 bg-white/95 hover:bg-white text-slate-800 border border-slate-200 shadow-sm px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1"
-                            >
-                              <Upload className="w-3.5 h-3.5 text-red-700" />
-                              <span>{inlinePhotoSaving ? '...' : 'Wêne'}</span>
-                            </button>
-                          )}
-                        </div>
-                        <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                          <div className="space-y-2">
-                            <h3 className="text-lg font-bold text-slate-900 group-hover:text-red-700 transition line-clamp-2">
-                              {lesson.title}
+
+                          <div className="p-4 space-y-2">
+                            <h3 className="font-extrabold text-base text-slate-900 line-clamp-1">
+                              {item.title}
                             </h3>
-                            {lesson.description && (
-                              <p className="text-sm text-slate-600 line-clamp-2">
-                                {lesson.description}
-                              </p>
+                            <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                              {item.description}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="px-4 pb-4 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                          <div className="text-[11px] font-bold text-slate-500 space-x-2">
+                            {item.level && (
+                              <span>
+                                {ui.meta_level_prefix} {item.level}
+                              </span>
+                            )}
+                            {item.grade && (
+                              <span>
+                                {ui.meta_grade_prefix} {item.grade}
+                              </span>
                             )}
                           </div>
-                          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
-                            <span>
-                              {ui.meta_level_prefix}{' '}
-                              <strong className="text-slate-700">
-                                {lesson.level}
-                              </strong>
-                            </span>
-                            <span>
-                              {ui.meta_grade_prefix}{' '}
-                              <strong className="text-slate-700">
-                                {lesson.grade_level}
-                              </strong>
-                            </span>
-                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setActiveMaterial(item);
+                              setModalTab('content');
+                            }}
+                            className="px-3.5 py-1.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold shrink-0"
+                          >
+                            {ui.btn_open_material}
+                          </button>
                         </div>
                       </article>
                     );
@@ -3947,1971 +3504,818 @@ export default function App() {
                 </div>
               )}
             </section>
-          </div>
+          </>
         )}
 
-        {viewMode === 'learn' && (
-          <div className="space-y-6">
-            <ALFABE
-              exercises={effectiveExercises}
-              gamesReset={gamesReset}
-              isAdmin={isAdmin}
-              xpPoints={xpPoints}
-              streakDays={streakDays}
-              completedUnits={completedUnits}
-              wordBank={alfabeWords}
-              dictionaryItems={combinedDictionary}
-              selectedLang={selectedLang}
-              onAwardXp={(pts) => setXpPoints((prev) => prev + pts)}
-              onDeductHeartOrReset={(nextHearts) => {
-                setHearts(nextHearts);
-              }}
-              onCompleteUnit={(unitName) => {
-                if (!unitName) return;
-                setCompletedUnits((prev) =>
-                  prev.includes(unitName) ? prev : [...prev, unitName]
-                );
-              }}
-              onEditGameInAdmin={handleEditGameInAdmin}
-              onTriggerPhotoUpload={handleTriggerInlinePhotoUpload}
-              inlinePhotoSaving={inlinePhotoSaving}
-              exMsg={exMsg}
-              ui={ui}
-            />
-
-            {exerciseUnits.length > 0 && (
-              <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
-                <div className="flex items-center justify-between flex-wrap gap-2">
-                  <h2 className="text-lg font-extrabold text-slate-900">
-                    Qonaxên Lîstikê (Kurmancî Exercises)
-                  </h2>
-                  {selectedUnit && (
-                    <button
-                      type="button"
-                      onClick={exitUnit}
-                      className="text-xs font-bold text-red-700 hover:underline"
-                    >
-                      Derkeve ({selectedUnit})
-                    </button>
-                  )}
-                </div>
-
-                {!selectedUnit ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                    {exerciseUnits.map((uTitle, idx) => {
-                      const unitSample = effectiveExercises.find(
-                        (e) => e.unit_title === uTitle
-                      );
-                      return (
-                        <div
-                          key={uTitle}
-                          className="p-4 rounded-xl border border-slate-200 hover:border-red-300 bg-slate-50/60 hover:bg-red-50/30 transition flex items-start justify-between gap-2"
-                        >
-                          <button
-                            type="button"
-                            onClick={() => startUnit(uTitle)}
-                            className="text-left flex-1"
-                          >
-                            <div className="text-xs font-bold text-red-700">
-                              {ui.learn_stage_prefix} {idx + 1}
-                            </div>
-                            <div className="font-bold text-slate-900 mt-0.5">
-                              {uTitle}
-                            </div>
-                          </button>
-                          {isAdmin && unitSample && (
-                            <button
-                              type="button"
-                              onClick={() => handleEditGameInAdmin(unitSample)}
-                              title="Biguherîne (Admin)"
-                              className="p-1.5 rounded-lg bg-white border border-slate-200 hover:border-red-300 text-slate-700 hover:text-red-700"
-                            >
-                              <Edit3 className="w-3.5 h-3.5" />
-                            </button>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                ) : unitCompleted ? (
-                  <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-3">
-                    <div className="text-xl font-extrabold text-slate-900">
-                      {hearts > 0 ? ui.learn_win_title : ui.learn_lose_title}
-                    </div>
-                    <div className="flex items-center justify-center gap-3">
-                      <button
-                        type="button"
-                        onClick={() => startUnit(selectedUnit)}
-                        className="px-4 py-2 rounded-xl bg-red-700 text-white text-sm font-bold"
-                      >
-                        {ui.learn_replay_btn}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={exitUnit}
-                        className="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 text-sm font-bold"
-                      >
-                        {ui.learn_back_units_btn}
-                      </button>
-                    </div>
-                  </div>
-                ) : currentExercise ? (
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between flex-wrap gap-2 text-xs font-bold text-slate-500">
-                      <span>{selectedUnit}</span>
-                      <div className="flex items-center gap-3">
-                        {isAdmin && (
-                          <button
-                            type="button"
-                            onClick={() => handleEditGameInAdmin(currentExercise)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100"
-                          >
-                            <Edit3 className="w-3.5 h-3.5" />
-                            <span>Biguherîne</span>
-                          </button>
-                        )}
-                        <span>
-                          {currentExIndex + 1} / {unitExercises.length}
-                        </span>
-                      </div>
-                    </div>
-                    <p className="text-lg font-bold text-slate-900">
-                      {currentExercise.question_text}
-                    </p>
-                    {currentExercise.image_url &&
-                      !brokenExImages[currentExercise.id] && (
-                        <img
-                          src={currentExercise.image_url}
-                          alt={currentExercise.question_text}
-                          onError={() =>
-                            setBrokenExImages((prev) => ({
-                              ...prev,
-                              [currentExercise.id]: true
-                            }))
-                          }
-                          className="max-h-60 rounded-xl border border-slate-200 object-contain bg-white p-1"
-                        />
-                      )}
-                    {currentExercise.audio_url && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          isPlayingAudio
-                            ? stopAudio()
-                            : playCurrentAudio(currentExercise.audio_url)
-                        }
-                        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800"
-                      >
-                        <Volume2 className="w-4 h-4 text-red-700" />
-                        <span>
-                          {isPlayingAudio
-                            ? 'Deng rawestîne'
-                            : 'Deng guhdar bike'}
-                        </span>
-                      </button>
-                    )}
-
-                    {currentExercise.exercise_type === 'sentence' ? (
-                      <div className="space-y-3">
-                        <div className="min-h-12 p-3 rounded-xl border border-slate-300 bg-slate-50 flex flex-wrap gap-2">
-                          {builtWords.length === 0 ? (
-                            <span className="text-sm text-slate-400">
-                              {ui.learn_sentence_placeholder}
-                            </span>
-                          ) : (
-                            builtWords.map((w, idx) => (
-                              <button
-                                key={`${w}-${idx}`}
-                                type="button"
-                                onClick={() => handleRemoveBuiltWord(idx)}
-                                className="px-3 py-1 rounded-lg bg-red-700 text-white text-sm font-bold"
-                              >
-                                {w}
-                              </button>
-                            ))
-                          )}
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                          {(currentExercise.options || []).map((opt, idx) => (
-                            <button
-                              key={`${opt}-${idx}`}
-                              type="button"
-                              onClick={() => handleToggleWordToken(opt)}
-                              className="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:border-red-300 text-sm font-semibold"
-                            >
-                              {opt}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        {(currentExercise.options || []).map((opt, idx) => {
-                          const label = opt.includes('=')
-                            ? opt.split('=')[0].trim()
-                            : opt;
-                          const active = selectedOption === opt;
-                          return (
-                            <button
-                              key={`${opt}-${idx}`}
-                              type="button"
-                              onClick={() => setSelectedOption(opt)}
-                              className={`p-3.5 rounded-xl border text-left text-sm font-bold transition ${
-                                active
-                                  ? 'border-red-700 bg-red-50 text-red-800'
-                                  : 'border-slate-200 bg-white hover:border-red-300 text-slate-800'
-                              }`}
-                            >
-                              {label}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-
-                    {answerState && (
-                      <div
-                        className={`p-3.5 rounded-xl text-sm font-bold ${
-                          answerState.correct
-                            ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                            : 'bg-rose-50 text-rose-800 border border-rose-200'
-                        }`}
-                      >
-                        <div>{answerState.message}</div>
-                        {currentExercise.explanation && (
-                          <div className="text-xs font-medium mt-1 opacity-90">
-                            {currentExercise.explanation}
-                          </div>
-                        )}
-                      </div>
-                    )}
-
-                    <div className="flex justify-end gap-2">
-                      {!answerState ? (
-                        <button
-                          type="button"
-                          onClick={handleCheckAnswer}
-                          className="px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-sm font-bold"
-                        >
-                          {ui.learn_check_btn}
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={handleNextExercise}
-                          className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold"
-                        >
-                          {ui.learn_next_btn}
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                ) : null}
-              </div>
-            )}
-          </div>
+        {activeView === 'learn' && (
+          <ALFABE
+            exercises={exercises}
+            gamesReset={gamesReset}
+            isAdmin={isAdmin}
+            xpPoints={xpPoints}
+            streakDays={streakDays}
+            completedUnits={completedUnits}
+            wordBank={alfabeWordBank}
+            dictionaryItems={combinedDictionary}
+            selectedLang={selectedLang}
+            onAwardXp={(pts) => setXpPoints((prev) => prev + pts)}
+            onDeductHeartOrReset={() => {}}
+            onCompleteUnit={(unitKey) =>
+              setCompletedUnits((prev) =>
+                prev.includes(unitKey) ? prev : [...prev, unitKey]
+              )
+            }
+            onEditGameInAdmin={(ex) => setEditingExercise(ex)}
+            onTriggerPhotoUpload={handleTriggerPhotoUpload}
+            inlinePhotoSaving={inlinePhotoSaving}
+            exMsg={exMsg}
+            ui={ui}
+          />
         )}
 
-        {viewMode === 'ferheng' && (
-          <div className="space-y-6">
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-sm">
-              <div className="flex items-center justify-between flex-wrap gap-2">
-                <h1 className="text-2xl font-extrabold text-slate-900 flex items-center gap-2">
-                  <BookA className="w-6 h-6 text-red-700" />
-                  <span>{ui.nav_ferheng}</span>
-                </h1>
-                <span className="text-xs font-bold text-slate-500">
-                  {combinedDictionary.length} peyv (DB:{' '}
-                  {totalWordCount || dictionaryWords.length})
-                </span>
-              </div>
-
-              <form
-                onSubmit={handleDictionarySearchSubmit}
-                className="flex gap-2"
-              >
-                <div className="relative flex-1">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    value={ferhengQuery}
-                    onChange={(e) => setFerhengQuery(e.target.value)}
-                    placeholder={ui.ferheng_search_placeholder}
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-sm font-bold"
-                >
-                  {ui.ferheng_search_btn}
-                </button>
-              </form>
-
-              {searchingDict && (
-                <div className="text-xs font-semibold text-slate-500">
-                  Li Wîkîferheng / Wiktionary tê gerîn...
-                </div>
-              )}
-
-              {searchHistory.length > 0 && (
-                <div className="flex items-center gap-2 flex-wrap text-xs">
-                  <span className="inline-flex items-center gap-1 text-slate-400 font-semibold">
-                    <History className="w-3.5 h-3.5" />
-                    <span>Dawî:</span>
-                  </span>
-                  {searchHistory.map((term) => (
-                    <button
-                      key={term}
-                      type="button"
-                      onClick={() => setFerhengQuery(term)}
-                      className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium"
-                    >
-                      {term}
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              <div className="flex items-center gap-1 overflow-x-auto pb-1 pt-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedLetter('all');
-                    setFerhengQuery('');
-                  }}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-bold ${
-                    selectedLetter === 'all' && !ferhengQuery
-                      ? 'bg-red-700 text-white'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
-                >
-                  HEMÛ
-                </button>
-                {kurdishAlphabet.map((ltr) => (
-                  <button
-                    key={ltr}
-                    type="button"
-                    onClick={() => {
-                      setSelectedLetter(ltr);
-                      setFerhengQuery('');
-                    }}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-bold ${
-                      selectedLetter === ltr && !ferhengQuery
-                        ? 'bg-red-700 text-white'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                    }`}
-                  >
-                    {ltr}
-                  </button>
-                ))}
-              </div>
+        {activeView === 'ferheng' && (
+          <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-6 shadow-sm">
+            <div className="space-y-1 border-b border-slate-100 pb-4">
+              <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+                <BookA className="w-6 h-6 text-red-700" />
+                <span>{ui.nav_ferheng}</span>
+              </h1>
             </div>
 
-            {filteredDictionary.length === 0 ? (
-              <div className="bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center text-slate-500">
-                {ui.ferheng_empty_text}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                runDictionarySearch(dictQuery);
+              }}
+              className="flex flex-col sm:flex-row gap-2.5"
+            >
+              <input
+                type="text"
+                value={dictQuery}
+                onChange={(e) => setDictQuery(e.target.value)}
+                placeholder={ui.ferheng_search_placeholder}
+                className="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-600"
+              />
+              <button
+                type="submit"
+                className="px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+              >
+                {ui.ferheng_search_btn}
+              </button>
+            </form>
+
+            {audioStatusMsg && (
+              <div className="text-xs font-bold text-red-700 bg-red-50 border border-red-200 px-3.5 py-2 rounded-xl">
+                {audioStatusMsg}
               </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {filteredDictionary.map((item) => {
-                  const meaningText = getWordMeaningByLang(item, selectedLang);
-                  const exampleText = getWordExampleByLang(item, selectedLang);
-                  const isFav = favoriteWords.includes(item.word);
-                  return (
-                    <div
-                      key={item.id || item.word}
-                      onClick={() => setSelectedWordDetail(item)}
-                      className="bg-white border border-slate-200 hover:border-red-300 rounded-2xl p-5 shadow-sm hover:shadow transition cursor-pointer flex flex-col justify-between space-y-3"
-                    >
-                      <div className="space-y-1.5">
-                        <div className="flex items-start justify-between gap-2">
-                          <div>
-                            <span className="text-lg font-extrabold text-slate-900">
-                              {item.word}
+            )}
+
+            {dictError && (
+              <div className="text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 px-3.5 py-2 rounded-xl">
+                {dictError}
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="lg:col-span-2 space-y-3">
+                {dictLoading ? (
+                  <div className="p-6 rounded-xl bg-slate-50 text-xs font-bold text-slate-500">
+                    {ui.loading_text}
+                  </div>
+                ) : dictResults.length === 0 ? (
+                  <div className="p-6 rounded-xl bg-slate-50 text-xs font-bold text-slate-500">
+                    {ui.ferheng_empty_text}
+                  </div>
+                ) : (
+                  dictResults.map((entry) => {
+                    const isFav = favoriteWords.some(
+                      (w) => w.toLowerCase() === entry.word.toLowerCase()
+                    );
+                    const localizedMeaning =
+                      entry.meanings_i18n?.[selectedLang] ||
+                      entry.meaning_ku ||
+                      entry.meaning_tr ||
+                      entry.meaning_en ||
+                      '';
+
+                    return (
+                      <div
+                        key={entry.id}
+                        className="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-2.5"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="text-lg font-black text-slate-900">
+                              {entry.word}
                             </span>
-                            {item.part_of_speech && (
-                              <span className="ml-2 text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
-                                {item.part_of_speech}
+                            {entry.part_of_speech && (
+                              <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-700">
+                                {entry.part_of_speech}
                               </span>
                             )}
                           </div>
-                          <div className="flex items-center gap-1">
+
+                          <div className="flex items-center gap-1.5">
                             <button
                               type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                playDictionaryPronunciation(item);
-                              }}
-                              className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-red-700"
-                              title="Telaffuz"
+                              onClick={() => speakKurdishWord(entry.word)}
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700"
                             >
-                              <Volume2 className="w-4 h-4" />
+                              <Volume2 className="w-3.5 h-3.5 text-red-700" />
+                              <span>{ui.pronounce_label}</span>
                             </button>
+
                             <button
                               type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                toggleFavoriteWord(item.word);
-                              }}
-                              className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-red-700"
-                              title="Bijare"
+                              onClick={() => toggleFavoriteWord(entry.word)}
+                              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs font-bold ${
+                                isFav
+                                  ? 'bg-amber-100 border-amber-300 text-amber-900'
+                                  : 'bg-white border-slate-200 text-slate-700'
+                              }`}
                             >
-                              <Star
-                                className={`w-4 h-4 ${
-                                  isFav ? 'fill-amber-400 text-amber-500' : ''
-                                }`}
-                              />
+                              <Star className="w-3.5 h-3.5" />
+                              <span>
+                                {isFav
+                                  ? ui.in_favorite_label
+                                  : ui.add_favorite_label}
+                              </span>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => setSelectedDictWord(entry)}
+                              className="px-2.5 py-1.5 rounded-lg bg-red-700 text-white text-xs font-bold"
+                            >
+                              {ui.detail_label}
                             </button>
                           </div>
                         </div>
-                        {meaningText && (
-                          <p className="text-sm font-semibold text-slate-800">
-                            {meaningText}
-                          </p>
-                        )}
-                        {exampleText && (
-                          <p className="text-xs italic text-slate-500">
-                            “{exampleText}”
+
+                        {localizedMeaning && (
+                          <p className="text-sm text-slate-800 font-medium">
+                            {localizedMeaning}
                           </p>
                         )}
                       </div>
-                      <div className="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-100">
-                        <span>
-                          {item.sourceType === 'wiktionary'
-                            ? 'Wiktionary'
-                            : 'Ferheng'}
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-red-700 font-semibold">
-                          <Eye className="w-3 h-3" />
-                          <span>Hûrgilî</span>
-                        </span>
-                      </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })
+                )}
               </div>
-            )}
-          </div>
-        )}
 
-        {viewMode === 'admin' && (
-          <div className="space-y-8">
-            {!isAdmin ? (
-              <div className="max-w-md mx-auto bg-white border border-slate-200 rounded-2xl p-8 shadow-sm space-y-5">
-                <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-xl bg-red-50 text-red-700 flex items-center justify-center">
-                    <Lock className="w-5 h-5" />
+              <div className="space-y-4">
+                <div className="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-2">
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                    {ui.favorite_label} ({favoriteWords.length})
                   </div>
-                  <div>
-                    <h1 className="text-xl font-extrabold text-slate-900">
-                      Têketina Rêveber
-                    </h1>
-                    <p className="text-xs text-slate-500">
-                      Şîfreya rêveberiyê binivîse
-                    </p>
-                  </div>
-                </div>
-                <form onSubmit={handleAdminLogin} className="space-y-4">
-                  <input
-                    type="password"
-                    value={passwordInput}
-                    onChange={(e) => setPasswordInput(e.target.value)}
-                    placeholder="Şîfre..."
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
-                  />
-                  {authError && (
-                    <p className="text-xs font-bold text-red-600">
-                      {authError}
-                    </p>
-                  )}
-                  <button
-                    type="submit"
-                    className="w-full py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-sm font-bold"
-                  >
-                    Têkeve
-                  </button>
-                </form>
-              </div>
-            ) : (
-              <div className="space-y-8">
-                <div className="bg-white border border-slate-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex items-center gap-2.5">
-                    <LayoutDashboard className="w-5 h-5 text-red-700" />
-                    <h1 className="text-xl font-extrabold text-slate-900">
-                      Panela Rêveber (Admin)
-                    </h1>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold"
-                  >
-                    <LogOut className="w-4 h-4" />
-                    <span>Derkeve</span>
-                  </button>
-                </div>
-
-                <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-5 shadow-sm">
-                  <div className="flex items-center justify-between flex-wrap gap-3">
-                    <div>
-                      <h2 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
-                        <Sparkles className="w-5 h-5 text-red-700" />
-                        <span>
-                          Rêveberiya Hînbûn / Lîstik (31 Tîp û Peyvên ALFABE)
-                        </span>
-                      </h2>
-                      <p className="text-xs text-slate-500 mt-0.5">
-                        Her tîp û peyvê sererast bike û wêneyan rasterast ji
-                        komputerê bar bike.
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-2 flex-wrap">
+                  <div className="flex flex-wrap gap-1.5">
+                    {favoriteWords.map((fw) => (
                       <button
+                        key={fw}
                         type="button"
-                        onClick={handleResetAlfabeDefaultWords}
-                        className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold"
+                        onClick={() => {
+                          setDictQuery(fw);
+                          runDictionarySearch(fw);
+                        }}
+                        className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-red-400 text-xs font-bold text-slate-800"
                       >
-                        Standard Bike
+                        {fw}
                       </button>
-                      <button
-                        type="button"
-                        onClick={handleSaveAllAlfabeWords}
-                        className="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-bold"
-                      >
-                        Hemû Tîp û Peyvan Tomar Bike
-                      </button>
-                    </div>
-                  </div>
-
-                  {alfabeEditMsg && (
-                    <div className="p-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
-                      {alfabeEditMsg}
-                    </div>
-                  )}
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[460px] overflow-y-auto pr-1">
-                    {alfabeWords.map((item, idx) => (
-                      <div
-                        key={item.id}
-                        className="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2"
-                      >
-                        <div className="flex items-center justify-between text-[11px] font-bold text-slate-500">
-                          <span>#{idx + 1}</span>
-                          <span>ID: {item.id}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <input
-                            type="text"
-                            value={item.letter || ''}
-                            onChange={(e) =>
-                              handleInlineAlfabeFieldChange(
-                                item.id,
-                                'letter',
-                                e.target.value
-                              )
-                            }
-                            aria-label={`Tîp ${idx + 1}`}
-                            className="w-14 px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-extrabold text-center text-red-700"
-                          />
-                          <input
-                            type="text"
-                            value={item.word || ''}
-                            onChange={(e) =>
-                              handleInlineAlfabeFieldChange(
-                                item.id,
-                                'word',
-                                e.target.value
-                              )
-                            }
-                            aria-label={`Peyv ${idx + 1}`}
-                            placeholder="Peyv..."
-                            className="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-bold text-slate-900"
-                          />
-                        </div>
-                        <div className="flex items-center justify-between gap-2 pt-1">
-                          <span className="text-[11px] text-slate-500 truncate">
-                            {item.image_url
-                              ? 'Wêne barkirî ye'
-                              : 'Wêne nehatiye barkirin'}
-                          </span>
-                          <button
-                            type="button"
-                            disabled={inlinePhotoSaving}
-                            onClick={(e) =>
-                              handleTriggerInlinePhotoUpload(e, {
-                                wordItem: item,
-                                mode: 'alfabe_word'
-                              })
-                            }
-                            className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-red-50 hover:border-red-300 text-xs font-bold text-slate-700 hover:text-red-700"
-                          >
-                            <Upload className="w-3.5 h-3.5 text-red-700" />
-                            <span>
-                              {inlinePhotoSaving ? '...' : 'Wêne Bar Bike'}
-                            </span>
-                          </button>
-                        </div>
-                      </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-5 shadow-sm">
-                  <div className="flex items-center justify-between flex-wrap gap-2">
-                    <div>
-                      <h2 className="text-lg font-extrabold text-slate-900">
-                        Lîstika Nû ya ALFABE: 4 Peyv û 4 Wêne
-                      </h2>
-                      <p className="text-xs text-slate-500 mt-0.5">
-                        4 peyvan binivîse û wêneyan rasterast ji komputerê
-                        hilbijêre. Her lîstika nû li jêr di &quot;Lîstik û
-                        Pirs&quot; de tê guherandin.
-                      </p>
-                    </div>
-                  </div>
-
-                  {exMsg && (
-                    <div className="p-3 rounded-xl bg-red-50 text-red-800 border border-red-200 text-xs font-bold">
-                      {exMsg}
-                    </div>
-                  )}
-
-                  <form
-                    onSubmit={handleCreateAlfabeRound}
-                    className="grid grid-cols-1 md:grid-cols-3 gap-4"
-                  >
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Navê Qonaxê / Lîstikê
-                      </label>
-                      <input
-                        type="text"
-                        value={alfabeRoundForm.roundTitle}
-                        onChange={(e) =>
-                          setAlfabeRoundForm((prev) => ({
-                            ...prev,
-                            roundTitle: e.target.value
-                          }))
-                        }
-                        placeholder="Mînak: ALFABE - Koma Nû"
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        4 Peyv (her rêzek an bi bêhnokê)
-                      </label>
-                      <textarea
-                        rows={3}
-                        value={alfabeRoundForm.wordsText}
-                        onChange={(e) =>
-                          setAlfabeRoundForm((prev) => ({
-                            ...prev,
-                            wordsText: e.target.value
-                          }))
-                        }
-                        placeholder={'Agir\nBilbil\nCemed\nÇay'}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        4 Wêne Ji Komputerê Hilbijêre
-                      </label>
-                      <label className="w-full min-h-[78px] px-3 py-2.5 rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-red-50/40 hover:border-red-300 transition cursor-pointer flex flex-col items-center justify-center text-center gap-1">
-                        <Upload className="w-4 h-4 text-red-700" />
-                        <span className="text-xs font-bold text-slate-700">
-                          {alfabeRoundFiles.length > 0
-                            ? `${alfabeRoundFiles.length} wêne hatin hilbijartin`
-                            : 'Wêneyan ji komputerê hilbijêre (heta 4)'}
-                        </span>
-                        <input
-                          type="file"
-                          accept="image/*"
-                          multiple
-                          onChange={handleAlfabeRoundFilesChange}
-                          className="hidden"
-                        />
-                      </label>
-                    </div>
-                    <div className="md:col-span-3 flex justify-end">
-                      <button
-                        type="submit"
-                        disabled={uploadingAlfabeRound}
-                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 disabled:opacity-60 text-white text-sm font-bold"
-                      >
-                        <Plus className="w-4 h-4" />
-                        <span>
-                          {uploadingAlfabeRound
-                            ? 'Wêne tên barkirin...'
-                            : 'Lîstika 4 Peyv û 4 Wêneyan Lê Zêde Bike'}
-                        </span>
-                      </button>
-                    </div>
-                  </form>
-                </div>
-
-                <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-5 shadow-sm">
-                  <div className="flex items-center justify-between flex-wrap gap-2">
-                    <div>
-                      <h2 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
-                        <Sparkles className="w-5 h-5 text-red-700" />
-                        <span>
-                          Rêveberiya Lîstikên Taybet: Tîpa Pêşîn, Bîr û Tîpa Kêm
-                        </span>
-                      </h2>
-                      <p className="text-xs text-slate-500 mt-0.5">
-                        Ji bo her sê modên ALFABE (first_letter, memory,
-                        missing_letter) pirs û setên taybet çêbike û pîştî
-                        tomarkirinê biguherîne.
-                      </p>
-                    </div>
-                  </div>
-
-                  <form
-                    onSubmit={handleCreateSpecialGameExercise}
-                    className="grid grid-cols-1 md:grid-cols-3 gap-4"
-                  >
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Moda Lîstikê
-                      </label>
-                      <select
-                        value={specialGameForm.mode}
-                        onChange={(e) =>
-                          setSpecialGameForm((prev) => ({
-                            ...prev,
-                            mode: e.target.value
-                          }))
-                        }
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold"
-                      >
-                        <option value="first_letter">
-                          Tîpa Pêşîn Bibîne (first_letter)
-                        </option>
-                        <option value="memory">
-                          Lîstika Bîrê / Hafıza (memory)
-                        </option>
-                        <option value="missing_letter">
-                          Tîpa Kêm Dagire (missing_letter)
-                        </option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Navê Qonaxê (Unit)
-                      </label>
-                      <input
-                        type="text"
-                        value={specialGameForm.unitTitle}
-                        onChange={(e) =>
-                          setSpecialGameForm((prev) => ({
-                            ...prev,
-                            unitTitle: e.target.value
-                          }))
-                        }
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Wêne (Ji Komputerê)
-                      </label>
-                      <div className="flex gap-2">
-                        <input
-                          type="text"
-                          value={specialGameForm.imageUrl}
-                          onChange={(e) =>
-                            setSpecialGameForm((prev) => ({
-                              ...prev,
-                              imageUrl: e.target.value
-                            }))
-                          }
-                          placeholder="URL an wêne bar bike..."
-                          className="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                        />
-                        <label className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold cursor-pointer flex items-center gap-1">
-                          <Upload className="w-3.5 h-3.5" />
-                          <span>{uploadingSpecialImg ? '...' : 'Wêne'}</span>
-                          <input
-                            type="file"
-                            accept="image/*"
-                            onChange={handleSpecialGameImageUpload}
-                            className="hidden"
-                          />
-                        </label>
-                      </div>
-                    </div>
-
-                    <div className="md:col-span-2">
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Nivîsa Pirsê / Sernavê Taybet
-                      </label>
-                      <input
-                        type="text"
-                        value={specialGameForm.questionText}
-                        onChange={(e) =>
-                          setSpecialGameForm((prev) => ({
-                            ...prev,
-                            questionText: e.target.value
-                          }))
-                        }
-                        placeholder="Mînak: Ev peyv bi kîjan tîpê dest pê dike?"
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-
-                    {specialGameForm.mode === 'first_letter' && (
-                      <>
-                        <div>
-                          <label className="block text-xs font-bold text-slate-700 mb-1">
-                            Tîpa Rast (Vala bihêle bixweber tê dîtin)
-                          </label>
-                          <input
-                            type="text"
-                            value={specialGameForm.correctLetter}
-                            onChange={(e) =>
-                              setSpecialGameForm((prev) => ({
-                                ...prev,
-                                correctLetter: e.target.value
-                              }))
-                            }
-                            placeholder="Mînak: B"
-                            className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                          />
-                        </div>
-                        <div className="md:col-span-3">
-                          <label className="block text-xs font-bold text-slate-700 mb-1">
-                            Peyva Armanc
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            value={specialGameForm.targetWord}
-                            onChange={(e) =>
-                              setSpecialGameForm((prev) => ({
-                                ...prev,
-                                targetWord: e.target.value
-                              }))
-                            }
-                            placeholder="Mînak: Berf"
-                            className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                          />
-                        </div>
-                      </>
-                    )}
-
-                    {specialGameForm.mode === 'memory' && (
-                      <div className="md:col-span-3">
-                        <label className="block text-xs font-bold text-slate-700 mb-1">
-                          Cotên Kartên Bîrê (Her rêzek: Tîp=Peyv, heta 4 cotan)
-                        </label>
-                        <textarea
-                          rows={4}
-                          required
-                          value={specialGameForm.memoryPairsText}
-                          onChange={(e) =>
-                            setSpecialGameForm((prev) => ({
-                              ...prev,
-                              memoryPairsText: e.target.value
-                            }))
-                          }
-                          placeholder={'A=Agir\nB=Berf\nC=Cemed\nÇ=Çay'}
-                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                        />
-                      </div>
-                    )}
-
-                    {specialGameForm.mode === 'missing_letter' && (
-                      <>
-                        <div>
-                          <label className="block text-xs font-bold text-slate-700 mb-1">
-                            Peyva Tam
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            value={specialGameForm.targetWord}
-                            onChange={(e) =>
-                              setSpecialGameForm((prev) => ({
-                                ...prev,
-                                targetWord: e.target.value
-                              }))
-                            }
-                            placeholder="Mînak: Pirtûk"
-                            className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-xs font-bold text-slate-700 mb-1">
-                            Rêza Tîpa Vala (0 = tîpa 1em, 1 = tîpa 2em...)
-                          </label>
-                          <input
-                            type="number"
-                            min="0"
-                            value={specialGameForm.missingIndex}
-                            onChange={(e) =>
-                              setSpecialGameForm((prev) => ({
-                                ...prev,
-                                missingIndex: e.target.value
-                              }))
-                            }
-                            className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-xs font-bold text-slate-700 mb-1">
-                            Tîpa Winda ya Rast (Vala bihêle bixweber tê
-                            girtin)
-                          </label>
-                          <input
-                            type="text"
-                            value={specialGameForm.correctLetter}
-                            onChange={(e) =>
-                              setSpecialGameForm((prev) => ({
-                                ...prev,
-                                correctLetter: e.target.value
-                              }))
-                            }
-                            placeholder="Mînak: i"
-                            className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                          />
-                        </div>
-                      </>
-                    )}
-
-                    <div className="md:col-span-3 flex justify-end">
-                      <button
-                        type="submit"
-                        disabled={savingSpecialGame}
-                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 disabled:opacity-60 text-white text-sm font-bold"
-                      >
-                        <Plus className="w-4 h-4" />
-                        <span>
-                          {savingSpecialGame
-                            ? 'Tê tomarkirin...'
-                            : 'Lîstika Taybet Tomar Bike'}
-                        </span>
-                      </button>
-                    </div>
-                  </form>
-
-                  <div className="border-t border-slate-100 pt-4 space-y-2.5">
-                    <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                      Qeydên Taybet ên Heyî (
-                      {
-                        exercises.filter((ex) =>
-                          ['first_letter', 'memory', 'missing_letter'].includes(
-                            ex.exercise_type
-                          )
-                        ).length
-                      }
-                      )
-                    </div>
-                    <div className="divide-y divide-slate-100">
-                      {exercises
-                        .filter((ex) =>
-                          ['first_letter', 'memory', 'missing_letter'].includes(
-                            ex.exercise_type
-                          )
-                        )
-                        .map((ex) => (
-                          <div
-                            key={ex.id}
-                            className="py-2.5 flex items-center justify-between gap-3 flex-wrap"
-                          >
-                            <div>
-                              <div className="text-sm font-bold text-slate-900">
-                                {ex.question_text}
-                              </div>
-                              <div className="text-xs text-slate-500">
-                                Mod: <strong>{ex.exercise_type}</strong> •
-                                Peyv/Set: {ex.explanation || ex.correct_answer}
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <button
-                                type="button"
-                                onClick={() => handleEditGameInAdmin(ex)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold border border-amber-300"
-                              >
-                                <Edit3 className="w-3.5 h-3.5" />
-                                <span>Biguherîne</span>
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => handleDeleteExercise(ex.id)}
-                                className="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700"
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
-                            </div>
-                          </div>
-                        ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-5 shadow-sm">
-                  <h2 className="text-lg font-extrabold text-slate-900">
-                    {editingId
-                      ? 'Materyalê Biguherîne'
-                      : 'Materyala Nû Lê Zêde Bike'}
-                  </h2>
-
-                  {statusMsg.text && (
-                    <div
-                      className={`p-3.5 rounded-xl text-sm font-semibold flex items-center gap-2 ${
-                        statusMsg.type === 'error'
-                          ? 'bg-red-50 text-red-700 border border-red-200'
-                          : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                      }`}
-                    >
-                      {statusMsg.type === 'error' ? (
-                        <AlertCircle className="w-4 h-4" />
-                      ) : (
-                        <CheckCircle2 className="w-4 h-4" />
-                      )}
-                      <span>{statusMsg.text}</span>
-                    </div>
-                  )}
-
-                  <form
-                    onSubmit={handleSaveLesson}
-                    className="grid grid-cols-1 md:grid-cols-2 gap-4"
-                  >
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Sernav
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.title}
-                        onChange={(e) =>
-                          setFormData((prev) => ({
-                            ...prev,
-                            title: e.target.value
-                          }))
-                        }
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Beş
-                      </label>
-                      <select
-                        value={formData.category_slug}
-                        onChange={(e) =>
-                          setFormData((prev) => ({
-                            ...prev,
-                            category_slug: e.target.value
-                          }))
-                        }
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      >
-                        {categories.map((c) => (
-                          <option key={c.slug} value={c.slug}>
-                            {c.name}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Cureyê Materyalê
-                      </label>
-                      <select
-                        value={formData.media_type}
-                        onChange={(e) =>
-                          setFormData((prev) => ({
-                            ...prev,
-                            media_type: e.target.value
-                          }))
-                        }
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      >
-                        {dynamicMediaTypes.map((m) => (
-                          <option key={m.id} value={m.id}>
-                            {m.label}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Lînka Medyayê (URL)
-                      </label>
-                      <div className="flex gap-2">
-                        <input
-                          type="text"
-                          value={formData.media_url}
-                          onChange={(e) =>
-                            setFormData((prev) => ({
-                              ...prev,
-                              media_url: e.target.value
-                            }))
-                          }
-                          className="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                        />
-                        <label className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold cursor-pointer flex items-center gap-1">
-                          <Upload className="w-3.5 h-3.5" />
-                          <span>
-                            {uploadingField === 'media_url' ? '...' : 'Bar Bike'}
-                          </span>
-                          <input
-                            type="file"
-                            onChange={(e) => handleFileUpload(e, 'media_url')}
-                            className="hidden"
-                          />
-                        </label>
-                      </div>
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Wêneyê Bergê (Ji Komputerê)
-                      </label>
-                      <div className="flex gap-2">
-                        <input
-                          type="text"
-                          value={formData.thumbnail_url}
-                          onChange={(e) =>
-                            setFormData((prev) => ({
-                              ...prev,
-                              thumbnail_url: e.target.value
-                            }))
-                          }
-                          className="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                        />
-                        <label className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold cursor-pointer flex items-center gap-1">
-                          <Upload className="w-3.5 h-3.5" />
-                          <span>
-                            {uploadingField === 'thumbnail_url'
-                              ? '...'
-                              : 'Wêne'}
-                          </span>
-                          <input
-                            type="file"
-                            accept="image/*"
-                            onChange={(e) =>
-                              handleFileUpload(e, 'thumbnail_url')
-                            }
-                            className="hidden"
-                          />
-                        </label>
-                      </div>
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Ast
-                      </label>
-                      <input
-                        type="text"
-                        value={formData.level}
-                        onChange={(e) =>
-                          setFormData((prev) => ({
-                            ...prev,
-                            level: e.target.value
-                          }))
-                        }
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Pol
-                      </label>
-                      <input
-                        type="text"
-                        value={formData.grade_level}
-                        onChange={(e) =>
-                          setFormData((prev) => ({
-                            ...prev,
-                            grade_level: e.target.value
-                          }))
-                        }
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        PDF-ya Rêbera Mamosteyan
-                      </label>
-                      <div className="flex gap-2">
-                        <input
-                          type="text"
-                          value={formData.guide_pdf_url}
-                          onChange={(e) =>
-                            setFormData((prev) => ({
-                              ...prev,
-                              guide_pdf_url: e.target.value
-                            }))
-                          }
-                          className="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                        />
-                        <label className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold cursor-pointer flex items-center gap-1">
-                          <Upload className="w-3.5 h-3.5" />
-                          <span>
-                            {uploadingField === 'guide_pdf_url'
-                              ? '...'
-                              : 'PDF'}
-                          </span>
-                          <input
-                            type="file"
-                            accept=".pdf"
-                            onChange={(e) =>
-                              handleFileUpload(e, 'guide_pdf_url')
-                            }
-                            className="hidden"
-                          />
-                        </label>
-                      </div>
-                    </div>
-                    <div className="md:col-span-2">
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Kurte / Şirove
-                      </label>
-                      <textarea
-                        rows={2}
-                        value={formData.description}
-                        onChange={(e) =>
-                          setFormData((prev) => ({
-                            ...prev,
-                            description: e.target.value
-                          }))
-                        }
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-                    <div className="md:col-span-2">
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Notên Rêbera Mamosteyan
-                      </label>
-                      <textarea
-                        rows={3}
-                        value={formData.teacher_guide}
-                        onChange={(e) =>
-                          setFormData((prev) => ({
-                            ...prev,
-                            teacher_guide: e.target.value
-                          }))
-                        }
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-                    <div className="md:col-span-2 flex items-center gap-3">
-                      <button
-                        type="submit"
-                        className="px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-sm font-bold"
-                      >
-                        {editingId ? 'Nû Bike' : 'Tomar Bike'}
-                      </button>
-                      {editingId && (
-                        <button
-                          type="button"
-                          onClick={resetForm}
-                          className="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-800 text-sm font-bold"
-                        >
-                          Betal Bike
-                        </button>
-                      )}
-                    </div>
-                  </form>
-                </div>
-
-                <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-sm">
-                  <h2 className="text-lg font-extrabold text-slate-900">
-                    Materyalên Heyî ({lessons.length})
-                  </h2>
-                  <div className="divide-y divide-slate-100">
-                    {lessons.map((item) => (
-                      <div
-                        key={item.id}
-                        className="py-3 flex items-center justify-between gap-3 flex-wrap"
-                      >
-                        <div>
-                          <div className="font-bold text-slate-900">
-                            {item.title}
-                          </div>
-                          <div className="text-xs text-slate-500">
-                            {getCategoryName(item.category_slug)} • {item.level}{' '}
-                            • {item.grade_level}
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => startEditing(item)}
-                            className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700"
-                            title="Biguherîne"
-                          >
-                            <Edit3 className="w-4 h-4" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteLesson(item.id)}
-                            className="p-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-700"
-                            title="Jê Bibe"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-sm">
-                  <div className="flex items-center justify-between flex-wrap gap-2">
-                    <h2 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
-                      <FolderEdit className="w-5 h-5 text-red-700" />
-                      <span>Rêveberiya Beşan</span>
-                    </h2>
-                    {catMsg && (
-                      <span className="text-xs font-bold text-emerald-700">
-                        {catMsg}
+                {selectedDictWord && (
+                  <div className="p-4 rounded-2xl border border-slate-200 bg-white space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-lg font-black text-slate-900">
+                        {selectedDictWord.word}
+                      </h3>
+                      <span className="text-xs font-bold text-red-700">
+                        {selectedDictWord.part_of_speech}
                       </span>
+                    </div>
+                    {selectedDictWord.meaning_ku && (
+                      <p className="text-xs text-slate-700">
+                        <strong className="font-extrabold">KU:</strong>{' '}
+                        {selectedDictWord.meaning_ku}
+                      </p>
+                    )}
+                    {selectedDictWord.meaning_tr && (
+                      <p className="text-xs text-slate-700">
+                        <strong className="font-extrabold">TR:</strong>{' '}
+                        {selectedDictWord.meaning_tr}
+                      </p>
+                    )}
+                    {selectedDictWord.meaning_en && (
+                      <p className="text-xs text-slate-700">
+                        <strong className="font-extrabold">EN:</strong>{' '}
+                        {selectedDictWord.meaning_en}
+                      </p>
+                    )}
+                    {selectedDictWord.example_sentence && (
+                      <p className="text-xs italic text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                        "{selectedDictWord.example_sentence}"
+                      </p>
                     )}
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-                    {categories.map((cat) => (
-                      <div
-                        key={cat.slug}
-                        className="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50"
-                      >
-                        <input
-                          type="text"
-                          value={cat.name}
-                          onChange={(e) =>
-                            handleUpdateCategoryName(cat.slug, e.target.value)
-                          }
-                          className="flex-1 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm font-semibold"
-                        />
-                        {categories.length > 1 && (
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteCategory(cat.slug)}
-                            className="p-1.5 text-red-600 hover:bg-red-50 rounded-lg"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-                    <form onSubmit={handleAddCategory} className="flex gap-2">
-                      <input
-                        type="text"
-                        value={newCatName}
-                        onChange={(e) => setNewCatName(e.target.value)}
-                        placeholder="Navê beşa nû..."
-                        className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
-                      <button
-                        type="submit"
-                        className="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold"
-                      >
-                        Beş Lê Zêde Bike
-                      </button>
-                    </form>
-                    <button
-                      type="button"
-                      onClick={handleSaveCategories}
-                      className="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-bold"
-                    >
-                      Beşan Tomar Bike
-                    </button>
-                  </div>
-                </div>
+                )}
 
-                <div
-                  id="admin-exercises-section"
-                  className="bg-white border border-slate-200 rounded-2xl p-6 space-y-5 shadow-sm"
-                >
-                  <div className="flex items-center justify-between flex-wrap gap-2">
-                    <div>
-                      <h2 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
-                        <ClipboardList className="w-5 h-5 text-red-700" />
-                        <span>Lîstik û Pirs ({exercises.length})</span>
-                      </h2>
-                      <p className="text-xs text-slate-500 mt-0.5">
-                        Hemû lîstikên nû û heyî li vir têne guherandin an
-                        jêbirin.
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={handleResetAllGames}
-                      className="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold"
-                    >
-                      Hemû Lîstikan Sifir Bike
-                    </button>
-                  </div>
-
-                  {editingExId && (
-                    <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs font-bold flex items-center justify-between gap-2">
-                      <span>
-                        Niha Lîstik / Pirs #{editingExId} tê guherandin.
-                      </span>
-                      <button
-                        type="button"
-                        onClick={resetExForm}
-                        className="underline font-extrabold"
-                      >
-                        Formê Paqij Bike
-                      </button>
-                    </div>
-                  )}
-
+                {isAdmin && (
                   <form
-                    onSubmit={handleSaveExercise}
-                    className="grid grid-cols-1 md:grid-cols-2 gap-4"
+                    onSubmit={handleAddCustomDictEntry}
+                    className="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-2.5"
                   >
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Navê Qonaxê / Lîstikê (Unit)
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={exForm.unit_title}
-                        onChange={(e) =>
-                          setExForm((prev) => ({
-                            ...prev,
-                            unit_title: e.target.value
-                          }))
-                        }
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
+                    <div className="text-xs font-extrabold text-slate-800">
+                      + {ui.nav_ferheng}
                     </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Cureyê Pirsê / Lîstikê
-                      </label>
-                      <select
-                        value={exForm.exercise_type}
-                        onChange={(e) =>
-                          setExForm((prev) => ({
-                            ...prev,
-                            exercise_type: e.target.value
-                          }))
-                        }
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      >
-                        <option value="choice">{ui.learn_type_choice}</option>
-                        <option value="sentence">
-                          {ui.learn_type_sentence}
-                        </option>
-                        <option value="match">{ui.learn_type_match}</option>
-                        <option value="first_letter">
-                          Tîpa Pêşîn Bibîne (First Letter)
-                        </option>
-                        <option value="memory">
-                          Lîstika Bîrê (Memory Cards)
-                        </option>
-                        <option value="missing_letter">
-                          Tîpa Kêm Dagire (Missing Letter)
-                        </option>
-                        <option value="fill">{ui.learn_type_fill}</option>
-                        <option value="image">{ui.learn_type_image}</option>
-                      </select>
-                    </div>
-                    <div className="md:col-span-2">
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Nivîsa Pirsê / Sernavê Lîstikê
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={exForm.question_text}
-                        onChange={(e) =>
-                          setExForm((prev) => ({
-                            ...prev,
-                            question_text: e.target.value
-                          }))
-                        }
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Vebijêrk / Peyv=Wêne (her rêzek yek)
-                      </label>
-                      <textarea
-                        rows={3}
-                        value={exForm.options_raw}
-                        onChange={(e) =>
-                          setExForm((prev) => ({
-                            ...prev,
-                            options_raw: e.target.value
-                          }))
-                        }
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-                    <div className="space-y-3">
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">
-                          Bersiva Rast
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={exForm.correct_answer}
-                          onChange={(e) =>
-                            setExForm((prev) => ({
-                              ...prev,
-                              correct_answer: e.target.value
-                            }))
-                          }
-                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                        />
+                    {dictAdminMsg && (
+                      <div className="text-xs font-bold text-emerald-700">
+                        {dictAdminMsg}
                       </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">
-                          Peyva Armanc / Ravekirin
-                        </label>
-                        <input
-                          type="text"
-                          value={exForm.explanation}
-                          onChange={(e) =>
-                            setExForm((prev) => ({
-                              ...prev,
-                              explanation: e.target.value
-                            }))
-                          }
-                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                        />
-                      </div>
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Wêneyê Pirsê / Lîstikê (Ji Komputerê)
-                      </label>
-                      <div className="flex gap-2">
-                        <input
-                          type="text"
-                          value={exForm.image_url}
-                          onChange={(e) =>
-                            setExForm((prev) => ({
-                              ...prev,
-                              image_url: e.target.value
-                            }))
-                          }
-                          className="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                        />
-                        <label className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold cursor-pointer flex items-center gap-1">
-                          <Upload className="w-3.5 h-3.5" />
-                          <span>{uploadingExImg ? '...' : 'Wêne'}</span>
-                          <input
-                            type="file"
-                            accept="image/*"
-                            onChange={handleExImageUpload}
-                            className="hidden"
-                          />
-                        </label>
-                      </div>
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Dengê Pirsê / Lîstikê
-                      </label>
-                      <div className="flex gap-2">
-                        <input
-                          type="text"
-                          value={exForm.audio_url}
-                          onChange={(e) =>
-                            setExForm((prev) => ({
-                              ...prev,
-                              audio_url: e.target.value
-                            }))
-                          }
-                          className="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                        />
-                        <label className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold cursor-pointer flex items-center gap-1">
-                          <Upload className="w-3.5 h-3.5" />
-                          <span>{uploadingExAudio ? '...' : 'Deng'}</span>
-                          <input
-                            type="file"
-                            accept="audio/*"
-                            onChange={handleExAudioUpload}
-                            className="hidden"
-                          />
-                        </label>
-                      </div>
-                    </div>
-                    <div className="md:col-span-2 flex items-center gap-3">
-                      <button
-                        type="submit"
-                        className="px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-sm font-bold"
-                      >
-                        {editingExId
-                          ? 'Lîstik / Pirsê Nû Bike'
-                          : 'Lîstik / Pirsê Lê Zêde Bike'}
-                      </button>
-                      {editingExId && (
-                        <button
-                          type="button"
-                          onClick={resetExForm}
-                          className="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-800 text-sm font-bold"
-                        >
-                          Betal Bike
-                        </button>
-                      )}
-                    </div>
-                  </form>
-
-                  <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100">
-                    <select
-                      value={adminExUnitFilter}
-                      onChange={(e) => setAdminExUnitFilter(e.target.value)}
-                      className="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold"
-                    >
-                      <option value="all">Hemû Qonax</option>
-                      {adminExerciseUnits.map((u) => (
-                        <option key={u} value={u}>
-                          {u}
-                        </option>
-                      ))}
-                    </select>
+                    )}
                     <input
                       type="text"
-                      value={adminExSearch}
-                      onChange={(e) => setAdminExSearch(e.target.value)}
-                      placeholder="Di lîstik û pirsan de bigere..."
-                      className="px-3 py-1.5 rounded-xl border border-slate-200 text-xs"
+                      required
+                      value={newDictWord}
+                      onChange={(e) => setNewDictWord(e.target.value)}
+                      placeholder="Peyv"
+                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white"
                     />
+                    <input
+                      type="text"
+                      value={newDictPos}
+                      onChange={(e) => setNewDictPos(e.target.value)}
+                      placeholder="Cure (navdêr...)"
+                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white"
+                    />
+                    <input
+                      type="text"
+                      value={newDictKu}
+                      onChange={(e) => setNewDictKu(e.target.value)}
+                      placeholder="Wate (Kurmancî)"
+                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white"
+                    />
+                    <input
+                      type="text"
+                      value={newDictTr}
+                      onChange={(e) => setNewDictTr(e.target.value)}
+                      placeholder="Wate (Türkçe)"
+                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white"
+                    />
+                    <input
+                      type="text"
+                      value={newDictEn}
+                      onChange={(e) => setNewDictEn(e.target.value)}
+                      placeholder="Wate (English)"
+                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white"
+                    />
+                    <input
+                      type="text"
+                      value={newDictExample}
+                      onChange={(e) => setNewDictExample(e.target.value)}
+                      placeholder="Hevoka mînak"
+                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white"
+                    />
+                    <button
+                      type="submit"
+                      className="w-full py-2 rounded-xl bg-red-700 text-white text-xs font-extrabold"
+                    >
+                      +
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {activeView === 'admin' && (
+          <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-6 shadow-sm">
+            {!isAdmin ? (
+              <form
+                onSubmit={handleAdminLogin}
+                className="max-w-md mx-auto py-6 space-y-4"
+              >
+                <div className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
+                  <Lock className="w-5 h-5 text-red-700" />
+                  <span>{ui.admin_login_title}</span>
+                </div>
+                <p className="text-xs text-slate-500">{ui.admin_login_desc}</p>
+                {authError && (
+                  <div className="p-3 rounded-xl bg-red-50 text-red-700 text-xs font-bold border border-red-200">
+                    {authError}
+                  </div>
+                )}
+                <input
+                  type="password"
+                  value={passcodeInput}
+                  onChange={(e) => setPasscodeInput(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"
+                />
+                <button
+                  type="submit"
+                  className="w-full py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                >
+                  {ui.admin_login_btn}
+                </button>
+              </form>
+            ) : (
+              <div className="space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                  <div className="flex items-center gap-2">
+                    <LayoutDashboard className="w-5 h-5 text-red-700" />
+                    <h1 className="text-xl font-extrabold text-slate-900">
+                      {ui.nav_admin}
+                    </h1>
                   </div>
 
-                  <div className="divide-y divide-slate-100">
-                    {filteredAdminExercises.map((ex) => (
-                      <div
-                        key={ex.id}
-                        className={`py-3 px-2 rounded-xl flex items-center justify-between gap-3 flex-wrap ${
-                          editingExId === ex.id ? 'bg-amber-50/70' : ''
-                        }`}
-                      >
-                        <div>
-                          <div className="font-bold text-sm text-slate-900">
-                            {ex.question_text}
-                          </div>
-                          <div className="text-xs text-slate-500">
-                            {ex.unit_title} • Cure: {ex.exercise_type} •
-                            Bersiv: {ex.correct_answer}
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => handleEditGameInAdmin(ex)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold border border-amber-300"
-                            title="Formu Aç (Admin)"
-                          >
-                            <Edit3 className="w-3.5 h-3.5" />
-                            <span>Biguherîne (Form)</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteExercise(ex.id)}
-                            className="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700"
-                            title="Jê Bibe"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
-                        </div>
-                      </div>
-                    ))}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setAdminTab('materials')}
+                      className={`px-3.5 py-2 rounded-xl text-xs font-extrabold ${
+                        adminTab === 'materials'
+                          ? 'bg-red-700 text-white'
+                          : 'bg-slate-100 text-slate-700'
+                      }`}
+                    >
+                      {ui.list_all_title}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAdminTab('categories')}
+                      className={`px-3.5 py-2 rounded-xl text-xs font-extrabold ${
+                        adminTab === 'categories'
+                          ? 'bg-red-700 text-white'
+                          : 'bg-slate-100 text-slate-700'
+                      }`}
+                    >
+                      {ui.all_categories_label}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAdminTab('translations')}
+                      className={`px-3.5 py-2 rounded-xl text-xs font-extrabold ${
+                        adminTab === 'translations'
+                          ? 'bg-red-700 text-white'
+                          : 'bg-slate-100 text-slate-700'
+                      }`}
+                    >
+                      <Settings className="w-3.5 h-3.5 inline mr-1" />
+                      <span>I18N</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleAdminLogout}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold"
+                    >
+                      <LogOut className="w-3.5 h-3.5" />
+                      <span>{ui.admin_logout_btn}</span>
+                    </button>
                   </div>
                 </div>
 
-                <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-5 shadow-sm">
-                  <div className="flex items-center justify-between flex-wrap gap-2">
-                    <h2 className="text-lg font-extrabold text-slate-900">
-                      Rêveberiya Ferhengê ({combinedDictionary.length})
-                    </h2>
-                    <div className="flex items-center gap-2 flex-wrap">
-                      {syncingProgress && (
-                        <span className="text-xs font-bold text-amber-700">
-                          {syncingProgress}
-                        </span>
-                      )}
-                      {wordMsg && (
-                        <span className="text-xs font-bold text-emerald-700">
-                          {wordMsg}
-                        </span>
-                      )}
-                      <button
-                        type="button"
-                        onClick={handleBulkImportDictionary}
-                        className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold"
-                      >
-                        Peyvên Bingehîn Bar Bike
-                      </button>
-                    </div>
+                {adminMsg && (
+                  <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                    {adminMsg}
                   </div>
+                )}
 
-                  <form
-                    onSubmit={handleSaveWord}
-                    className="grid grid-cols-1 md:grid-cols-3 gap-4"
-                  >
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Peyv
-                      </label>
+                {adminTab === 'materials' && (
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <form
+                      onSubmit={handleSaveMaterial}
+                      className="lg:col-span-1 bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3"
+                    >
+                      <div className="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+                        <Plus className="w-4 h-4 text-red-700" />
+                        <span>
+                          {editingId ? ui.detail_label : ui.btn_open_material}
+                        </span>
+                      </div>
+
                       <input
                         type="text"
                         required
-                        value={wordForm.word}
-                        onChange={(e) =>
-                          setWordForm((prev) => ({
-                            ...prev,
-                            word: e.target.value
-                          }))
-                        }
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                        value={title}
+                        onChange={(e) => setTitle(e.target.value)}
+                        placeholder={ui.hero_title}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
                       />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Cureyê Peyvê
-                      </label>
-                      <input
-                        type="text"
-                        value={wordForm.part_of_speech}
-                        onChange={(e) =>
-                          setWordForm((prev) => ({
-                            ...prev,
-                            part_of_speech: e.target.value
-                          }))
-                        }
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+
+                      <div className="grid grid-cols-2 gap-2">
+                        <select
+                          value={category}
+                          onChange={(e) => setCategory(e.target.value)}
+                          className="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                        >
+                          {categories.map((c) => (
+                            <option key={c.slug} value={c.slug}>
+                              {getCategoryName(c.slug)}
+                            </option>
+                          ))}
+                        </select>
+
+                        <select
+                          value={mediaType}
+                          onChange={(e) => setMediaType(e.target.value)}
+                          className="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                        >
+                          {dynamicMediaTypes.map((m) => (
+                            <option key={m.id} value={m.id}>
+                              {m.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2">
+                        <select
+                          value={level}
+                          onChange={(e) => setLevel(e.target.value)}
+                          className="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                        >
+                          {dynamicLevels.map((lvl, idx) => (
+                            <option
+                              key={lvl}
+                              value={DEFAULT_LEVELS[idx] || lvl}
+                            >
+                              {lvl}
+                            </option>
+                          ))}
+                        </select>
+
+                        <select
+                          value={grade}
+                          onChange={(e) => setGrade(e.target.value)}
+                          className="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                        >
+                          {dynamicGrades.map((gr, idx) => (
+                            <option
+                              key={gr}
+                              value={DEFAULT_GRADES[idx] || gr}
+                            >
+                              {gr}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <textarea
+                        rows={3}
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                        placeholder={ui.hero_subtitle}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
                       />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Wate ({selectedLang})
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={
-                          wordForm.meanings_i18n?.[selectedLang] ??
-                          wordForm.meaning_tr ??
-                          ''
-                        }
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setWordForm((prev) => ({
-                            ...prev,
-                            meaning_tr:
-                              selectedLang === 'TR' ? val : prev.meaning_tr,
-                            meanings_i18n: {
-                              ...(prev.meanings_i18n || {}),
-                              [selectedLang]: val
-                            }
-                          }));
-                        }}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-                    <div className="md:col-span-2">
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Hevoka Mînak ({selectedLang})
-                      </label>
-                      <input
-                        type="text"
-                        value={
-                          wordForm.examples_i18n?.[selectedLang] ??
-                          wordForm.example_sentence ??
-                          ''
-                        }
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setWordForm((prev) => ({
-                            ...prev,
-                            example_sentence: val,
-                            examples_i18n: {
-                              ...(prev.examples_i18n || {}),
-                              [selectedLang]: val
-                            }
-                          }));
-                        }}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Dengê Telaffuzê
-                      </label>
-                      <div className="flex gap-2">
+
+                      <div className="space-y-1.5">
                         <input
                           type="text"
-                          value={wordForm.audio_url}
-                          onChange={(e) =>
-                            setWordForm((prev) => ({
-                              ...prev,
-                              audio_url: e.target.value
-                            }))
-                          }
-                          className="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                          value={contentUrl}
+                          onChange={(e) => setContentUrl(e.target.value)}
+                          placeholder="Content URL"
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
                         />
-                        <label className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold cursor-pointer flex items-center gap-1">
-                          <Upload className="w-3.5 h-3.5" />
-                          <span>{uploadingWordAudio ? '...' : 'Deng'}</span>
+                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-bold cursor-pointer">
+                          <Upload className="w-3.5 h-3.5 text-red-700" />
+                          <span>
+                            {uploadingField === 'content'
+                              ? '...'
+                              : ui.alfabe_photo_btn}
+                          </span>
                           <input
                             type="file"
-                            accept="audio/*"
-                            onChange={handleWordAudioUpload}
+                            onChange={(e) =>
+                              handleFileUploadForField(e, 'content', 'materials')
+                            }
                             className="hidden"
                           />
                         </label>
                       </div>
-                    </div>
-                    <div className="md:col-span-3 flex items-center gap-3">
-                      <button
-                        type="submit"
-                        className="px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-sm font-bold"
-                      >
-                        {editingWordId ? 'Peyvê Nû Bike' : 'Peyvê Lê Zêde Bike'}
-                      </button>
-                      {editingWordId && (
-                        <button
-                          type="button"
-                          onClick={resetWordForm}
-                          className="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-800 text-sm font-bold"
-                        >
-                          Betal Bike
-                        </button>
-                      )}
-                    </div>
-                  </form>
 
-                  <div className="divide-y divide-slate-100 max-h-80 overflow-y-auto">
-                    {dictionaryWords.map((wItem) => (
-                      <div
-                        key={wItem.id}
-                        className="py-2.5 flex items-center justify-between gap-3"
-                      >
-                        <div>
-                          <span className="font-bold text-sm text-slate-900">
-                            {wItem.word}
-                          </span>
-                          <span className="ml-2 text-xs text-slate-500">
-                            {getWordMeaningByLang(wItem, selectedLang)}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => startEditingWord(wItem)}
-                            className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700"
-                          >
-                            <Edit3 className="w-3.5 h-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteWord(wItem.id)}
-                            className="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-5 shadow-sm">
-                  <div className="flex items-center justify-between flex-wrap gap-2">
-                    <h2 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
-                      <Settings className="w-5 h-5 text-red-700" />
-                      <span>
-                        Mîhengên Nivîsên Malperê ({selectedLang})
-                      </span>
-                    </h2>
-                    {settingsMsg && (
-                      <span className="text-xs font-bold text-emerald-700">
-                        {settingsMsg}
-                      </span>
-                    )}
-                  </div>
-                  <form
-                    onSubmit={handleSaveAllUiTexts}
-                    className="grid grid-cols-1 md:grid-cols-2 gap-4"
-                  >
-                    {UI_FIELD_LABELS.map((f) => (
-                      <div key={f.key}>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">
-                          {f.label}
-                        </label>
+                      <div className="space-y-1.5">
                         <input
                           type="text"
-                          value={ui[f.key] || ''}
-                          onChange={(e) =>
-                            setRawUi((prev) => ({
-                              ...prev,
-                              [f.key]: e.target.value
-                            }))
-                          }
-                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                          value={thumbnailUrl}
+                          onChange={(e) => setThumbnailUrl(e.target.value)}
+                          placeholder="Thumbnail URL"
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
                         />
+                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-bold cursor-pointer">
+                          <Upload className="w-3.5 h-3.5 text-red-700" />
+                          <span>
+                            {uploadingField === 'thumb'
+                              ? '...'
+                              : ui.alfabe_photo_btn}
+                          </span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={(e) =>
+                              handleFileUploadForField(e, 'thumb', 'thumbnails')
+                            }
+                            className="hidden"
+                          />
+                        </label>
                       </div>
-                    ))}
-                    <div className="md:col-span-2">
+
+                      <textarea
+                        rows={2}
+                        value={teacherGuide}
+                        onChange={(e) => setTeacherGuide(e.target.value)}
+                        placeholder={ui.guide_heading}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                      />
+
+                      <div className="space-y-1.5">
+                        <input
+                          type="text"
+                          value={guidePdfUrl}
+                          onChange={(e) => setGuidePdfUrl(e.target.value)}
+                          placeholder="Guide PDF URL"
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                        />
+                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-bold cursor-pointer">
+                          <Upload className="w-3.5 h-3.5 text-red-700" />
+                          <span>
+                            {uploadingField === 'guidePdf'
+                              ? '...'
+                              : ui.guide_download_btn}
+                          </span>
+                          <input
+                            type="file"
+                            accept="application/pdf"
+                            onChange={(e) =>
+                              handleFileUploadForField(e, 'guidePdf', 'guides')
+                            }
+                            className="hidden"
+                          />
+                        </label>
+                      </div>
+
+                      <div className="flex items-center gap-2 pt-1">
+                        <button
+                          type="submit"
+                          disabled={submitting}
+                          className="flex-1 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                        >
+                          {submitting ? '...' : ui.learn_check_btn}
+                        </button>
+                        {editingId && (
+                          <button
+                            type="button"
+                            onClick={resetForm}
+                            className="px-3 py-2 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold"
+                          >
+                            {ui.reset_filters_btn}
+                          </button>
+                        )}
+                      </div>
+                    </form>
+
+                    <div className="lg:col-span-2 space-y-2.5">
+                      {materials.map((m) => (
+                        <div
+                          key={m.id}
+                          className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 flex items-center justify-between gap-3"
+                        >
+                          <div className="min-w-0">
+                            <div className="font-extrabold text-sm text-slate-900 truncate">
+                              {m.title}
+                            </div>
+                            <div className="text-[11px] font-bold text-slate-500">
+                              {getCategoryName(m.category)} • {m.media_type}
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => handleEditClick(m)}
+                              className="p-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700"
+                            >
+                              <FolderEdit className="w-4 h-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteClick(m.id)}
+                              className="p-2 rounded-lg bg-white border border-slate-200 hover:bg-red-50 text-red-700"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {adminTab === 'categories' && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <form
+                      onSubmit={handleAddCategory}
+                      className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3"
+                    >
+                      <div className="text-sm font-extrabold text-slate-900">
+                        {ui.all_categories_label}
+                      </div>
+                      {catMsg && (
+                        <div className="text-xs font-bold text-emerald-700">
+                          {catMsg}
+                        </div>
+                      )}
+                      <input
+                        type="text"
+                        required
+                        value={newCatName}
+                        onChange={(e) => setNewCatName(e.target.value)}
+                        placeholder="Category Name"
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                      />
+                      <input
+                        type="text"
+                        value={newCatSlug}
+                        onChange={(e) => setNewCatSlug(e.target.value)}
+                        placeholder="slug (optional)"
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                      />
                       <button
                         type="submit"
-                        className="px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-sm font-bold"
+                        className="px-4 py-2 rounded-xl bg-red-700 text-white text-xs font-extrabold"
                       >
-                        Hemû Nivîsan Tomar Bike
+                        {ui.learn_check_btn}
                       </button>
+                    </form>
+
+                    <div className="space-y-2">
+                      {categories.map((cat) => (
+                        <div
+                          key={cat.slug}
+                          className="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-2"
+                        >
+                          {editingCatSlug === cat.slug ? (
+                            <div className="flex items-center gap-2 flex-1">
+                              <input
+                                type="text"
+                                value={editingCatName}
+                                onChange={(e) =>
+                                  setEditingCatName(e.target.value)
+                                }
+                                className="flex-1 px-2.5 py-1 rounded-lg border border-slate-300 text-xs"
+                              />
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleSaveEditedCategory(cat.slug)
+                                }
+                                className="px-2.5 py-1 rounded-lg bg-red-700 text-white text-xs font-bold"
+                              >
+                                {ui.learn_check_btn}
+                              </button>
+                            </div>
+                          ) : (
+                            <div>
+                              <span className="text-xs font-extrabold text-slate-900">
+                                {getCategoryName(cat.slug)}
+                              </span>
+                              <span className="ml-2 text-[11px] text-slate-400">
+                                ({cat.slug})
+                              </span>
+                            </div>
+                          )}
+
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingCatSlug(cat.slug);
+                                setEditingCatName(cat.name);
+                              }}
+                              className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700"
+                            >
+                              <Edit3 className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteCategory(cat.slug)}
+                              className="p-1.5 rounded-lg bg-slate-100 hover:bg-red-50 text-red-700"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      ))}
                     </div>
-                  </form>
-                </div>
+                  </div>
+                )}
+
+                {adminTab === 'translations' && (
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex items-center gap-2">
+                        <ClipboardList className="w-4 h-4 text-red-700" />
+                        <span className="text-sm font-extrabold text-slate-900">
+                          UI Translations
+                        </span>
+                      </div>
+                      <select
+                        value={adminUiEditLang}
+                        onChange={(e) => setAdminUiEditLang(e.target.value)}
+                        className="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold"
+                      >
+                        {LANGUAGE_OPTIONS.map((opt) => (
+                          <option key={opt.code} value={opt.code}>
+                            {opt.code} — {opt.nativeName}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    {adminUiMsg && (
+                      <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-bold">
+                        {adminUiMsg}
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[420px] overflow-y-auto pr-1">
+                      {UI_FIELD_LABELS.map((field) => {
+                        const currentVal =
+                          customUiTranslations[adminUiEditLang]?.[field.key] ??
+                          UI_TRANSLATIONS[adminUiEditLang]?.[field.key] ??
+                          '';
+                        return (
+                          <div
+                            key={field.key}
+                            className="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-1"
+                          >
+                            <label className="block text-[11px] font-bold text-slate-600">
+                              {field.label} ({field.key})
+                            </label>
+                            <input
+                              type="text"
+                              value={currentVal}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                setCustomUiTranslations((prev) => ({
+                                  ...prev,
+                                  [adminUiEditLang]: {
+                                    ...(prev[adminUiEditLang] || {}),
+                                    [field.key]: val
+                                  }
+                                }));
+                                setAdminUiMsg(
+                                  `${adminUiEditLang}: ${field.key}`
+                                );
+                              }}
+                              className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white"
+                            />
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
-          </div>
+          </section>
         )}
       </main>
 
-      {activeLesson && (
+      {activeMaterial && (
         <div
           className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4"
-          onClick={() => setActiveLesson(null)}
+          onClick={() => setActiveMaterial(null)}
         >
           <div
-            className="bg-white border border-slate-200 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-5 shadow-xl"
+            className="bg-white border border-slate-200 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-5 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-3">
               <div>
-                <div className="text-xs font-bold text-red-700 uppercase">
-                  {getCategoryName(activeLesson.category_slug)} •{' '}
-                  {activeLesson.level}
+                <div className="text-xs font-extrabold text-red-700 uppercase">
+                  {getCategoryName(activeMaterial.category)}
                 </div>
-                <h2 className="text-2xl font-extrabold text-slate-900 mt-1">
-                  {activeLesson.title}
+                <h2 className="text-xl font-black text-slate-900">
+                  {activeMaterial.title}
                 </h2>
               </div>
               <button
                 type="button"
-                onClick={() => setActiveLesson(null)}
-                className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700"
+                onClick={() => setActiveMaterial(null)}
+                className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="flex items-center gap-2 border-b border-slate-200 pb-3">
+            <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
               <button
                 type="button"
-                onClick={() => setLessonTab('content')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold ${
-                  lessonTab === 'content'
+                onClick={() => setModalTab('content')}
+                className={`px-4 py-1.5 rounded-xl text-xs font-extrabold ${
+                  modalTab === 'content'
                     ? 'bg-red-700 text-white'
                     : 'bg-slate-100 text-slate-700'
                 }`}
@@ -5920,9 +4324,9 @@ export default function App() {
               </button>
               <button
                 type="button"
-                onClick={() => setLessonTab('guide')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold ${
-                  lessonTab === 'guide'
+                onClick={() => setModalTab('guide')}
+                className={`px-4 py-1.5 rounded-xl text-xs font-extrabold ${
+                  modalTab === 'guide'
                     ? 'bg-red-700 text-white'
                     : 'bg-slate-100 text-slate-700'
                 }`}
@@ -5931,35 +4335,29 @@ export default function App() {
               </button>
             </div>
 
-            {lessonTab === 'content' ? (
+            {modalTab === 'content' ? (
               <div className="space-y-4">
-                {renderLessonMediaViewer(activeLesson)}
-                {activeLesson.description && (
+                {renderMaterialPreview(activeMaterial)}
+                {activeMaterial.description && (
                   <p className="text-sm text-slate-700 leading-relaxed">
-                    {activeLesson.description}
+                    {activeMaterial.description}
                   </p>
                 )}
               </div>
             ) : (
               <div className="space-y-4">
-                <h3 className="text-base font-bold text-slate-900">
+                <h3 className="text-base font-extrabold text-slate-900">
                   {ui.guide_heading}
                 </h3>
-                {activeLesson.teacher_guide ? (
-                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 whitespace-pre-line">
-                    {activeLesson.teacher_guide}
-                  </div>
-                ) : (
-                  <p className="text-sm text-slate-500">
-                    {ui.guide_empty_text}
-                  </p>
-                )}
-                {activeLesson.guide_pdf_url && (
+                <p className="text-sm text-slate-700 whitespace-pre-line leading-relaxed">
+                  {activeMaterial.teacher_guide || ui.guide_empty_text}
+                </p>
+                {activeMaterial.guide_pdf_url && (
                   <a
-                    href={activeLesson.guide_pdf_url}
+                    href={activeMaterial.guide_pdf_url}
                     target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-bold"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-700 text-white text-xs font-extrabold"
                   >
                     <Download className="w-4 h-4" />
                     <span>{ui.guide_download_btn}</span>
@@ -5970,76 +4368,19 @@ export default function App() {
           </div>
         </div>
       )}
-
-      {selectedWordDetail && (
-        <div
-          className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4"
-          onClick={() => setSelectedWordDetail(null)}
-        >
-          <div
-            className="bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h2 className="text-2xl font-extrabold text-slate-900">
-                  {selectedWordDetail.word}
-                </h2>
-                {selectedWordDetail.part_of_speech && (
-                  <span className="text-xs font-bold text-red-700">
-                    {selectedWordDetail.part_of_speech}
-                  </span>
-                )}
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedWordDetail(null)}
-                className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {getWordMeaningByLang(selectedWordDetail, selectedLang) && (
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-800">
-                {getWordMeaningByLang(selectedWordDetail, selectedLang)}
-              </div>
-            )}
-
-            {getWordExampleByLang(selectedWordDetail, selectedLang) && (
-              <div className="text-xs italic text-slate-600">
-                “{getWordExampleByLang(selectedWordDetail, selectedLang)}”
-              </div>
-            )}
-
-            <div className="flex items-center justify-between pt-2">
-              <button
-                type="button"
-                onClick={() => playDictionaryPronunciation(selectedWordDetail)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800"
-              >
-                <Volume2 className="w-4 h-4 text-red-700" />
-                <span>Telaffuz</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => toggleFavoriteWord(selectedWordDetail.word)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold"
-              >
-                <Star className="w-4 h-4" />
-                <span>
-                  {favoriteWords.includes(selectedWordDetail.word)
-                    ? 'Di Bijareyan de Ye'
-                    : 'Lê Zêde Bike Bijareyan'}
-                </span>
-              </button>
-            </div>
-          </div>
-        </div>
+      {editingExercise && (
+        <AdminGameEditorModal
+          exercise={editingExercise}
+          onClose={() => setEditingExercise(null)}
+          onSaved={fetchExercises}
+          onUploadImage={uploadFileToStorage}
+        />
       )}
-
-      <footer className="bg-white border-t border-slate-200 py-5 px-4 sm:px-6 text-center text-xs text-slate-500">
-        {ui.footer_text}
+      <footer className="bg-white border-t border-slate-200 mt-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-slate-500">
+          <span>{ui.footer_text}</span>
+          <span>{selectedLang}</span>
+        </div>
       </footer>
     </div>
   );
