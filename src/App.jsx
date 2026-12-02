@@ -67,12 +67,10 @@ const ALFABE_DEFAULT_WORDS = [
   { id: 'alf-30', letter: 'Y', word: 'Yek', image_url: '' },
   { id: 'alf-31', letter: 'Z', word: 'Zarok', image_url: '' }
 ];
-
 const KURDISH_LETTERS_POOL = [
   'A', 'B', 'C', 'Ç', 'D', 'E', 'Ê', 'F', 'G', 'H', 'I', 'Î', 'J', 'K', 'L',
   'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'Ş', 'T', 'U', 'Û', 'V', 'W', 'X', 'Y', 'Z'
 ];
-
 function inferFirstLetter(item) {
   if (item?.letter && String(item.letter).trim()) {
     return String(item.letter).trim().charAt(0).toUpperCase();
@@ -83,7 +81,6 @@ function inferFirstLetter(item) {
   if (first === 'İ') return 'Î';
   return first;
 }
-
 function maskWordLetter(word) {
   const clean = String(word || '').trim();
   if (clean.length <= 1) {
@@ -94,7 +91,6 @@ function maskWordLetter(word) {
   const masked = clean.slice(0, idx) + '_' + clean.slice(idx + 1);
   return { masked, missingChar };
 }
-
 function ALFABE({
   exercises = [],
   gamesReset = false,
@@ -118,9 +114,7 @@ function ALFABE({
     Array.isArray(wordBank) && wordBank.length > 0
       ? wordBank
       : ALFABE_DEFAULT_WORDS;
-
   const [gameMode, setGameMode] = useState('match');
-
   const customMatchRounds = (() => {
     if (gamesReset || !Array.isArray(exercises)) return [];
     const grouped = new Map();
@@ -161,29 +155,24 @@ function ALFABE({
         });
       }
     });
-
     return Array.from(grouped.values()).filter((r) => r.items.length > 0);
   })();
-
   const activeFirstLetterExercise = (() => {
     if (gamesReset || !Array.isArray(exercises)) return null;
     const list = exercises.filter((e) => e.exercise_type === 'first_letter');
     if (list.length === 0) return null;
     return list[firstLetterIdx % list.length];
   })();
-
   const activeMissingLetterExercise = (() => {
     if (gamesReset || !Array.isArray(exercises)) return null;
     const list = exercises.filter((e) => e.exercise_type === 'missing_letter');
     if (list.length === 0) return null;
     return list[missingIdx % list.length];
   })();
-
   const activeMemoryExercise = (() => {
     if (gamesReset || !Array.isArray(exercises)) return null;
     return exercises.find((e) => e.exercise_type === 'memory') || null;
   })();
-
   const totalRounds =
     customMatchRounds.length + Math.max(1, Math.ceil(effectiveBank.length / 4));
   const [roundIndex, setRoundIndex] = useState(0);
@@ -191,24 +180,19 @@ function ALFABE({
   const [matchedIds, setMatchedIds] = useState([]);
   const [feedback, setFeedback] = useState(null);
   const [localHearts, setLocalHearts] = useState(5);
-
   const [firstLetterIdx, setFirstLetterIdx] = useState(0);
   const [firstLetterSolved, setFirstLetterSolved] = useState(false);
-
   const [memoryCards, setMemoryCards] = useState([]);
   const [flippedCardIds, setFlippedCardIds] = useState([]);
   const [matchedPairKeys, setMatchedPairKeys] = useState([]);
-
   const [missingIdx, setMissingIdx] = useState(0);
   const [missingSolved, setMissingSolved] = useState(false);
-
   useEffect(() => {
     setRoundIndex(0);
     setFirstLetterIdx(0);
     setMissingIdx(0);
     setFeedback(null);
   }, [gameMode]);
-
   const currentRoundItems = (() => {
     if (roundIndex < customMatchRounds.length) {
       return customMatchRounds[roundIndex].items;
@@ -216,12 +200,9 @@ function ALFABE({
     const bankOffset = (roundIndex - customMatchRounds.length) * 4;
     return effectiveBank.slice(bankOffset, bankOffset + 4);
   })();
-
   const activeCustomRound =
     roundIndex < customMatchRounds.length ? customMatchRounds[roundIndex] : null;
-
   const [shuffledImages, setShuffledImages] = useState([]);
-
   useEffect(() => {
     setSelectedWordId(null);
     setMatchedIds([]);
@@ -233,21 +214,17 @@ function ALFABE({
     }
     setShuffledImages(copy);
   }, [roundIndex, effectiveBank, customMatchRounds.length]);
-
   useEffect(() => {
     setFirstLetterSolved(false);
     setFeedback(null);
   }, [firstLetterIdx, roundIndex, gameMode]);
-
   useEffect(() => {
     setMissingSolved(false);
     setFeedback(null);
   }, [missingIdx, roundIndex, gameMode]);
-
   useEffect(() => {
     if (gameMode !== 'memory') return;
     const deck = [];
-
     if (
       activeMemoryExercise &&
       Array.isArray(activeMemoryExercise.options) &&
@@ -299,7 +276,6 @@ function ALFABE({
         });
       });
     }
-
     for (let i = deck.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [deck[i], deck[j]] = [deck[j], deck[i]];
@@ -309,13 +285,11 @@ function ALFABE({
     setMatchedPairKeys([]);
     setFeedback(null);
   }, [gameMode, roundIndex, currentRoundItems, activeMemoryExercise]);
-
   const handleSelectWord = (item) => {
     if (matchedIds.includes(item.id)) return;
     setSelectedWordId(item.id);
     setFeedback(null);
   };
-
   const handleSelectImage = (imgItem) => {
     if (!selectedWordId || matchedIds.includes(imgItem.id)) return;
     if (selectedWordId === imgItem.id) {
@@ -324,7 +298,6 @@ function ALFABE({
       setSelectedWordId(null);
       setFeedback({ type: 'ok', text: ui.alfabe_match_ok });
       if (typeof onAwardXp === 'function') onAwardXp(10);
-
       if (nextMatched.length === currentRoundItems.length) {
         const roundKey = activeCustomRound
           ? activeCustomRound.roundTitle
@@ -338,7 +311,6 @@ function ALFABE({
       if (typeof onDeductHeartOrReset === 'function') onDeductHeartOrReset(nextH);
     }
   };
-
   const currentFirstLetterTarget = activeFirstLetterExercise
     ? {
         id: `ex-fl-${activeFirstLetterExercise.id}`,
@@ -358,7 +330,6 @@ function ALFABE({
       }
     : currentRoundItems[firstLetterIdx % Math.max(1, currentRoundItems.length)] ||
       effectiveBank[0];
-
   const firstLetterChoices = (() => {
     const correctLetter = inferFirstLetter(currentFirstLetterTarget);
     const distractors = KURDISH_LETTERS_POOL.filter(
@@ -370,7 +341,6 @@ function ALFABE({
     const combined = [correctLetter, ...distractors].slice(0, 6);
     return combined.sort((a, b) => a.localeCompare(b, 'ku'));
   })();
-
   const handlePickFirstLetter = (chosenLetter) => {
     const correctLetter = inferFirstLetter(currentFirstLetterTarget);
     if (chosenLetter === correctLetter) {
@@ -390,15 +360,12 @@ function ALFABE({
       });
     }
   };
-
   const handleFlipMemoryCard = (card) => {
     if (matchedPairKeys.includes(card.pairKey)) return;
     if (flippedCardIds.includes(card.uid)) return;
     if (flippedCardIds.length >= 2) return;
-
     const nextFlipped = [...flippedCardIds, card.uid];
     setFlippedCardIds(nextFlipped);
-
     if (nextFlipped.length === 2) {
       const [firstId, secondId] = nextFlipped;
       const c1 = memoryCards.find((c) => c.uid === firstId);
@@ -428,7 +395,6 @@ function ALFABE({
       }
     }
   };
-
   const currentMissingTarget = activeMissingLetterExercise
     ? {
         id: `ex-ml-${activeMissingLetterExercise.id}`,
@@ -449,7 +415,6 @@ function ALFABE({
       }
     : currentRoundItems[missingIdx % Math.max(1, currentRoundItems.length)] ||
       effectiveBank[0];
-
   const { masked: maskedWordDisplay, missingChar: expectedMissingChar } = (() => {
     const clean = String(currentMissingTarget?.word || '').trim();
     if (!clean) return { masked: '_', missingChar: 'a' };
@@ -469,7 +434,6 @@ function ALFABE({
     }
     return maskWordLetter(clean);
   })();
-
   const missingLetterChoices = (() => {
     const targetChar = String(expectedMissingChar || 'a').toLowerCase();
     const pool = KURDISH_LETTERS_POOL.map((l) => l.toLowerCase()).filter(
@@ -481,7 +445,6 @@ function ALFABE({
     );
     return [targetChar, ...picks].slice(0, 6).sort();
   })();
-
   const handlePickMissingChar = (charOption) => {
     const targetChar = String(expectedMissingChar || '').toLowerCase();
     if (charOption.toLowerCase() === targetChar) {
@@ -501,7 +464,6 @@ function ALFABE({
       });
     }
   };
-
   const resolveWordPreview = (wordText) => {
     if (!Array.isArray(dictionaryItems)) return '';
     const clean = String(wordText || '').trim().toLowerCase();
@@ -517,7 +479,6 @@ function ALFABE({
       ''
     );
   };
-
   const editableExerciseForCurrentMode =
     activeCustomRound?.sourceExercise ||
     (gameMode === 'first_letter' ? activeFirstLetterExercise : null) ||
@@ -525,7 +486,6 @@ function ALFABE({
     (gameMode === 'missing_letter' ? activeMissingLetterExercise : null) ||
     exercises[0] ||
     null;
-
   return (
     <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-6 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
@@ -536,7 +496,6 @@ function ALFABE({
           </h1>
           <p className="text-sm text-slate-600">{ui.learn_subtitle}</p>
         </div>
-
         <div className="flex items-center gap-2.5 flex-wrap">
           <div className="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-extrabold">
             {xpPoints} {ui.learn_xp_label}
@@ -549,13 +508,11 @@ function ALFABE({
           </div>
         </div>
       </div>
-
       {exMsg && (
         <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
           {exMsg}
         </div>
       )}
-
       <div className="flex items-center gap-2 overflow-x-auto pb-1">
         <button
           type="button"
@@ -602,7 +559,6 @@ function ALFABE({
           4. Tîpa Kêm Dagire
         </button>
       </div>
-
       <div className="bg-slate-50/80 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -631,7 +587,6 @@ function ALFABE({
                 'Tîpa vala (_) di peyvê de bi tîpa rast dagire.'}
             </p>
           </div>
-
           <div className="flex items-center gap-2 flex-wrap">
             {isAdmin && editableExerciseForCurrentMode && (
               <button
@@ -672,7 +627,6 @@ function ALFABE({
             </button>
           </div>
         </div>
-
         {gameMode === 'match' && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="space-y-2.5">
@@ -728,7 +682,6 @@ function ALFABE({
                 })}
               </div>
             </div>
-
             <div className="space-y-2.5">
               <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
                 {ui.alfabe_images_col}
@@ -760,14 +713,12 @@ function ALFABE({
                           {imgItem.word}
                         </div>
                       )}
-
                       {isMatched && (
                         <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-700">
                           <Check className="w-3.5 h-3.5" />
                           <span>{imgItem.word}</span>
                         </span>
                       )}
-
                       {isAdmin && typeof onTriggerPhotoUpload === 'function' && (
                         <button
                           type="button"
@@ -795,7 +746,6 @@ function ALFABE({
             </div>
           </div>
         )}
-
         {gameMode === 'first_letter' && currentFirstLetterTarget && (
           <div className="space-y-4">
             <div className="p-5 rounded-2xl bg-white border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -812,7 +762,6 @@ function ALFABE({
                   </div>
                 )}
               </div>
-
               {currentFirstLetterTarget.image_url && (
                 <img
                   src={currentFirstLetterTarget.image_url}
@@ -821,7 +770,6 @@ function ALFABE({
                 />
               )}
             </div>
-
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
               {firstLetterChoices.map((ltr) => (
                 <button
@@ -834,7 +782,6 @@ function ALFABE({
                 </button>
               ))}
             </div>
-
             <div className="flex items-center justify-between pt-1">
               <button
                 type="button"
@@ -861,7 +808,6 @@ function ALFABE({
             </div>
           </div>
         )}
-
         {gameMode === 'memory' && (
           <div className="space-y-3">
             <div className="flex items-center justify-between text-xs font-bold text-slate-500">
@@ -887,7 +833,6 @@ function ALFABE({
                 Kartên Bîrê Tev Bide
               </button>
             </div>
-
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {memoryCards.map((card) => {
                 const isMatched = matchedPairKeys.includes(card.pairKey);
@@ -928,7 +873,6 @@ function ALFABE({
             </div>
           </div>
         )}
-
         {gameMode === 'missing_letter' && currentMissingTarget && (
           <div className="space-y-4">
             <div className="p-5 rounded-2xl bg-white border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -945,7 +889,6 @@ function ALFABE({
                   </div>
                 )}
               </div>
-
               {currentMissingTarget.image_url && (
                 <img
                   src={currentMissingTarget.image_url}
@@ -954,7 +897,6 @@ function ALFABE({
                 />
               )}
             </div>
-
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
               {missingLetterChoices.map((ch) => (
                 <button
@@ -967,7 +909,6 @@ function ALFABE({
                 </button>
               ))}
             </div>
-
             <div className="flex items-center justify-between pt-1">
               <button
                 type="button"
@@ -994,7 +935,6 @@ function ALFABE({
             </div>
           </div>
         )}
-
         {feedback && (
           <div
             className={`p-3 rounded-xl text-xs sm:text-sm font-bold ${
@@ -1010,7 +950,6 @@ function ALFABE({
     </section>
   );
 }
-
 function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
   const [unitTitle, setUnitTitle] = useState(exercise?.unit_title || '');
   const [exerciseType, setExerciseType] = useState(
@@ -1031,7 +970,6 @@ function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-
   useEffect(() => {
     setUnitTitle(exercise?.unit_title || '');
     setExerciseType(exercise?.exercise_type || 'match');
@@ -1045,9 +983,7 @@ function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
     setAudioUrl(exercise?.audio_url || '');
     setErrorMsg('');
   }, [exercise]);
-
   if (!exercise) return null;
-
   const handleImagePick = async (e) => {
     const file = e.target.files?.[0];
     if (!file || typeof onUploadImage !== 'function') return;
@@ -1062,7 +998,6 @@ function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
       setUploading(false);
     }
   };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSaving(true);
@@ -1072,7 +1007,6 @@ function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
         .split('\n')
         .map((line) => line.trim())
         .filter(Boolean);
-
       const payload = {
         unit_title: unitTitle.trim(),
         exercise_type: exerciseType,
@@ -1083,12 +1017,10 @@ function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
         image_url: imageUrl.trim(),
         audio_url: audioUrl.trim()
       };
-
       const { error } = await supabase
         .from('kurmanci_exercises')
         .update(payload)
         .eq('id', exercise.id);
-
       if (error) throw error;
       if (typeof onSaved === 'function') await onSaved();
       onClose();
@@ -1098,7 +1030,6 @@ function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
       setSaving(false);
     }
   };
-
   return (
     <div
       className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4"
@@ -1120,13 +1051,11 @@ function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
             <X className="w-4 h-4" />
           </button>
         </div>
-
         {errorMsg && (
           <div className="p-3 rounded-xl bg-red-50 text-red-700 border border-red-200 text-xs font-bold">
             {errorMsg}
           </div>
         )}
-
         <form
           onSubmit={handleSubmit}
           className="grid grid-cols-1 sm:grid-cols-2 gap-4"
@@ -1143,7 +1072,6 @@ function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
               className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
             />
           </div>
-
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
               Cureyê Lîstikê
@@ -1163,7 +1091,6 @@ function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
               <option value="image">Wêne (Image)</option>
             </select>
           </div>
-
           <div className="sm:col-span-2">
             <label className="block text-xs font-bold text-slate-700 mb-1">
               Sernav / Pirs
@@ -1176,7 +1103,6 @@ function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
               className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
             />
           </div>
-
           <div className="sm:col-span-2">
             <label className="block text-xs font-bold text-slate-700 mb-1">
               Vebijêrk / Peyv=Wêne / Tîp=Peyv / Îndeks (Her rêzek yek)
@@ -1188,7 +1114,6 @@ function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
               className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
             />
           </div>
-
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
               Bersiva Rast
@@ -1201,7 +1126,6 @@ function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
               className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
             />
           </div>
-
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
               Wêne (Ji Komputerê)
@@ -1225,7 +1149,6 @@ function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
               </label>
             </div>
           </div>
-
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
               Deng (Audio URL)
@@ -1237,7 +1160,6 @@ function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
               className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
             />
           </div>
-
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
               Peyva Armanc / Ravekirin
@@ -1249,7 +1171,6 @@ function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
               className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
             />
           </div>
-
           <div className="sm:col-span-2 flex justify-end gap-2 pt-2">
             <button
               type="button"
@@ -1272,7 +1193,6 @@ function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
   );
 }
 const ADMIN_PASSCODE = 'kurdiklass2026';
-
 const DEFAULT_CATEGORIES = [
   { slug: 'ders', name: 'Ders' },
   { slug: 'zarok', name: 'Zarok' },
@@ -1280,28 +1200,24 @@ const DEFAULT_CATEGORIES = [
   { slug: 'lîstik', name: 'Lîstik' },
   { slug: 'wêje', name: 'Wêje' }
 ];
-
 const DEFAULT_MEDIA_TYPES = [
   { id: 'video', label: 'Vîdyo', icon: Video },
   { id: 'audio', label: 'Deng', icon: Headphones },
   { id: 'pdf', label: 'PDF / Belge', icon: FileText },
   { id: 'image', label: 'Wêne / Infografîk', icon: Eye }
 ];
-
 const DEFAULT_LEVELS = [
   'Destpêk (A1-A2)',
   'Navîn (B1-B2)',
   'Pêşketî (C1-C2)',
   'Zarok'
 ];
-
 const DEFAULT_GRADES = [
   'Pola 1-4',
   'Pola 5-8',
   'Lîse / Zanîngeh',
   'Hemû Ast'
 ];
-
 const LANGUAGE_OPTIONS = [
   { code: 'KU', nativeName: 'Kurmancî' },
   { code: 'ZZA', nativeName: 'Kirmanckî (Zazakî)' },
@@ -1312,7 +1228,6 @@ const LANGUAGE_OPTIONS = [
   { code: 'FR', nativeName: 'Français' },
   { code: 'IT', nativeName: 'Italiano' }
 ];
-
 const UI_FIELD_LABELS = [
   { key: 'brand_first', label: 'Navê Markayê (Beşa 1)' },
   { key: 'brand_second', label: 'Navê Markayê (Beşa 2)' },
@@ -1381,7 +1296,6 @@ const UI_FIELD_LABELS = [
   { key: 'ferheng_empty_text', label: 'Nivîsa Vala ya Ferhengê' },
   { key: 'footer_text', label: 'Nivîsa Binê Rûpelê (Footer)' }
 ];
-
 const UI_TRANSLATIONS = {
   KU: {
     brand_first: 'Kurdi',
@@ -1458,7 +1372,6 @@ const UI_TRANSLATIONS = {
     footer_text: 'KurdiKlass — Platforma Perwerdehiya Kurdî'
   }
 };
-
 const BUILTIN_DICTIONARY = [
   {
     id: 'b-1',
@@ -1558,7 +1471,6 @@ function normalizeKurdish(str) {
     .replace(/[’ʻʼ']/g, '')
     .trim();
 }
-
 function getYouTubeEmbedUrl(url) {
   if (!url) return null;
   const trimmed = url.trim();
@@ -1568,7 +1480,6 @@ function getYouTubeEmbedUrl(url) {
   if (!match || !match[1]) return null;
   return `https://www.youtube.com/embed/${match[1]}`;
 }
-
 function cleanWikitextValue(raw) {
   if (!raw) return '';
   return String(raw)
@@ -1579,11 +1490,9 @@ function cleanWikitextValue(raw) {
     .replace(/\s+/g, ' ')
     .trim();
 }
-
 async function fetchWiktionaryEntry(word, selectedLang = 'KU') {
   const cleanWord = String(word || '').trim();
   if (cleanWord.length < 2) return null;
-
   const wikiHosts = ['ku.wiktionary.org', 'en.wiktionary.org'];
   for (const host of wikiHosts) {
     try {
@@ -1596,25 +1505,21 @@ async function fetchWiktionaryEntry(word, selectedLang = 'KU') {
       const pages = data?.query?.pages || {};
       const page = Object.values(pages)[0];
       if (!page || page.missing !== undefined) continue;
-
       const wikitext =
         page?.revisions?.[0]?.slots?.main?.['*'] ||
         page?.revisions?.[0]?.['*'] ||
         '';
       if (!wikitext) continue;
-
       const lines = wikitext
         .split('\n')
         .map((l) => l.trim())
         .filter(
           (l) => l.startsWith('#') && !l.startsWith('#*') && !l.startsWith('#:')
         );
-
       const definitions = lines
         .slice(0, 3)
         .map((line) => cleanWikitextValue(line.replace(/^#+\s*/, '')))
         .filter(Boolean);
-
       if (definitions.length > 0) {
         const joinedDef = definitions.join(' • ');
         return {
@@ -1640,7 +1545,6 @@ async function fetchWiktionaryEntry(word, selectedLang = 'KU') {
   }
   return null;
 }
-
 export default function App() {
   const [viewMode, setViewMode] = useState('student');
   const [selectedLang, setSelectedLang] = useState(() => {
@@ -1651,29 +1555,24 @@ export default function App() {
     }
   });
   const [langMenuOpen, setLangMenuOpen] = useState(false);
-
   const [lessons, setLessons] = useState([]);
   const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
   const [exercises, setExercises] = useState([]);
   const [dictionaryWords, setDictionaryWords] = useState([]);
   const [totalWordCount, setTotalWordCount] = useState(0);
   const [loading, setLoading] = useState(true);
-
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedLevel, setSelectedLevel] = useState('all');
   const [selectedMedia, setSelectedMedia] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
-
   const [activeLesson, setActiveLesson] = useState(null);
   const [lessonTab, setLessonTab] = useState('content');
   const [mediaLoadError, setMediaLoadError] = useState('');
   const [brokenThumbs, setBrokenThumbs] = useState({});
   const [brokenExImages, setBrokenExImages] = useState({});
-
   const [isAdmin, setIsAdmin] = useState(false);
   const [passwordInput, setPasswordInput] = useState('');
   const [authError, setAuthError] = useState('');
-
   const [editingId, setEditingId] = useState(null);
   const [formData, setFormData] = useState({
     title: '',
@@ -1689,10 +1588,8 @@ export default function App() {
   });
   const [uploadingField, setUploadingField] = useState(null);
   const [statusMsg, setStatusMsg] = useState({ type: '', text: '' });
-
   const [newCatName, setNewCatName] = useState('');
   const [catMsg, setCatMsg] = useState('');
-
   const [selectedUnit, setSelectedUnit] = useState(null);
   const [currentExIndex, setCurrentExIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState('');
@@ -1726,7 +1623,6 @@ export default function App() {
   });
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const audioPlayerRef = useRef(null);
-
   const [modalEditingGame, setModalEditingGame] = useState(null);
   const [editingExId, setEditingExId] = useState(null);
   const [exForm, setExForm] = useState({
@@ -1745,7 +1641,6 @@ export default function App() {
   const [gamesReset, setGamesReset] = useState(false);
   const [adminExUnitFilter, setAdminExUnitFilter] = useState('all');
   const [adminExSearch, setAdminExSearch] = useState('');
-
   const [specialGameForm, setSpecialGameForm] = useState({
     mode: 'first_letter',
     unitTitle: 'Lîstikên Taybet - ALFABE',
@@ -1758,7 +1653,6 @@ export default function App() {
   });
   const [savingSpecialGame, setSavingSpecialGame] = useState(false);
   const [uploadingSpecialImg, setUploadingSpecialImg] = useState(false);
-
   const [alfabeWords, setAlfabeWords] = useState(() => {
     try {
       const ver = localStorage.getItem('kk_alfabe_version');
@@ -1771,18 +1665,15 @@ export default function App() {
     return ALFABE_DEFAULT_WORDS;
   });
   const [alfabeEditMsg, setAlfabeEditMsg] = useState('');
-
   const [alfabeRoundForm, setAlfabeRoundForm] = useState({
     roundTitle: '',
     wordsText: ''
   });
   const [alfabeRoundFiles, setAlfabeRoundFiles] = useState([]);
   const [uploadingAlfabeRound, setUploadingAlfabeRound] = useState(false);
-
   const [inlinePhotoSaving, setInlinePhotoSaving] = useState(false);
   const inlinePhotoTargetRef = useRef(null);
   const inlinePhotoInputRef = useRef(null);
-
   const [ferhengQuery, setFerhengQuery] = useState('');
   const [selectedLetter, setSelectedLetter] = useState('all');
   const [selectedWordDetail, setSelectedWordDetail] = useState(null);
@@ -1804,7 +1695,6 @@ export default function App() {
       return [];
     }
   });
-
   const [editingWordId, setEditingWordId] = useState(null);
   const [wordForm, setWordForm] = useState({
     word: '',
@@ -1829,7 +1719,6 @@ export default function App() {
   const [uploadingWordAudio, setUploadingWordAudio] = useState(false);
   const [wordMsg, setWordMsg] = useState('');
   const [syncingProgress, setSyncingProgress] = useState('');
-
   const [rawUi, setRawUi] = useState(() => {
     try {
       const saved = localStorage.getItem('kk_ui_texts');
@@ -1839,19 +1728,15 @@ export default function App() {
     }
   });
   const [settingsMsg, setSettingsMsg] = useState('');
-
   const langDropdownRef = useRef(null);
-
   const ui = {
     ...(UI_TRANSLATIONS[selectedLang] || UI_TRANSLATIONS.KU),
     ...(rawUi || {})
   };
-
   const dynamicMediaTypes = DEFAULT_MEDIA_TYPES;
   const dynamicLevels = DEFAULT_LEVELS;
   const dynamicGrades = DEFAULT_GRADES;
   const kurdishAlphabet = KURDISH_LETTERS_POOL;
-
   const fetchAllData = async () => {
     setLoading(true);
     try {
@@ -1872,7 +1757,6 @@ export default function App() {
             .select('*', { count: 'exact', head: true }),
           supabase.from('site_settings').select('*')
         ]);
-
       if (!lessonsRes.error && Array.isArray(lessonsRes.data)) {
         setLessons(lessonsRes.data);
       }
@@ -1885,13 +1769,11 @@ export default function App() {
       if (!countRes.error && typeof countRes.count === 'number') {
         setTotalWordCount(countRes.count);
       }
-
       if (!settingsRes.error && Array.isArray(settingsRes.data)) {
         const map = {};
         settingsRes.data.forEach((row) => {
           if (row?.key) map[row.key] = row.value;
         });
-
         if (map.categories_json) {
           try {
             const parsedCats = JSON.parse(map.categories_json);
@@ -1900,7 +1782,6 @@ export default function App() {
             }
           } catch {}
         }
-
         if (map.ui_texts_json) {
           try {
             const parsedUi = JSON.parse(map.ui_texts_json);
@@ -1909,7 +1790,6 @@ export default function App() {
             }
           } catch {}
         }
-
         if (map.alfabe_words_json) {
           try {
             const parsedWords = JSON.parse(map.alfabe_words_json);
@@ -1923,19 +1803,16 @@ export default function App() {
             }
           } catch {}
         }
-
         if (map.xp_points !== undefined) {
           const xpVal = Number(map.xp_points) || 0;
           setXpPoints(xpVal);
           localStorage.setItem('kk_xp', String(xpVal));
         }
-
         if (map.streak_days !== undefined) {
           const stVal = Number(map.streak_days) || 0;
           setStreakDays(stVal);
           localStorage.setItem('kk_streak', String(stVal));
         }
-
         if (map.completed_units_json) {
           try {
             const cuVal = JSON.parse(map.completed_units_json);
@@ -1953,29 +1830,24 @@ export default function App() {
       setLoading(false);
     }
   };
-
   useEffect(() => {
     fetchAllData();
   }, []);
-
   useEffect(() => {
     try {
       localStorage.setItem('kk_lang', selectedLang);
     } catch {}
   }, [selectedLang]);
-
   useEffect(() => {
     try {
       localStorage.setItem('kk_xp', String(xpPoints));
     } catch {}
   }, [xpPoints]);
-
   useEffect(() => {
     try {
       localStorage.setItem('kk_streak', String(streakDays));
     } catch {}
   }, [streakDays]);
-
   useEffect(() => {
     try {
       localStorage.setItem(
@@ -1984,19 +1856,16 @@ export default function App() {
       );
     } catch {}
   }, [completedUnits]);
-
   useEffect(() => {
     try {
       localStorage.setItem('kk_fav_words', JSON.stringify(favoriteWords));
     } catch {}
   }, [favoriteWords]);
-
   useEffect(() => {
     try {
       localStorage.setItem('kk_search_history', JSON.stringify(searchHistory));
     } catch {}
   }, [searchHistory]);
-
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
@@ -2021,7 +1890,6 @@ export default function App() {
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
-
   const uploadImageToBucket = async (file, folder = 'general') => {
     const ext = (file.name.split('.').pop() || 'png').toLowerCase();
     const safeName = `${folder}/${Date.now()}-${Math.random()
@@ -2034,7 +1902,6 @@ export default function App() {
     const { data } = supabase.storage.from('materyal').getPublicUrl(safeName);
     return data?.publicUrl || '';
   };
-
   const handleSpecialGameImageUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -2050,7 +1917,6 @@ export default function App() {
       setUploadingSpecialImg(false);
     }
   };
-
   const handleCreateSpecialGameExercise = async (e) => {
     e.preventDefault();
     setSavingSpecialGame(true);
@@ -2061,7 +1927,6 @@ export default function App() {
         specialGameForm.unitTitle.trim() || 'Lîstikên Taybet - ALFABE';
       const cleanWord = specialGameForm.targetWord.trim();
       let payload = null;
-
       if (mode === 'first_letter') {
         const inferred =
           specialGameForm.correctLetter.trim().toUpperCase() ||
@@ -2120,12 +1985,10 @@ export default function App() {
           audio_url: ''
         };
       }
-
       const { error } = await supabase
         .from('kurmanci_exercises')
         .insert([payload]);
       if (error) throw error;
-
       setGamesReset(false);
       setSpecialGameForm((prev) => ({
         ...prev,
@@ -2145,13 +2008,11 @@ export default function App() {
       setSavingSpecialGame(false);
     }
   };
-
   const handleInlineAlfabeFieldChange = (id, field, value) => {
     setAlfabeWords((prev) =>
       prev.map((w) => (w.id === id ? { ...w, [field]: value } : w))
     );
   };
-
   const handleSaveAllAlfabeWords = async () => {
     try {
       localStorage.setItem('kk_alfabe_version', ALFABE_STORAGE_VERSION);
@@ -2168,7 +2029,6 @@ export default function App() {
       setAlfabeEditMsg('Çewtî: ' + err.message);
     }
   };
-
   const handleResetAlfabeDefaultWords = async () => {
     setAlfabeWords(ALFABE_DEFAULT_WORDS);
     try {
@@ -2194,12 +2054,10 @@ export default function App() {
       setAlfabeEditMsg('Çewtî: ' + err.message);
     }
   };
-
   const handleAlfabeRoundFilesChange = (e) => {
     const files = Array.from(e.target.files || []).slice(0, 4);
     setAlfabeRoundFiles(files);
   };
-
   const handleCreateAlfabeRound = async (e) => {
     e.preventDefault();
     const rawWords = alfabeRoundForm.wordsText
@@ -2207,12 +2065,10 @@ export default function App() {
       .map((w) => w.trim())
       .filter(Boolean)
       .slice(0, 4);
-
     if (rawWords.length === 0) {
       setExMsg('Ji kerema xwe herî kêm peyvekê binivîse.');
       return;
     }
-
     setUploadingAlfabeRound(true);
     setExMsg('');
     try {
@@ -2226,15 +2082,12 @@ export default function App() {
           uploadedUrls.push('');
         }
       }
-
       const roundTitle =
         alfabeRoundForm.roundTitle.trim() ||
         `Lîstika 4 Peyv û 4 Wêneyan #${exercises.length + 1}`;
-
       const optionsEncoded = rawWords.map(
         (w, idx) => `${w}=${uploadedUrls[idx] || ''}`
       );
-
       const payload = {
         unit_title: roundTitle,
         exercise_type: 'match',
@@ -2245,12 +2098,10 @@ export default function App() {
         image_url: uploadedUrls[0] || '',
         audio_url: ''
       };
-
       const { error } = await supabase
         .from('kurmanci_exercises')
         .insert([payload]);
       if (error) throw error;
-
       setAlfabeRoundForm({ roundTitle: '', wordsText: '' });
       setAlfabeRoundFiles([]);
       setGamesReset(false);
@@ -2264,7 +2115,6 @@ export default function App() {
       setUploadingAlfabeRound(false);
     }
   };
-
   const handleTriggerInlinePhotoUpload = (e, target) => {
     if (e && typeof e.stopPropagation === 'function') {
       e.stopPropagation();
@@ -2275,17 +2125,14 @@ export default function App() {
       inlinePhotoInputRef.current.click();
     }
   };
-
   const handleInlinePhotoFileSelected = async (e) => {
     const file = e.target.files?.[0];
     const target = inlinePhotoTargetRef.current;
     if (!file || !target) return;
-
     setInlinePhotoSaving(true);
     try {
       const publicUrl = await uploadImageToBucket(file, 'inline-photos');
       if (!publicUrl) return;
-
       if (target.mode === 'lesson' && target.lessonId) {
         const { error } = await supabase
           .from('lessons')
@@ -2341,23 +2188,19 @@ export default function App() {
       inlinePhotoTargetRef.current = null;
     }
   };
-
   const handleSelectLanguage = (code) => {
     setSelectedLang(code);
     setLangMenuOpen(false);
   };
-
   const getCategoryName = (slug) => {
     const found = categories.find((c) => c.slug === slug);
     return found ? found.name : slug;
   };
-
   const handleOpenLesson = (lesson) => {
     setActiveLesson(lesson);
     setLessonTab('content');
     setMediaLoadError('');
   };
-
   const renderLessonMediaViewer = (lesson) => {
     const url = (lesson.media_url || '').trim();
     if (!url) {
@@ -2367,7 +2210,6 @@ export default function App() {
         </div>
       );
     }
-
     const ytEmbed = getYouTubeEmbedUrl(url);
     if (ytEmbed) {
       return (
@@ -2382,7 +2224,6 @@ export default function App() {
         </div>
       );
     }
-
     if (lesson.media_type === 'video' || /\.(mp4|webm|ogg)(\?|$)/i.test(url)) {
       return (
         <div className="space-y-2">
@@ -2400,7 +2241,6 @@ export default function App() {
         </div>
       );
     }
-
     if (lesson.media_type === 'audio' || /\.(mp3|wav|ogg|m4a)(\?|$)/i.test(url)) {
       return (
         <div className="p-6 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
@@ -2418,7 +2258,6 @@ export default function App() {
         </div>
       );
     }
-
     if (/\.pdf(\?|$)/i.test(url)) {
       return (
         <div className="space-y-3">
@@ -2455,7 +2294,6 @@ export default function App() {
       </div>
     );
   };
-
   const filteredLessons = lessons.filter((item) => {
     const matchesCat =
       selectedCategory === 'all' || item.category_slug === selectedCategory;
@@ -2470,20 +2308,17 @@ export default function App() {
       (item.grade_level && item.grade_level.toLowerCase().includes(q));
     return matchesCat && matchesLvl && matchesMedia && matchesSearch;
   });
-
   const hasActiveFilters =
     selectedCategory !== 'all' ||
     selectedLevel !== 'all' ||
     selectedMedia !== 'all' ||
     searchQuery.trim() !== '';
-
   const handleResetFilters = () => {
     setSelectedCategory('all');
     setSelectedLevel('all');
     setSelectedMedia('all');
     setSearchQuery('');
   };
-
   const handleAdminLogin = (e) => {
     e.preventDefault();
     if (passwordInput.trim() === ADMIN_PASSCODE) {
@@ -2494,7 +2329,6 @@ export default function App() {
       setAuthError('Şîfre şaş e! Ji kerema xwe dîsa biceribîne.');
     }
   };
-
   const handleLogout = () => {
     setIsAdmin(false);
     setEditingId(null);
@@ -2502,7 +2336,6 @@ export default function App() {
     setEditingWordId(null);
     setModalEditingGame(null);
   };
-
   const resetForm = () => {
     setEditingId(null);
     setFormData({
@@ -2518,7 +2351,6 @@ export default function App() {
       guide_pdf_url: ''
     });
   };
-
   const handleFileUpload = async (e, fieldName) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -2542,7 +2374,6 @@ export default function App() {
       setUploadingField(null);
     }
   };
-
   const handleSaveLesson = async (e) => {
     e.preventDefault();
     setStatusMsg({ type: '', text: '' });
@@ -2571,7 +2402,6 @@ export default function App() {
       setStatusMsg({ type: 'error', text: 'Çewtî çêbû: ' + err.message });
     }
   };
-
   const startEditing = (lesson) => {
     setEditingId(lesson.id);
     setFormData({
@@ -2588,7 +2418,6 @@ export default function App() {
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-
   const handleDeleteLesson = async (id) => {
     try {
       const { error } = await supabase.from('lessons').delete().eq('id', id);
@@ -2602,13 +2431,11 @@ export default function App() {
       });
     }
   };
-
   const handleUpdateCategoryName = (slug, newName) => {
     setCategories((prev) =>
       prev.map((c) => (c.slug === slug ? { ...c, name: newName } : c))
     );
   };
-
   const handleAddCategory = (e) => {
     e.preventDefault();
     const clean = newCatName.trim();
@@ -2621,11 +2448,9 @@ export default function App() {
     setCategories((prev) => [...prev, { slug, name: clean }]);
     setNewCatName('');
   };
-
   const handleDeleteCategory = (slug) => {
     setCategories((prev) => prev.filter((c) => c.slug !== slug));
   };
-
   const handleSaveCategories = async () => {
     try {
       await supabase
@@ -2640,7 +2465,6 @@ export default function App() {
       setCatMsg('Çewtî: ' + err.message);
     }
   };
-
   const effectiveExercises = gamesReset ? [] : exercises;
   const exerciseUnits = [
     ...new Set(effectiveExercises.map((ex) => ex.unit_title).filter(Boolean))
@@ -2649,7 +2473,6 @@ export default function App() {
     ? effectiveExercises.filter((ex) => ex.unit_title === selectedUnit)
     : [];
   const currentExercise = unitExercises[currentExIndex] || null;
-
   const stopAudio = () => {
     if (audioPlayerRef.current) {
       audioPlayerRef.current.pause();
@@ -2661,7 +2484,6 @@ export default function App() {
     }
     setIsPlayingAudio(false);
   };
-
   const playCurrentAudio = (url) => {
     stopAudio();
     if (!url) return;
@@ -2672,7 +2494,6 @@ export default function App() {
     audio.onerror = () => setIsPlayingAudio(false);
     audio.play().catch(() => setIsPlayingAudio(false));
   };
-
   const startUnit = (unitTitle) => {
     stopAudio();
     setSelectedUnit(unitTitle);
@@ -2684,7 +2505,6 @@ export default function App() {
     setHearts(5);
     setUnitCompleted(false);
   };
-
   const exitUnit = () => {
     stopAudio();
     const wasZarok =
@@ -2700,15 +2520,12 @@ export default function App() {
       setSelectedCategory('zarok');
     }
   };
-
   const handleToggleWordToken = (token) => {
     setBuiltWords((prev) => [...prev, token]);
   };
-
   const handleRemoveBuiltWord = (idx) => {
     setBuiltWords((prev) => prev.filter((_, i) => i !== idx));
   };
-
   const persistProgress = async (nextXp, nextStreak, nextUnits) => {
     try {
       await supabase.from('site_settings').upsert(
@@ -2721,7 +2538,6 @@ export default function App() {
       );
     } catch {}
   };
-
   const handleCheckAnswer = () => {
     if (!currentExercise) return;
     let candidate = '';
@@ -2734,7 +2550,6 @@ export default function App() {
       currentExercise.exercise_type === 'match' ||
       candidate.toLowerCase() ===
         String(currentExercise.correct_answer || '').trim().toLowerCase();
-
     if (isRight) {
       const nextCombo = comboCount + 1;
       const earned = 15 + Math.min(nextCombo * 2, 10);
@@ -2756,7 +2571,6 @@ export default function App() {
       });
     }
   };
-
   const handleNextExercise = () => {
     stopAudio();
     setAnswerState(null);
@@ -2780,7 +2594,6 @@ export default function App() {
       persistProgress(xpPoints, nextStreak, nextUnits);
     }
   };
-
   const resetExForm = () => {
     setEditingExId(null);
     setExForm({
@@ -2794,7 +2607,6 @@ export default function App() {
       audio_url: ''
     });
   };
-
   const handleExImageUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -2808,7 +2620,6 @@ export default function App() {
       setUploadingExImg(false);
     }
   };
-
   const handleExAudioUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -2829,7 +2640,6 @@ export default function App() {
       setUploadingExAudio(false);
     }
   };
-
   const handleSaveExercise = async (e) => {
     e.preventDefault();
     const optionsArray = exForm.options_raw
@@ -2868,7 +2678,6 @@ export default function App() {
       setExMsg('Çewtî: ' + err.message);
     }
   };
-
   const startEditingExercise = (ex) => {
     setEditingExId(ex.id);
     setExForm({
@@ -2882,13 +2691,11 @@ export default function App() {
       audio_url: ex.audio_url || ''
     });
   };
-
   const handleEditGameInAdmin = (ex) => {
     if (!ex || !isAdmin) return;
     setModalEditingGame(ex);
     startEditingExercise(ex);
   };
-
   const handleDeleteExercise = async (id) => {
     try {
       const { error } = await supabase
@@ -2904,7 +2711,6 @@ export default function App() {
       setExMsg('Jêbirin bi ser neket: ' + err.message);
     }
   };
-
   const handleResetAllGames = async () => {
     try {
       await supabase.from('kurmanci_exercises').delete().neq('id', 0);
@@ -2924,7 +2730,6 @@ export default function App() {
       setExMsg('Sifirkirin bi ser neket: ' + err.message);
     }
   };
-
   const getWordMeaningByLang = (item, lang = 'KU') => {
     if (!item) return '';
     if (item.meanings_i18n && item.meanings_i18n[lang]) {
@@ -2946,7 +2751,6 @@ export default function App() {
       ''
     );
   };
-
   const getWordExampleByLang = (item, lang = 'KU') => {
     if (!item) return '';
     if (item.examples_i18n && item.examples_i18n[lang]) {
@@ -2954,7 +2758,6 @@ export default function App() {
     }
     return item.example_sentence || '';
   };
-
   const combinedDictionary = (() => {
     const map = new Map();
     BUILTIN_DICTIONARY.forEach((b) => {
@@ -2990,7 +2793,6 @@ export default function App() {
       String(a.word || '').localeCompare(String(b.word || ''), 'ku')
     );
   })();
-
   const filteredDictionary = combinedDictionary.filter((item) => {
     const q = normalizeKurdish(ferhengQuery);
     if (q) {
@@ -3012,7 +2814,6 @@ export default function App() {
     }
     return true;
   });
-
   useEffect(() => {
     const trimmed = ferhengQuery.trim();
     if (!trimmed || trimmed.length < 2) {
@@ -3020,7 +2821,6 @@ export default function App() {
       setSearchingDict(false);
       return;
     }
-
     let cancelled = false;
     setSearchingDict(true);
     const timer = setTimeout(async () => {
@@ -3035,13 +2835,11 @@ export default function App() {
         if (!cancelled) setSearchingDict(false);
       }
     }, 300);
-
     return () => {
       cancelled = true;
       clearTimeout(timer);
     };
   }, [ferhengQuery, selectedLang]);
-
   const handleDictionarySearchSubmit = async (e) => {
     e.preventDefault();
     const clean = ferhengQuery.trim();
@@ -3065,13 +2863,11 @@ export default function App() {
       setSearchingDict(false);
     }
   };
-
   const toggleFavoriteWord = (word) => {
     setFavoriteWords((prev) =>
       prev.includes(word) ? prev.filter((w) => w !== word) : [word, ...prev]
     );
   };
-
   const playDictionaryPronunciation = (item) => {
     stopAudio();
     if (item?.audio_url) {
@@ -3090,7 +2886,6 @@ export default function App() {
       window.speechSynthesis.speak(utter);
     }
   };
-
   const resetWordForm = () => {
     setEditingWordId(null);
     setWordForm({
@@ -3114,7 +2909,6 @@ export default function App() {
       examples_i18n: {}
     });
   };
-
   const handleWordAudioUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -3135,7 +2929,6 @@ export default function App() {
       setUploadingWordAudio(false);
     }
   };
-
   const handleSaveWord = async (e) => {
     e.preventDefault();
     const activeMeaning =
@@ -3183,7 +2976,6 @@ export default function App() {
       setWordMsg('Çewtî: ' + err.message);
     }
   };
-
   const startEditingWord = (wItem) => {
     setEditingWordId(wItem.id);
     setWordForm({
@@ -3208,7 +3000,6 @@ export default function App() {
       examples_i18n: wItem.examples_i18n || {}
     });
   };
-
   const handleDeleteWord = async (id) => {
     try {
       const { error } = await supabase.from('dictionary').delete().eq('id', id);
@@ -3219,7 +3010,6 @@ export default function App() {
       setWordMsg('Jêbirin bi ser neket: ' + err.message);
     }
   };
-
   const handleBulkImportDictionary = async () => {
     setSyncingProgress('Peyvên bingehîn tên barkirin...');
     try {
@@ -3236,7 +3026,6 @@ export default function App() {
       setSyncingProgress('');
     }
   };
-
   const handleSaveAllUiTexts = async (e) => {
     e.preventDefault();
     try {
@@ -3252,7 +3041,6 @@ export default function App() {
       setSettingsMsg('Çewtî: ' + err.message);
     }
   };
-
   const adminExerciseUnits = [
     ...new Set(exercises.map((ex) => ex.unit_title).filter(Boolean))
   ];
@@ -3276,7 +3064,6 @@ export default function App() {
         onChange={handleInlinePhotoFileSelected}
         className="hidden"
       />
-
       {isAdmin && modalEditingGame && (
         <AdminGameEditorModal
           exercise={modalEditingGame}
@@ -3288,7 +3075,6 @@ export default function App() {
           onUploadImage={uploadImageToBucket}
         />
       )}
-
       <header className="bg-white border-b border-slate-200 sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <button
@@ -3307,7 +3093,6 @@ export default function App() {
               <span className="text-red-700">{ui.brand_second}</span>
             </span>
           </button>
-
           <nav className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
             <button
               type="button"
@@ -3404,7 +3189,6 @@ export default function App() {
           </nav>
         </div>
       </header>
-
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
         {viewMode === 'student' && (
           <div className="space-y-8">
@@ -3431,7 +3215,6 @@ export default function App() {
                 </div>
               </div>
             </section>
-
             <section className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
               <div className="flex items-center gap-2 overflow-x-auto pb-1">
                 <button
@@ -3503,7 +3286,6 @@ export default function App() {
                 )}
               </div>
             </section>
-
             <section className="space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="text-xl font-extrabold text-slate-900">
@@ -3515,7 +3297,6 @@ export default function App() {
                   {filteredLessons.length} {ui.list_count_suffix}
                 </span>
               </div>
-
               {loading ? (
                 <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center text-slate-500">
                   {ui.loading_text}
@@ -3636,7 +3417,6 @@ export default function App() {
             </section>
           </div>
         )}
-
         {viewMode === 'learn' && (
           <div className="space-y-6">
             <ALFABE
@@ -3665,7 +3445,6 @@ export default function App() {
               exMsg={exMsg}
               ui={ui}
             />
-
             {exerciseUnits.length > 0 && (
               <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
                 <div className="flex items-center justify-between flex-wrap gap-2">
@@ -3682,7 +3461,6 @@ export default function App() {
                     </button>
                   )}
                 </div>
-
                 {!selectedUnit ? (
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {exerciseUnits.map((uTitle, idx) => {
@@ -3797,7 +3575,6 @@ export default function App() {
                         </span>
                       </button>
                     )}
-
                     {currentExercise.exercise_type === 'sentence' ? (
                       <div className="space-y-3">
                         <div className="min-h-12 p-3 rounded-xl border border-slate-300 bg-slate-50 flex flex-wrap gap-2">
@@ -3855,7 +3632,6 @@ export default function App() {
                         })}
                       </div>
                     )}
-
                     {answerState && (
                       <div
                         className={`p-3.5 rounded-xl text-sm font-bold ${
@@ -3898,7 +3674,6 @@ export default function App() {
             )}
           </div>
         )}
-
         {viewMode === 'ferheng' && (
           <div className="space-y-6">
             <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-sm">
@@ -3912,7 +3687,6 @@ export default function App() {
                   {totalWordCount || dictionaryWords.length})
                 </span>
               </div>
-
               <form
                 onSubmit={handleDictionarySearchSubmit}
                 className="flex gap-2"
@@ -3940,7 +3714,6 @@ export default function App() {
                   Li Wîkîferheng / Wiktionary tê gerîn...
                 </div>
               )}
-
               {searchHistory.length > 0 && (
                 <div className="flex items-center gap-2 flex-wrap text-xs">
                   <span className="inline-flex items-center gap-1 text-slate-400 font-semibold">
@@ -3959,7 +3732,6 @@ export default function App() {
                   ))}
                 </div>
               )}
-
               <div className="flex items-center gap-1 overflow-x-auto pb-1 pt-1">
                 <button
                   type="button"
@@ -3994,7 +3766,6 @@ export default function App() {
                 ))}
               </div>
             </div>
-
             {filteredDictionary.length === 0 ? (
               <div className="bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center text-slate-500">
                 {ui.ferheng_empty_text}
@@ -4081,7 +3852,6 @@ export default function App() {
             )}
           </div>
         )}
-
         {viewMode === 'admin' && (
           <div className="space-y-8">
             {!isAdmin ? (
@@ -4138,7 +3908,6 @@ export default function App() {
                     <span>Derkeve</span>
                   </button>
                 </div>
-
                 <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-5 shadow-sm">
                   <div className="flex items-center justify-between flex-wrap gap-3">
                     <div>
@@ -4170,13 +3939,11 @@ export default function App() {
                       </button>
                     </div>
                   </div>
-
                   {alfabeEditMsg && (
                     <div className="p-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
                       {alfabeEditMsg}
                     </div>
                   )}
-
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[460px] overflow-y-auto pr-1">
                     {alfabeWords.map((item, idx) => (
                       <div
@@ -4243,7 +4010,6 @@ export default function App() {
                     ))}
                   </div>
                 </div>
-
                 <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-5 shadow-sm">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <div>
@@ -4257,13 +4023,11 @@ export default function App() {
                       </p>
                     </div>
                   </div>
-
                   {exMsg && (
                     <div className="p-3 rounded-xl bg-red-50 text-red-800 border border-red-200 text-xs font-bold">
                       {exMsg}
                     </div>
                   )}
-
                   <form
                     onSubmit={handleCreateAlfabeRound}
                     className="grid grid-cols-1 md:grid-cols-3 gap-4"
@@ -4355,7 +4119,6 @@ export default function App() {
                       </p>
                     </div>
                   </div>
-
                   <form
                     onSubmit={handleCreateSpecialGameExercise}
                     className="grid grid-cols-1 md:grid-cols-3 gap-4"
@@ -4385,7 +4148,6 @@ export default function App() {
                         </option>
                       </select>
                     </div>
-
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1">
                         Navê Qonaxê (Unit)
@@ -4402,7 +4164,6 @@ export default function App() {
                         className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
                       />
                     </div>
-
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1">
                         Wêne (Ji Komputerê)
@@ -4432,7 +4193,6 @@ export default function App() {
                         </label>
                       </div>
                     </div>
-
                     <div className="md:col-span-2">
                       <label className="block text-xs font-bold text-slate-700 mb-1">
                         Nivîsa Pirsê / Sernavê Taybet
@@ -4450,7 +4210,6 @@ export default function App() {
                         className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
                       />
                     </div>
-
                     {specialGameForm.mode === 'first_letter' && (
                       <>
                         <div>
@@ -4490,7 +4249,6 @@ export default function App() {
                         </div>
                       </>
                     )}
-
                     {specialGameForm.mode === 'memory' && (
                       <div className="md:col-span-3">
                         <label className="block text-xs font-bold text-slate-700 mb-1">
@@ -4511,7 +4269,6 @@ export default function App() {
                         />
                       </div>
                     )}
-
                     {specialGameForm.mode === 'missing_letter' && (
                       <>
                         <div>
@@ -4569,7 +4326,6 @@ export default function App() {
                         </div>
                       </>
                     )}
-
                     <div className="md:col-span-3 flex justify-end">
                       <button
                         type="submit"
@@ -4585,7 +4341,6 @@ export default function App() {
                       </button>
                     </div>
                   </form>
-
                   <div className="border-t border-slate-100 pt-4 space-y-2.5">
                     <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
                       Qeydên Taybet ên Heyî (
@@ -4641,7 +4396,6 @@ export default function App() {
                     </div>
                   </div>
                 </div>
-
                 <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-5 shadow-sm">
                   <h2 className="text-lg font-extrabold text-slate-900">
                     {editingId
@@ -4665,7 +4419,6 @@ export default function App() {
                       <span>{statusMsg.text}</span>
                     </div>
                   )}
-
                   <form
                     onSubmit={handleSaveLesson}
                     className="grid grid-cols-1 md:grid-cols-2 gap-4"
@@ -4909,7 +4662,6 @@ export default function App() {
                     </div>
                   </form>
                 </div>
-
                 <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-sm">
                   <h2 className="text-lg font-extrabold text-slate-900">
                     Materyalên Heyî ({lessons.length})
@@ -4951,7 +4703,6 @@ export default function App() {
                     ))}
                   </div>
                 </div>
-
                 <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-sm">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <h2 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
@@ -5015,7 +4766,6 @@ export default function App() {
                     </button>
                   </div>
                 </div>
-
                 <div
                   id="admin-exercises-section"
                   className="bg-white border border-slate-200 rounded-2xl p-6 space-y-5 shadow-sm"
@@ -5039,7 +4789,6 @@ export default function App() {
                       Hemû Lîstikan Sifir Bike
                     </button>
                   </div>
-
                   {editingExId && (
                     <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs font-bold flex items-center justify-between gap-2">
                       <span>
@@ -5252,7 +5001,6 @@ export default function App() {
                       )}
                     </div>
                   </form>
-
                   <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100">
                     <select
                       value={adminExUnitFilter}
@@ -5274,7 +5022,6 @@ export default function App() {
                       className="px-3 py-1.5 rounded-xl border border-slate-200 text-xs"
                     />
                   </div>
-
                   <div className="divide-y divide-slate-100">
                     {filteredAdminExercises.map((ex) => (
                       <div
@@ -5315,7 +5062,6 @@ export default function App() {
                     ))}
                   </div>
                 </div>
-
                 <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-5 shadow-sm">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <h2 className="text-lg font-extrabold text-slate-900">
@@ -5477,7 +5223,6 @@ export default function App() {
                       )}
                     </div>
                   </form>
-
                   <div className="divide-y divide-slate-100 max-h-80 overflow-y-auto">
                     {dictionaryWords.map((wItem) => (
                       <div
@@ -5512,7 +5257,6 @@ export default function App() {
                     ))}
                   </div>
                 </div>
-
                 <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-5 shadow-sm">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <h2 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
@@ -5564,7 +5308,6 @@ export default function App() {
           </div>
         )}
       </main>
-
       {activeLesson && (
         <div
           className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4"
@@ -5592,7 +5335,6 @@ export default function App() {
                 <X className="w-5 h-5" />
               </button>
             </div>
-
             <div className="flex items-center gap-2 border-b border-slate-200 pb-3">
               <button
                 type="button"
@@ -5617,7 +5359,6 @@ export default function App() {
                 {ui.tab_guide}
               </button>
             </div>
-
             {lessonTab === 'content' ? (
               <div className="space-y-4">
                 {renderLessonMediaViewer(activeLesson)}
@@ -5657,7 +5398,6 @@ export default function App() {
           </div>
         </div>
       )}
-
       {selectedWordDetail && (
         <div
           className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4"
@@ -5686,19 +5426,16 @@ export default function App() {
                 <X className="w-5 h-5" />
               </button>
             </div>
-
             {getWordMeaningByLang(selectedWordDetail, selectedLang) && (
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-800">
                 {getWordMeaningByLang(selectedWordDetail, selectedLang)}
               </div>
             )}
-
             {getWordExampleByLang(selectedWordDetail, selectedLang) && (
               <div className="text-xs italic text-slate-600">
                 “{getWordExampleByLang(selectedWordDetail, selectedLang)}”
               </div>
             )}
-
             <div className="flex items-center justify-between pt-2">
               <button
                 type="button"
@@ -5724,7 +5461,6 @@ export default function App() {
           </div>
         </div>
       )}
-
       <footer className="bg-white border-t border-slate-200 py-5 px-4 sm:px-6 text-center text-xs text-slate-500">
         {ui.footer_text}
       </footer>
