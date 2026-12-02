@@ -346,7 +346,6 @@ function ALFABE({
     setMatchedPairKeys([]);
     setFeedback(null);
   }, [gameMode, roundIndex, memorySourceSignature, activeMemoryExercise, currentRoundItems]);
-
   const registerWrongAttempt = useCallback(
     (errText) => {
       const nextH = localHearts <= 1 ? 5 : localHearts - 1;
@@ -650,6 +649,7 @@ function ALFABE({
           4. Tîpa Kêm Dagire
         </button>
       </div>
+
       <div className="bg-slate-50/80 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -1057,7 +1057,6 @@ function ALFABE({
     </section>
   );
 }
-
 function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
   const [unitTitle, setUnitTitle] = useState(exercise?.unit_title || '');
   const [exerciseType, setExerciseType] = useState(
@@ -1444,9 +1443,9 @@ const UI_TRANSLATIONS = {
     nav_ferheng: 'Ferheng',
     nav_admin: 'Rêveber',
     hero_badge: 'Platforma Perwerdehiya Kurdî (Kurmancî)',
-    hero_title: 'Materyal, Ders, Lîstik û Ferhenga Kurdî li Yek Cihî',
+    hero_title: 'Materyal, Ders, Lîstik û Ferhenga Kurdî li Cihekî',
     hero_subtitle:
-      'Ji bo xwendekar, mamoste û fêrkerên zimanê Kurdî vîdyo, deng, pirtûk, lîstikên înteraktîf û ferhenga peyvan.',
+      'Ji bo xwendekar, mamoste û fêrkerên zimanê Kurdî, vîdeo, deng, pirtûk, lîstikên înteraktîf û ferhenga peyvan.',
     search_placeholder: 'Li ders, materyal an pirtûkan bigere...',
     all_categories_label: 'Hemû Beş',
     filter_title: 'Parzûn',
@@ -1653,6 +1652,7 @@ const UI_TRANSLATIONS = {
     footer_text: 'KurdiKlass — Kurdish Educational Platform'
   }
 };
+
 const BUILTIN_DICTIONARY = [
   {
     id: 'b-1',
@@ -1815,7 +1815,6 @@ const BUILTIN_DICTIONARY = [
     }
   }
 ];
-
 function normalizeKurdish(str) {
   if (!str) return '';
   return String(str)
@@ -2718,6 +2717,7 @@ export default function App() {
         </div>
       );
     }
+
     return (
       <div className="p-6 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-4 flex-wrap">
         <span className="text-sm text-slate-700 break-all">{url}</span>
@@ -2733,6 +2733,7 @@ export default function App() {
       </div>
     );
   };
+
   const filteredLessons = lessons.filter((item) => {
     const matchesCat =
       selectedCategory === 'all' || item.category_slug === selectedCategory;
@@ -3701,15 +3702,15 @@ export default function App() {
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
         {viewMode === 'student' && (
           <div className="space-y-8">
-            <section className="bg-gradient-to-br from-slate-900 via-slate-800 to-red-950 text-white rounded-3xl p-6 sm:p-10 shadow-sm">
+            <section className="bg-gradient-to-br from-red-500 via-red-600 to-red-700 text-white rounded-3xl p-6 sm:p-10 shadow-sm">
               <div className="max-w-3xl space-y-4">
-                <span className="inline-block text-xs font-bold tracking-wider uppercase bg-white/10 text-red-200 px-3 py-1 rounded-full">
+                <span className="inline-block text-xs font-bold tracking-wider uppercase bg-white/15 text-white px-3 py-1 rounded-full">
                   {ui.hero_badge}
                 </span>
                 <h1 className="text-2xl sm:text-4xl font-extrabold leading-tight">
                   {ui.hero_title}
                 </h1>
-                <p className="text-slate-200 text-sm sm:text-base leading-relaxed">
+                <p className="text-red-50 text-sm sm:text-base leading-relaxed">
                   {ui.hero_subtitle}
                 </p>
                 <div className="pt-2 relative">
@@ -3719,7 +3720,7 @@ export default function App() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={ui.search_placeholder}
-                    className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white text-slate-900 placeholder-slate-400 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-red-500"
+                    className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white text-slate-900 placeholder-slate-400 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-red-300"
                   />
                 </div>
               </div>
@@ -6037,7 +6038,6 @@ export default function App() {
           </div>
         </div>
       )}
-
       <footer className="bg-white border-t border-slate-200 py-5 px-4 sm:px-6 text-center text-xs text-slate-500">
         {ui.footer_text}
       </footer>
