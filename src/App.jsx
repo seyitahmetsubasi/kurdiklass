@@ -82,7 +82,7 @@ const RED_BG_CATEGORY_LABELS = new Set([
   'teknolojî'
 ]);
 function isRedCategoryLabel(label) {
-  return BLUE_BG_CATEGORY_LABELS.has(String(label || '').trim().toLowerCase());
+  return RED_BG_CATEGORY_LABELS.has(String(label || '').trim().toLowerCase());
 }
 function inferFirstLetter(item) {
   if (item?.letter && String(item.letter).trim()) {
