@@ -31,41 +31,39 @@ import {
   X
 } from 'lucide-react';
 import { supabase } from './supabaseClient';
-
 const ALFABE_STORAGE_VERSION = '2026-11-26-v4';
-
 const ALFABE_DEFAULT_WORDS = [
   { id: 'alf-1', letter: 'A', word: 'Agir', image_url: '' },
-  { id: 'alf-2', letter: 'B', word: 'Berf', image_url: '' },
+  { id: 'alf-2', letter: 'B', word: 'Bilbil', image_url: '' },
   { id: 'alf-3', letter: 'C', word: 'Cemed', image_url: '' },
   { id: 'alf-4', letter: 'Ç', word: 'Çay', image_url: '' },
   { id: 'alf-5', letter: 'D', word: 'Dar', image_url: '' },
-  { id: 'alf-6', letter: 'E', word: 'Ewr', image_url: '' },
-  { id: 'alf-7', letter: 'Ê', word: 'Êvar', image_url: '' },
-  { id: 'alf-8', letter: 'F', word: 'Fîl', image_url: '' },
-  { id: 'alf-9', letter: 'G', word: 'Guh', image_url: '' },
-  { id: 'alf-10', letter: 'H', word: 'Hêvî', image_url: '' },
-  { id: 'alf-11', letter: 'I', word: 'Irmak', image_url: '' },
+  { id: 'alf-6', letter: 'E', word: 'Endezyar', image_url: '' },
+  { id: 'alf-7', letter: 'Ê', word: 'Êlek', image_url: '' },
+  { id: 'alf-8', letter: 'F', word: 'Ferheng', image_url: '' },
+  { id: 'alf-9', letter: 'G', word: 'Gore', image_url: '' },
+  { id: 'alf-10', letter: 'H', word: 'Hesp', image_url: '' },
+  { id: 'alf-11', letter: 'I', word: 'Tivir', image_url: '' },
   { id: 'alf-12', letter: 'Î', word: 'Îsot', image_url: '' },
-  { id: 'alf-13', letter: 'J', word: 'Jîn', image_url: '' },
-  { id: 'alf-14', letter: 'K', word: 'Kevir', image_url: '' },
-  { id: 'alf-15', letter: 'L', word: 'Lîmon', image_url: '' },
+  { id: 'alf-13', letter: 'J', word: 'Jûjî', image_url: '' },
+  { id: 'alf-14', letter: 'K', word: 'Ker', image_url: '' },
+  { id: 'alf-15', letter: 'L', word: 'Lembe', image_url: '' },
   { id: 'alf-16', letter: 'M', word: 'Masî', image_url: '' },
   { id: 'alf-17', letter: 'N', word: 'Nan', image_url: '' },
-  { id: 'alf-18', letter: 'O', word: 'Oda', image_url: '' },
-  { id: 'alf-19', letter: 'P', word: 'Pirtûk', image_url: '' },
-  { id: 'alf-20', letter: 'Q', word: 'Qelem', image_url: '' },
-  { id: 'alf-21', letter: 'R', word: 'Rojname', image_url: '' },
+  { id: 'alf-18', letter: 'O', word: 'Roj', image_url: '' },
+  { id: 'alf-19', letter: 'P', word: 'Pisîk', image_url: '' },
+  { id: 'alf-20', letter: 'Q', word: 'Qaz', image_url: '' },
+  { id: 'alf-21', letter: 'R', word: 'Rovî', image_url: '' },
   { id: 'alf-22', letter: 'S', word: 'Stêrk', image_url: '' },
-  { id: 'alf-23', letter: 'Ş', word: 'Şev', image_url: '' },
-  { id: 'alf-24', letter: 'T', word: 'Tivir', image_url: '' },
-  { id: 'alf-25', letter: 'U', word: 'Uçak', image_url: '' },
-  { id: 'alf-26', letter: 'Û', word: 'Ûrmiye', image_url: '' },
-  { id: 'alf-27', letter: 'V', word: 'Vîyon', image_url: '' },
-  { id: 'alf-28', letter: 'W', word: 'Welat', image_url: '' },
-  { id: 'alf-29', letter: 'X', word: 'Xwendin', image_url: '' },
-  { id: 'alf-30', letter: 'Y', word: 'Yek', image_url: '' },
-  { id: 'alf-31', letter: 'Z', word: 'Zarok', image_url: '' }
+  { id: 'alf-23', letter: 'Ş', word: 'Şêr', image_url: '' },
+  { id: 'alf-24', letter: 'T', word: 'Telefon', image_url: '' },
+  { id: 'alf-25', letter: 'U', word: 'Guh', image_url: '' },
+  { id: 'alf-26', letter: 'Û', word: 'Gûz', image_url: '' },
+  { id: 'alf-27', letter: 'V', word: 'Nivîn', image_url: '' },
+  { id: 'alf-28', letter: 'W', word: 'Werdek', image_url: '' },
+  { id: 'alf-29', letter: 'X', word: 'Xiyar', image_url: '' },
+  { id: 'alf-30', letter: 'Y', word: 'Heyv', image_url: '' },
+  { id: 'alf-31', letter: 'Z', word: 'Zebeş', image_url: '' }
 ];
 
 const KURDISH_LETTERS_POOL = [
