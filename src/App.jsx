@@ -69,7 +69,7 @@ const KURDISH_LETTERS_POOL = [
   'A', 'B', 'C', 'Ç', 'D', 'E', 'Ê', 'F', 'G', 'H', 'I', 'Î', 'J', 'K', 'L',
   'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'Ş', 'T', 'U', 'Û', 'V', 'W', 'X', 'Y', 'Z'
 ];
-const RED_BG_CATEGORY_LABELS = new Set([
+const BLUE_BG_CATEGORY_LABELS = new Set([
   'hemû beş',
   'zarok',
   'pirtûk',
