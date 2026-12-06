@@ -65,12 +65,10 @@ const ALFABE_DEFAULT_WORDS = [
   { id: 'alf-30', letter: 'Y', word: 'Heyv', image_url: '' },
   { id: 'alf-31', letter: 'Z', word: 'Zebeş', image_url: '' }
 ];
-
 const KURDISH_LETTERS_POOL = [
   'A', 'B', 'C', 'Ç', 'D', 'E', 'Ê', 'F', 'G', 'H', 'I', 'Î', 'J', 'K', 'L',
   'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'Ş', 'T', 'U', 'Û', 'V', 'W', 'X', 'Y', 'Z'
 ];
-
 const RED_BG_CATEGORY_LABELS = new Set([
   'hemû beş',
   'zarok',
@@ -83,11 +81,9 @@ const RED_BG_CATEGORY_LABELS = new Set([
   'zanist',
   'teknolojî'
 ]);
-
 function isRedCategoryLabel(label) {
   return RED_BG_CATEGORY_LABELS.has(String(label || '').trim().toLowerCase());
 }
-
 function inferFirstLetter(item) {
   if (item?.letter && String(item.letter).trim()) {
     return String(item.letter).trim().charAt(0).toUpperCase();
@@ -98,7 +94,6 @@ function inferFirstLetter(item) {
   if (first === 'İ') return 'Î';
   return first;
 }
-
 function maskWordLetter(word) {
   const clean = String(word || '').trim();
   if (clean.length <= 1) {
@@ -136,9 +131,7 @@ function ALFABE({
         : ALFABE_DEFAULT_WORDS,
     [wordBank]
   );
-
   const [gameMode, setGameMode] = useState('match');
-
   const customMatchRounds = useMemo(() => {
     if (gamesReset || !Array.isArray(exercises)) return [];
     const grouped = new Map();
@@ -179,55 +172,44 @@ function ALFABE({
         });
       }
     });
-
     return Array.from(grouped.values()).filter((r) => r.items.length > 0);
   }, [exercises, gamesReset]);
-
   const [roundIndex, setRoundIndex] = useState(0);
   const [selectedWordId, setSelectedWordId] = useState(null);
   const [matchedIds, setMatchedIds] = useState([]);
   const [feedback, setFeedback] = useState(null);
   const [localHearts, setLocalHearts] = useState(5);
-
   const [firstLetterIdx, setFirstLetterIdx] = useState(0);
   const [firstLetterSolved, setFirstLetterSolved] = useState(false);
-
   const [memoryCards, setMemoryCards] = useState([]);
   const [flippedCardIds, setFlippedCardIds] = useState([]);
   const [matchedPairKeys, setMatchedPairKeys] = useState([]);
-
   const [missingIdx, setMissingIdx] = useState(0);
   const [missingSolved, setMissingSolved] = useState(false);
-
   const activeFirstLetterExercise = useMemo(() => {
     if (gamesReset || !Array.isArray(exercises)) return null;
     const list = exercises.filter((e) => e.exercise_type === 'first_letter');
     if (list.length === 0) return null;
     return list[firstLetterIdx % list.length];
   }, [exercises, gamesReset, firstLetterIdx]);
-
   const activeMissingLetterExercise = useMemo(() => {
     if (gamesReset || !Array.isArray(exercises)) return null;
     const list = exercises.filter((e) => e.exercise_type === 'missing_letter');
     if (list.length === 0) return null;
     return list[missingIdx % list.length];
   }, [exercises, gamesReset, missingIdx]);
-
   const activeMemoryExercise = useMemo(() => {
     if (gamesReset || !Array.isArray(exercises)) return null;
     return exercises.find((e) => e.exercise_type === 'memory') || null;
   }, [exercises, gamesReset]);
-
   const totalRounds =
     customMatchRounds.length + Math.max(1, Math.ceil(effectiveBank.length / 4));
-
   useEffect(() => {
     setRoundIndex(0);
     setFirstLetterIdx(0);
     setMissingIdx(0);
     setFeedback(null);
   }, [gameMode]);
-
   const currentRoundItems = useMemo(() => {
     if (roundIndex < customMatchRounds.length) {
       return customMatchRounds[roundIndex].items;
@@ -235,10 +217,8 @@ function ALFABE({
     const bankOffset = (roundIndex - customMatchRounds.length) * 4;
     return effectiveBank.slice(bankOffset, bankOffset + 4);
   }, [roundIndex, customMatchRounds, effectiveBank]);
-
   const activeCustomRound =
     roundIndex < customMatchRounds.length ? customMatchRounds[roundIndex] : null;
-
   const [shuffledImages, setShuffledImages] = useState([]);
   const roundSignature = useMemo(
     () =>
@@ -247,7 +227,6 @@ function ALFABE({
         .join(',')}`,
     [roundIndex, customMatchRounds.length, currentRoundItems]
   );
-
   useEffect(() => {
     setSelectedWordId(null);
     setMatchedIds([]);
@@ -259,17 +238,14 @@ function ALFABE({
     }
     setShuffledImages(copy);
   }, [roundSignature, currentRoundItems]);
-
   useEffect(() => {
     setFirstLetterSolved(false);
     setFeedback(null);
   }, [firstLetterIdx, roundIndex, gameMode]);
-
   useEffect(() => {
     setMissingSolved(false);
     setFeedback(null);
   }, [missingIdx, roundIndex, gameMode]);
-
   const memorySourceSignature = useMemo(() => {
     if (
       activeMemoryExercise &&
@@ -280,11 +256,9 @@ function ALFABE({
     }
     return `bank-${currentRoundItems.map((i) => `${i.id}:${i.word}`).join(',')}`;
   }, [activeMemoryExercise, currentRoundItems]);
-
   useEffect(() => {
     if (gameMode !== 'memory') return;
     const deck = [];
-
     if (
       activeMemoryExercise &&
       Array.isArray(activeMemoryExercise.options) &&
@@ -336,7 +310,6 @@ function ALFABE({
         });
       });
     }
-
     for (let i = deck.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [deck[i], deck[j]] = [deck[j], deck[i]];
@@ -362,7 +335,7 @@ function ALFABE({
       const opts =
         Array.isArray(activeFirstLetterExercise.options) &&
         activeFirstLetterExercise.options.length > 0
-          ? activeFirstLetterExercise.options.map((o) =>
+        ? activeFirstLetterExercise.options.map((o) =>
               String(o).trim().charAt(0).toUpperCase()
             )
           : null;
