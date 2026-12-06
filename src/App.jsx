@@ -34,7 +34,7 @@ import { supabase } from './supabaseClient';
 const ALFABE_STORAGE_VERSION = '2026-11-26-v4';
 const ALFABE_DEFAULT_WORDS = [
   { id: 'alf-1', letter: 'A', word: 'Agir', image_url: '' },
-  { id: 'alf-2', letter: 'B', word: 'Bilbil, image_url: '' },
+  { id: 'alf-2', letter: 'B', word: 'Bilbil', image_url: '' },
   { id: 'alf-3', letter: 'C', word: 'Cemed', image_url: '' },
   { id: 'alf-4', letter: 'Ç', word: 'Çay', image_url: '' },
   { id: 'alf-5', letter: 'D', word: 'Dar', image_url: '' },
