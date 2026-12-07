@@ -31,6 +31,7 @@ import {
   X
 } from 'lucide-react';
 import { supabase } from './supabaseClient';
+
 const ALFABE_STORAGE_VERSION = '2026-11-26-v4';
 const ALFABE_DEFAULT_WORDS = [
   { id: 'alf-1', letter: 'A', word: 'Agir', image_url: '' },
@@ -65,10 +66,12 @@ const ALFABE_DEFAULT_WORDS = [
   { id: 'alf-30', letter: 'Y', word: 'Heyv', image_url: '' },
   { id: 'alf-31', letter: 'Z', word: 'Zebeş', image_url: '' }
 ];
+
 const KURDISH_LETTERS_POOL = [
   'A', 'B', 'C', 'Ç', 'D', 'E', 'Ê', 'F', 'G', 'H', 'I', 'Î', 'J', 'K', 'L',
   'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'Ş', 'T', 'U', 'Û', 'V', 'W', 'X', 'Y', 'Z'
 ];
+
 const RED_BG_CATEGORY_LABELS = new Set([
   'hemû beş',
   'zarok',
@@ -81,9 +84,11 @@ const RED_BG_CATEGORY_LABELS = new Set([
   'zanist',
   'teknolojî'
 ]);
+
 function isRedCategoryLabel(label) {
   return RED_BG_CATEGORY_LABELS.has(String(label || '').trim().toLowerCase());
 }
+
 function inferFirstLetter(item) {
   if (item?.letter && String(item.letter).trim()) {
     return String(item.letter).trim().charAt(0).toUpperCase();
@@ -94,6 +99,7 @@ function inferFirstLetter(item) {
   if (first === 'İ') return 'Î';
   return first;
 }
+
 function maskWordLetter(word) {
   const clean = String(word || '').trim();
   if (clean.length <= 1) {
@@ -103,6 +109,24 @@ function maskWordLetter(word) {
   const missingChar = clean.charAt(idx);
   const masked = clean.slice(0, idx) + '_' + clean.slice(idx + 1);
   return { masked, missingChar };
+}
+
+function sanitizeStorageFileName(fileName = 'dosya') {
+  const parts = String(fileName).split('.');
+  const rawExt = parts.length > 1 ? parts.pop() : 'bin';
+  const base = parts.join('.') || 'dosya';
+  const cleanBase = base
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-zA-Z0-9_-]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 40) || 'dosya';
+  const cleanExt =
+    String(rawExt)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '')
+      .slice(0, 10) || 'bin';
+  return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${cleanBase}.${cleanExt}`;
 }
 
 function ALFABE({
@@ -131,7 +155,9 @@ function ALFABE({
         : ALFABE_DEFAULT_WORDS,
     [wordBank]
   );
+
   const [gameMode, setGameMode] = useState('match');
+
   const customMatchRounds = useMemo(() => {
     if (gamesReset || !Array.isArray(exercises)) return [];
     const grouped = new Map();
@@ -174,6 +200,7 @@ function ALFABE({
     });
     return Array.from(grouped.values()).filter((r) => r.items.length > 0);
   }, [exercises, gamesReset]);
+
   const [roundIndex, setRoundIndex] = useState(0);
   const [selectedWordId, setSelectedWordId] = useState(null);
   const [matchedIds, setMatchedIds] = useState([]);
@@ -186,30 +213,36 @@ function ALFABE({
   const [matchedPairKeys, setMatchedPairKeys] = useState([]);
   const [missingIdx, setMissingIdx] = useState(0);
   const [missingSolved, setMissingSolved] = useState(false);
+
   const activeFirstLetterExercise = useMemo(() => {
     if (gamesReset || !Array.isArray(exercises)) return null;
     const list = exercises.filter((e) => e.exercise_type === 'first_letter');
     if (list.length === 0) return null;
     return list[firstLetterIdx % list.length];
   }, [exercises, gamesReset, firstLetterIdx]);
+
   const activeMissingLetterExercise = useMemo(() => {
     if (gamesReset || !Array.isArray(exercises)) return null;
     const list = exercises.filter((e) => e.exercise_type === 'missing_letter');
     if (list.length === 0) return null;
     return list[missingIdx % list.length];
   }, [exercises, gamesReset, missingIdx]);
+
   const activeMemoryExercise = useMemo(() => {
     if (gamesReset || !Array.isArray(exercises)) return null;
     return exercises.find((e) => e.exercise_type === 'memory') || null;
   }, [exercises, gamesReset]);
+
   const totalRounds =
     customMatchRounds.length + Math.max(1, Math.ceil(effectiveBank.length / 4));
+
   useEffect(() => {
     setRoundIndex(0);
     setFirstLetterIdx(0);
     setMissingIdx(0);
     setFeedback(null);
   }, [gameMode]);
+
   const currentRoundItems = useMemo(() => {
     if (roundIndex < customMatchRounds.length) {
       return customMatchRounds[roundIndex].items;
@@ -217,9 +250,12 @@ function ALFABE({
     const bankOffset = (roundIndex - customMatchRounds.length) * 4;
     return effectiveBank.slice(bankOffset, bankOffset + 4);
   }, [roundIndex, customMatchRounds, effectiveBank]);
+
   const activeCustomRound =
     roundIndex < customMatchRounds.length ? customMatchRounds[roundIndex] : null;
+
   const [shuffledImages, setShuffledImages] = useState([]);
+
   const roundSignature = useMemo(
     () =>
       `${roundIndex}|${customMatchRounds.length}|${currentRoundItems
@@ -227,6 +263,7 @@ function ALFABE({
         .join(',')}`,
     [roundIndex, customMatchRounds.length, currentRoundItems]
   );
+
   useEffect(() => {
     setSelectedWordId(null);
     setMatchedIds([]);
@@ -238,14 +275,17 @@ function ALFABE({
     }
     setShuffledImages(copy);
   }, [roundSignature, currentRoundItems]);
+
   useEffect(() => {
     setFirstLetterSolved(false);
     setFeedback(null);
   }, [firstLetterIdx, roundIndex, gameMode]);
+
   useEffect(() => {
     setMissingSolved(false);
     setFeedback(null);
   }, [missingIdx, roundIndex, gameMode]);
+
   const memorySourceSignature = useMemo(() => {
     if (
       activeMemoryExercise &&
@@ -256,6 +296,7 @@ function ALFABE({
     }
     return `bank-${currentRoundItems.map((i) => `${i.id}:${i.word}`).join(',')}`;
   }, [activeMemoryExercise, currentRoundItems]);
+
   useEffect(() => {
     if (gameMode !== 'memory') return;
     const deck = [];
@@ -319,6 +360,7 @@ function ALFABE({
     setMatchedPairKeys([]);
     setFeedback(null);
   }, [gameMode, roundIndex, memorySourceSignature, activeMemoryExercise, currentRoundItems]);
+
   const currentFirstLetterTarget = useMemo(() => {
     if (activeFirstLetterExercise) {
       const targetWord =
@@ -335,7 +377,7 @@ function ALFABE({
       const opts =
         Array.isArray(activeFirstLetterExercise.options) &&
         activeFirstLetterExercise.options.length > 0
-        ? activeFirstLetterExercise.options.map((o) =>
+          ? activeFirstLetterExercise.options.map((o) =>
               String(o).trim().charAt(0).toUpperCase()
             )
           : null;
@@ -660,7 +702,6 @@ function ALFABE({
 
   return (
     <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-6 shadow-sm">
-      {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -687,7 +728,6 @@ function ALFABE({
           </p>
         </div>
 
-        {/* Round Controls */}
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -709,7 +749,6 @@ function ALFABE({
         </div>
       </div>
 
-      {/* 4 Game Mode Tabs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
         <button
           type="button"
@@ -778,10 +817,8 @@ function ALFABE({
         </div>
       )}
 
-      {/* MODE 1: WORD + IMAGE MATCHING */}
       {gameMode === 'match' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Words Column */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
@@ -834,7 +871,6 @@ function ALFABE({
             </div>
           </div>
 
-          {/* Images Column */}
           <div className="space-y-3">
             <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
               {ui.alfabe_images_col}
@@ -874,7 +910,6 @@ function ALFABE({
         </div>
       )}
 
-      {/* MODE 2: FIRST LETTER GAME */}
       {gameMode === 'first_letter' && (
         <div className="space-y-5">
           <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -935,7 +970,6 @@ function ALFABE({
         </div>
       )}
 
-      {/* MODE 3: MEMORY GAME (LETTER <-> WORD) */}
       {gameMode === 'memory' && (
         <div className="space-y-4">
           <div className="flex items-center justify-between text-xs font-bold text-slate-600">
@@ -990,7 +1024,6 @@ function ALFABE({
         </div>
       )}
 
-      {/* MODE 4: MISSING LETTER GAME */}
       {gameMode === 'missing_letter' && (
         <div className="space-y-5">
           <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -1039,6 +1072,7 @@ function ALFABE({
               </button>
             ))}
           </div>
+
           <div className="flex justify-end">
             <button
               type="button"
@@ -1053,6 +1087,7 @@ function ALFABE({
     </div>
   );
 }
+
 function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
   const [unitTitle, setUnitTitle] = useState(exercise?.unit_title || '');
   const [exerciseType, setExerciseType] = useState(
@@ -1099,7 +1134,7 @@ function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
       const url = await onUploadImage(file, 'exercises');
       if (url) setImageUrl(url);
     } catch (err) {
-      setErrorMsg('Wêne nehat barkirin: ' + err.message);
+      setErrorMsg('Wêne nehat barkirin: ' + (err?.message || 'Xeletiya nediyar'));
     } finally {
       setUploading(false);
     }
@@ -1135,7 +1170,7 @@ function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
       if (typeof onSaved === 'function') await onSaved();
       onClose();
     } catch (err) {
-      setErrorMsg('Tomarkirin bi ser neket: ' + err.message);
+      setErrorMsg('Tomarkirin bi ser neket: ' + (err?.message || 'Xeletiya nediyar'));
     } finally {
       setSaving(false);
     }
@@ -2501,6 +2536,7 @@ const BUILTIN_DICTIONARY = [
     }
   }
 ];
+
 export default function App() {
   const [selectedLang, setSelectedLang] = useState(() => {
     try {
@@ -2637,7 +2673,6 @@ export default function App() {
   const [newDictExample, setNewDictExample] = useState('');
   const [dictMsg, setDictMsg] = useState('');
 
-  // Admin: tüm site metinleri, oyun/ünite metinleri ve ferheng kelimelerini düzenleme state'leri
   const [adminTextScope, setAdminTextScope] = useState('ui');
   const [allTextSearch, setAllTextSearch] = useState('');
   const [allTextLang, setAllTextLang] = useState('KU');
@@ -2754,7 +2789,7 @@ export default function App() {
         setMaterials(data || []);
       }
     } catch (err) {
-      setDbError(err.message || 'Xeletiya girêdana databasê');
+      setDbError(err?.message || 'Xeletiya girêdana databasê');
     } finally {
       setLoading(false);
     }
@@ -2830,16 +2865,17 @@ export default function App() {
     if (file.size > MAX_UPLOAD_BYTES) {
       throw new Error('Mezinahiya dosyayê ji 500 MB zêdetir e.');
     }
-    const ext = file.name.split('.').pop() || 'bin';
-    const safeName = `${Date.now()}-${Math.random()
-      .toString(36)
-      .slice(2, 8)}.${ext}`;
+    const safeName = sanitizeStorageFileName(file.name);
     const filePath = `${folder}/${safeName}`;
 
     setUploadPercent(25);
     const { error: upErr } = await supabase.storage
       .from('materials')
-      .upload(filePath, file, { cacheControl: '3600', upsert: false });
+      .upload(filePath, file, {
+        cacheControl: '3600',
+        upsert: false,
+        contentType: file.type || undefined
+      });
 
     if (upErr) {
       setUploadPercent(0);
@@ -2853,11 +2889,15 @@ export default function App() {
 
     setUploadPercent(100);
     setTimeout(() => setUploadPercent(0), 600);
-    return pubData?.publicUrl || '';
+    if (!pubData?.publicUrl) {
+      throw new Error('URL-ya giştî ya dosyayê nehat afirandin.');
+    }
+    return pubData.publicUrl;
   };
 
   const handleContentFileUpload = async (e) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
     setUploadingContent(true);
     setFormMessage('');
@@ -2870,7 +2910,9 @@ export default function App() {
       else if (file.type.startsWith('image/')) setMediaType('image');
       setFormMessage('Dosya bi serkeftî hate barkirin.');
     } catch (err) {
-      setFormMessage('Xeletiya barkirina dosyayê: ' + err.message);
+      setFormMessage(
+        'Xeletiya barkirina dosyayê: ' + (err?.message || 'Xeletiya nediyar')
+      );
     } finally {
       setUploadingContent(false);
     }
@@ -2878,6 +2920,7 @@ export default function App() {
 
   const handleThumbFileUpload = async (e) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
     setUploadingThumb(true);
     setFormMessage('');
@@ -2886,7 +2929,9 @@ export default function App() {
       setThumbnailUrl(url);
       setFormMessage('Wêneyê bergê hate barkirin.');
     } catch (err) {
-      setFormMessage('Xeletiya barkirina bergê: ' + err.message);
+      setFormMessage(
+        'Xeletiya barkirina bergê: ' + (err?.message || 'Xeletiya nediyar')
+      );
     } finally {
       setUploadingThumb(false);
     }
@@ -2894,6 +2939,7 @@ export default function App() {
 
   const handleGuidePdfUpload = async (e) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
     setUploadingGuidePdf(true);
     setFormMessage('');
@@ -2902,7 +2948,9 @@ export default function App() {
       setGuidePdfUrl(url);
       setFormMessage('PDF-ya rêbera mamosteyî hate barkirin.');
     } catch (err) {
-      setFormMessage('Xeletiya barkirina PDF-yê: ' + err.message);
+      setFormMessage(
+        'Xeletiya barkirina PDF-yê: ' + (err?.message || 'Xeletiya nediyar')
+      );
     } finally {
       setUploadingGuidePdf(false);
     }
@@ -2911,7 +2959,7 @@ export default function App() {
   const resetMaterialForm = () => {
     setEditingMaterialId(null);
     setTitle('');
-    setCategory('zarok');
+    setCategory(categories[0]?.slug || categories[0]?.name || 'zarok');
     setLevel('Destpêk (A1-A2)');
     setGrade('Pola 1-4');
     setMediaType('video');
@@ -2924,16 +2972,19 @@ export default function App() {
 
   const handleSaveMaterial = async (e) => {
     e.preventDefault();
-    if (!title.trim()) return;
+    if (!title.trim()) {
+      setFormMessage('Ji kerema xwe sernavê materyalê binivîse.');
+      return;
+    }
     setSaving(true);
     setFormMessage('');
 
     const payload = {
       title: title.trim(),
-      category,
-      level,
-      grade,
-      media_type: mediaType,
+      category: category || 'zarok',
+      level: level || 'Destpêk (A1-A2)',
+      grade: grade || 'Pola 1-4',
+      media_type: mediaType || 'video',
       description: description.trim(),
       content_url: contentUrl.trim(),
       thumbnail_url: thumbnailUrl.trim(),
@@ -2957,7 +3008,9 @@ export default function App() {
       resetMaterialForm();
       await fetchMaterials();
     } catch (err) {
-      setFormMessage('Xeletiya tomarkirinê: ' + err.message);
+      setFormMessage(
+        'Xeletiya tomarkirinê: ' + (err?.message || 'Xeletiya nediyar')
+      );
     } finally {
       setSaving(false);
     }
@@ -2986,7 +3039,9 @@ export default function App() {
       if (activeMaterial?.id === id) setActiveMaterial(null);
       await fetchMaterials();
     } catch (err) {
-      setFormMessage('Jêbirin bi ser neket: ' + err.message);
+      setFormMessage(
+        'Jêbirin bi ser neket: ' + (err?.message || 'Xeletiya nediyar')
+      );
     }
   };
 
@@ -3069,37 +3124,6 @@ export default function App() {
     );
   };
 
-  const handleSaveTranslationOverride = async (e) => {
-    e.preventDefault();
-    setSiteConfigSaving(true);
-    setSiteConfigMsg('');
-    try {
-      const { error } = await supabase.from('site_translations').upsert(
-        [
-          {
-            lang: editLang,
-            field_key: editFieldKey,
-            field_value: editFieldValue
-          }
-        ],
-        { onConflict: 'lang,field_key' }
-      );
-      if (error) throw error;
-      setCustomTranslations((prev) => ({
-        ...prev,
-        [editLang]: {
-          ...(prev[editLang] || {}),
-          [editFieldKey]: editFieldValue
-        }
-      }));
-      setSiteConfigMsg('Werger bi serkeftî hate tomarkirin.');
-    } catch (err) {
-      setSiteConfigMsg('Xeletiya tomarkirinê: ' + err.message);
-    } finally {
-      setSiteConfigSaving(false);
-    }
-  };
-
   const allUiKeys = useMemo(() => {
     const baseKeys = Object.keys(UI_TRANSLATIONS.KU || {});
     const overrideKeys = Object.keys(customTranslations[allTextLang] || {});
@@ -3140,7 +3164,9 @@ export default function App() {
       }));
       setAllTextMsg(`"${fieldKey}" (${allTextLang}) hate tomarkirin.`);
     } catch (err) {
-      setAllTextMsg('Xeletiya tomarkirinê: ' + err.message);
+      setAllTextMsg(
+        'Xeletiya tomarkirinê: ' + (err?.message || 'Xeletiya nediyar')
+      );
     } finally {
       setAllTextSaving(false);
     }
@@ -3168,7 +3194,9 @@ export default function App() {
       }));
       setAllTextMsg(`Hemû nivîsên ${allTextLang} hatin tomarkirin.`);
     } catch (err) {
-      setAllTextMsg('Xeletiya tomarkirinê: ' + err.message);
+      setAllTextMsg(
+        'Xeletiya tomarkirinê: ' + (err?.message || 'Xeletiya nediyar')
+      );
     } finally {
       setAllTextSaving(false);
     }
@@ -3192,7 +3220,9 @@ export default function App() {
       await fetchExercises();
       setAllTextMsg(`Navê qonaxê bû "${cleanNew}".`);
     } catch (err) {
-      setAllTextMsg('Xeletiya guherandina navê qonaxê: ' + err.message);
+      setAllTextMsg(
+        'Xeletiya guherandina navê qonaxê: ' + (err?.message || 'Xeletiya nediyar')
+      );
     } finally {
       setAllTextSaving(false);
     }
@@ -3234,8 +3264,7 @@ export default function App() {
     };
 
     try {
-      const isCustomRow =
-        entry.id && !String(entry.id).startsWith('b-');
+      const isCustomRow = entry.id && !String(entry.id).startsWith('b-');
       if (isCustomRow) {
         const { error } = await supabase
           .from('dictionary_entries')
@@ -3252,69 +3281,75 @@ export default function App() {
       await fetchDictionaryEntries();
       setAllTextMsg(`Peyva "${payload.word}" hate tomarkirin.`);
     } catch (err) {
-      setAllTextMsg('Xeletiya tomarkirina peyvê: ' + err.message);
+      setAllTextMsg(
+        'Xeletiya tomarkirina peyvê: ' + (err?.message || 'Xeletiya nediyar')
+      );
     } finally {
       setAllTextSaving(false);
     }
   };
 
-  const handleAddCategory = async (e) => {
+  const handleAddNewDictionaryEntry = async (e) => {
     e.preventDefault();
-    if (!newCategoryName.trim()) return;
-    const cleanSlug = (
-      newCategorySlug.trim() ||
-      newCategoryName
-        .trim()
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-    );
+    if (!newDictWord.trim()) return;
+    setAllTextSaving(true);
+    setAllTextMsg('');
+    const payload = {
+      word: newDictWord.trim(),
+      part_of_speech: newDictPos.trim() || 'navdêr',
+      meaning_ku: newDictMeaningKu.trim(),
+      meaning_tr: newDictMeaningTr.trim(),
+      meaning_en: newDictMeaningEn.trim(),
+      example_sentence: newDictExample.trim(),
+      meanings_i18n: {
+        KU: newDictMeaningKu.trim(),
+        TR: newDictMeaningTr.trim(),
+        EN: newDictMeaningEn.trim()
+      },
+      examples_i18n: {
+        KU: newDictExample.trim()
+      }
+    };
     try {
-      const { error } = await supabase.from('categories').insert([
-        {
-          name: newCategoryName.trim().toUpperCase(),
-          slug: cleanSlug
-        }
-      ]);
+      const { error } = await supabase
+        .from('dictionary_entries')
+        .upsert([payload], { onConflict: 'word' });
       if (error) throw error;
-      setNewCategoryName('');
-      setNewCategorySlug('');
-      await fetchSiteConfig();
-      setSiteConfigMsg('Beşa nû hate zêdekirin.');
+      setNewDictWord('');
+      setNewDictPos('navdêr');
+      setNewDictMeaningKu('');
+      setNewDictMeaningTr('');
+      setNewDictMeaningEn('');
+      setNewDictExample('');
+      await fetchDictionaryEntries();
+      setAllTextMsg(`Peyva nû "${payload.word}" hate zêdekirin.`);
     } catch (err) {
-      setSiteConfigMsg('Xeletiya zêdekirina beşê: ' + err.message);
+      setAllTextMsg(
+        'Xeletiya zêdekirina peyvê: ' + (err?.message || 'Xeletiya nediyar')
+      );
+    } finally {
+      setAllTextSaving(false);
     }
   };
 
-  const handleSaveEditedCategory = async (catId) => {
-    if (!editingCategoryName.trim()) return;
+  const handleDeleteDictionaryEntry = async (entry) => {
+    if (!entry?.id || String(entry.id).startsWith('b-')) return;
+    setAllTextSaving(true);
+    setAllTextMsg('');
     try {
       const { error } = await supabase
-        .from('categories')
-        .update({
-          name: editingCategoryName.trim().toUpperCase(),
-          slug: editingCategorySlug.trim()
-        })
-        .eq('id', catId);
-      if (error) throw error;
-      setEditingCategoryId(null);
-      await fetchSiteConfig();
-      setSiteConfigMsg('Beş hate nûkirin.');
-    } catch (err) {
-      setSiteConfigMsg('Xeletiya nûkirina beşê: ' + err.message);
-    }
-  };
-
-  const handleDeleteCategory = async (catId) => {
-    try {
-      const { error } = await supabase
-        .from('categories')
+        .from('dictionary_entries')
         .delete()
-        .eq('id', catId);
+        .eq('id', entry.id);
       if (error) throw error;
-      await fetchSiteConfig();
-      setSiteConfigMsg('Beş hate jêbirin.');
+      await fetchDictionaryEntries();
+      setAllTextMsg(`Peyva "${entry.word}" hate jêbirin.`);
     } catch (err) {
-      setSiteConfigMsg('Xeletiya jêbirina beşê: ' + err.message);
+      setAllTextMsg(
+        'Xeletiya jêbirina peyvê: ' + (err?.message || 'Xeletiya nediyar')
+      );
+    } finally {
+      setAllTextSaving(false);
     }
   };
 
@@ -3350,7 +3385,9 @@ export default function App() {
       setExMsg('Pirs / lîstik bi serkeftî hate zêdekirin.');
       await fetchExercises();
     } catch (err) {
-      setExMsg('Xeletiya zêdekirina lîstikê: ' + err.message);
+      setExMsg(
+        'Xeletiya zêdekirina lîstikê: ' + (err?.message || 'Xeletiya nediyar')
+      );
     } finally {
       setExSaving(false);
     }
@@ -3365,21 +3402,6 @@ export default function App() {
       if (error) throw error;
       await fetchExercises();
     } catch {}
-  };
-
-  const handleAddAlfabeWord = (e) => {
-    e.preventDefault();
-    if (!newWordText.trim()) return;
-    const item = {
-      id: `alf-${Date.now()}`,
-      letter: (newWordLetter || 'A').toUpperCase(),
-      word: newWordText.trim(),
-      image_url: newWordImageUrl.trim()
-    };
-    setAlfabeWords((prev) => [item, ...prev]);
-    setNewWordText('');
-    setNewWordImageUrl('');
-    setAlfabeMsg('Peyva nû hate zêdekirin.');
   };
 
   const handleTriggerPhotoUpload = (e, ctx) => {
@@ -3519,7 +3541,6 @@ export default function App() {
         className="hidden"
       />
 
-      {/* Top Navigation */}
       <header className="bg-white border-b border-slate-200 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <button
@@ -3611,7 +3632,6 @@ export default function App() {
           </div>
         </div>
 
-        {/* Red Category Bar */}
         <div className="bg-red-700 text-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto">
             <button
@@ -3661,11 +3681,9 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
         {activeView === 'site' && (
           <>
-            {/* Light Red Hero Section */}
             <section className="bg-gradient-to-br from-red-500 via-red-600 to-red-700 text-white rounded-3xl p-6 sm:p-10 shadow-md space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-extrabold tracking-wide">
                 <Sparkles className="w-3.5 h-3.5" />
@@ -3693,7 +3711,6 @@ export default function App() {
               </div>
             </section>
 
-            {/* Active Material Detail Modal / Viewer */}
             {activeMaterial && (
               <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-5 shadow-sm">
                 <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
@@ -3826,7 +3843,6 @@ export default function App() {
               </section>
             )}
 
-            {/* Filters & Materials Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
               <aside className="bg-white border border-slate-200 rounded-2xl p-4 space-y-4 h-fit">
                 <div className="flex items-center justify-between">
@@ -4579,127 +4595,206 @@ export default function App() {
                   )}
 
                   {adminTextScope === 'ferheng' && (
-                    <div className="space-y-2 max-h-[460px] overflow-y-auto pr-1">
-                      {allDictionaryWords.map((entry) => {
-                        const rowKey = entry.id || entry.word;
-                        const isEditingRow = editingDictKey === rowKey;
-                        return (
-                          <div
-                            key={rowKey}
-                            className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5"
+                    <div className="space-y-4">
+                      <form
+                        onSubmit={handleAddNewDictionaryEntry}
+                        className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-2.5"
+                      >
+                        <div className="text-xs font-extrabold text-slate-800">
+                          Peyva Nû Li Ferhengê Zêde Bike
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          <input
+                            type="text"
+                            required
+                            value={newDictWord}
+                            onChange={(e) => setNewDictWord(e.target.value)}
+                            placeholder="Peyv (mînak: dibistan)"
+                            className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold"
+                          />
+                          <input
+                            type="text"
+                            value={newDictPos}
+                            onChange={(e) => setNewDictPos(e.target.value)}
+                            placeholder="Cureyê peyvê (navdêr)"
+                            className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                          />
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                          <input
+                            type="text"
+                            value={newDictMeaningKu}
+                            onChange={(e) => setNewDictMeaningKu(e.target.value)}
+                            placeholder="Wate (KU)"
+                            className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                          />
+                          <input
+                            type="text"
+                            value={newDictMeaningTr}
+                            onChange={(e) => setNewDictMeaningTr(e.target.value)}
+                            placeholder="Wate (TR)"
+                            className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                          />
+                          <input
+                            type="text"
+                            value={newDictMeaningEn}
+                            onChange={(e) => setNewDictMeaningEn(e.target.value)}
+                            placeholder="Wate (EN)"
+                            className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                          />
+                        </div>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <input
+                            type="text"
+                            value={newDictExample}
+                            onChange={(e) => setNewDictExample(e.target.value)}
+                            placeholder="Hevoka mînak"
+                            className="flex-1 min-w-[200px] px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                          />
+                          <button
+                            type="submit"
+                            disabled={allTextSaving}
+                            className="px-3.5 py-1.5 rounded-lg bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
                           >
-                            {isEditingRow ? (
-                              <div className="space-y-2.5">
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                  <input
-                                    type="text"
-                                    value={editingDictWord}
-                                    onChange={(e) =>
-                                      setEditingDictWord(e.target.value)
-                                    }
-                                    placeholder="Peyv"
-                                    className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold"
-                                  />
-                                  <input
-                                    type="text"
-                                    value={editingDictPos}
-                                    onChange={(e) =>
-                                      setEditingDictPos(e.target.value)
-                                    }
-                                    placeholder="Cureyê peyvê (mînak navdêr)"
-                                    className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
-                                  />
-                                </div>
-                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                                  <input
-                                    type="text"
-                                    value={editingDictKu}
-                                    onChange={(e) =>
-                                      setEditingDictKu(e.target.value)
-                                    }
-                                    placeholder="Wate (KU)"
-                                    className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
-                                  />
-                                  <input
-                                    type="text"
-                                    value={editingDictTr}
-                                    onChange={(e) =>
-                                      setEditingDictTr(e.target.value)
-                                    }
-                                    placeholder="Wate (TR)"
-                                    className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
-                                  />
-                                  <input
-                                    type="text"
-                                    value={editingDictEn}
-                                    onChange={(e) =>
-                                      setEditingDictEn(e.target.value)
-                                    }
-                                    placeholder="Wate (EN)"
-                                    className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
-                                  />
-                                </div>
-                                <input
-                                  type="text"
-                                  value={editingDictExample}
-                                  onChange={(e) =>
-                                    setEditingDictExample(e.target.value)
-                                  }
-                                  placeholder="Hevoka mînak"
-                                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
-                                />
-                                <div className="flex justify-end gap-2">
-                                  <button
-                                    type="button"
-                                    onClick={() => setEditingDictKey('')}
-                                    className="px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold"
-                                  >
-                                    Betal
-                                  </button>
-                                  <button
-                                    type="button"
-                                    disabled={allTextSaving}
-                                    onClick={() =>
-                                      handleSaveEditedDictionaryEntry(entry)
-                                    }
-                                    className="px-3 py-1.5 rounded-lg bg-red-700 text-white text-xs font-extrabold"
-                                  >
-                                    Peyvê Tomar Bike
-                                  </button>
-                                </div>
-                              </div>
-                            ) : (
-                              <div className="flex flex-wrap items-center justify-between gap-2">
-                                <div className="space-y-0.5">
-                                  <div className="text-sm font-black text-slate-900">
-                                    {entry.word}{' '}
-                                    <span className="text-xs font-normal italic text-slate-500">
-                                      ({entry.part_of_speech || 'navdêr'})
-                                    </span>
+                            {allTextSaving ? '...' : 'Peyva Nû Tomar Bike'}
+                          </button>
+                        </div>
+                      </form>
+
+                      <div className="space-y-2 max-h-[460px] overflow-y-auto pr-1">
+                        {allDictionaryWords.map((entry) => {
+                          const rowKey = entry.id || entry.word;
+                          const isEditingRow = editingDictKey === rowKey;
+                          const isCustomRow =
+                            entry.id && !String(entry.id).startsWith('b-');
+                          return (
+                            <div
+                              key={rowKey}
+                              className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5"
+                            >
+                              {isEditingRow ? (
+                                <div className="space-y-2.5">
+                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    <input
+                                      type="text"
+                                      value={editingDictWord}
+                                      onChange={(e) =>
+                                        setEditingDictWord(e.target.value)
+                                      }
+                                      placeholder="Peyv"
+                                      className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold"
+                                    />
+                                    <input
+                                      type="text"
+                                      value={editingDictPos}
+                                      onChange={(e) =>
+                                        setEditingDictPos(e.target.value)
+                                      }
+                                      placeholder="Cureyê peyvê (mînak navdêr)"
+                                      className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                                    />
                                   </div>
-                                  <div className="text-xs text-slate-700">
-                                    KU: {entry.meanings_i18n?.KU || entry.meaning_ku} | TR:{' '}
-                                    {entry.meanings_i18n?.TR || entry.meaning_tr} | EN:{' '}
-                                    {entry.meanings_i18n?.EN || entry.meaning_en}
+                                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                    <input
+                                      type="text"
+                                      value={editingDictKu}
+                                      onChange={(e) =>
+                                        setEditingDictKu(e.target.value)
+                                      }
+                                      placeholder="Wate (KU)"
+                                      className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                                    />
+                                    <input
+                                      type="text"
+                                      value={editingDictTr}
+                                      onChange={(e) =>
+                                        setEditingDictTr(e.target.value)
+                                      }
+                                      placeholder="Wate (TR)"
+                                      className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                                    />
+                                    <input
+                                      type="text"
+                                      value={editingDictEn}
+                                      onChange={(e) =>
+                                        setEditingDictEn(e.target.value)
+                                      }
+                                      placeholder="Wate (EN)"
+                                      className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                                    />
+                                  </div>
+                                  <input
+                                    type="text"
+                                    value={editingDictExample}
+                                    onChange={(e) =>
+                                      setEditingDictExample(e.target.value)
+                                    }
+                                    placeholder="Hevoka mînak"
+                                    className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                                  />
+                                  <div className="flex justify-end gap-2">
+                                    <button
+                                      type="button"
+                                      onClick={() => setEditingDictKey('')}
+                                      className="px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold"
+                                    >
+                                      Betal
+                                    </button>
+                                    <button
+                                      type="button"
+                                      disabled={allTextSaving}
+                                      onClick={() =>
+                                        handleSaveEditedDictionaryEntry(entry)
+                                      }
+                                      className="px-3 py-1.5 rounded-lg bg-red-700 text-white text-xs font-extrabold"
+                                    >
+                                      Peyvê Tomar Bike
+                                    </button>
                                   </div>
                                 </div>
-                                <button
-                                  type="button"
-                                  onClick={() => startEditingDictionaryEntry(entry)}
-                                  className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-extrabold text-slate-800"
-                                >
-                                  Biguherîne
-                                </button>
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
+                              ) : (
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                  <div className="space-y-0.5">
+                                    <div className="text-sm font-black text-slate-900">
+                                      {entry.word}{' '}
+                                      <span className="text-xs font-normal italic text-slate-500">
+                                        ({entry.part_of_speech || 'navdêr'})
+                                      </span>
+                                    </div>
+                                    <div className="text-xs text-slate-700">
+                                      KU: {entry.meanings_i18n?.KU || entry.meaning_ku} | TR:{' '}
+                                      {entry.meanings_i18n?.TR || entry.meaning_tr} | EN:{' '}
+                                      {entry.meanings_i18n?.EN || entry.meaning_en}
+                                    </div>
+                                  </div>
+                                  <div className="flex items-center gap-1.5">
+                                    <button
+                                      type="button"
+                                      onClick={() => startEditingDictionaryEntry(entry)}
+                                      className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-extrabold text-slate-800"
+                                    >
+                                      Biguherîne
+                                    </button>
+                                    {isCustomRow && (
+                                      <button
+                                        type="button"
+                                        onClick={() => handleDeleteDictionaryEntry(entry)}
+                                        className="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold"
+                                      >
+                                        Jê bibe
+                                      </button>
+                                    )}
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
                   )}
                 </section>
 
-                {/* Upload Material Form */}
                 <form
                   onSubmit={handleSaveMaterial}
                   className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4"
@@ -4935,7 +5030,6 @@ export default function App() {
                   </div>
                 </form>
 
-                {/* Admin Game Question Creator */}
                 <form
                   onSubmit={handleCreateExercise}
                   className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4"
@@ -5046,12 +5140,13 @@ export default function App() {
           </div>
         )}
       </main>
-      {/* Footer */}
+
       <footer className="bg-white border-t border-slate-200 py-5 mt-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 text-center text-xs font-bold text-slate-500">
           {ui.footer_text}
         </div>
       </footer>
+
       {editingGameExercise && (
         <AdminGameEditorModal
           exercise={editingGameExercise}
