@@ -2860,6 +2860,20 @@ export default function App() {
     fetchDictionaryEntries();
   }, [fetchMaterials, fetchSiteConfig, fetchExercises, fetchDictionaryEntries]);
 
+  const formatStorageErrorMessage = (
+    err,
+    fallbackPrefix = 'Xeletiya barkirina dosyayê'
+  ) => {
+    const rawMsg = String(err?.message || 'Xeletiya nediyar');
+    if (rawMsg.toLowerCase().includes('row-level security')) {
+      return `${fallbackPrefix}: Supabase Storage RLS polîtîkaya "materials" kovayê rê nade (INSERT/SELECT polîtîkayê di Supabase SQL Editor de zêde bike).`;
+    }
+    if (rawMsg.toLowerCase().includes('bucket not found')) {
+      return `${fallbackPrefix}: Kovaya "materials" di Supabase Storage de nehatiye dîtin.`;
+    }
+    return `${fallbackPrefix}: ${rawMsg}`;
+  };
+
   const uploadFileToStorage = async (file, folder = 'general') => {
     if (!file) return '';
     if (file.size > MAX_UPLOAD_BYTES) {
@@ -2911,7 +2925,7 @@ export default function App() {
       setFormMessage('Dosya bi serkeftî hate barkirin.');
     } catch (err) {
       setFormMessage(
-        'Xeletiya barkirina dosyayê: ' + (err?.message || 'Xeletiya nediyar')
+        formatStorageErrorMessage(err, 'Xeletiya barkirina dosyayê')
       );
     } finally {
       setUploadingContent(false);
@@ -2929,9 +2943,7 @@ export default function App() {
       setThumbnailUrl(url);
       setFormMessage('Wêneyê bergê hate barkirin.');
     } catch (err) {
-      setFormMessage(
-        'Xeletiya barkirina bergê: ' + (err?.message || 'Xeletiya nediyar')
-      );
+      setFormMessage(formatStorageErrorMessage(err, 'Xeletiya barkirina bergê'));
     } finally {
       setUploadingThumb(false);
     }
@@ -2949,7 +2961,7 @@ export default function App() {
       setFormMessage('PDF-ya rêbera mamosteyî hate barkirin.');
     } catch (err) {
       setFormMessage(
-        'Xeletiya barkirina PDF-yê: ' + (err?.message || 'Xeletiya nediyar')
+        formatStorageErrorMessage(err, 'Xeletiya barkirina PDF-yê')
       );
     } finally {
       setUploadingGuidePdf(false);
