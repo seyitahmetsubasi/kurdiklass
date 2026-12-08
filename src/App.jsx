@@ -2418,10 +2418,7 @@ const BUILTIN_DICTIONARY = [
     meanings_i18n: {
       KU: 'Şileya bêreng û bêbêhn a jiyanê',
       TR: 'su',
-      EN: 'water',
-      DE: 'Wasser',
-      FR: 'eau',
-      IT: 'acqua'
+      EN: 'water'
     },
     examples_i18n: {
       KU: 'Zarok ava sar vexwar.'
@@ -2438,10 +2435,7 @@ const BUILTIN_DICTIONARY = [
     meanings_i18n: {
       KU: 'Kesê ku nexweşiyan derman dike',
       TR: 'doktor, hekim',
-      EN: 'doctor, physician',
-      DE: 'Arzt',
-      FR: 'médecin',
-      IT: 'medico'
+      EN: 'doctor, physician'
     },
     examples_i18n: {
       KU: 'Bijîşk li nexweşxaneyê kar dike.'
@@ -2458,10 +2452,7 @@ const BUILTIN_DICTIONARY = [
     meanings_i18n: {
       KU: 'Dost, hevrê, kesê nêzîk',
       TR: 'arkadaş, dost',
-      EN: 'friend',
-      DE: 'Freund',
-      FR: 'ami',
-      IT: 'amico'
+      EN: 'friend'
     },
     examples_i18n: {
       KU: 'Hevalên min îro hatin serdana min.'
@@ -2478,10 +2469,7 @@ const BUILTIN_DICTIONARY = [
     meanings_i18n: {
       KU: 'Berhema nivîskî ya çapkirî',
       TR: 'kitap',
-      EN: 'book',
-      DE: 'Buch',
-      FR: 'livre',
-      IT: 'libro'
+      EN: 'book'
     },
     examples_i18n: {
       KU: 'Ez her şev pirtûkekê dixwînim.'
@@ -2498,10 +2486,7 @@ const BUILTIN_DICTIONARY = [
     meanings_i18n: {
       KU: 'Germahî û ronahiya şewatê',
       TR: 'ateş',
-      EN: 'fire',
-      DE: 'Feuer',
-      FR: 'feu',
-      IT: 'fuoco'
+      EN: 'fire'
     },
     examples_i18n: {
       KU: 'Li çiyê agir vêket.'
@@ -2518,10 +2503,7 @@ const BUILTIN_DICTIONARY = [
     meanings_i18n: {
       KU: 'Dilopên cemidî yên spî yên ku di zivistanê de dibarin',
       TR: 'kar',
-      EN: 'snow',
-      DE: 'Schnee',
-      FR: 'neige',
-      IT: 'neve'
+      EN: 'snow'
     },
     examples_i18n: {
       KU: 'Îro li gund berf bariye.'
@@ -2538,10 +2520,7 @@ const BUILTIN_DICTIONARY = [
     meanings_i18n: {
       KU: 'Mirovê biçûk, kur an keç',
       TR: 'çocuk',
-      EN: 'child',
-      DE: 'Kind',
-      FR: 'enfant',
-      IT: 'bambino'
+      EN: 'child'
     },
     examples_i18n: {
       KU: 'Zarok li hewşê dilîzin.'
@@ -2558,14 +2537,1907 @@ const BUILTIN_DICTIONARY = [
     meanings_i18n: {
       KU: 'Sîstema axaftin û nivîsandinê ya mirovan',
       TR: 'dil',
-      EN: 'language',
-      DE: 'Sprache',
-      FR: 'langue',
-      IT: 'lingua'
+      EN: 'language'
     },
     examples_i18n: {
       KU: 'Zimanê Kurdî pir dewlemend e.'
     }
+  },
+  {
+    id: 'b-9',
+    word: 'stêrk',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Cismê geş ê li esmanê şevê',
+    meaning_tr: 'yıldız',
+    meaning_en: 'star',
+    example_sentence: 'Şeva stêrk li ser çiyayên bilind geş bû.',
+    meanings_i18n: {
+      KU: 'Cismê geş ê li esmanê şevê',
+      TR: 'yıldız',
+      EN: 'star',
+      DE: 'Stern',
+      FR: 'étoile',
+      IT: 'stella'
+    },
+    examples_i18n: {
+      KU: 'Şeva stêrk li ser çiyayên bilind geş bû.'
+    }
+  },
+  {
+    id: 'b-10',
+    word: 'çiya',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Bilindahiya mezin a erdê',
+    meaning_tr: 'dağ',
+    meaning_en: 'mountain',
+    example_sentence: 'Çiyayên bilind di zivistanê de bi berf in.',
+    meanings_i18n: {
+      KU: 'Bilindahiya mezin a erdê',
+      TR: 'dağ',
+      EN: 'mountain',
+      DE: 'Berg',
+      FR: 'montagne',
+      IT: 'montagna'
+    },
+    examples_i18n: {
+      KU: 'Çiyayên bilind di zivistanê de bi berf in.'
+    }
+  },
+  {
+    id: 'b-11',
+    word: 'dibistan',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Cihê perwerde û fêrbûnê',
+    meaning_tr: 'okul',
+    meaning_en: 'school',
+    example_sentence: 'Zarok her sibeh diçin dibistanê.',
+    meanings_i18n: {
+      KU: 'Cihê perwerde û fêrbûnê',
+      TR: 'okul',
+      EN: 'school',
+      DE: 'Schule',
+      FR: 'école',
+      IT: 'scuola'
+    },
+    examples_i18n: {
+      KU: 'Zarok her sibeh diçin dibistanê.'
+    }
+  },
+  {
+    id: 'b-12',
+    word: 'mamoste',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Kesê ku dersê dide û fêr dike',
+    meaning_tr: 'öğretmen',
+    meaning_en: 'teacher',
+    example_sentence: 'Mamoste li polê çîrokek xwend.',
+    meanings_i18n: {
+      KU: 'Kesê ku dersê dide û fêr dike',
+      TR: 'öğretmen',
+      EN: 'teacher',
+      DE: 'Lehrer/in',
+      FR: 'enseignant/e',
+      IT: 'insegnante'
+    },
+    examples_i18n: {
+      KU: 'Mamoste li polê çîrokek xwend.'
+    }
+  },
+  {
+    id: 'b-13',
+    word: 'xwendekar',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Kesê ku li dibistanê dixwîne',
+    meaning_tr: 'öğrenci',
+    meaning_en: 'student',
+    example_sentence: 'Xwendekar pirtûkên xwe vekirin.',
+    meanings_i18n: {
+      KU: 'Kesê ku li dibistanê dixwîne',
+      TR: 'öğrenci',
+      EN: 'student',
+      DE: 'Schüler/in',
+      FR: 'élève',
+      IT: 'studente'
+    },
+    examples_i18n: {
+      KU: 'Xwendekar pirtûkên xwe vekirin.'
+    }
+  },
+  {
+    id: 'b-14',
+    word: 'roj',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Demjimêrên ronahiyê yên di navbera hilatin û avabûna rojê de',
+    meaning_tr: 'gün, güneş',
+    meaning_en: 'day, sun',
+    example_sentence: 'Îro roj pir geş û germ e.',
+    meanings_i18n: {
+      KU: 'Demjimêrên ronahiyê yên di navbera hilatin û avabûna rojê de',
+      TR: 'gün, güneş',
+      EN: 'day, sun',
+      DE: 'Tag, Sonne',
+      FR: 'jour, soleil',
+      IT: 'giorno, sole'
+    },
+    examples_i18n: {
+      KU: 'Îro roj pir geş û germ e.'
+    }
+  },
+  {
+    id: 'b-15',
+    word: 'şev',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Dema tarî ya piştî rojavabûnê',
+    meaning_tr: 'gece',
+    meaning_en: 'night',
+    example_sentence: 'Di şevê de stêrk li ezman tên dîtin.',
+    meanings_i18n: {
+      KU: 'Dema tarî ya piştî rojavabûnê',
+      TR: 'gece',
+      EN: 'night',
+      DE: 'Nacht',
+      FR: 'nuit',
+      IT: 'notte'
+    },
+    examples_i18n: {
+      KU: 'Di şevê de stêrk li ezman tên dîtin.'
+    }
+  },
+  {
+    id: 'b-16',
+    word: 'dar',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Riweka mezin a bi qurm û şax',
+    meaning_tr: 'ağaç',
+    meaning_en: 'tree',
+    example_sentence: 'Li hewşa dibistanê gelek dar hene.',
+    meanings_i18n: {
+      KU: 'Riweka mezin a bi qurm û şax',
+      TR: 'ağaç',
+      EN: 'tree',
+      DE: 'Baum',
+      FR: 'arbre',
+      IT: 'albero'
+    },
+    examples_i18n: {
+      KU: 'Li hewşa dibistanê gelek dar hene.'
+    }
+  },
+  {
+    id: 'b-17',
+    word: 'gul',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Kulîlka xweşik û bîhnxweş',
+    meaning_tr: 'gül, çiçek',
+    meaning_en: 'flower, rose',
+    example_sentence: 'Gulên sor li baxçeyê vebûn.',
+    meanings_i18n: {
+      KU: 'Kulîlka xweşik û bîhnxweş',
+      TR: 'gül, çiçek',
+      EN: 'flower, rose',
+      DE: 'Blume, Rose',
+      FR: 'fleur, rose',
+      IT: 'fiore, rosa'
+    },
+    examples_i18n: {
+      KU: 'Gulên sor li baxçeyê vebûn.'
+    }
+  },
+  {
+    id: 'b-18',
+    word: 'baran',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Dilopên avê yên ku ji ewran tên xwarê',
+    meaning_tr: 'yağmur',
+    meaning_en: 'rain',
+    example_sentence: 'Li gund baraneke nerm dibare.',
+    meanings_i18n: {
+      KU: 'Dilopên avê yên ku ji ewran tên xwarê',
+      TR: 'yağmur',
+      EN: 'rain',
+      DE: 'Regen',
+      FR: 'pluie',
+      IT: 'pioggia'
+    },
+    examples_i18n: {
+      KU: 'Li gund baraneke nerm dibare.'
+    }
+  },
+  {
+    id: 'b-19',
+    word: 'bay',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Herikîna hewayê',
+    meaning_tr: 'rüzgar',
+    meaning_en: 'wind',
+    example_sentence: 'Îro bayekî hênik tê.',
+    meanings_i18n: {
+      KU: 'Herikîna hewayê',
+      TR: 'rüzgar',
+      EN: 'wind',
+      DE: 'Wind',
+      FR: 'vent',
+      IT: 'vento'
+    },
+    examples_i18n: {
+      KU: 'Îro bayekî hênik tê.'
+    }
+  },
+  {
+    id: 'b-20',
+    word: 'mal',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Cihê jiyan û rûniştinê',
+    meaning_tr: 'ev',
+    meaning_en: 'house, home',
+    example_sentence: 'Em êvarê vedigerin malê.',
+    meanings_i18n: {
+      KU: 'Cihê jiyan û rûniştinê',
+      TR: 'ev',
+      EN: 'house, home',
+      DE: 'Haus, Zuhause',
+      FR: 'maison',
+      IT: 'casa'
+    },
+    examples_i18n: {
+      KU: 'Em êvarê vedigerin malê.'
+    }
+  },
+  {
+    id: 'b-21',
+    word: 'bajar',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Niştecîha mezin a qelebalix',
+    meaning_tr: 'şehir',
+    meaning_en: 'city',
+    example_sentence: 'Stenbol bajarekî pir mezin e.',
+    meanings_i18n: {
+      KU: 'Niştecîha mezin a qelebalix',
+      TR: 'şehir',
+      EN: 'city',
+      DE: 'Stadt',
+      FR: 'ville',
+      IT: 'città'
+    },
+    examples_i18n: {
+      KU: 'Stenbol bajarekî pir mezin e.'
+    }
+  },
+  {
+    id: 'b-22',
+    word: 'gund',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Niştecîha biçûk a li derveyî bajêr',
+    meaning_tr: 'köy',
+    meaning_en: 'village',
+    example_sentence: 'Zarok li gund di nav xwezayê de dilîzin.',
+    meanings_i18n: {
+      KU: 'Niştecîha biçûk a li derveyî bajêr',
+      TR: 'köy',
+      EN: 'village',
+      DE: 'Dorf',
+      FR: 'village',
+      IT: 'villaggio'
+    },
+    examples_i18n: {
+      KU: 'Zarok li gund di nav xwezayê de dilîzin.'
+    }
+  },
+  {
+    id: 'b-23',
+    word: 'çîrok',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Vegotina bûyerekê bi awayekî xeyalî an rast',
+    meaning_tr: 'hikaye, öykü',
+    meaning_en: 'story',
+    example_sentence: 'Dayikê ji zarokan re çîrokek got.',
+    meanings_i18n: {
+      KU: 'Vegotina bûyerekê bi awayekî xeyalî an rast',
+      TR: 'hikaye, öykü',
+      EN: 'story',
+      DE: 'Geschichte',
+      FR: 'histoire',
+      IT: 'storia'
+    },
+    examples_i18n: {
+      KU: 'Dayikê ji zarokan re çîrokek got.'
+    }
+  },
+  {
+    id: 'b-24',
+    word: 'nivîs',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Tiştê ku hatiye nivîsandin',
+    meaning_tr: 'yazı',
+    meaning_en: 'writing, text',
+    example_sentence: 'Nivîsa li ser tabloyê pir zelal e.',
+    meanings_i18n: {
+      KU: 'Tiştê ku hatiye nivîsandin',
+      TR: 'yazı',
+      EN: 'writing, text',
+      DE: 'Text, Schrift',
+      FR: 'texte, écrit',
+      IT: 'testo, scrittura'
+    },
+    examples_i18n: {
+      KU: 'Nivîsa li ser tabloyê pir zelal e.'
+    }
+  },
+  {
+    id: 'b-25',
+    word: 'xwendin',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Têgihiştina nivîsê bi çavan an bi deng',
+    meaning_tr: 'okumak',
+    meaning_en: 'to read',
+    example_sentence: 'Barîn pirtûka nû bi kêfxweşî dixwîne.',
+    meanings_i18n: {
+      KU: 'Têgihiştina nivîsê bi çavan an bi deng',
+      TR: 'okumak',
+      EN: 'to read',
+      DE: 'lesen',
+      FR: 'lire',
+      IT: 'leggere'
+    },
+    examples_i18n: {
+      KU: 'Barîn pirtûka nû bi kêfxweşî dixwîne.'
+    }
+  },
+  {
+    id: 'b-26',
+    word: 'nivîsandin',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Çêkirina tîp û peyvan bi qelem an klavyeyê',
+    meaning_tr: 'yazmak',
+    meaning_en: 'to write',
+    example_sentence: 'Xwendekar dersa xwe di defterê de dinivîse.',
+    meanings_i18n: {
+      KU: 'Çêkirina tîp û peyvan bi qelem an klavyeyê',
+      TR: 'yazmak',
+      EN: 'to write',
+      DE: 'schreiben',
+      FR: 'écrire',
+      IT: 'scrivere'
+    },
+    examples_i18n: {
+      KU: 'Xwendekar dersa xwe di defterê de dinivîse.'
+    }
+  },
+  {
+    id: 'b-27',
+    word: 'bihîstin',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Girtina dengan bi rêya guh',
+    meaning_tr: 'duymak, işitmek',
+    meaning_en: 'to hear',
+    example_sentence: 'Min dengê çûkan bihîst.',
+    meanings_i18n: {
+      KU: 'Girtina dengan bi rêya guh',
+      TR: 'duymak, işitmek',
+      EN: 'to hear',
+      DE: 'hören',
+      FR: 'entendre',
+      IT: 'sentire'
+    },
+    examples_i18n: {
+      KU: 'Min dengê çûkan bihîst.'
+    }
+  },
+  {
+    id: 'b-28',
+    word: 'dîtin',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Têgihiştina dîmenan bi rêya çavan',
+    meaning_tr: 'görmek',
+    meaning_en: 'to see',
+    example_sentence: 'Me li ser çiyê şevê stêrk dîtin.',
+    meanings_i18n: {
+      KU: 'Têgihiştina dîmenan bi rêya çavan',
+      TR: 'görmek',
+      EN: 'to see',
+      DE: 'sehen',
+      FR: 'voir',
+      IT: 'vedere'
+    },
+    examples_i18n: {
+      KU: 'Me li ser çiyê şevê stêrk dîtin.'
+    }
+  },
+  {
+    id: 'b-29',
+    word: 'min',
+    part_of_speech: 'cînav',
+    meaning_ku: 'Cînavê kesê yekem ê yekjimar',
+    meaning_tr: 'ben',
+    meaning_en: 'I',
+    example_sentence: 'Min pirtûk xwend.',
+    meanings_i18n: { KU: 'Cînavê kesê yekem ê yekjimar', TR: 'ben', EN: 'I' },
+    examples_i18n: { KU: 'Min pirtûk xwend.' }
+  },
+  {
+    id: 'b-30',
+    word: 'tu',
+    part_of_speech: 'cînav',
+    meaning_ku: 'Cînavê kesê duyem ê yekjimar',
+    meaning_tr: 'sen',
+    meaning_en: 'you',
+    example_sentence: 'Tu çawa yî?',
+    meanings_i18n: { KU: 'Cînavê kesê duyem ê yekjimar', TR: 'sen', EN: 'you' },
+    examples_i18n: { KU: 'Tu çawa yî?' }
+  },
+  {
+    id: 'b-31',
+    word: 'ew',
+    part_of_speech: 'cînav',
+    meaning_ku: 'Cînavê kesê sêyem ê yekjimar',
+    meaning_tr: 'o, şu',
+    meaning_en: 'he, she, it',
+    example_sentence: 'Ew îro hat.',
+    meanings_i18n: { KU: 'Cînavê kesê sêyem ê yekjimar', TR: 'o, şu', EN: 'he, she, it' },
+    examples_i18n: { KU: 'Ew îro hat.' }
+  },
+  {
+    id: 'b-32',
+    word: 'em',
+    part_of_speech: 'cînav',
+    meaning_ku: 'Cînavê kesê yekem ê pirjimar',
+    meaning_tr: 'biz',
+    meaning_en: 'we',
+    example_sentence: 'Em bi hev re diçin.',
+    meanings_i18n: { KU: 'Cînavê kesê yekem ê pirjimar', TR: 'biz', EN: 'we' },
+    examples_i18n: { KU: 'Em bi hev re diçin.' }
+  },
+  {
+    id: 'b-33',
+    word: 'hûn',
+    part_of_speech: 'cînav',
+    meaning_ku: 'Cînavê kesê duyem ê pirjimar',
+    meaning_tr: 'siz',
+    meaning_en: 'you (plural)',
+    example_sentence: 'Hûn bixêr hatin.',
+    meanings_i18n: { KU: 'Cînavê kesê duyem ê pirjimar', TR: 'siz', EN: 'you (plural)' },
+    examples_i18n: { KU: 'Hûn bixêr hatin.' }
+  },
+  {
+    id: 'b-34',
+    word: 'ewan',
+    part_of_speech: 'cînav',
+    meaning_ku: 'Cînavê kesê sêyem ê pirjimar',
+    meaning_tr: 'onlar',
+    meaning_en: 'they',
+    example_sentence: 'Ewan ders xwend.',
+    meanings_i18n: { KU: 'Cînavê kesê sêyem ê pirjimar', TR: 'onlar', EN: 'they' },
+    examples_i18n: { KU: 'Ewan ders xwend.' }
+  },
+  {
+    id: 'b-35',
+    word: 'malbat',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Koma endamên ku bi hev re dijîn',
+    meaning_tr: 'aile',
+    meaning_en: 'family',
+    example_sentence: 'Malbata me li gund dijî.',
+    meanings_i18n: { KU: 'Koma endamên ku bi hev re dijîn', TR: 'aile', EN: 'family' },
+    examples_i18n: { KU: 'Malbata me li gund dijî.' }
+  },
+  {
+    id: 'b-36',
+    word: 'sal',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Demjimêra 365 rojan',
+    meaning_tr: 'yıl',
+    meaning_en: 'year',
+    example_sentence: 'Îsal baran gelek barî.',
+    meanings_i18n: { KU: 'Demjimêra 365 rojan', TR: 'yıl', EN: 'year' },
+    examples_i18n: { KU: 'Îsal baran gelek barî.' }
+  },
+  {
+    id: 'b-37',
+    word: 'jin',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Mirova mezin a mê',
+    meaning_tr: 'kadın',
+    meaning_en: 'woman',
+    example_sentence: 'Jin li baxçe kar dike.',
+    meanings_i18n: { KU: 'Mirova mezin a mê', TR: 'kadın', EN: 'woman' },
+    examples_i18n: { KU: 'Jin li baxçe kar dike.' }
+  },
+  {
+    id: 'b-38',
+    word: 'mêr',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Mirova mezin a nêr',
+    meaning_tr: 'erkek, koca',
+    meaning_en: 'man, husband',
+    example_sentence: 'Mêr li zeviyê xebitî.',
+    meanings_i18n: { KU: 'Mirova mezin a nêr', TR: 'erkek, koca', EN: 'man, husband' },
+    examples_i18n: { KU: 'Mêr li zeviyê xebitî.' }
+  },
+  {
+    id: 'b-39',
+    word: 'kar',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Xebat û çalakiya ku tê kirin',
+    meaning_tr: 'iş',
+    meaning_en: 'work, job',
+    example_sentence: 'Karê wî îro zû qediya.',
+    meanings_i18n: { KU: 'Xebat û çalakiya ku tê kirin', TR: 'iş', EN: 'work, job' },
+    examples_i18n: { KU: 'Karê wî îro zû qediya.' }
+  },
+  {
+    id: 'b-40',
+    word: 'welat',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Axa ku miletek lê dijî',
+    meaning_tr: 'ülke',
+    meaning_en: 'country',
+    example_sentence: 'Welatê me xweş e.',
+    meanings_i18n: { KU: 'Axa ku miletek lê dijî', TR: 'ülke', EN: 'country' },
+    examples_i18n: { KU: 'Welatê me xweş e.' }
+  },
+  {
+    id: 'b-41',
+    word: 'navçe',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Yekîneya îdarî ya biçûktir ji bajêr',
+    meaning_tr: 'ilçe',
+    meaning_en: 'district',
+    example_sentence: 'Ev navçeya me pir aram e.',
+    meanings_i18n: { KU: 'Yekîneya îdarî ya biçûktir ji bajêr', TR: 'ilçe', EN: 'district' },
+    examples_i18n: { KU: 'Ev navçeya me pir aram e.' }
+  },
+  {
+    id: 'b-42',
+    word: 'rê',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Riça çûn û hatinê',
+    meaning_tr: 'yol',
+    meaning_en: 'road, way',
+    example_sentence: 'Rêya gund fireh e.',
+    meanings_i18n: { KU: 'Riça çûn û hatinê', TR: 'yol', EN: 'road, way' },
+    examples_i18n: { KU: 'Rêya gund fireh e.' }
+  },
+  {
+    id: 'b-43',
+    word: 'zarokî',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Dema zaroktiyê',
+    meaning_tr: 'çocukluk',
+    meaning_en: 'childhood',
+    example_sentence: 'Zarokî xweş e.',
+    meanings_i18n: { KU: 'Dema zaroktiyê', TR: 'çocukluk', EN: 'childhood' },
+    examples_i18n: { KU: 'Zarokî xweş e.' }
+  },
+  {
+    id: 'b-44',
+    word: 'ciwanî',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Dema ciwaniyê',
+    meaning_tr: 'gençlik',
+    meaning_en: 'youth',
+    example_sentence: 'Ciwanî hêz û hewes e.',
+    meanings_i18n: { KU: 'Dema ciwaniyê', TR: 'gençlik', EN: 'youth' },
+    examples_i18n: { KU: 'Ciwanî hêz û hewes e.' }
+  },
+  {
+    id: 'b-45',
+    word: 'zanîn',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Agahî û têgihiştina tiştekî',
+    meaning_tr: 'bilmek',
+    meaning_en: 'to know',
+    example_sentence: 'Ez zimanê Kurdî dizanim.',
+    meanings_i18n: { KU: 'Agahî û têgihiştina tiştekî', TR: 'bilmek', EN: 'to know' },
+    examples_i18n: { KU: 'Ez zimanê Kurdî dizanim.' }
+  },
+  {
+    id: 'b-46',
+    word: 'fikir',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Raman û hizra di hiş de',
+    meaning_tr: 'fikir',
+    meaning_en: 'idea, thought',
+    example_sentence: 'Fikra te pir baş e.',
+    meanings_i18n: { KU: 'Raman û hizra di hiş de', TR: 'fikir', EN: 'idea, thought' },
+    examples_i18n: { KU: 'Fikra te pir baş e.' }
+  },
+  {
+    id: 'b-47',
+    word: 'hewce',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Pêdivî û hewcedarî',
+    meaning_tr: 'ihtiyaç',
+    meaning_en: 'need',
+    example_sentence: 'Hewceya me bi alîkariyê heye.',
+    meanings_i18n: { KU: 'Pêdivî û hewcedarî', TR: 'ihtiyaç', EN: 'need' },
+    examples_i18n: { KU: 'Hewceya me bi alîkariyê heye.' }
+  },
+  {
+    id: 'b-48',
+    word: 'dil',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Endamê lêdana xwînê; cihê hestan',
+    meaning_tr: 'kalp',
+    meaning_en: 'heart',
+    example_sentence: 'Dilê wî pir paqij e.',
+    meanings_i18n: { KU: 'Endamê lêdana xwînê; cihê hestan', TR: 'kalp', EN: 'heart' },
+    examples_i18n: { KU: 'Dilê wî pir paqij e.' }
+  },
+  {
+    id: 'b-49',
+    word: 'dilovan',
+    part_of_speech: 'rengdêr',
+    meaning_ku: 'Xwedî dilê nerm û hezkirinê',
+    meaning_tr: 'sevgi dolu, merhametli',
+    meaning_en: 'compassionate, loving',
+    example_sentence: 'Dayika dilovan li zarokan dinêre.',
+    meanings_i18n: { KU: 'Xwedî dilê nerm û hezkirinê', TR: 'sevgi dolu, merhametli', EN: 'compassionate, loving' },
+    examples_i18n: { KU: 'Dayika dilovan li zarokan dinêre.' }
+  },
+  {
+    id: 'b-50',
+    word: 'xemgîn',
+    part_of_speech: 'rengdêr',
+    meaning_ku: 'Bixem û dilşikestî',
+    meaning_tr: 'üzgün, mutsuz',
+    meaning_en: 'sad, unhappy',
+    example_sentence: 'Îro hinekî xemgîn e.',
+    meanings_i18n: { KU: 'Bixem û dilşikestî', TR: 'üzgün, mutsuz', EN: 'sad, unhappy' },
+    examples_i18n: { KU: 'Îro hinekî xemgîn e.' }
+  },
+  {
+    id: 'b-51',
+    word: 'rast',
+    part_of_speech: 'rengdêr',
+    meaning_ku: 'Li gorî rastiyê; ne çewt',
+    meaning_tr: 'doğru',
+    meaning_en: 'right, true',
+    example_sentence: 'Bersiva te rast e.',
+    meanings_i18n: { KU: 'Li gorî rastiyê; ne çewt', TR: 'doğru', EN: 'right, true' },
+    examples_i18n: { KU: 'Bersiva te rast e.' }
+  },
+  {
+    id: 'b-52',
+    word: 'bûn',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Pêk hatin an heyî bûn',
+    meaning_tr: 'olmak',
+    meaning_en: 'to be',
+    example_sentence: 'Ew mamoste bû.',
+    meanings_i18n: { KU: 'Pêk hatin an heyî bûn', TR: 'olmak', EN: 'to be' },
+    examples_i18n: { KU: 'Ew mamoste bû.' }
+  },
+  {
+    id: 'b-53',
+    word: 'gotin',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Bi deng an bi peyvan îfade kirin',
+    meaning_tr: 'söylemek',
+    meaning_en: 'to say, to tell',
+    example_sentence: 'Wî gotinek xweş got.',
+    meanings_i18n: { KU: 'Bi deng an bi peyvan îfade kirin', TR: 'söylemek', EN: 'to say, to tell' },
+    examples_i18n: { KU: 'Wî gotinek xweş got.' }
+  },
+  {
+    id: 'b-54',
+    word: 'kirin',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Pêk anîn an çêkirin',
+    meaning_tr: 'yapmak',
+    meaning_en: 'to do, to make',
+    example_sentence: 'Me karê xwe kir.',
+    meanings_i18n: { KU: 'Pêk anîn an çêkirin', TR: 'yapmak', EN: 'to do, to make' },
+    examples_i18n: { KU: 'Me karê xwe kir.' }
+  },
+  {
+    id: 'b-55',
+    word: 'derketin',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Ji hundir ber bi derve çûn',
+    meaning_tr: 'çıkmak',
+    meaning_en: 'to go out, to exit',
+    example_sentence: 'Zarok derketin derve.',
+    meanings_i18n: { KU: 'Ji hundir ber bi derve çûn', TR: 'çıkmak', EN: 'to go out, to exit' },
+    examples_i18n: { KU: 'Zarok derketin derve.' }
+  },
+  {
+    id: 'b-56',
+    word: 'çûn',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Ji cihê xwe ber bi cihekî din ve rê ketin',
+    meaning_tr: 'gitmek',
+    meaning_en: 'to go',
+    example_sentence: 'Ez diçim dibistanê.',
+    meanings_i18n: { KU: 'Ji cihê xwe ber bi cihekî din ve rê ketin', TR: 'gitmek', EN: 'to go' },
+    examples_i18n: { KU: 'Ez diçim dibistanê.' }
+  },
+  {
+    id: 'b-57',
+    word: 'hatin',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Ber bi vir ve nêzîk bûn û gihîştin',
+    meaning_tr: 'gelmek',
+    meaning_en: 'to come',
+    example_sentence: 'Mêvan îro hatin.',
+    meanings_i18n: { KU: 'Ber bi vir ve nêzîk bûn û gihîştin', TR: 'gelmek', EN: 'to come' },
+    examples_i18n: { KU: 'Mêvan îro hatin.' }
+  },
+  {
+    id: 'b-58',
+    word: 'xwestin',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Daxwaz kirin an hez kirin',
+    meaning_tr: 'istemek',
+    meaning_en: 'to want, to wish',
+    example_sentence: 'Min pirtûkek xwest.',
+    meanings_i18n: { KU: 'Daxwaz kirin an hez kirin', TR: 'istemek', EN: 'to want, to wish' },
+    examples_i18n: { KU: 'Min pirtûkek xwest.' }
+  },
+  {
+    id: 'b-59',
+    word: 'hewes',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Arzû û meraqa ji bo tiştekî',
+    meaning_tr: 'istek, heves',
+    meaning_en: 'desire, enthusiasm',
+    example_sentence: 'Bi hewes dersê dixwîne.',
+    meanings_i18n: { KU: 'Arzû û meraqa ji bo tiştekî', TR: 'istek, heves', EN: 'desire, enthusiasm' },
+    examples_i18n: { KU: 'Bi hewes dersê dixwîne.' }
+  },
+  {
+    id: 'b-60',
+    word: 'sibê',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Dema destpêka rojê piştî şevê',
+    meaning_tr: 'sabah',
+    meaning_en: 'morning',
+    example_sentence: 'Sibê zû şiyar bû.',
+    meanings_i18n: { KU: 'Dema destpêka rojê piştî şevê', TR: 'sabah', EN: 'morning' },
+    examples_i18n: { KU: 'Sibê zû şiyar bû.' }
+  },
+  {
+    id: 'b-61',
+    word: 'havîn',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Demsala herî germ a salê',
+    meaning_tr: 'yaz',
+    meaning_en: 'summer',
+    example_sentence: 'Di havînê de hewa germ e.',
+    meanings_i18n: { KU: 'Demsala herî germ a salê', TR: 'yaz', EN: 'summer' },
+    examples_i18n: { KU: 'Di havînê de hewa germ e.' }
+  },
+  {
+    id: 'b-62',
+    word: 'payîz',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Demsala weşandina pelan piştî havînê',
+    meaning_tr: 'sonbahar',
+    meaning_en: 'autumn',
+    example_sentence: 'Di payîzê de pel diweşin.',
+    meanings_i18n: { KU: 'Demsala weşandina pelan piştî havînê', TR: 'sonbahar', EN: 'autumn' },
+    examples_i18n: { KU: 'Di payîzê de pel diweşin.' }
+  },
+  {
+    id: 'b-63',
+    word: 'zivistan',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Demsala sar û berfîn a salê',
+    meaning_tr: 'kış',
+    meaning_en: 'winter',
+    example_sentence: 'Di zivistanê de berf dibare.',
+    meanings_i18n: { KU: 'Demsala sar û berfîn a salê', TR: 'kış', EN: 'winter' },
+    examples_i18n: { KU: 'Di zivistanê de berf dibare.' }
+  },
+  {
+    id: 'b-64',
+    word: 'çav',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Endamê dîtinê',
+    meaning_tr: 'göz',
+    meaning_en: 'eye',
+    example_sentence: 'Çavên wî reş in.',
+    meanings_i18n: { KU: 'Endamê dîtinê', TR: 'göz', EN: 'eye' },
+    examples_i18n: { KU: 'Çavên wî reş in.' }
+  },
+  {
+    id: 'b-65',
+    word: 'stran',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Peyvên awazdar ên ku tên gotin an strîn',
+    meaning_tr: 'şarkı',
+    meaning_en: 'song',
+    example_sentence: 'Straneke Kurdî ya xweş got.',
+    meanings_i18n: { KU: 'Peyvên awazdar ên ku tên gotin an strîn', TR: 'şarkı', EN: 'song' },
+    examples_i18n: { KU: 'Straneke Kurdî ya xweş got.' }
+  },
+  {
+    id: 'b-66',
+    word: 'nav',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Peyva ku kesek, tiştek an cihek pê tê naskirin',
+    meaning_tr: 'isim, ad',
+    meaning_en: 'name',
+    example_sentence: 'Navê te çi ye?',
+    meanings_i18n: { KU: 'Peyva ku kesek, tiştek an cihek pê tê naskirin', TR: 'isim, ad', EN: 'name' },
+    examples_i18n: { KU: 'Navê te çi ye?' }
+  },
+  {
+    id: 'b-67',
+    word: 'paşî',
+    part_of_speech: 'hoker',
+    meaning_ku: 'Piştî demekê an tiştekî',
+    meaning_tr: 'sonra',
+    meaning_en: 'after, later',
+    example_sentence: 'Em ê paşî biaxivin.',
+    meanings_i18n: { KU: 'Piştî demekê an tiştekî', TR: 'sonra', EN: 'after, later' },
+    examples_i18n: { KU: 'Em ê paşî biaxivin.' }
+  },
+  {
+    id: 'b-68',
+    word: 'peyv',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Yekîneya watedar a zimanî',
+    meaning_tr: 'kelime, sözcük',
+    meaning_en: 'word',
+    example_sentence: 'Peyvên nû fêr bû.',
+    meanings_i18n: { KU: 'Yekîneya watedar a zimanî', TR: 'kelime, sözcük', EN: 'word' },
+    examples_i18n: { KU: 'Peyvên nû fêr bû.' }
+  },
+  {
+    id: 'b-69',
+    word: 'wate',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Mena û armanca peyv an hevokekê',
+    meaning_tr: 'anlam',
+    meaning_en: 'meaning',
+    example_sentence: 'Wateya vê peyvê çi ye?',
+    meanings_i18n: { KU: 'Mena û armanca peyv an hevokekê', TR: 'anlam', EN: 'meaning' },
+    examples_i18n: { KU: 'Wateya vê peyvê çi ye?' }
+  },
+  {
+    id: 'b-70',
+    word: 'hêvî',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Bendewariya başiyê û paşerojê',
+    meaning_tr: 'umut',
+    meaning_en: 'hope',
+    example_sentence: 'Hêviya me her tim zindî ye.',
+    meanings_i18n: { KU: 'Bendewariya başiyê û paşerojê', TR: 'umut', EN: 'hope' },
+    examples_i18n: { KU: 'Hêviya me her tim zindî ye.' }
+  },
+  {
+    id: 'b-71',
+    word: 'pir',
+    part_of_speech: 'hoker',
+    meaning_ku: 'Bi rêjeyeke zêde; gelek',
+    meaning_tr: 'çok',
+    meaning_en: 'very, much, many',
+    example_sentence: 'Pir spas dikim.',
+    meanings_i18n: { KU: 'Bi rêjeyeke zêde; gelek', TR: 'çok', EN: 'very, much, many' },
+    examples_i18n: { KU: 'Pir spas dikim.' }
+  },
+  {
+    id: 'b-72',
+    word: 'bişopîn',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Li pey tiştekî çûn an jî bîr kirin/ji bîr kirin (li gorî bikaranînê)',
+    meaning_tr: 'izlemek, takip etmek',
+    meaning_en: 'to follow',
+    example_sentence: 'Dersê bi baldarî dişopîne.',
+    meanings_i18n: { KU: 'Li pey tiştekî çûn an jî bîr kirin/ji bîr kirin (li gorî bikaranînê)', TR: 'izlemek, takip etmek', EN: 'to follow' },
+    examples_i18n: { KU: 'Dersê bi baldarî dişopîne.' }
+  },
+  {
+    id: 'b-73',
+    word: 'peyda kirin',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Tiştê winda an hewce dîtin',
+    meaning_tr: 'bulmak',
+    meaning_en: 'to find',
+    example_sentence: 'Pirtûka xwe peyda kir.',
+    meanings_i18n: { KU: 'Tiştê winda an hewce dîtin', TR: 'bulmak', EN: 'to find' },
+    examples_i18n: { KU: 'Pirtûka xwe peyda kir.' }
+  },
+  {
+    id: 'b-74',
+    word: 'hîn',
+    part_of_speech: 'hoker',
+    meaning_ku: 'Ta vê gavê; hêj',
+    meaning_tr: 'henüz, henüz daha',
+    meaning_en: 'still, yet',
+    example_sentence: 'Hîn nehatiye.',
+    meanings_i18n: { KU: 'Ta vê gavê; hêj', TR: 'henüz, henüz daha', EN: 'still, yet' },
+    examples_i18n: { KU: 'Hîn nehatiye.' }
+  },
+  {
+    id: 'b-75',
+    word: 'heta',
+    part_of_speech: 'daçek',
+    meaning_ku: 'Ta astek an demekê',
+    meaning_tr: 'kadar',
+    meaning_en: 'until, up to',
+    example_sentence: 'Heta êvarê xebitî.',
+    meanings_i18n: { KU: 'Ta astek an demekê', TR: 'kadar', EN: 'until, up to' },
+    examples_i18n: { KU: 'Heta êvarê xebitî.' }
+  },
+  {
+    id: 'b-76',
+    word: 'her',
+    part_of_speech: 'rengdêr',
+    meaning_ku: 'Hemû endamên komê bê cudahî',
+    meaning_tr: 'her',
+    meaning_en: 'every, each',
+    example_sentence: 'Her roj dixwîne.',
+    meanings_i18n: { KU: 'Hemû endamên komê bê cudahî', TR: 'her', EN: 'every, each' },
+    examples_i18n: { KU: 'Her roj dixwîne.' }
+  },
+  {
+    id: 'b-77',
+    word: 'wek',
+    part_of_speech: 'daçek',
+    meaning_ku: 'Bi şêweyê mînak an wekhevî',
+    meaning_tr: 'gibi',
+    meaning_en: 'like, as',
+    example_sentence: 'Wek bira ne.',
+    meanings_i18n: { KU: 'Bi şêweyê mînak an wekhevî', TR: 'gibi', EN: 'like, as' },
+    examples_i18n: { KU: 'Wek bira ne.' }
+  },
+  {
+    id: 'b-78',
+    word: 'bi hev re',
+    part_of_speech: 'bêje',
+    meaning_ku: 'Bi hevkarî û di heman demê de',
+    meaning_tr: 'birlikte',
+    meaning_en: 'together',
+    example_sentence: 'Em bi hev re lîstin.',
+    meanings_i18n: { KU: 'Bi hevkarî û di heman demê de', TR: 'birlikte', EN: 'together' },
+    examples_i18n: { KU: 'Em bi hev re lîstin.' }
+  },
+  {
+    id: 'b-79',
+    word: 'ji bo',
+    part_of_speech: 'daçek',
+    meaning_ku: 'Bi armanca an sedema tiştekî',
+    meaning_tr: 'için',
+    meaning_en: 'for',
+    example_sentence: 'Ev pirtûk ji bo te ye.',
+    meanings_i18n: { KU: 'Bi armanca an sedema tiştekî', TR: 'için', EN: 'for' },
+    examples_i18n: { KU: 'Ev pirtûk ji bo te ye.' }
+  },
+  {
+    id: 'b-80',
+    word: 'helbet',
+    part_of_speech: 'hoker',
+    meaning_ku: 'Bêguman; teqez',
+    meaning_tr: 'elbette',
+    meaning_en: 'of course, certainly',
+    example_sentence: 'Helbet em ê werin.',
+    meanings_i18n: { KU: 'Bêguman; teqez', TR: 'elbette', EN: 'of course, certainly' },
+    examples_i18n: { KU: 'Helbet em ê werin.' }
+  },
+  {
+    id: 'b-81',
+    word: 'hinek',
+    part_of_speech: 'rengdêr',
+    meaning_ku: 'Bi hejmareke kêm an ne diyar',
+    meaning_tr: 'bazı, biraz',
+    meaning_en: 'some',
+    example_sentence: 'Hinek av vexwar.',
+    meanings_i18n: { KU: 'Bi hejmareke kêm an ne diyar', TR: 'bazı, biraz', EN: 'some' },
+    examples_i18n: { KU: 'Hinek av vexwar.' }
+  },
+  {
+    id: 'b-82',
+    word: 'çi',
+    part_of_speech: 'cînav',
+    meaning_ku: 'Cînavê pirsê ji bo tiştan',
+    meaning_tr: 'ne',
+    meaning_en: 'what',
+    example_sentence: 'Ev çi ye?',
+    meanings_i18n: { KU: 'Cînavê pirsê ji bo tiştan', TR: 'ne', EN: 'what' },
+    examples_i18n: { KU: 'Ev çi ye?' }
+  },
+  {
+    id: 'b-83',
+    word: 'çawa',
+    part_of_speech: 'hoker',
+    meaning_ku: 'Bi çi awayî an rewşê',
+    meaning_tr: 'nasıl',
+    meaning_en: 'how',
+    example_sentence: 'Tu çawa yî?',
+    meanings_i18n: { KU: 'Bi çi awayî an rewşê', TR: 'nasıl', EN: 'how' },
+    examples_i18n: { KU: 'Tu çawa yî?' }
+  },
+  {
+    id: 'b-84',
+    word: 'kîjan',
+    part_of_speech: 'cînav',
+    meaning_ku: 'Cînavê pirsê ji bo hilbijartinê',
+    meaning_tr: 'hangi',
+    meaning_en: 'which',
+    example_sentence: 'Kîjan pirtûk ya te ye?',
+    meanings_i18n: { KU: 'Cînavê pirsê ji bo hilbijartinê', TR: 'hangi', EN: 'which' },
+    examples_i18n: { KU: 'Kîjan pirtûk ya te ye?' }
+  },
+  {
+    id: 'b-85',
+    word: 'çima',
+    part_of_speech: 'hoker',
+    meaning_ku: 'Bi çi sedemê',
+    meaning_tr: 'neden, niçin',
+    meaning_en: 'why',
+    example_sentence: 'Tu çima nehatî?',
+    meanings_i18n: { KU: 'Bi çi sedemê', TR: 'neden, niçin', EN: 'why' },
+    examples_i18n: { KU: 'Tu çima nehatî?' }
+  },
+  {
+    id: 'b-86',
+    word: 'keç',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Zaroka mê an keça ciwan',
+    meaning_tr: 'kız',
+    meaning_en: 'girl, daughter',
+    example_sentence: 'Keça wî li dibistanê ye.',
+    meanings_i18n: { KU: 'Zaroka mê an keça ciwan', TR: 'kız', EN: 'girl, daughter' },
+    examples_i18n: { KU: 'Keça wî li dibistanê ye.' }
+  },
+  {
+    id: 'b-87',
+    word: 'kur',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Zarokê nêr an kurê ciwan',
+    meaning_tr: 'oğlan, oğul',
+    meaning_en: 'boy, son',
+    example_sentence: 'Kurê wî pir zîrek e.',
+    meanings_i18n: { KU: 'Zarokê nêr an kurê ciwan', TR: 'oğlan, oğul', EN: 'boy, son' },
+    examples_i18n: { KU: 'Kurê wî pir zîrek e.' }
+  },
+  {
+    id: 'b-88',
+    word: 'jiyan',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Hebûn û rewşa jîndarbûnê',
+    meaning_tr: 'yaşam, hayat',
+    meaning_en: 'life',
+    example_sentence: 'Jiyan xweş e.',
+    meanings_i18n: { KU: 'Hebûn û rewşa jîndarbûnê', TR: 'yaşam, hayat', EN: 'life' },
+    examples_i18n: { KU: 'Jiyan xweş e.' }
+  },
+  {
+    id: 'b-89',
+    word: 'aram',
+    part_of_speech: 'rengdêr',
+    meaning_ku: 'Bêdeng, rehet û aştiyane',
+    meaning_tr: 'rahat, sakin',
+    meaning_en: 'calm, peaceful',
+    example_sentence: 'Şevek aram bû.',
+    meanings_i18n: { KU: 'Bêdeng, rehet û aştiyane', TR: 'rahat, sakin', EN: 'calm, peaceful' },
+    examples_i18n: { KU: 'Şevek aram bû.' }
+  },
+  {
+    id: 'b-90',
+    word: 'baş',
+    part_of_speech: 'rengdêr',
+    meaning_ku: 'Qenc, baş û li gorî daxwazê',
+    meaning_tr: 'iyi',
+    meaning_en: 'good',
+    example_sentence: 'Ez pir baş im.',
+    meanings_i18n: { KU: 'Qenc, baş û li gorî daxwazê', TR: 'iyi', EN: 'good' },
+    examples_i18n: { KU: 'Ez pir baş im.' }
+  },
+  {
+    id: 'b-91',
+    word: 'evîn',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Hezkirina kûr û dilsoz',
+    meaning_tr: 'aşk, sevgi',
+    meaning_en: 'love',
+    example_sentence: 'Evîna zimanê dayikê mezin e.',
+    meanings_i18n: { KU: 'Hezkirina kûr û dilsoz', TR: 'aşk, sevgi', EN: 'love' },
+    examples_i18n: { KU: 'Evîna zimanê dayikê mezin e.' }
+  },
+  {
+    id: 'b-92',
+    word: 'xweş',
+    part_of_speech: 'rengdêr',
+    meaning_ku: 'Şad, kêfxweş û xweşik',
+    meaning_tr: 'mutlu, güzel',
+    meaning_en: 'pleasant, happy',
+    example_sentence: 'Roja te xweş be.',
+    meanings_i18n: { KU: 'Şad, kêfxweş û xweşik', TR: 'mutlu, güzel', EN: 'pleasant, happy' },
+    examples_i18n: { KU: 'Roja te xweş be.' }
+  },
+  {
+    id: 'b-93',
+    word: 'bav',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Mêrê ku zarokek jê re çêbûye',
+    meaning_tr: 'baba',
+    meaning_en: 'father',
+    example_sentence: 'Bavê min li malê ye.',
+    meanings_i18n: { KU: 'Mêrê ku zarokek jê re çêbûye', TR: 'baba', EN: 'father' },
+    examples_i18n: { KU: 'Bavê min li malê ye.' }
+  },
+  {
+    id: 'b-94',
+    word: 'dayik',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Jina ku zarokek jê re çêbûye',
+    meaning_tr: 'anne',
+    meaning_en: 'mother',
+    example_sentence: 'Dayika min çîrokê dibêje.',
+    meanings_i18n: { KU: 'Jina ku zarokek jê re çêbûye', TR: 'anne', EN: 'mother' },
+    examples_i18n: { KU: 'Dayika min çîrokê dibêje.' }
+  },
+  {
+    id: 'b-95',
+    word: 'çem',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Ava herikbar a mezin',
+    meaning_tr: 'nehir, ırmak',
+    meaning_en: 'river',
+    example_sentence: 'Çem bi xurtî diherike.',
+    meanings_i18n: { KU: 'Ava herikbar a mezin', TR: 'nehir, ırmak', EN: 'river' },
+    examples_i18n: { KU: 'Çem bi xurtî diherike.' }
+  },
+  {
+    id: 'b-96',
+    word: 'saet',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Yekîneya demê ya 60 deqîqeyan',
+    meaning_tr: 'saat',
+    meaning_en: 'hour, clock',
+    example_sentence: 'Saet çend e?',
+    meanings_i18n: { KU: 'Yekîneya demê ya 60 deqîqeyan', TR: 'saat', EN: 'hour, clock' },
+    examples_i18n: { KU: 'Saet çend e?' }
+  },
+  {
+    id: 'b-97',
+    word: 'yek',
+    part_of_speech: 'hejmar',
+    meaning_ku: 'Hejmara 1',
+    meaning_tr: 'bir',
+    meaning_en: 'one',
+    example_sentence: 'Yek pirtûk stand.',
+    meanings_i18n: { KU: 'Hejmara 1', TR: 'bir', EN: 'one' },
+    examples_i18n: { KU: 'Yek pirtûk stand.' }
+  },
+  {
+    id: 'b-98',
+    word: 'du',
+    part_of_speech: 'hejmar',
+    meaning_ku: 'Hejmara 2',
+    meaning_tr: 'iki',
+    meaning_en: 'two',
+    example_sentence: 'Du bira hene.',
+    meanings_i18n: { KU: 'Hejmara 2', TR: 'iki', EN: 'two' },
+    examples_i18n: { KU: 'Du bira hene.' }
+  },
+  {
+    id: 'b-99',
+    word: 'sê',
+    part_of_speech: 'hejmar',
+    meaning_ku: 'Hejmara 3',
+    meaning_tr: 'üç',
+    meaning_en: 'three',
+    example_sentence: 'Sê sêv kirîn.',
+    meanings_i18n: { KU: 'Hejmara 3', TR: 'üç', EN: 'three' },
+    examples_i18n: { KU: 'Sê sêv kirîn.' }
+  },
+  {
+    id: 'b-100',
+    word: 'çar',
+    part_of_speech: 'hejmar',
+    meaning_ku: 'Hejmara 4',
+    meaning_tr: 'dört',
+    meaning_en: 'four',
+    example_sentence: 'Çar demsal hene.',
+    meanings_i18n: { KU: 'Hejmara 4', TR: 'dört', EN: 'four' },
+    examples_i18n: { KU: 'Çar demsal hene.' }
+  },
+  {
+    id: 'b-101',
+    word: 'pênc',
+    part_of_speech: 'hejmar',
+    meaning_ku: 'Hejmara 5',
+    meaning_tr: 'beş',
+    meaning_en: 'five',
+    example_sentence: 'Pênc tiliyên destî hene.',
+    meanings_i18n: { KU: 'Hejmara 5', TR: 'beş', EN: 'five' },
+    examples_i18n: { KU: 'Pênc tiliyên destî hene.' }
+  },
+  {
+    id: 'b-102',
+    word: 'şeş',
+    part_of_speech: 'hejmar',
+    meaning_ku: 'Hejmara 6',
+    meaning_tr: 'altı',
+    meaning_en: 'six',
+    example_sentence: 'Şeş roj derbas bûn.',
+    meanings_i18n: { KU: 'Hejmara 6', TR: 'altı', EN: 'six' },
+    examples_i18n: { KU: 'Şeş roj derbas bûn.' }
+  },
+  {
+    id: 'b-103',
+    word: 'heft',
+    part_of_speech: 'hejmar',
+    meaning_ku: 'Hejmara 7',
+    meaning_tr: 'yedi',
+    meaning_en: 'seven',
+    example_sentence: 'Heft rojên hefteyê hene.',
+    meanings_i18n: { KU: 'Hejmara 7', TR: 'yedi', EN: 'seven' },
+    examples_i18n: { KU: 'Heft rojên hefteyê hene.' }
+  },
+  {
+    id: 'b-104',
+    word: 'heşt',
+    part_of_speech: 'hejmar',
+    meaning_ku: 'Hejmara 8',
+    meaning_tr: 'sekiz',
+    meaning_en: 'eight',
+    example_sentence: 'Heşt pirtûk li ser maseyê ne.',
+    meanings_i18n: { KU: 'Hejmara 8', TR: 'sekiz', EN: 'eight' },
+    examples_i18n: { KU: 'Heşt pirtûk li ser maseyê ne.' }
+  },
+  {
+    id: 'b-105',
+    word: 'neh',
+    part_of_speech: 'hejmar',
+    meaning_ku: 'Hejmara 9',
+    meaning_tr: 'dokuz',
+    meaning_en: 'nine',
+    example_sentence: 'Neh xwendekar hatin.',
+    meanings_i18n: { KU: 'Hejmara 9', TR: 'dokuz', EN: 'nine' },
+    examples_i18n: { KU: 'Neh xwendekar hatin.' }
+  },
+  {
+    id: 'b-106',
+    word: 'deh',
+    part_of_speech: 'hejmar',
+    meaning_ku: 'Hejmara 10',
+    meaning_tr: 'on',
+    meaning_en: 'ten',
+    example_sentence: 'Deh tilî hene.',
+    meanings_i18n: { KU: 'Hejmara 10', TR: 'on', EN: 'ten' },
+    examples_i18n: { KU: 'Deh tilî hene.' }
+  },
+  {
+    id: 'b-107',
+    word: 'bîst',
+    part_of_speech: 'hejmar',
+    meaning_ku: 'Hejmara 20',
+    meaning_tr: 'yirmi',
+    meaning_en: 'twenty',
+    example_sentence: 'Bîst xwendekar di polê de ne.',
+    meanings_i18n: { KU: 'Hejmara 20', TR: 'yirmi', EN: 'twenty' },
+    examples_i18n: { KU: 'Bîst xwendekar di polê de ne.' }
+  },
+  {
+    id: 'b-108',
+    word: 'sed',
+    part_of_speech: 'hejmar',
+    meaning_ku: 'Hejmara 100',
+    meaning_tr: 'yüz',
+    meaning_en: 'hundred',
+    example_sentence: 'Sed rûpel xwend.',
+    meanings_i18n: { KU: 'Hejmara 100', TR: 'yüz', EN: 'hundred' },
+    examples_i18n: { KU: 'Sed rûpel xwend.' }
+  },
+  {
+    id: 'b-109',
+    word: 'hezar',
+    part_of_speech: 'hejmar',
+    meaning_ku: 'Hejmara 1000',
+    meaning_tr: 'bin',
+    meaning_en: 'thousand',
+    example_sentence: 'Hezar sal derbas bûn.',
+    meanings_i18n: { KU: 'Hejmara 1000', TR: 'bin', EN: 'thousand' },
+    examples_i18n: { KU: 'Hezar sal derbas bûn.' }
+  },
+  {
+    id: 'b-110',
+    word: 'spî',
+    part_of_speech: 'rengdêr',
+    meaning_ku: 'Rengê berf û şîr',
+    meaning_tr: 'beyaz',
+    meaning_en: 'white',
+    example_sentence: 'Berfa spî bariye.',
+    meanings_i18n: { KU: 'Rengê berf û şîr', TR: 'beyaz', EN: 'white' },
+    examples_i18n: { KU: 'Berfa spî bariye.' }
+  },
+  {
+    id: 'b-111',
+    word: 'reş',
+    part_of_speech: 'rengdêr',
+    meaning_ku: 'Rengê tarîtiyê û komirê',
+    meaning_tr: 'kara, siyah',
+    meaning_en: 'black',
+    example_sentence: 'Porê wî reş e.',
+    meanings_i18n: { KU: 'Rengê tarîtiyê û komirê', TR: 'kara, siyah', EN: 'black' },
+    examples_i18n: { KU: 'Porê wî reş e.' }
+  },
+  {
+    id: 'b-112',
+    word: 'sor',
+    part_of_speech: 'rengdêr',
+    meaning_ku: 'Rengê xwîn û gulê',
+    meaning_tr: 'kırmızı',
+    meaning_en: 'red',
+    example_sentence: 'Gula sor xweşik e.',
+    meanings_i18n: { KU: 'Rengê xwîn û gulê', TR: 'kırmızı', EN: 'red' },
+    examples_i18n: { KU: 'Gula sor xweşik e.' }
+  },
+  {
+    id: 'b-113',
+    word: 'zer',
+    part_of_speech: 'rengdêr',
+    meaning_ku: 'Rengê zêr û ronahiya rojê',
+    meaning_tr: 'sarı',
+    meaning_en: 'yellow',
+    example_sentence: 'Kulîlka zer vebû.',
+    meanings_i18n: { KU: 'Rengê zêr û ronahiya rojê', TR: 'sarı', EN: 'yellow' },
+    examples_i18n: { KU: 'Kulîlka zer vebû.' }
+  },
+  {
+    id: 'b-114',
+    word: 'kesk',
+    part_of_speech: 'rengdêr',
+    meaning_ku: 'Rengê giya û pelên daran',
+    meaning_tr: 'yeşil',
+    meaning_en: 'green',
+    example_sentence: 'Darên kesk li çiyê ne.',
+    meanings_i18n: { KU: 'Rengê giya û pelên daran', TR: 'yeşil', EN: 'green' },
+    examples_i18n: { KU: 'Darên kesk li çiyê ne.' }
+  },
+  {
+    id: 'b-115',
+    word: 'şîn',
+    part_of_speech: 'rengdêr',
+    meaning_ku: 'Rengê esmanê zelal',
+    meaning_tr: 'mavi',
+    meaning_en: 'blue',
+    example_sentence: 'Ezman îro şîn e.',
+    meanings_i18n: { KU: 'Rengê esmanê zelal', TR: 'mavi', EN: 'blue' },
+    examples_i18n: { KU: 'Ezman îro şîn e.' }
+  },
+  {
+    id: 'b-116',
+    word: 'sêv',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Fêkiyekî xwarinê yê şîrîn an tirş',
+    meaning_tr: 'elma',
+    meaning_en: 'apple',
+    example_sentence: 'Sêveke sor xwar.',
+    meanings_i18n: { KU: 'Fêkiyekî xwarinê yê şîrîn an tirş', TR: 'elma', EN: 'apple' },
+    examples_i18n: { KU: 'Sêveke sor xwar.' }
+  },
+  {
+    id: 'b-117',
+    word: 'hirmê',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Fêkiyekî şîrîn',
+    meaning_tr: 'armut',
+    meaning_en: 'pear',
+    example_sentence: 'Hirmê tamxweş e.',
+    meanings_i18n: { KU: 'Fêkiyekî şîrîn', TR: 'armut', EN: 'pear' },
+    examples_i18n: { KU: 'Hirmê tamxweş e.' }
+  },
+  {
+    id: 'b-118',
+    word: 'hêjîr',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Fêkiyekî havînê',
+    meaning_tr: 'incir',
+    meaning_en: 'fig',
+    example_sentence: 'Hêjîrên gund şîrîn in.',
+    meanings_i18n: { KU: 'Fêkiyekî havînê', TR: 'incir', EN: 'fig' },
+    examples_i18n: { KU: 'Hêjîrên gund şîrîn in.' }
+  },
+  {
+    id: 'b-119',
+    word: 'hinar',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Fêkiyekî bi dendikên sor',
+    meaning_tr: 'nar',
+    meaning_en: 'pomegranate',
+    example_sentence: 'Hinarên sor hatin çinîn.',
+    meanings_i18n: { KU: 'Fêkiyekî bi dendikên sor', TR: 'nar', EN: 'pomegranate' },
+    examples_i18n: { KU: 'Hinarên sor hatin çinîn.' }
+  },
+  {
+    id: 'b-120',
+    word: 'tirî',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Fêkiyekî bi gûşî',
+    meaning_tr: 'üzüm',
+    meaning_en: 'grape',
+    example_sentence: 'Tirî di rezan de çêbû.',
+    meanings_i18n: { KU: 'Fêkiyekî bi gûşî', TR: 'üzüm', EN: 'grape' },
+    examples_i18n: { KU: 'Tirî di rezan de çêbû.' }
+  },
+  {
+    id: 'b-121',
+    word: 'gûz',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Çerezê hişk ê bi qalik',
+    meaning_tr: 'ceviz',
+    meaning_en: 'walnut',
+    example_sentence: 'Dara gûzê li ber avê ye.',
+    meanings_i18n: { KU: 'Çerezê hişk ê bi qalik', TR: 'ceviz', EN: 'walnut' },
+    examples_i18n: { KU: 'Dara gûzê li ber avê ye.' }
+  },
+  {
+    id: 'b-122',
+    word: 'lîmon',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Fêkiyekî tirş û zer',
+    meaning_tr: 'limon',
+    meaning_en: 'lemon',
+    example_sentence: 'Lîmon xiste çayê.',
+    meanings_i18n: { KU: 'Fêkiyekî tirş û zer', TR: 'limon', EN: 'lemon' },
+    examples_i18n: { KU: 'Lîmon xiste çayê.' }
+  },
+  {
+    id: 'b-123',
+    word: 'mûz',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Fêkiyekî dirêj û zer',
+    meaning_tr: 'muz',
+    meaning_en: 'banana',
+    example_sentence: 'Mûz fêkiyekî bi feyde ye.',
+    meanings_i18n: { KU: 'Fêkiyekî dirêj û zer', TR: 'muz', EN: 'banana' },
+    examples_i18n: { KU: 'Mûz fêkiyekî bi feyde ye.' }
+  },
+  {
+    id: 'b-124',
+    word: 'çivîk',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Balindeyê biçûk',
+    meaning_tr: 'kuş',
+    meaning_en: 'bird',
+    example_sentence: 'Çivîk li ser şaxê darê ye.',
+    meanings_i18n: { KU: 'Balindeyê biçûk', TR: 'kuş', EN: 'bird' },
+    examples_i18n: { KU: 'Çivîk li ser şaxê darê ye.' }
+  },
+  {
+    id: 'b-125',
+    word: 'hesp',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Heywanê siwarbûnê û barkêşiyê',
+    meaning_tr: 'at',
+    meaning_en: 'horse',
+    example_sentence: 'Hesp li deştê bazda.',
+    meanings_i18n: { KU: 'Heywanê siwarbûnê û barkêşiyê', TR: 'at', EN: 'horse' },
+    examples_i18n: { KU: 'Hesp li deştê bazda.' }
+  },
+  {
+    id: 'b-126',
+    word: 'bizin',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Heywanê şîrdêr ê şaxdar',
+    meaning_tr: 'keçi',
+    meaning_en: 'goat',
+    example_sentence: 'Bizin li çiyê diçêre.',
+    meanings_i18n: { KU: 'Heywanê şîrdêr ê şaxdar', TR: 'keçi', EN: 'goat' },
+    examples_i18n: { KU: 'Bizin li çiyê diçêre.' }
+  },
+  {
+    id: 'b-127',
+    word: 'çêlek',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Heywanê şîrdêr ê malê',
+    meaning_tr: 'inek',
+    meaning_en: 'cow',
+    example_sentence: 'Çêlek şîr dide.',
+    meanings_i18n: { KU: 'Heywanê şîrdêr ê malê', TR: 'inek', EN: 'cow' },
+    examples_i18n: { KU: 'Çêlek şîr dide.' }
+  },
+  {
+    id: 'b-128',
+    word: 'mirîşk',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Balindeyê hêkdar ê malê',
+    meaning_tr: 'tavuk',
+    meaning_en: 'chicken',
+    example_sentence: 'Mirîşk li hewşê ye.',
+    meanings_i18n: { KU: 'Balindeyê hêkdar ê malê', TR: 'tavuk', EN: 'chicken' },
+    examples_i18n: { KU: 'Mirîşk li hewşê ye.' }
+  },
+  {
+    id: 'b-129',
+    word: 'werdek',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Balindeyê avê',
+    meaning_tr: 'ördek',
+    meaning_en: 'duck',
+    example_sentence: 'Werdek di avê de avjenî dike.',
+    meanings_i18n: { KU: 'Balindeyê avê', TR: 'ördek', EN: 'duck' },
+    examples_i18n: { KU: 'Werdek di avê de avjenî dike.' }
+  },
+  {
+    id: 'b-130',
+    word: 'qaz',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Balindeyê mezin ê avê',
+    meaning_tr: 'kaz',
+    meaning_en: 'goose',
+    example_sentence: 'Qaz ref bi ref difirin.',
+    meanings_i18n: { KU: 'Balindeyê mezin ê avê', TR: 'kaz', EN: 'goose' },
+    examples_i18n: { KU: 'Qaz ref bi ref difirin.' }
+  },
+  {
+    id: 'b-131',
+    word: 'pisîk',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Heywanê biçûk ê malê',
+    meaning_tr: 'kedi',
+    meaning_en: 'cat',
+    example_sentence: 'Pisîk li ber sobeyê razaye.',
+    meanings_i18n: { KU: 'Heywanê biçûk ê malê', TR: 'kedi', EN: 'cat' },
+    examples_i18n: { KU: 'Pisîk li ber sobeyê razaye.' }
+  },
+  {
+    id: 'b-132',
+    word: 'kûçik',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Heywanê hevalê mirov',
+    meaning_tr: 'köpek',
+    meaning_en: 'dog',
+    example_sentence: 'Kûçik malê diparêze.',
+    meanings_i18n: { KU: 'Heywanê hevalê mirov', TR: 'köpek', EN: 'dog' },
+    examples_i18n: { KU: 'Kûçik malê diparêze.' }
+  },
+  {
+    id: 'b-133',
+    word: 'şêr',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Heywanê goştxwer ê bihêz',
+    meaning_tr: 'aslan',
+    meaning_en: 'lion',
+    example_sentence: 'Şêr wek sembola hêzê tê nasîn.',
+    meanings_i18n: { KU: 'Heywanê goştxwer ê bihêz', TR: 'aslan', EN: 'lion' },
+    examples_i18n: { KU: 'Şêr wek sembola hêzê tê nasîn.' }
+  },
+  {
+    id: 'b-134',
+    word: 'rovî',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Heywanê kovî yê bi dûvikê stûr',
+    meaning_tr: 'tilki',
+    meaning_en: 'fox',
+    example_sentence: 'Rovî di daristanê de geriya.',
+    meanings_i18n: { KU: 'Heywanê kovî yê bi dûvikê stûr', TR: 'tilki', EN: 'fox' },
+    examples_i18n: { KU: 'Rovî di daristanê de geriya.' }
+  },
+  {
+    id: 'b-135',
+    word: 'hirç',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Heywanê mezin ê daristanê',
+    meaning_tr: 'ayı',
+    meaning_en: 'bear',
+    example_sentence: 'Hirç di zivistanê de radize.',
+    meanings_i18n: { KU: 'Heywanê mezin ê daristanê', TR: 'ayı', EN: 'bear' },
+    examples_i18n: { KU: 'Hirç di zivistanê de radize.' }
+  },
+  {
+    id: 'b-136',
+    word: 'masî',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Heywanê ku di avê de dijî',
+    meaning_tr: 'balık',
+    meaning_en: 'fish',
+    example_sentence: 'Masî di çem de avjenî dikin.',
+    meanings_i18n: { KU: 'Heywanê ku di avê de dijî', TR: 'balık', EN: 'fish' },
+    examples_i18n: { KU: 'Masî di çem de avjenî dikin.' }
+  },
+  {
+    id: 'b-137',
+    word: 'nan',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Xwarina bingehîn a ji ard û avê',
+    meaning_tr: 'ekmek',
+    meaning_en: 'bread',
+    example_sentence: 'Nanê germ li ser sifreyê ye.',
+    meanings_i18n: { KU: 'Xwarina bingehîn a ji ard û avê', TR: 'ekmek', EN: 'bread' },
+    examples_i18n: { KU: 'Nanê germ li ser sifreyê ye.' }
+  },
+  {
+    id: 'b-138',
+    word: 'şîr',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Şileya spî û xurekdar',
+    meaning_tr: 'süt',
+    meaning_en: 'milk',
+    example_sentence: 'Zarok her sibeh şîr vedixwe.',
+    meanings_i18n: { KU: 'Şileya spî û xurekdar', TR: 'süt', EN: 'milk' },
+    examples_i18n: { KU: 'Zarok her sibeh şîr vedixwe.' }
+  },
+  {
+    id: 'b-139',
+    word: 'penîr',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Berhemê şîrî',
+    meaning_tr: 'peynir',
+    meaning_en: 'cheese',
+    example_sentence: 'Penîrê spî bi nan re tê xwarin.',
+    meanings_i18n: { KU: 'Berhemê şîrî', TR: 'peynir', EN: 'cheese' },
+    examples_i18n: { KU: 'Penîrê spî bi nan re tê xwarin.' }
+  },
+  {
+    id: 'b-140',
+    word: 'hêk',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Hêka mirîşkê',
+    meaning_tr: 'yumurta',
+    meaning_en: 'egg',
+    example_sentence: 'Hêk xwarineke bi quwet e.',
+    meanings_i18n: { KU: 'Hêka mirîşkê', TR: 'yumurta', EN: 'egg' },
+    examples_i18n: { KU: 'Hêk xwarineke bi quwet e.' }
+  },
+  {
+    id: 'b-141',
+    word: 'çay',
+    part_of_speech: 'navdêr',
+    meaning_ku: 'Vexwarina germ a ji pelên çayê',
+    meaning_tr: 'çay',
+    meaning_en: 'tea',
+    example_sentence: 'Çayek germ çêkir.',
+    meanings_i18n: { KU: 'Vexwarina germ a ji pelên çayê', TR: 'çay', EN: 'tea' },
+    examples_i18n: { KU: 'Çayek germ çêkir.' }
+  },
+  {
+    id: 'b-142',
+    word: 'meşîn',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Bi piyan rê çûn',
+    meaning_tr: 'yürümek',
+    meaning_en: 'to walk',
+    example_sentence: 'Li parkê dimeşin.',
+    meanings_i18n: { KU: 'Bi piyan rê çûn', TR: 'yürümek', EN: 'to walk' },
+    examples_i18n: { KU: 'Li parkê dimeşin.' }
+  },
+  {
+    id: 'b-143',
+    word: 'revîn',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Bi lez baz dan',
+    meaning_tr: 'koşmak',
+    meaning_en: 'to run',
+    example_sentence: 'Zarok li hewşê direvin.',
+    meanings_i18n: { KU: 'Bi lez baz dan', TR: 'koşmak', EN: 'to run' },
+    examples_i18n: { KU: 'Zarok li hewşê direvin.' }
+  },
+  {
+    id: 'b-144',
+    word: 'kenîn',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Bi deng an bi rûyê geş kêfxweşiya xwe nîşan dan',
+    meaning_tr: 'gülmek',
+    meaning_en: 'to laugh',
+    example_sentence: 'Bi hev re kenîn.',
+    meanings_i18n: { KU: 'Bi deng an bi rûyê geş kêfxweşiya xwe nîşan dan', TR: 'gülmek', EN: 'to laugh' },
+    examples_i18n: { KU: 'Bi hev re kenîn.' }
+  },
+  {
+    id: 'b-145',
+    word: 'pirsîn',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Ji bo zanînê pirs kirin',
+    meaning_tr: 'sormak',
+    meaning_en: 'to ask',
+    example_sentence: 'Mamoste pirsek pirsî.',
+    meanings_i18n: { KU: 'Ji bo zanînê pirs kirin', TR: 'sormak', EN: 'to ask' },
+    examples_i18n: { KU: 'Mamoste pirsek pirsî.' }
+  },
+  {
+    id: 'b-146',
+    word: 'gerîn',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Li vir û wir çûn û lê gerîn',
+    meaning_tr: 'gezmek, aramak',
+    meaning_en: 'to walk around, to search',
+    example_sentence: 'Li bajêr geriyan.',
+    meanings_i18n: { KU: 'Li vir û wir çûn û lê gerîn', TR: 'gezmek, aramak', EN: 'to walk around, to search' },
+    examples_i18n: { KU: 'Li bajêr geriyan.' }
+  },
+  {
+    id: 'b-147',
+    word: 'vekirin',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Derî, pirtûk an tiştek girtî vekirî kirin',
+    meaning_tr: 'açmak',
+    meaning_en: 'to open',
+    example_sentence: 'Pirtûk vekir.',
+    meanings_i18n: { KU: 'Derî, pirtûk an tiştek girtî vekirî kirin', TR: 'açmak', EN: 'to open' },
+    examples_i18n: { KU: 'Pirtûk vekir.' }
+  },
+  {
+    id: 'b-148',
+    word: 'girîn',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Ji ber xem an êşê hêsir rijandin',
+    meaning_tr: 'ağlamak',
+    meaning_en: 'to cry',
+    example_sentence: 'Pitik giriya.',
+    meanings_i18n: { KU: 'Ji ber xem an êşê hêsir rijandin', TR: 'ağlamak', EN: 'to cry' },
+    examples_i18n: { KU: 'Pitik giriya.' }
+  },
+  {
+    id: 'b-149',
+    word: 'standin',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Tiştek girtin an kirîn',
+    meaning_tr: 'almak',
+    meaning_en: 'to take, to buy',
+    example_sentence: 'Pirtûkek stand.',
+    meanings_i18n: { KU: 'Tiştek girtin an kirîn', TR: 'almak', EN: 'to take, to buy' },
+    examples_i18n: { KU: 'Pirtûkek stand.' }
+  },
+  {
+    id: 'b-150',
+    word: 'fehm kirin',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Têgihiştin',
+    meaning_tr: 'anlamak',
+    meaning_en: 'to understand',
+    example_sentence: 'Ders baş fehm kir.',
+    meanings_i18n: { KU: 'Têgihiştin', TR: 'anlamak', EN: 'to understand' },
+    examples_i18n: { KU: 'Ders baş fehm kir.' }
+  },
+  {
+    id: 'b-151',
+    word: 'vegirtin',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Çîrok an bûyerek şirove kirin',
+    meaning_tr: 'anlatmak',
+    meaning_en: 'to tell, to narrate',
+    example_sentence: 'Bûyerê vegot.',
+    meanings_i18n: { KU: 'Çîrok an bûyerek şirove kirin', TR: 'anlatmak', EN: 'to tell, to narrate' },
+    examples_i18n: { KU: 'Bûyerê vegot.' }
+  },
+  {
+    id: 'b-152',
+    word: 'qedandin',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Kar an xwendinekê temam kirin',
+    meaning_tr: 'bitirmek',
+    meaning_en: 'to finish',
+    example_sentence: 'Wî karê xwe qedand.',
+    meanings_i18n: { KU: 'Kar an xwendinekê temam kirin', TR: 'bitirmek', EN: 'to finish' },
+    examples_i18n: { KU: 'Wî karê xwe qedand.' }
+  },
+  {
+    id: 'b-153',
+    word: 'dest pê kirin',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Bi karekî an pêvajoyekê ve dest kirin',
+    meaning_tr: 'başlamak',
+    meaning_en: 'to start, to begin',
+    example_sentence: 'Ders dest pê kir.',
+    meanings_i18n: { KU: 'Bi karekî an pêvajoyekê ve dest kirin', TR: 'başlamak', EN: 'to start, to begin' },
+    examples_i18n: { KU: 'Ders dest pê kir.' }
+  },
+  {
+    id: 'b-154',
+    word: 'rawestîn',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Sekinîn û nesekinî/rawestayî man',
+    meaning_tr: 'durmak, beklemek',
+    meaning_en: 'to stop, to wait',
+    example_sentence: 'Li ber derî rawestiyan.',
+    meanings_i18n: { KU: 'Sekinîn û nesekinî/rawestayî man', TR: 'durmak, beklemek', EN: 'to stop, to wait' },
+    examples_i18n: { KU: 'Li ber derî rawestiyan.' }
+  },
+  {
+    id: 'b-155',
+    word: 'xebitîn',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Kar kirin û hewl dan',
+    meaning_tr: 'çalışmak',
+    meaning_en: 'to work',
+    example_sentence: 'Bi şev û roj xebitî.',
+    meanings_i18n: { KU: 'Kar kirin û hewl dan', TR: 'çalışmak', EN: 'to work' },
+    examples_i18n: { KU: 'Bi şev û roj xebitî.' }
+  },
+  {
+    id: 'b-156',
+    word: 'guherandin',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Şikl an rewşa tiştekî kirin tiştekî din',
+    meaning_tr: 'değiştirmek',
+    meaning_en: 'to change',
+    example_sentence: 'Cihê xwe guhert.',
+    meanings_i18n: { KU: 'Şikl an rewşa tiştekî kirin tiştekî din', TR: 'değiştirmek', EN: 'to change' },
+    examples_i18n: { KU: 'Cihê xwe guhert.' }
+  },
+  {
+    id: 'b-157',
+    word: 'ceribandin',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Ji bo ceribandina encamê pêk anîn',
+    meaning_tr: 'denemek',
+    meaning_en: 'to try, to test',
+    example_sentence: 'Rêyeke nû ceriband.',
+    meanings_i18n: { KU: 'Ji bo ceribandina encamê pêk anîn', TR: 'denemek', EN: 'to try, to test' },
+    examples_i18n: { KU: 'Rêyeke nû ceriband.' }
+  },
+  {
+    id: 'b-158',
+    word: 'vêketin',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Agir, çira an amûrek xistin xebatê',
+    meaning_tr: 'yanmak (ışık/ateş)',
+    meaning_en: 'to light, to turn on',
+    example_sentence: 'Çira vêket.',
+    meanings_i18n: { KU: 'Agir, çira an amûrek xistin xebatê', TR: 'yanmak (ışık/ateş)', EN: 'to light, to turn on' },
+    examples_i18n: { KU: 'Çira vêket.' }
+  },
+  {
+    id: 'b-159',
+    word: 'vagerîn',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Dîsa hatin cihê berê',
+    meaning_tr: 'dönmek',
+    meaning_en: 'to return',
+    example_sentence: 'Zû vegeriya malê.',
+    meanings_i18n: { KU: 'Dîsa hatin cihê berê', TR: 'dönmek', EN: 'to return' },
+    examples_i18n: { KU: 'Zû vegeriya malê.' }
+  },
+  {
+    id: 'b-160',
+    word: 'fikirîn',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Li ser tiştekî kûr hizirîn',
+    meaning_tr: 'düşünmek',
+    meaning_en: 'to think',
+    example_sentence: 'Li ser pirsê fikirî.',
+    meanings_i18n: { KU: 'Li ser tiştekî kûr hizirîn', TR: 'düşünmek', EN: 'to think' },
+    examples_i18n: { KU: 'Li ser pirsê fikirî.' }
+  },
+  {
+    id: 'b-161',
+    word: 'şandin',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Name, peyam an kesek rê kirin',
+    meaning_tr: 'göndermek',
+    meaning_en: 'to send',
+    example_sentence: 'Nameyek şand.',
+    meanings_i18n: { KU: 'Name, peyam an kesek rê kirin', TR: 'göndermek', EN: 'to send' },
+    examples_i18n: { KU: 'Nameyek şand.' }
+  },
+  {
+    id: 'b-162',
+    word: 'nîşan dan',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Bi tiliyan an bi rêyekê dîtinê hêsan kirin',
+    meaning_tr: 'göstermek',
+    meaning_en: 'to show',
+    example_sentence: 'Rê nîşan da.',
+    meanings_i18n: { KU: 'Bi tiliyan an bi rêyekê dîtinê hêsan kirin', TR: 'göstermek', EN: 'to show' },
+    examples_i18n: { KU: 'Rê nîşan da.' }
+  },
+  {
+    id: 'b-163',
+    word: 'vexwarin',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Av, çay an şilekê bi dev daqurtandin',
+    meaning_tr: 'içmek',
+    meaning_en: 'to drink',
+    example_sentence: 'Ava sar vexwar.',
+    meanings_i18n: { KU: 'Av, çay an şilekê bi dev daqurtandin', TR: 'içmek', EN: 'to drink' },
+    examples_i18n: { KU: 'Ava sar vexwar.' }
+  },
+  {
+    id: 'b-164',
+    word: 'bawer kirin',
+    part_of_speech: 'lêker',
+    meaning_ku: 'Rastî û baweriya tiştekî pejirandin',
+    meaning_tr: 'inanmak',
+    meaning_en: 'to believe',
+    example_sentence: 'Ji gotinên wî bawer kir.',
+    meanings_i18n: { KU: 'Rastî û baweriya tiştekî pejirandin', TR: 'inanmak', EN: 'to believe' },
+    examples_i18n: { KU: 'Ji gotinên wî bawer kir.' }
   }
 ];
 
@@ -3238,14 +5110,14 @@ export default function App() {
     }
   };
 
-  const handleSaveAllUiTextsForLang = async () => {
+  const handleSaveAllTextBatch = async () => {
     setAllTextSaving(true);
     setAllTextMsg('');
     try {
-      const rows = allUiKeys.map((k) => ({
+      const rows = allUiKeys.map((key) => ({
         lang: allTextLang,
-        field_key: k,
-        field_value: String(allTextDrafts[k] ?? '')
+        field_key: key,
+        field_value: String(allTextDrafts[key] ?? '')
       }));
       const { error } = await supabase
         .from('site_translations')
@@ -3258,133 +5130,185 @@ export default function App() {
           ...allTextDrafts
         }
       }));
-      setAllTextMsg(`Hemû nivîsên ${allTextLang} hatin tomarkirin.`);
+      setAllTextMsg(
+        `Hemû nivîsên ${allTextLang} (${rows.length} qad) bi serkeftî hatin tomarkirin.`
+      );
     } catch (err) {
       setAllTextMsg(
-        'Xeletiya tomarkirinê: ' + (err?.message || 'Xeletiya nediyar')
+        'Xeletiya tomarkirina komî: ' + (err?.message || 'Xeletiya nediyar')
       );
     } finally {
       setAllTextSaving(false);
     }
   };
 
-  const handleRenameUnitTitleAcrossExercises = async (oldTitle, newTitle) => {
-    const cleanNew = String(newTitle || '').trim();
-    if (!cleanNew || cleanNew === oldTitle) {
-      setEditingUnitTitleKey('');
-      return;
-    }
-    setAllTextSaving(true);
-    setAllTextMsg('');
+  const handleStartEditUnitTitle = (unitName) => {
+    setEditingUnitTitleKey(unitName);
+    setEditingUnitTitleVal(unitName);
+  };
+
+  const handleSaveUnitTitle = async (oldUnitName) => {
+    const nextTitle = editingUnitTitleVal.trim();
+    if (!nextTitle) return;
     try {
       const { error } = await supabase
         .from('kurmanci_exercises')
-        .update({ unit_title: cleanNew })
-        .eq('unit_title', oldTitle);
+        .update({ unit_title: nextTitle })
+        .eq('unit_title', oldUnitName);
       if (error) throw error;
       setEditingUnitTitleKey('');
+      setEditingUnitTitleVal('');
+      if (selectedUnit === oldUnitName) setSelectedUnit(nextTitle);
       await fetchExercises();
-      setAllTextMsg(`Navê qonaxê bû "${cleanNew}".`);
+      setExMsg(`Navê yekîneyê bû "${nextTitle}".`);
     } catch (err) {
-      setAllTextMsg(
-        'Xeletiya guherandina navê qonaxê: ' + (err?.message || 'Xeletiya nediyar')
+      setExMsg(
+        'Navê yekîneyê nehat guherandin: ' + (err?.message || 'Xeletiya nediyar')
       );
-    } finally {
-      setAllTextSaving(false);
     }
   };
 
-  const startEditingDictionaryEntry = (entry) => {
-    const normalized = normalizeDictionaryEntry(entry);
-    setEditingDictKey(normalized.id || normalized.word);
-    setEditingDictWord(normalized.word);
-    setEditingDictPos(normalized.part_of_speech || 'navdêr');
-    setEditingDictKu(normalized.meanings_i18n?.KU || normalized.meaning_ku || '');
-    setEditingDictTr(normalized.meanings_i18n?.TR || normalized.meaning_tr || '');
-    setEditingDictEn(normalized.meanings_i18n?.EN || normalized.meaning_en || '');
+  const handleStartEditDictEntry = (item) => {
+    setEditingDictKey(item.word);
+    setEditingDictWord(item.word);
+    setEditingDictPos(item.part_of_speech || 'navdêr');
+    setEditingDictKu(item.meaning_ku || item.meanings_i18n?.KU || '');
+    setEditingDictTr(item.meaning_tr || item.meanings_i18n?.TR || '');
+    setEditingDictEn(item.meaning_en || item.meanings_i18n?.EN || '');
     setEditingDictExample(
-      normalized.examples_i18n?.KU || normalized.example_sentence || ''
+      item.example_sentence || item.examples_i18n?.KU || ''
     );
   };
 
-  const persistDictionaryEntry = async (payload, existingId) => {
-    const isCustomRow = existingId && !String(existingId).startsWith('b-');
-    if (isCustomRow) {
-      const { error } = await supabase
-        .from('dictionary_entries')
-        .update(payload)
-        .eq('id', existingId);
-      if (error) throw error;
-      return;
-    }
+  const handleSaveEditedDictEntry = async (e) => {
+    e.preventDefault();
+    const cleanWord = editingDictWord.trim();
+    if (!cleanWord) return;
 
-    const { data: existingRows } = await supabase
-      .from('dictionary_entries')
-      .select('id')
-      .ilike('word', payload.word)
-      .limit(1);
-
-    if (Array.isArray(existingRows) && existingRows.length > 0) {
-      const { error } = await supabase
-        .from('dictionary_entries')
-        .update(payload)
-        .eq('id', existingRows[0].id);
-      if (error) throw error;
-    } else {
-      const { error } = await supabase
-        .from('dictionary_entries')
-        .insert([payload]);
-      if (error) throw error;
-    }
-  };
-
-  const handleSaveEditedDictionaryEntry = async (entry) => {
-    if (!editingDictWord.trim()) return;
-    setAllTextSaving(true);
-    setAllTextMsg('');
-    setDictMsg('');
     const payload = {
-      word: editingDictWord.trim(),
+      word: cleanWord,
       part_of_speech: editingDictPos.trim() || 'navdêr',
       meaning_ku: editingDictKu.trim(),
       meaning_tr: editingDictTr.trim(),
       meaning_en: editingDictEn.trim(),
       example_sentence: editingDictExample.trim(),
       meanings_i18n: {
-        ...(entry.meanings_i18n || {}),
         KU: editingDictKu.trim(),
         TR: editingDictTr.trim(),
         EN: editingDictEn.trim()
       },
       examples_i18n: {
-        ...(entry.examples_i18n || {}),
         KU: editingDictExample.trim()
       }
     };
 
     try {
-      await persistDictionaryEntry(payload, entry.id);
-      setEditingDictKey('');
+      const existingCustom = customDictEntries.find(
+        (d) => d.word.toLowerCase() === editingDictKey.toLowerCase()
+      );
+      if (existingCustom?.id) {
+        const { error } = await supabase
+          .from('dictionary_entries')
+          .update(payload)
+          .eq('id', existingCustom.id);
+        if (error) throw error;
+      } else {
+        const { error } = await supabase
+          .from('dictionary_entries')
+          .insert([payload]);
+        if (error) throw error;
+      }
       await fetchDictionaryEntries();
-      const msg = `Peyva "${payload.word}" hate tomarkirin.`;
-      setAllTextMsg(msg);
-      setDictMsg(msg);
+      setEditingDictKey('');
+      setDictMsg(`Peyva "${cleanWord}" hate nûkirin.`);
     } catch (err) {
-      const errText =
-        'Xeletiya tomarkirina peyvê: ' + (err?.message || 'Xeletiya nediyar');
-      setAllTextMsg(errText);
-      setDictMsg(errText);
-    } finally {
-      setAllTextSaving(false);
+      setDictMsg(
+        'Peyv nehat nûkirin: ' + (err?.message || 'Xeletiya nediyar')
+      );
     }
   };
 
-  const handleAddNewDictionaryEntry = async (e) => {
+  const handleCreateExercise = async (e) => {
+    e.preventDefault();
+    if (!exQuestion.trim() || !exCorrectAnswer.trim()) {
+      setExMsg('Ji kerema xwe pirs û bersiva rast binivîse.');
+      return;
+    }
+    setExSaving(true);
+    setExMsg('');
+
+    const parsedOpts = exOptionsRaw
+      .split('\n')
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    const payload = {
+      unit_title: exUnitTitle.trim() || 'Yekîne 1',
+      exercise_type: exType,
+      question_text: exQuestion.trim(),
+      options: parsedOpts,
+      correct_answer: exCorrectAnswer.trim(),
+      explanation: exExplanation.trim(),
+      image_url: exImageUrl.trim(),
+      audio_url: exAudioUrl.trim()
+    };
+
+    try {
+      const { error } = await supabase
+        .from('kurmanci_exercises')
+        .insert([payload]);
+      if (error) throw error;
+      setExQuestion('');
+      setExOptionsRaw('');
+      setExCorrectAnswer('');
+      setExExplanation('');
+      setExImageUrl('');
+      setExAudioUrl('');
+      setGamesReset(false);
+      setExMsg('Rahênan / lîstik bi serkeftî hate zêdekirin.');
+      await fetchExercises();
+    } catch (err) {
+      setExMsg(
+        'Xeletiya zêdekirinê: ' + (err?.message || 'Xeletiya nediyar')
+      );
+    } finally {
+      setExSaving(false);
+    }
+  };
+
+  const handleDeleteExercise = async (id) => {
+    try {
+      const { error } = await supabase
+        .from('kurmanci_exercises')
+        .delete()
+        .eq('id', id);
+      if (error) throw error;
+      await fetchExercises();
+    } catch {}
+  };
+
+  const handleResetAllGamesInAdmin = async () => {
+    try {
+      const { error } = await supabase
+        .from('kurmanci_exercises')
+        .delete()
+        .neq('id', 0);
+      if (error) throw error;
+      setExercises([]);
+      setSelectedUnit(null);
+      setGamesReset(true);
+      setExMsg('Hemû lîstik û rahênan hatin paqijkirin.');
+    } catch (err) {
+      setExMsg(
+        'Paqijkirin bi ser neket: ' + (err?.message || 'Xeletiya nediyar')
+      );
+    }
+  };
+
+  const handleAddDictionaryEntry = async (e) => {
     e.preventDefault();
     if (!newDictWord.trim()) return;
-    setAllTextSaving(true);
-    setAllTextMsg('');
-    setDictMsg('');
+
     const payload = {
       word: newDictWord.trim(),
       part_of_speech: newDictPos.trim() || 'navdêr',
@@ -3401,163 +5325,93 @@ export default function App() {
         KU: newDictExample.trim()
       }
     };
+
     try {
-      await persistDictionaryEntry(payload, null);
+      const { error } = await supabase
+        .from('dictionary_entries')
+        .insert([payload]);
+      if (error) throw error;
       setNewDictWord('');
-      setNewDictPos('navdêr');
       setNewDictMeaningKu('');
       setNewDictMeaningTr('');
       setNewDictMeaningEn('');
       setNewDictExample('');
+      setDictMsg(`Peyva "${payload.word}" li ferhengê hate zêdekirin.`);
       await fetchDictionaryEntries();
-      const msg = `Peyva nû "${payload.word}" hate zêdekirin.`;
-      setAllTextMsg(msg);
-      setDictMsg(msg);
     } catch (err) {
-      const errText =
-        'Xeletiya zêdekirina peyvê: ' + (err?.message || 'Xeletiya nediyar');
-      setAllTextMsg(errText);
-      setDictMsg(errText);
-    } finally {
-      setAllTextSaving(false);
-    }
-  };
-
-  const handleDeleteDictionaryEntry = async (entry) => {
-    if (!entry?.id || String(entry.id).startsWith('b-')) return;
-    setAllTextSaving(true);
-    setAllTextMsg('');
-    setDictMsg('');
-    try {
-      const { error } = await supabase
-        .from('dictionary_entries')
-        .delete()
-        .eq('id', entry.id);
-      if (error) throw error;
-      if (selectedDictWord?.word?.toLowerCase() === entry.word?.toLowerCase()) {
-        setSelectedDictWord(null);
-      }
-      await fetchDictionaryEntries();
-      const msg = `Peyva "${entry.word}" hate jêbirin.`;
-      setAllTextMsg(msg);
-      setDictMsg(msg);
-    } catch (err) {
-      const errText =
-        'Xeletiya jêbirina peyvê: ' + (err?.message || 'Xeletiya nediyar');
-      setAllTextMsg(errText);
-      setDictMsg(errText);
-    } finally {
-      setAllTextSaving(false);
-    }
-  };
-
-  const handleCreateExercise = async (e) => {
-    e.preventDefault();
-    if (!exQuestion.trim()) return;
-    setExSaving(true);
-    setExMsg('');
-    try {
-      const optionsArray = exOptionsRaw
-        .split('\n')
-        .map((l) => l.trim())
-        .filter(Boolean);
-      const { error } = await supabase.from('kurmanci_exercises').insert([
-        {
-          unit_title: exUnitTitle.trim() || 'Yekîne 1',
-          exercise_type: exType,
-          question_text: exQuestion.trim(),
-          options: optionsArray,
-          correct_answer: exCorrectAnswer.trim(),
-          explanation: exExplanation.trim(),
-          image_url: exImageUrl.trim(),
-          audio_url: exAudioUrl.trim()
-        }
-      ]);
-      if (error) throw error;
-      setExQuestion('');
-      setExOptionsRaw('');
-      setExCorrectAnswer('');
-      setExExplanation('');
-      setExImageUrl('');
-      setExAudioUrl('');
-      setExMsg('Pirs / lîstik bi serkeftî hate zêdekirin.');
-      await fetchExercises();
-    } catch (err) {
-      setExMsg(
-        'Xeletiya zêdekirina lîstikê: ' + (err?.message || 'Xeletiya nediyar')
+      setDictMsg(
+        'Peyv nehat zêdekirin: ' + (err?.message || 'Xeletiya nediyar')
       );
-    } finally {
-      setExSaving(false);
     }
   };
 
-  const handleDeleteExercise = async (exId) => {
-    try {
-      const { error } = await supabase
-        .from('kurmanci_exercises')
-        .delete()
-        .eq('id', exId);
-      if (error) throw error;
-      await fetchExercises();
-    } catch {}
-  };
-
-  const handleTriggerPhotoUpload = (e, ctx) => {
+  const handleTriggerInlinePhotoUpload = (e, context) => {
     e.stopPropagation();
-    setPendingPhotoContext(ctx);
+    setPendingPhotoContext(context);
     if (inlinePhotoInputRef.current) {
-      inlinePhotoInputRef.current.value = '';
       inlinePhotoInputRef.current.click();
     }
   };
 
   const handleInlinePhotoFileSelected = async (e) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file || !pendingPhotoContext) return;
+
     setInlinePhotoSaving(true);
     try {
-      const url = await uploadFileToStorage(file, 'alfabe-inline');
-      if (url) {
+      const uploadedUrl = await uploadFileToStorage(file, 'alfabe-inline');
+      if (uploadedUrl) {
         if (pendingPhotoContext.exerciseId) {
           await supabase
             .from('kurmanci_exercises')
-            .update({ image_url: url })
+            .update({ image_url: uploadedUrl })
             .eq('id', pendingPhotoContext.exerciseId);
           await fetchExercises();
-        } else if (pendingPhotoContext.wordItem?.id) {
+        } else if (pendingPhotoContext.wordItem?.word) {
+          const targetWordLower = pendingPhotoContext.wordItem.word
+            .trim()
+            .toLowerCase();
           setAlfabeWords((prev) =>
             prev.map((w) =>
-              w.id === pendingPhotoContext.wordItem.id
-                ? { ...w, image_url: url }
+              w.word.trim().toLowerCase() === targetWordLower
+                ? { ...w, image_url: uploadedUrl }
                 : w
             )
           );
         }
+        setExMsg('Wêneyê lîstikê hate nûkirin.');
       }
-    } catch {}
-    setInlinePhotoSaving(false);
-    setPendingPhotoContext(null);
+    } catch (err) {
+      setExMsg(
+        formatStorageErrorMessage(err, 'Wêne nehat barkirin')
+      );
+    } finally {
+      setInlinePhotoSaving(false);
+      setPendingPhotoContext(null);
+    }
   };
 
   const unitsList = useMemo(() => {
-    if (!Array.isArray(exercises) || exercises.length === 0) return [];
-    const map = new Map();
+    if (gamesReset || !Array.isArray(exercises)) return [];
+    const set = new Set();
     exercises.forEach((ex) => {
-      const key = (ex.unit_title || 'Yekîne').trim();
-      if (!map.has(key)) map.set(key, []);
-      map.get(key).push(ex);
+      if (ex?.unit_title) set.add(ex.unit_title.trim());
     });
-    return Array.from(map.entries()).map(([unitName, items], idx) => ({
-      id: `unit-${idx + 1}`,
-      title: unitName,
-      questions: items
-    }));
-  }, [exercises]);
+    return Array.from(set);
+  }, [exercises, gamesReset]);
 
-  const activeQuestion = selectedUnit?.questions?.[questionIdx] || null;
+  const unitQuestions = useMemo(() => {
+    if (!selectedUnit || gamesReset) return [];
+    return exercises.filter(
+      (ex) => (ex.unit_title || '').trim() === selectedUnit
+    );
+  }, [exercises, selectedUnit, gamesReset]);
 
-  const handleStartUnit = (unit) => {
-    setSelectedUnit(unit);
+  const currentQuestion = unitQuestions[questionIdx] || null;
+
+  const startUnit = (unitName) => {
+    setSelectedUnit(unitName);
     setQuestionIdx(0);
     setSelectedOption('');
     setSentenceWords([]);
@@ -3569,56 +5423,72 @@ export default function App() {
     setUnitFinished(false);
   };
 
-  const handleCheckUnitAnswer = () => {
-    if (!activeQuestion) return;
-    let isCorrect = false;
-    const expected = String(activeQuestion.correct_answer || '')
-      .trim()
-      .toLowerCase();
+  const handleAwardXp = useCallback((amount = 10) => {
+    setXp((prev) => prev + amount);
+  }, []);
 
-    if (activeQuestion.exercise_type === 'sentence') {
-      const built = sentenceWords.join(' ').trim().toLowerCase();
-      isCorrect = built === expected;
-    } else if (activeQuestion.exercise_type === 'fill') {
-      isCorrect = fillInput.trim().toLowerCase() === expected;
+  const handleDeductHeart = useCallback(() => {
+    setHearts((prev) => {
+      const next = Math.max(0, prev - 1);
+      if (next === 0) {
+        setUnitFinished(true);
+      }
+      return next;
+    });
+  }, []);
+
+  const handleCompleteUnit = useCallback((unitKey) => {
+    if (!unitKey) return;
+    setCompletedUnits((prev) => (prev.includes(unitKey) ? prev : [...prev, unitKey]));
+  }, []);
+
+  const handleCheckQuestion = () => {
+    if (!currentQuestion) return;
+    const type = currentQuestion.exercise_type || 'choice';
+    const expected = String(currentQuestion.correct_answer || '').trim();
+
+    let isCorrect = false;
+    if (type === 'sentence') {
+      const built = sentenceWords.join(' ').trim();
+      isCorrect = built.toLowerCase() === expected.toLowerCase();
+    } else if (type === 'fill') {
+      isCorrect = fillInput.trim().toLowerCase() === expected.toLowerCase();
     } else {
-      isCorrect = selectedOption.trim().toLowerCase() === expected;
+      isCorrect =
+        String(selectedOption || '').trim().toLowerCase() ===
+        expected.toLowerCase();
     }
 
     if (isCorrect) {
-      setAnswerStatus({ type: 'ok', text: ui.learn_correct_msg });
-      setXp((prev) => prev + 15);
+      setAnswerStatus({ ok: true, text: ui.learn_correct_msg });
+      handleAwardXp(15);
     } else {
       setAnswerStatus({
-        type: 'err',
-        text: `${ui.learn_wrong_prefix} ${activeQuestion.correct_answer || ''}`
+        ok: false,
+        text: `${ui.learn_wrong_prefix} ${expected}`
       });
-      setHearts((prev) => Math.max(0, prev - 1));
+      handleDeductHeart();
     }
   };
 
-  const handleNextUnitQuestion = () => {
-    if (!selectedUnit) return;
-    if (hearts <= 0) {
-      setUnitFinished(true);
-      return;
-    }
-    if (questionIdx + 1 < selectedUnit.questions.length) {
-      setQuestionIdx((prev) => prev + 1);
-      setSelectedOption('');
-      setSentenceWords([]);
-      setFillInput('');
-      setAnswerStatus(null);
+  const handleNextQuestion = () => {
+    setAnswerStatus(null);
+    setSelectedOption('');
+    setSentenceWords([]);
+    setFillInput('');
+    setMatchPairs({});
+    setActiveMatchLeft('');
+
+    if (questionIdx + 1 < unitQuestions.length) {
+      setQuestionIdx((i) => i + 1);
     } else {
       setUnitFinished(true);
-      setStreak((prev) => prev + 1);
-      setCompletedUnits((prev) =>
-        prev.includes(selectedUnit.title) ? prev : [...prev, selectedUnit.title]
-      );
+      handleCompleteUnit(selectedUnit);
+      setStreak((s) => s + 1);
     }
   };
 
-  const handlePasscodeLogin = (e) => {
+  const handleAdminLogin = (e) => {
     e.preventDefault();
     if (passcodeInput.trim() === ADMIN_PASSCODE) {
       setIsAdmin(true);
@@ -3627,6 +5497,103 @@ export default function App() {
     } else {
       setPasscodeError('Şîfre şaş e.');
     }
+  };
+
+  const renderMaterialMediaPreview = (item) => {
+    if (!item) return null;
+    const url = (item.content_url || '').trim();
+    const type = (item.media_type || '').toLowerCase();
+
+    if (!url) {
+      return (
+        <div className="p-6 rounded-2xl bg-slate-100 border border-slate-200 text-center text-sm text-slate-600">
+          Ji bo vê materyalê hîn URL-ya naverokê nehatiye zêdekirin.
+        </div>
+      );
+    }
+
+    const ytMatch = url.match(
+      /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/
+    );
+    if (ytMatch && ytMatch[1]) {
+      return (
+        <div className="aspect-video w-full rounded-2xl overflow-hidden bg-black border border-slate-200">
+          <iframe
+            src={`https://www.youtube.com/embed/${ytMatch[1]}`}
+            title={item.title}
+            className="w-full h-full"
+            allowFullScreen
+          />
+        </div>
+      );
+    }
+
+    if (
+      type === 'video' ||
+      /\.(mp4|webm|ogg|mov)(\?|$)/i.test(url)
+    ) {
+      return (
+        <div className="w-full rounded-2xl overflow-hidden bg-black border border-slate-200">
+          <video
+            src={url}
+            controls
+            className="w-full max-h-[520px] mx-auto"
+          />
+        </div>
+      );
+    }
+
+    if (
+      type === 'audio' ||
+      /\.(mp3|wav|ogg|m4a|aac)(\?|$)/i.test(url)
+    ) {
+      return (
+        <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <div className="text-sm font-extrabold text-slate-800">
+            {item.title}
+          </div>
+          <audio src={url} controls className="w-full" />
+        </div>
+      );
+    }
+
+    if (
+      type === 'image' ||
+      /\.(png|jpg|jpeg|webp|gif|svg)(\?|$)/i.test(url)
+    ) {
+      return (
+        <div className="w-full rounded-2xl overflow-hidden bg-slate-50 border border-slate-200 flex items-center justify-center p-3">
+          <img
+            src={url}
+            alt={item.title}
+            className="max-h-[560px] w-auto object-contain rounded-xl"
+          />
+        </div>
+      );
+    }
+
+    return (
+      <div className="space-y-3">
+        <div className="w-full h-[540px] rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
+          <iframe
+            src={url}
+            title={item.title}
+            className="w-full h-full"
+          />
+        </div>
+        <div className="flex justify-end">
+          <a
+            href={url}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold"
+          >
+            <ExternalLink className="w-3.5 h-3.5" />
+            <span>Di Pencereya Nû de Veke / Daxe</span>
+          </a>
+        </div>
+      </div>
+    );
   };
 
   return (
@@ -3639,7 +5606,7 @@ export default function App() {
         className="hidden"
       />
 
-      <header className="bg-white border-b border-slate-200 sticky top-0 z-40">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <button
             type="button"
@@ -3647,25 +5614,25 @@ export default function App() {
               setActiveView('site');
               setActiveMaterial(null);
             }}
-            className="flex items-center gap-2 text-left shrink-0"
+            className="flex items-center gap-2.5 text-left shrink-0"
           >
-            <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-red-700 text-white font-black text-lg">
+            <div className="w-9 h-9 rounded-xl bg-red-700 text-white flex items-center justify-center font-black text-lg shadow-xs">
               K
-            </span>
+            </div>
             <span className="text-xl font-black tracking-tight text-slate-900">
               {ui.brand_first}
               <span className="text-red-700">{ui.brand_second}</span>
             </span>
           </button>
 
-          <nav className="flex items-center gap-1 sm:gap-2 overflow-x-auto">
+          <nav className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-1">
             <button
               type="button"
               onClick={() => {
                 setActiveView('site');
                 setActiveMaterial(null);
               }}
-              className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition ${
+              className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition ${
                 activeView === 'site'
                   ? 'bg-red-700 text-white'
                   : 'text-slate-700 hover:bg-slate-100'
@@ -3677,7 +5644,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setActiveView('learn')}
-              className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition ${
+              className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition ${
                 activeView === 'learn'
                   ? 'bg-red-700 text-white'
                   : 'text-slate-700 hover:bg-slate-100'
@@ -3689,7 +5656,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setActiveView('ferheng')}
-              className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition ${
+              className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition ${
                 activeView === 'ferheng'
                   ? 'bg-red-700 text-white'
                   : 'text-slate-700 hover:bg-slate-100'
@@ -3701,9 +5668,9 @@ export default function App() {
             <button
               type="button"
               onClick={() => setActiveView('admin')}
-              className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition ${
+              className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition ${
                 activeView === 'admin'
-                  ? 'bg-red-700 text-white'
+                  ? 'bg-slate-900 text-white'
                   : 'text-slate-700 hover:bg-slate-100'
               }`}
             >
@@ -3711,113 +5678,35 @@ export default function App() {
             </button>
           </nav>
 
-          <div className="flex items-center gap-1 shrink-0">
-            {LANGUAGE_OPTIONS.map((lang) => (
-              <button
-                key={lang.code}
-                type="button"
-                onClick={() => setSelectedLang(lang.code)}
-                title={lang.nativeName}
-                className={`px-2 py-1 rounded-md text-[11px] font-extrabold transition ${
-                  selectedLang === lang.code
-                    ? 'bg-slate-900 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                {lang.code}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="bg-red-700 text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto">
-            <button
-              type="button"
-              onClick={() => {
-                setActiveView('site');
-                setActiveMaterial(null);
-                setSelectedCategory('all');
-              }}
-              className={`px-3 py-1 rounded-md text-xs font-extrabold whitespace-nowrap transition ${
-                activeView === 'site' && selectedCategory === 'all'
-                  ? 'bg-white text-red-700'
-                  : 'text-white/95 hover:bg-red-800'
-              }`}
+          <div className="flex items-center gap-2 shrink-0">
+            <select
+              aria-label="Ziman"
+              value={selectedLang}
+              onChange={(e) => setSelectedLang(e.target.value)}
+              className="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold text-slate-800"
             >
-              {ui.all_categories_label}
-            </button>
-
-            {categories.map((cat) => {
-              const label = getCategoryDisplayName(cat);
-              const isActive =
-                activeView === 'site' &&
-                selectedCategory.toLowerCase() ===
-                  String(cat.slug || cat.name || '').toLowerCase();
-              return (
-                <button
-                  key={cat.id || cat.slug || cat.name}
-                  type="button"
-                  onClick={() => {
-                    setActiveView('site');
-                    setActiveMaterial(null);
-                    setSelectedCategory(cat.slug || cat.name);
-                  }}
-                  className={`px-3 py-1 rounded-md text-xs font-extrabold whitespace-nowrap transition ${
-                    isActive
-                      ? 'bg-white text-red-700'
-                      : isRedCategoryLabel(label)
-                      ? 'text-white hover:bg-red-800'
-                      : 'text-white/95 hover:bg-red-800'
-                  }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
+              {LANGUAGE_OPTIONS.map((opt) => (
+                <option key={opt.code} value={opt.code}>
+                  {opt.nativeName}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
       </header>
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
         {activeView === 'site' && (
           <>
-            <section className="bg-gradient-to-br from-red-500 via-red-600 to-red-700 text-white rounded-3xl p-6 sm:p-10 shadow-md space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-extrabold tracking-wide">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>{ui.hero_badge}</span>
-              </div>
-
-              <div className="max-w-3xl space-y-3">
-                <h1 className="text-2xl sm:text-4xl font-black leading-tight">
-                  {ui.hero_title}
-                </h1>
-                <p className="text-sm sm:text-base text-white/90 leading-relaxed">
-                  {ui.hero_subtitle}
-                </p>
-              </div>
-
-              <div className="max-w-xl relative">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={ui.search_placeholder}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-white text-slate-900 placeholder:text-slate-400 text-sm font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-white"
-                />
-              </div>
-            </section>
-
-            {activeMaterial && (
-              <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-5 shadow-sm">
-                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
+            {activeMaterial ? (
+              <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 space-y-5 shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold">
-                      <span className="px-2.5 py-0.5 rounded-md bg-red-50 text-red-700">
+                      <span className="px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200">
                         {activeMaterial.category}
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">
+                      <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
                         {getMediaTypeLabel(activeMaterial.media_type)}
                       </span>
                       {activeMaterial.level && (
@@ -3831,18 +5720,29 @@ export default function App() {
                         </span>
                       )}
                     </div>
-                    <h2 className="text-2xl font-black text-slate-900">
+                    <h1 className="text-2xl font-black text-slate-900">
                       {activeMaterial.title}
-                    </h2>
+                    </h1>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setActiveMaterial(null)}
-                    className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
+                  <div className="flex items-center gap-2">
+                    {isAdmin && (
+                      <button
+                        type="button"
+                        onClick={() => handleEditMaterial(activeMaterial)}
+                        className="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-extrabold"
+                      >
+                        Biguherîne
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setActiveMaterial(null)}
+                      className="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold"
+                    >
+                      ← Vegere Lîsteyê
+                    </button>
+                  </div>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -3872,57 +5772,19 @@ export default function App() {
 
                 {activeMaterialTab === 'content' ? (
                   <div className="space-y-4">
+                    {renderMaterialMediaPreview(activeMaterial)}
                     {activeMaterial.description && (
-                      <p className="text-sm text-slate-700 leading-relaxed">
+                      <p className="text-sm leading-relaxed text-slate-700 bg-slate-50 p-4 rounded-2xl border border-slate-200">
                         {activeMaterial.description}
                       </p>
                     )}
-
-                    {activeMaterial.media_type === 'video' &&
-                      activeMaterial.content_url && (
-                        <video
-                          src={activeMaterial.content_url}
-                          controls
-                          className="w-full max-h-[480px] rounded-2xl bg-black"
-                        />
-                      )}
-
-                    {activeMaterial.media_type === 'audio' &&
-                      activeMaterial.content_url && (
-                        <audio
-                          src={activeMaterial.content_url}
-                          controls
-                          className="w-full"
-                        />
-                      )}
-
-                    {activeMaterial.media_type === 'image' &&
-                      activeMaterial.content_url && (
-                        <img
-                          src={activeMaterial.content_url}
-                          alt={activeMaterial.title}
-                          className="w-full max-h-[520px] object-contain rounded-2xl border border-slate-200"
-                        />
-                      )}
-
-                    {activeMaterial.content_url && (
-                      <a
-                        href={activeMaterial.content_url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold"
-                      >
-                        <ExternalLink className="w-4 h-4" />
-                        <span>{ui.btn_open_material}</span>
-                      </a>
-                    )}
                   </div>
                 ) : (
-                  <div className="space-y-4">
+                  <div className="space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-200">
                     <h3 className="text-base font-extrabold text-slate-900">
                       {ui.guide_heading}
                     </h3>
-                    <p className="text-sm text-slate-700 whitespace-pre-line leading-relaxed">
+                    <p className="text-sm text-slate-700 whitespace-pre-line">
                       {activeMaterial.teacher_guide || ui.guide_empty_text}
                     </p>
                     {activeMaterial.guide_pdf_url && (
@@ -3930,7 +5792,7 @@ export default function App() {
                         href={activeMaterial.guide_pdf_url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
                       >
                         <Download className="w-4 h-4" />
                         <span>{ui.guide_download_btn}</span>
@@ -3938,203 +5800,252 @@ export default function App() {
                     )}
                   </div>
                 )}
-              </section>
-            )}
-
-            <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-              <aside className="bg-white border border-slate-200 rounded-2xl p-4 space-y-4 h-fit">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
-                    <Filter className="w-4 h-4 text-red-700" />
-                    <span>{ui.filter_title}</span>
-                  </h2>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedCategory('all');
-                      setSelectedLevel('all');
-                      setSelectedMedia('all');
-                      setSearchQuery('');
-                    }}
-                    className="text-xs font-bold text-red-700 hover:underline"
-                  >
-                    {ui.reset_filters_btn}
-                  </button>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-slate-600">
-                    {ui.admin_field_level}
-                  </label>
-                  <select
-                    value={selectedLevel}
-                    onChange={(e) => setSelectedLevel(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold bg-slate-50"
-                  >
-                    <option value="all">{ui.filter_level_all}</option>
-                    {DEFAULT_LEVELS.map((lvl) => (
-                      <option key={lvl} value={lvl}>
-                        {lvl}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-slate-600">
-                    {ui.admin_field_media_type}
-                  </label>
-                  <select
-                    value={selectedMedia}
-                    onChange={(e) => setSelectedMedia(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold bg-slate-50"
-                  >
-                    <option value="all">{ui.filter_media_all}</option>
-                    {DEFAULT_MEDIA_TYPES.map((mt) => (
-                      <option key={mt.id} value={mt.id}>
-                        {getMediaTypeLabel(mt.id)}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </aside>
-
-              <div className="lg:col-span-3 space-y-4">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-lg font-black text-slate-900">
-                    {ui.list_all_title}
-                  </h2>
-                  <span className="text-xs font-bold text-slate-500">
-                    {filteredMaterials.length} {ui.list_count_suffix}
-                  </span>
-                </div>
-
-                {dbError && (
-                  <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900">
-                    {dbError}
+              </div>
+            ) : (
+              <>
+                <section className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-red-950 text-white p-6 sm:p-10 space-y-5 shadow-sm">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-extrabold tracking-wide">
+                    <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                    <span>{ui.hero_badge}</span>
                   </div>
-                )}
 
-                {loading ? (
-                  <div className="p-10 text-center text-sm font-bold text-slate-500 bg-white border border-slate-200 rounded-2xl">
-                    {ui.loading_text}
-                  </div>
-                ) : filteredMaterials.length === 0 ? (
-                  <div className="p-10 text-center bg-white border border-slate-200 rounded-2xl space-y-3">
-                    <h3 className="text-base font-extrabold text-slate-900">
-                      {ui.empty_title}
-                    </h3>
-                    <p className="text-xs text-slate-500 max-w-md mx-auto">
-                      {ui.empty_subtitle}
+                  <div className="space-y-2 max-w-3xl">
+                    <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+                      {ui.hero_title}
+                    </h1>
+                    <p className="text-sm sm:text-base text-slate-200">
+                      {ui.hero_subtitle}
                     </p>
+                  </div>
+
+                  <div className="max-w-xl relative">
+                    <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder={ui.search_placeholder}
+                      className="w-full pl-10 pr-4 py-3 rounded-2xl bg-white text-slate-900 placeholder:text-slate-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-red-500"
+                    />
+                  </div>
+
+                  <div className="flex flex-wrap gap-2 pt-1">
                     <button
                       type="button"
-                      onClick={() => setActiveView('admin')}
-                      className="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                      onClick={() => setSelectedCategory('all')}
+                      className={`px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition ${
+                        selectedCategory === 'all'
+                          ? 'bg-red-600 text-white'
+                          : 'bg-white/10 text-white hover:bg-white/20'
+                      }`}
                     >
-                      {ui.empty_button}
+                      {ui.all_categories_label}
                     </button>
+
+                    {categories.map((cat) => {
+                      const slugVal = cat.slug || cat.name;
+                      const isActive =
+                        selectedCategory.toLowerCase() ===
+                        String(slugVal).toLowerCase();
+                      return (
+                        <button
+                          key={cat.slug || cat.name}
+                          type="button"
+                          onClick={() => setSelectedCategory(slugVal)}
+                          className={`px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition ${
+                            isActive
+                              ? 'bg-red-600 text-white'
+                              : isRedCategoryLabel(cat.name)
+                              ? 'bg-red-800/80 text-white hover:bg-red-700'
+                              : 'bg-white/10 text-white hover:bg-white/20'
+                          }`}
+                        >
+                          {getCategoryDisplayName(cat)}
+                        </button>
+                      );
+                    })}
                   </div>
-                ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-                    {filteredMaterials.map((item) => (
-                      <article
-                        key={item.id}
-                        className="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between shadow-2xs hover:shadow-sm transition"
+                </section>
+
+                <section className="bg-white border border-slate-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 text-xs font-extrabold text-slate-700">
+                    <Filter className="w-4 h-4 text-red-700" />
+                    <span>{ui.filter_title}</span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <select
+                      value={selectedLevel}
+                      onChange={(e) => setSelectedLevel(e.target.value)}
+                      className="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800"
+                    >
+                      <option value="all">{ui.filter_level_all}</option>
+                      {DEFAULT_LEVELS.map((lvl) => (
+                        <option key={lvl} value={lvl}>
+                          {lvl}
+                        </option>
+                      ))}
+                    </select>
+
+                    <select
+                      value={selectedMedia}
+                      onChange={(e) => setSelectedMedia(e.target.value)}
+                      className="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800"
+                    >
+                      <option value="all">{ui.filter_media_all}</option>
+                      {DEFAULT_MEDIA_TYPES.map((m) => (
+                        <option key={m.id} value={m.id}>
+                          {getMediaTypeLabel(m.id)}
+                        </option>
+                      ))}
+                    </select>
+
+                    {(selectedCategory !== 'all' ||
+                      selectedLevel !== 'all' ||
+                      selectedMedia !== 'all' ||
+                      searchQuery.trim() !== '') && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedCategory('all');
+                          setSelectedLevel('all');
+                          setSelectedMedia('all');
+                          setSearchQuery('');
+                        }}
+                        className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700"
                       >
-                        <div>
-                          <div className="aspect-video bg-slate-100 relative overflow-hidden">
-                            {item.thumbnail_url ? (
-                              <img
-                                src={item.thumbnail_url}
-                                alt={item.title}
-                                className="w-full h-full object-cover"
-                              />
-                            ) : (
-                              <div className="w-full h-full flex items-center justify-center text-slate-400">
-                                <BookOpen className="w-8 h-8" />
-                              </div>
-                            )}
-                            <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-slate-900/80 text-white text-[10px] font-extrabold">
-                              {getMediaTypeLabel(item.media_type)}
-                            </span>
-                            {(item.teacher_guide || item.guide_pdf_url) && (
-                              <span className="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-extrabold">
-                                {ui.card_guide_badge}
-                              </span>
-                            )}
-                          </div>
-
-                          <div className="p-4 space-y-2">
-                            <div className="text-[11px] font-extrabold text-red-700 uppercase">
-                              {item.category}
-                            </div>
-                            <h3 className="text-base font-extrabold text-slate-900 line-clamp-2">
-                              {item.title}
-                            </h3>
-                            {item.description && (
-                              <p className="text-xs text-slate-600 line-clamp-2">
-                                {item.description}
-                              </p>
-                            )}
-                          </div>
-                        </div>
-
-                        <div className="px-4 pb-4 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setActiveMaterial(item);
-                              setActiveMaterialTab('content');
-                            }}
-                            className="px-3 py-1.5 rounded-lg bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
-                          >
-                            {ui.btn_open_material}
-                          </button>
-
-                          {isAdmin && (
-                            <div className="flex items-center gap-1">
-                              <button
-                                type="button"
-                                onClick={() => handleEditMaterial(item)}
-                                className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700"
-                              >
-                                <Edit3 className="w-3.5 h-3.5" />
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => handleDeleteMaterial(item.id)}
-                                className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700"
-                              >
-                                <Trash2 className="w-3.5 h-3.5" />
-                              </button>
-                            </div>
-                          )}
-                        </div>
-                      </article>
-                    ))}
+                        {ui.reset_filters_btn}
+                      </button>
+                    )}
                   </div>
-                )}
-              </div>
-            </div>
+                </section>
+
+                <section className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h2 className="text-lg sm:text-xl font-black text-slate-900">
+                      {ui.list_all_title}
+                    </h2>
+                    <span className="text-xs font-extrabold text-slate-500">
+                      {filteredMaterials.length} {ui.list_count_suffix}
+                    </span>
+                  </div>
+
+                  {dbError && (
+                    <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-xs font-bold flex items-center gap-2">
+                      <AlertCircle className="w-4 h-4 shrink-0" />
+                      <span>{dbError}</span>
+                    </div>
+                  )}
+
+                  {loading ? (
+                    <div className="p-10 text-center text-sm font-bold text-slate-500 bg-white rounded-2xl border border-slate-200">
+                      {ui.loading_text}
+                    </div>
+                  ) : filteredMaterials.length === 0 ? (
+                    <div className="p-10 text-center space-y-3 bg-white rounded-2xl border border-slate-200">
+                      <div className="text-base font-extrabold text-slate-800">
+                        {ui.empty_title}
+                      </div>
+                      <p className="text-xs text-slate-500 max-w-md mx-auto">
+                        {ui.empty_subtitle}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setActiveView('admin')}
+                        className="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                      >
+                        {ui.empty_button}
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                      {filteredMaterials.map((item) => (
+                        <article
+                          key={item.id}
+                          className="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between hover:shadow-md transition"
+                        >
+                          <div>
+                            <div className="h-44 bg-slate-100 relative overflow-hidden flex items-center justify-center">
+                              {item.thumbnail_url ? (
+                                <img
+                                  src={item.thumbnail_url}
+                                  alt={item.title}
+                                  className="w-full h-full object-cover"
+                                />
+                              ) : (
+                                <BookOpen className="w-10 h-10 text-slate-400" />
+                              )}
+                              <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-900/80 text-white text-[11px] font-extrabold">
+                                {getMediaTypeLabel(item.media_type)}
+                              </span>
+                              {(item.teacher_guide || item.guide_pdf_url) && (
+                                <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-red-700 text-white text-[11px] font-extrabold">
+                                  {ui.card_guide_badge}
+                                </span>
+                              )}
+                            </div>
+
+                            <div className="p-4 space-y-2">
+                              <div className="text-[11px] font-extrabold uppercase text-red-700">
+                                {item.category}
+                              </div>
+                              <h3 className="text-base font-extrabold text-slate-900 line-clamp-2">
+                                {item.title}
+                              </h3>
+                              {item.description && (
+                                <p className="text-xs text-slate-600 line-clamp-2">
+                                  {item.description}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+
+                          <div className="px-4 pb-4 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <div className="text-[11px] font-bold text-slate-500">
+                              {item.level || ''}
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setActiveMaterial(item);
+                                setActiveMaterialTab('content');
+                              }}
+                              className="px-3.5 py-1.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                            >
+                              {ui.btn_open_material}
+                            </button>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  )}
+                </section>
+              </>
+            )}
           </>
         )}
 
         {activeView === 'learn' && (
-          <div className="space-y-6">
-            <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+          <section className="space-y-6">
+            <div className="bg-white border border-slate-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1">
-                <h1 className="text-2xl font-black text-slate-900">
+                <h1 className="text-xl sm:text-2xl font-black text-slate-900">
                   {ui.learn_title}
                 </h1>
-                <p className="text-sm text-slate-600">{ui.learn_subtitle}</p>
+                <p className="text-xs sm:text-sm text-slate-600">
+                  {ui.learn_subtitle}
+                </p>
               </div>
-              <div className="flex items-center gap-2 text-xs font-extrabold">
+
+              <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold">
                 <span className="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200">
                   {xp} {ui.learn_xp_label}
                 </span>
-                <span className="px-3 py-1.5 rounded-xl bg-orange-50 text-orange-800 border border-orange-200">
+                <span className="px-3 py-1.5 rounded-xl bg-red-50 text-red-800 border border-red-200">
                   {streak} {ui.learn_streak_suffix}
+                </span>
+                <span className="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">
+                  {completedUnits.length} {ui.learn_done_badge}
                 </span>
               </div>
             </div>
@@ -4149,15 +6060,11 @@ export default function App() {
               wordBank={alfabeWords}
               dictionaryItems={allDictionaryWords}
               selectedLang={selectedLang}
-              onAwardXp={(pts) => setXp((prev) => prev + pts)}
-              onDeductHeartOrReset={() => {}}
-              onCompleteUnit={(uKey) =>
-                setCompletedUnits((prev) =>
-                  prev.includes(uKey) ? prev : [...prev, uKey]
-                )
-              }
+              onAwardXp={handleAwardXp}
+              onDeductHeartOrReset={handleDeductHeart}
+              onCompleteUnit={handleCompleteUnit}
               onEditGameInAdmin={(exObj) => setEditingGameExercise(exObj)}
-              onTriggerPhotoUpload={handleTriggerPhotoUpload}
+              onTriggerPhotoUpload={handleTriggerInlinePhotoUpload}
               inlinePhotoSaving={inlinePhotoSaving}
               exMsg={exMsg}
               ui={ui}
@@ -4165,146 +6072,198 @@ export default function App() {
 
             {unitsList.length > 0 && (
               <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
-                <h2 className="text-lg font-black text-slate-900">
-                  {ui.learn_stage_prefix}
-                </h2>
+                <div className="flex items-center justify-between">
+                  <h2 className="text-lg font-black text-slate-900">
+                    Yekîneyên Rahênanê
+                  </h2>
+                  {selectedUnit && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedUnit(null)}
+                      className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700"
+                    >
+                      {ui.learn_back_units_btn}
+                    </button>
+                  )}
+                </div>
+
                 {!selectedUnit ? (
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                    {unitsList.map((u) => (
-                      <button
-                        key={u.id}
-                        type="button"
-                        onClick={() => handleStartUnit(u)}
-                        className="p-4 rounded-xl border border-slate-200 hover:border-red-600 bg-slate-50 text-left space-y-1 transition"
-                      >
-                        <div className="text-sm font-extrabold text-slate-900">
-                          {u.title}
-                        </div>
-                        <div className="text-xs text-slate-500">
-                          {u.questions.length} pirs
-                        </div>
-                      </button>
-                    ))}
+                    {unitsList.map((uName, idx) => {
+                      const isDone = completedUnits.includes(uName);
+                      return (
+                        <button
+                          key={uName}
+                          type="button"
+                          onClick={() => startUnit(uName)}
+                          className="p-4 rounded-2xl border border-slate-200 hover:border-red-600 bg-slate-50 hover:bg-red-50/40 text-left flex items-center justify-between gap-3 transition"
+                        >
+                          <div>
+                            <div className="text-[11px] font-extrabold text-red-700 uppercase">
+                              {ui.learn_stage_prefix} {idx + 1}
+                            </div>
+                            <div className="text-sm font-extrabold text-slate-900">
+                              {uName}
+                            </div>
+                          </div>
+                          {isDone && (
+                            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                          )}
+                        </button>
+                      );
+                    })}
                   </div>
                 ) : unitFinished ? (
-                  <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-3">
-                    <h3 className="text-lg font-black text-slate-900">
+                  <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-4">
+                    <div className="text-lg font-black text-slate-900">
                       {hearts > 0 ? ui.learn_win_title : ui.learn_lose_title}
-                    </h3>
-                    <div className="flex justify-center gap-2">
+                    </div>
+                    <div className="flex items-center justify-center gap-3">
                       <button
                         type="button"
-                        onClick={() => handleStartUnit(selectedUnit)}
-                        className="px-4 py-2 rounded-xl bg-red-700 text-white text-xs font-extrabold"
+                        onClick={() => startUnit(selectedUnit)}
+                        className="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
                       >
                         {ui.learn_replay_btn}
                       </button>
                       <button
                         type="button"
                         onClick={() => setSelectedUnit(null)}
-                        className="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 text-xs font-extrabold"
+                        className="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-extrabold"
                       >
                         {ui.learn_back_units_btn}
                       </button>
                     </div>
                   </div>
-                ) : (
-                  activeQuestion && (
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between text-xs font-bold text-slate-500">
-                        <span>
-                          {selectedUnit.title} ({questionIdx + 1}/
-                          {selectedUnit.questions.length})
-                        </span>
-                        <span>♥ {hearts}</span>
-                      </div>
+                ) : currentQuestion ? (
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between text-xs font-extrabold text-slate-500">
+                      <span>
+                        Pirs {questionIdx + 1} / {unitQuestions.length}
+                      </span>
+                      <span>Dil: {'❤️'.repeat(Math.max(0, hearts))}</span>
+                    </div>
 
-                      <div className="text-base font-extrabold text-slate-900">
-                        {activeQuestion.question_text}
-                      </div>
+                    <div className="text-base sm:text-lg font-extrabold text-slate-900">
+                      {currentQuestion.question_text}
+                    </div>
 
-                      {activeQuestion.exercise_type === 'fill' ? (
-                        <input
-                          type="text"
-                          value={fillInput}
-                          onChange={(e) => setFillInput(e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                        />
-                      ) : (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          {(activeQuestion.options || []).map((opt) => (
+                    {currentQuestion.exercise_type === 'fill' ? (
+                      <input
+                        type="text"
+                        value={fillInput}
+                        onChange={(e) => setFillInput(e.target.value)}
+                        placeholder="Bersiva xwe binivîse..."
+                        className="w-full max-w-md px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                      />
+                    ) : currentQuestion.exercise_type === 'sentence' ? (
+                      <div className="space-y-3">
+                        <div className="min-h-[48px] p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold text-slate-900">
+                          {sentenceWords.length > 0
+                            ? sentenceWords.join(' ')
+                            : ui.learn_sentence_placeholder}
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          {(currentQuestion.options || []).map((w, i) => (
                             <button
-                              key={opt}
+                              key={`${w}-${i}`}
+                              type="button"
+                              onClick={() =>
+                                setSentenceWords((prev) => [...prev, w])
+                              }
+                              className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-800"
+                            >
+                              {w}
+                            </button>
+                          ))}
+                          {sentenceWords.length > 0 && (
+                            <button
+                              type="button"
+                              onClick={() => setSentenceWords([])}
+                              className="px-3 py-1.5 rounded-xl bg-red-50 text-red-700 text-xs font-extrabold"
+                            >
+                              Paqij Bike
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {(currentQuestion.options || []).map((opt, idx) => {
+                          const active = selectedOption === opt;
+                          return (
+                            <button
+                              key={`${opt}-${idx}`}
                               type="button"
                               onClick={() => setSelectedOption(opt)}
-                              className={`p-3 rounded-xl border text-left text-xs font-extrabold ${
-                                selectedOption === opt
+                              className={`p-3.5 rounded-xl border text-left text-sm font-bold transition ${
+                                active
                                   ? 'bg-red-50 border-red-600 text-red-900'
-                                  : 'bg-white border-slate-200 text-slate-800'
+                                  : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-800'
                               }`}
                             >
                               {opt}
                             </button>
-                          ))}
-                        </div>
-                      )}
-
-                      {answerStatus && (
-                        <div
-                          className={`p-3 rounded-xl text-xs font-extrabold ${
-                            answerStatus.type === 'ok'
-                              ? 'bg-emerald-50 text-emerald-800'
-                              : 'bg-rose-50 text-rose-800'
-                          }`}
-                        >
-                          {answerStatus.text}
-                        </div>
-                      )}
-
-                      <div className="flex gap-2">
-                        <button
-                          type="button"
-                          onClick={handleCheckUnitAnswer}
-                          className="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold"
-                        >
-                          {ui.learn_check_btn}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={handleNextUnitQuestion}
-                          className="px-4 py-2 rounded-xl bg-red-700 text-white text-xs font-extrabold"
-                        >
-                          {ui.learn_next_btn}
-                        </button>
+                          );
+                        })}
                       </div>
+                    )}
+
+                    {answerStatus && (
+                      <div
+                        className={`p-3 rounded-xl text-xs font-extrabold border ${
+                          answerStatus.ok
+                            ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                            : 'bg-rose-50 border-rose-200 text-rose-800'
+                        }`}
+                      >
+                        {answerStatus.text}
+                      </div>
+                    )}
+
+                    <div className="flex items-center gap-3 pt-1">
+                      <button
+                        type="button"
+                        onClick={handleCheckQuestion}
+                        className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold"
+                      >
+                        {ui.learn_check_btn}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleNextQuestion}
+                        className="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                      >
+                        {ui.learn_next_btn} →
+                      </button>
                     </div>
-                  )
-                )}
+                  </div>
+                ) : null}
               </div>
             )}
-          </div>
+          </section>
         )}
 
         {activeView === 'ferheng' && (
-          <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-              <div className="flex items-center gap-3">
-                <h1 className="text-2xl font-black text-slate-900 flex items-center gap-2">
+          <section className="space-y-6">
+            <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
                   <BookA className="w-6 h-6 text-red-700" />
-                  <span>{ui.nav_ferheng}</span>
-                </h1>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-100 text-slate-700">
-                  {filteredDictionaryWords.length} / {allDictionaryWords.length}
-                </span>
-              </div>
+                  <h1 className="text-xl sm:text-2xl font-black text-slate-900">
+                    {ui.nav_ferheng}
+                  </h1>
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-100 text-slate-700">
+                    {allDictionaryWords.length} peyv
+                  </span>
+                </div>
 
-              <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                 <button
                   type="button"
-                  onClick={() => setDictOnlyFavorites((v) => !v)}
-                  className={`px-3 py-2 rounded-xl border text-xs font-extrabold inline-flex items-center gap-1.5 transition ${
+                  onClick={() => setDictOnlyFavorites((f) => !f)}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition ${
                     dictOnlyFavorites
-                      ? 'bg-amber-50 border-amber-300 text-amber-800'
+                      ? 'bg-amber-100 border-amber-300 text-amber-900'
                       : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
                   }`}
                 >
@@ -4313,74 +6272,64 @@ export default function App() {
                     {ui.favorite_label} ({favoriteWords.length})
                   </span>
                 </button>
+              </div>
 
-                <input
-                  type="text"
-                  value={dictQuery}
-                  onChange={(e) => setDictQuery(e.target.value)}
-                  placeholder={ui.ferheng_search_placeholder}
-                  className="flex-1 sm:w-72 px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
-                />
-
+              <div className="flex gap-2">
+                <div className="relative flex-1">
+                  <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={dictQuery}
+                    onChange={(e) => setDictQuery(e.target.value)}
+                    placeholder={ui.ferheng_search_placeholder}
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm"
+                  />
+                </div>
                 {dictQuery && (
                   <button
                     type="button"
                     onClick={() => setDictQuery('')}
-                    className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700"
-                    title="Paqij bike"
+                    className="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700"
                   >
-                    <X className="w-4 h-4" />
+                    Paqij Bike
                   </button>
                 )}
-
-                <button
-                  type="button"
-                  onClick={() => {}}
-                  className="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
-                >
-                  {ui.ferheng_search_btn}
-                </button>
               </div>
             </div>
 
             {selectedDictWord && (
-              <div className="p-5 rounded-2xl border border-red-200 bg-red-50/40 space-y-3">
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div className="space-y-1">
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-red-700">
-                      {ui.detail_label}
-                    </div>
-                    <div className="flex items-baseline gap-2">
+              <div className="bg-white border-2 border-red-200 rounded-2xl p-5 sm:p-6 space-y-4 shadow-xs">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2">
                       <h2 className="text-2xl font-black text-slate-900">
                         {selectedDictWord.word}
                       </h2>
-                      {selectedDictWord.part_of_speech && (
-                        <span className="text-xs italic text-slate-600">
-                          ({selectedDictWord.part_of_speech})
-                        </span>
-                      )}
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-red-50 text-red-700">
+                        {selectedDictWord.part_of_speech}
+                      </span>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => speakWord(selectedDictWord.word)}
-                      className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-800 inline-flex items-center gap-1"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-800"
                     >
-                      <Volume2 className="w-3.5 h-3.5 text-red-700" />
+                      <Volume2 className="w-4 h-4" />
                       <span>{ui.pronounce_label}</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => toggleFavoriteWord(selectedDictWord.word)}
-                      className={`px-3 py-1.5 rounded-lg border text-xs font-bold inline-flex items-center gap-1 ${
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold border ${
                         favoriteWords.includes(selectedDictWord.word)
-                          ? 'bg-amber-50 border-amber-300 text-amber-800'
+                          ? 'bg-amber-100 border-amber-300 text-amber-900'
                           : 'bg-white border-slate-200 text-slate-700'
                       }`}
                     >
-                      <Star className="w-3.5 h-3.5" />
+                      <Star className="w-4 h-4" />
                       <span>
                         {favoriteWords.includes(selectedDictWord.word)
                           ? ui.in_favorite_label
@@ -4390,131 +6339,119 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setSelectedDictWord(null)}
-                      className="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700"
+                      className="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700"
                     >
                       <X className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-                  {(selectedDictWord.meanings_i18n?.KU || selectedDictWord.meaning_ku) && (
-                    <div className="p-3 rounded-xl bg-white border border-slate-200">
-                      <div className="font-extrabold text-slate-500 mb-0.5">KU</div>
-                      <div className="text-slate-900 font-medium">
-                        {selectedDictWord.meanings_i18n?.KU || selectedDictWord.meaning_ku}
-                      </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <div className="text-[11px] font-extrabold text-slate-400 uppercase mb-1">
+                      Kurmancî (Wate)
                     </div>
-                  )}
-                  {(selectedDictWord.meanings_i18n?.TR || selectedDictWord.meaning_tr) && (
-                    <div className="p-3 rounded-xl bg-white border border-slate-200">
-                      <div className="font-extrabold text-slate-500 mb-0.5">TR</div>
-                      <div className="text-slate-900 font-medium">
-                        {selectedDictWord.meanings_i18n?.TR || selectedDictWord.meaning_tr}
-                      </div>
+                    <div className="font-bold text-slate-900">
+                      {selectedDictWord.meaning_ku || '-'}
                     </div>
-                  )}
-                  {(selectedDictWord.meanings_i18n?.EN || selectedDictWord.meaning_en) && (
-                    <div className="p-3 rounded-xl bg-white border border-slate-200">
-                      <div className="font-extrabold text-slate-500 mb-0.5">EN</div>
-                      <div className="text-slate-900 font-medium">
-                        {selectedDictWord.meanings_i18n?.EN || selectedDictWord.meaning_en}
-                      </div>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <div className="text-[11px] font-extrabold text-slate-400 uppercase mb-1">
+                      Türkçe
                     </div>
-                  )}
+                    <div className="font-bold text-slate-900">
+                      {selectedDictWord.meaning_tr || '-'}
+                    </div>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <div className="text-[11px] font-extrabold text-slate-400 uppercase mb-1">
+                      English
+                    </div>
+                    <div className="font-bold text-slate-900">
+                      {selectedDictWord.meaning_en || '-'}
+                    </div>
+                  </div>
                 </div>
 
-                {(selectedDictWord.examples_i18n?.[selectedLang] ||
-                  selectedDictWord.examples_i18n?.KU ||
-                  selectedDictWord.example_sentence) && (
-                  <p className="text-xs italic text-slate-700 bg-white/80 p-3 rounded-xl border border-slate-200">
-                    “
-                    {selectedDictWord.examples_i18n?.[selectedLang] ||
-                      selectedDictWord.examples_i18n?.KU ||
-                      selectedDictWord.example_sentence}
-                    ”
-                  </p>
+                {(selectedDictWord.example_sentence ||
+                  selectedDictWord.examples_i18n?.KU) && (
+                  <div className="p-3.5 rounded-xl bg-red-50/50 border border-red-100 text-sm">
+                    <span className="text-xs font-extrabold text-red-700 mr-2">
+                      Mînak:
+                    </span>
+                    <span className="font-semibold text-slate-800 italic">
+                      {selectedDictWord.example_sentence ||
+                        selectedDictWord.examples_i18n?.KU}
+                    </span>
+                  </div>
                 )}
               </div>
             )}
 
             {filteredDictionaryWords.length === 0 ? (
-              <p className="text-sm text-slate-500 py-6 text-center">
+              <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm font-bold text-slate-500">
                 {ui.ferheng_empty_text}
-              </p>
+              </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {filteredDictionaryWords.map((entry) => {
-                  const isFav = favoriteWords.includes(entry.word);
-                  const meaningText =
-                    entry.meanings_i18n?.[selectedLang] ||
-                    entry.meaning_ku ||
-                    entry.meaning_tr ||
-                    entry.meaning_en ||
-                    '';
-                  const exampleText =
-                    entry.examples_i18n?.[selectedLang] ||
-                    entry.examples_i18n?.KU ||
-                    entry.example_sentence ||
-                    '';
-
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {filteredDictionaryWords.map((item, idx) => {
+                  const isFav = favoriteWords.includes(item.word);
                   return (
                     <div
-                      key={entry.id || entry.word}
-                      className="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-2"
+                      key={`${item.word}-${idx}`}
+                      className="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-3 hover:border-red-300 transition"
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedDictWord(entry)}
-                          className="flex items-baseline gap-2 text-left hover:text-red-700 transition"
-                        >
-                          <span className="text-lg font-black text-slate-900">
-                            {entry.word}
-                          </span>
-                          {entry.part_of_speech && (
-                            <span className="text-xs italic text-slate-500">
-                              ({entry.part_of_speech})
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="text-lg font-black text-slate-900">
+                              {item.word}
                             </span>
-                          )}
-                        </button>
-
-                        <div className="flex items-center gap-1.5">
+                            <span className="px-2 py-0.5 rounded-md bg-slate-100 text-[11px] font-extrabold text-slate-600">
+                              {item.part_of_speech}
+                            </span>
+                          </div>
                           <button
                             type="button"
-                            onClick={() => speakWord(entry.word)}
-                            className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-700 inline-flex items-center gap-1"
-                          >
-                            <Volume2 className="w-3.5 h-3.5 text-red-700" />
-                            <span>{ui.pronounce_label}</span>
-                          </button>
-
-                          <button
-                            type="button"
-                            onClick={() => toggleFavoriteWord(entry.word)}
-                            className={`px-2.5 py-1 rounded-lg border text-xs font-bold inline-flex items-center gap-1 ${
+                            onClick={() => toggleFavoriteWord(item.word)}
+                            className={`p-1.5 rounded-lg transition ${
                               isFav
-                                ? 'bg-amber-50 border-amber-300 text-amber-800'
-                                : 'bg-white border-slate-200 text-slate-600'
+                                ? 'text-amber-500 bg-amber-50'
+                                : 'text-slate-400 hover:bg-slate-100'
                             }`}
                           >
-                            <Star className="w-3.5 h-3.5" />
-                            <span>{ui.favorite_label}</span>
+                            <Star className="w-4 h-4" />
                           </button>
+                        </div>
+
+                        <p className="text-xs text-slate-700 font-semibold">
+                          {item.meaning_ku}
+                        </p>
+                        <div className="text-xs text-slate-500">
+                          <span className="font-bold text-slate-700">TR:</span>{' '}
+                          {item.meaning_tr}
+                          {item.meaning_en ? ` • EN: ${item.meaning_en}` : ''}
                         </div>
                       </div>
 
-                      {meaningText && (
-                        <p className="text-sm text-slate-800 font-medium">
-                          {meaningText}
-                        </p>
-                      )}
+                      <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+                        <button
+                          type="button"
+                          onClick={() => speakWord(item.word)}
+                          className="inline-flex items-center gap-1 text-xs font-bold text-slate-600 hover:text-slate-900"
+                        >
+                          <Volume2 className="w-3.5 h-3.5" />
+                          <span>{ui.pronounce_label}</span>
+                        </button>
 
-                      {exampleText && (
-                        <p className="text-xs text-slate-500 italic">
-                          “{exampleText}”
-                        </p>
-                      )}
+                        <button
+                          type="button"
+                          onClick={() => setSelectedDictWord(item)}
+                          className="text-xs font-extrabold text-red-700 hover:underline"
+                        >
+                          {ui.detail_label} →
+                        </button>
+                      </div>
                     </div>
                   );
                 })}
@@ -4524,533 +6461,101 @@ export default function App() {
         )}
 
         {activeView === 'admin' && (
-          <div className="space-y-6">
+          <section className="space-y-6">
             {!isAdmin ? (
-              <form
-                onSubmit={handlePasscodeLogin}
-                className="max-w-md mx-auto bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-sm"
-              >
+              <div className="max-w-md mx-auto bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-xs">
                 <div className="flex items-center gap-2 text-lg font-black text-slate-900">
                   <Lock className="w-5 h-5 text-red-700" />
                   <span>{ui.admin_login_title}</span>
                 </div>
                 <p className="text-xs text-slate-500">{ui.admin_login_desc}</p>
-                <input
-                  type="password"
-                  value={passcodeInput}
-                  onChange={(e) => setPasscodeInput(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-                />
+
                 {passcodeError && (
-                  <p className="text-xs font-bold text-red-600">{passcodeError}</p>
+                  <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold">
+                    {passcodeError}
+                  </div>
                 )}
-                <button
-                  type="submit"
-                  className="w-full py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-sm font-extrabold"
-                >
-                  {ui.admin_login_btn}
-                </button>
-              </form>
+
+                <form onSubmit={handleAdminLogin} className="space-y-3">
+                  <input
+                    type="password"
+                    value={passcodeInput}
+                    onChange={(e) => setPasscodeInput(e.target.value)}
+                    placeholder="Şîfre..."
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                  />
+                  <button
+                    type="submit"
+                    className="w-full py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-sm font-extrabold"
+                  >
+                    {ui.admin_login_btn}
+                  </button>
+                </form>
+              </div>
             ) : (
               <>
-                <div className="flex items-center justify-between bg-white border border-slate-200 rounded-2xl p-4">
-                  <div className="flex items-center gap-2 font-black text-slate-900">
+                <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
                     <LayoutDashboard className="w-5 h-5 text-red-700" />
-                    <span>{ui.nav_admin}</span>
+                    <h1 className="text-lg sm:text-xl font-black text-slate-900">
+                      Panela Rêveberiyê (KurdiKlass)
+                    </h1>
                   </div>
+
                   <button
                     type="button"
                     onClick={() => setIsAdmin(false)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-800"
                   >
                     <LogOut className="w-3.5 h-3.5" />
                     <span>{ui.admin_logout_btn}</span>
                   </button>
                 </div>
 
-                {/* Tüm Site Yazılarını Düzenleme Paneli (Arayüz + Oyunlar + Ferheng) */}
-                <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-5">
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                    <div className="space-y-1">
-                      <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-                        <Edit3 className="w-5 h-5 text-red-700" />
-                        <span>Hemû Nivîsên Malperê Biguherîne (Arayüz, Lîstik û Ferheng)</span>
-                      </h2>
-                      <p className="text-xs text-slate-600">
-                        Li ser malperê hemû nivîsên naverokê, qonax/pirsên lîstikan û peyvên ferhengê biguherîne.
-                      </p>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setAdminTextScope('ui')}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-extrabold ${
-                          adminTextScope === 'ui'
-                            ? 'bg-red-700 text-white'
-                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                        }`}
-                      >
-                        Hemû Nivîsên Rûpelê ({allUiKeys.length})
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setAdminTextScope('games')}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-extrabold ${
-                          adminTextScope === 'games'
-                            ? 'bg-red-700 text-white'
-                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                        }`}
-                      >
-                        Nivîsên Lîstik û Qonaxan ({exercises.length})
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setAdminTextScope('ferheng')}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-extrabold ${
-                          adminTextScope === 'ferheng'
-                            ? 'bg-red-700 text-white'
-                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                        }`}
-                      >
-                        Nivîsên Ferhengê ({allDictionaryWords.length})
-                      </button>
-                    </div>
+                {formMessage && (
+                  <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                    {formMessage}
                   </div>
+                )}
 
-                  {allTextMsg && (
-                    <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900">
-                      {allTextMsg}
+                {uploadPercent > 0 && (
+                  <div className="bg-white border border-slate-200 rounded-2xl p-3 space-y-1">
+                    <div className="flex justify-between text-xs font-bold text-slate-700">
+                      <span>Dosya tê barkirin...</span>
+                      <span>{uploadPercent}%</span>
                     </div>
-                  )}
-
-                  {adminTextScope === 'ui' && (
-                    <div className="space-y-4">
-                      <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <select
-                            value={allTextLang}
-                            onChange={(e) => setAllTextLang(e.target.value)}
-                            className="px-3 py-2 rounded-xl border border-slate-300 text-xs font-extrabold bg-slate-50"
-                          >
-                            {LANGUAGE_OPTIONS.map((l) => (
-                              <option key={l.code} value={l.code}>
-                                {l.code} — {l.nativeName}
-                              </option>
-                            ))}
-                          </select>
-                          <input
-                            type="text"
-                            value={allTextSearch}
-                            onChange={(e) => setAllTextSearch(e.target.value)}
-                            placeholder="Nivîs an mifte bigere..."
-                            className="px-3 py-2 rounded-xl border border-slate-300 text-xs w-64"
-                          />
-                        </div>
-
-                        <button
-                          type="button"
-                          disabled={allTextSaving}
-                          onClick={handleSaveAllUiTextsForLang}
-                          className="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
-                        >
-                          {allTextSaving
-                            ? 'Tê tomarkirin...'
-                            : `Hemû Nivîsên ${allTextLang} Tomar Bike`}
-                        </button>
-                      </div>
-
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[480px] overflow-y-auto pr-1">
-                        {filteredUiKeys.map((fieldKey) => {
-                          const labelObj = UI_FIELD_LABELS.find(
-                            (f) => f.key === fieldKey
-                          );
-                          return (
-                            <div
-                              key={fieldKey}
-                              className="p-3 rounded-xl border border-slate-200 bg-slate-50/60 space-y-1.5"
-                            >
-                              <div className="flex items-center justify-between gap-2">
-                                <span className="text-[11px] font-extrabold text-slate-800">
-                                  {labelObj ? labelObj.label : fieldKey}
-                                </span>
-                                <span className="text-[10px] font-mono text-slate-400">
-                                  {fieldKey}
-                                </span>
-                              </div>
-                              <div className="flex items-center gap-2">
-                                <input
-                                  type="text"
-                                  value={allTextDrafts[fieldKey] ?? ''}
-                                  onChange={(e) =>
-                                    setAllTextDrafts((prev) => ({
-                                      ...prev,
-                                      [fieldKey]: e.target.value
-                                    }))
-                                  }
-                                  className="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
-                                />
-                                <button
-                                  type="button"
-                                  disabled={allTextSaving}
-                                  onClick={() => handleSaveSingleAllTextKey(fieldKey)}
-                                  className="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold shrink-0"
-                                >
-                                  Tomar Bike
-                                </button>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-
-                  {adminTextScope === 'games' && (
-                    <div className="space-y-5">
-                      {unitsList.length > 0 && (
-                        <div className="space-y-2">
-                          <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                            Navê Qonax / Yekîneyên Lîstikan
-                          </h3>
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                            {unitsList.map((u) => {
-                              const isEditingThisUnit =
-                                editingUnitTitleKey === u.title;
-                              return (
-                                <div
-                                  key={u.id}
-                                  className="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2"
-                                >
-                                  {isEditingThisUnit ? (
-                                    <>
-                                      <input
-                                        type="text"
-                                        value={editingUnitTitleVal}
-                                        onChange={(e) =>
-                                          setEditingUnitTitleVal(e.target.value)
-                                        }
-                                        className="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold"
-                                      />
-                                      <button
-                                        type="button"
-                                        onClick={() =>
-                                          handleRenameUnitTitleAcrossExercises(
-                                            u.title,
-                                            editingUnitTitleVal
-                                          )
-                                        }
-                                        className="px-2.5 py-1.5 rounded-lg bg-red-700 text-white text-[11px] font-bold"
-                                      >
-                                        Tomar Bike
-                                      </button>
-                                      <button
-                                        type="button"
-                                        onClick={() => setEditingUnitTitleKey('')}
-                                        className="px-2.5 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-bold"
-                                      >
-                                        Betal
-                                      </button>
-                                    </>
-                                  ) : (
-                                    <>
-                                      <span className="text-xs font-extrabold text-slate-800">
-                                        {u.title} ({u.questions.length} pirs)
-                                      </span>
-                                      <button
-                                        type="button"
-                                        onClick={() => {
-                                          setEditingUnitTitleKey(u.title);
-                                          setEditingUnitTitleVal(u.title);
-                                        }}
-                                        className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-[11px] font-bold text-slate-800"
-                                      >
-                                        Navî Biguherîne
-                                      </button>
-                                    </>
-                                  )}
-                                </div>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      )}
-
-                      <div className="space-y-2">
-                        <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                          Hemû Pirs, Vebijêrk û Bersivên Lîstikan
-                        </h3>
-                        {exercises.length === 0 ? (
-                          <p className="text-xs text-slate-500">
-                            Hîn lîstik / pirs nehatine tomarkirin.
-                          </p>
-                        ) : (
-                          <div className="space-y-2 max-h-[360px] overflow-y-auto pr-1">
-                            {exercises.map((ex) => (
-                              <div
-                                key={ex.id}
-                                className="p-3 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-wrap items-center justify-between gap-2 text-xs"
-                              >
-                                <div className="space-y-0.5">
-                                  <div className="font-extrabold text-slate-900">
-                                    [{ex.exercise_type}] {ex.question_text}
-                                  </div>
-                                  <div className="text-[11px] text-slate-500">
-                                    Qonax: {ex.unit_title} | Bersiv: {ex.correct_answer}
-                                  </div>
-                                </div>
-                                <div className="flex items-center gap-1.5">
-                                  <button
-                                    type="button"
-                                    onClick={() => setEditingGameExercise(ex)}
-                                    className="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold"
-                                  >
-                                    Nivîsan Biguherîne
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => handleDeleteExercise(ex.id)}
-                                    className="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold"
-                                  >
-                                    Jê bibe
-                                  </button>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )}
-
-                  {adminTextScope === 'ferheng' && (
-                    <div className="space-y-4">
-                      <form
-                        onSubmit={handleAddNewDictionaryEntry}
-                        className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-2.5"
-                      >
-                        <div className="text-xs font-extrabold text-slate-800">
-                          Peyva Nû Li Ferhengê Zêde Bike
-                        </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          <input
-                            type="text"
-                            required
-                            value={newDictWord}
-                            onChange={(e) => setNewDictWord(e.target.value)}
-                            placeholder="Peyv (mînak: dibistan)"
-                            className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold"
-                          />
-                          <input
-                            type="text"
-                            value={newDictPos}
-                            onChange={(e) => setNewDictPos(e.target.value)}
-                            placeholder="Cureyê peyvê (navdêr)"
-                            className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
-                          />
-                        </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                          <input
-                            type="text"
-                            value={newDictMeaningKu}
-                            onChange={(e) => setNewDictMeaningKu(e.target.value)}
-                            placeholder="Wate (KU)"
-                            className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
-                          />
-                          <input
-                            type="text"
-                            value={newDictMeaningTr}
-                            onChange={(e) => setNewDictMeaningTr(e.target.value)}
-                            placeholder="Wate (TR)"
-                            className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
-                          />
-                          <input
-                            type="text"
-                            value={newDictMeaningEn}
-                            onChange={(e) => setNewDictMeaningEn(e.target.value)}
-                            placeholder="Wate (EN)"
-                            className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
-                          />
-                        </div>
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <input
-                            type="text"
-                            value={newDictExample}
-                            onChange={(e) => setNewDictExample(e.target.value)}
-                            placeholder="Hevoka mînak"
-                            className="flex-1 min-w-[200px] px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
-                          />
-                          <button
-                            type="submit"
-                            disabled={allTextSaving}
-                            className="px-3.5 py-1.5 rounded-lg bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
-                          >
-                            {allTextSaving ? '...' : 'Peyva Nû Tomar Bike'}
-                          </button>
-                        </div>
-                      </form>
-
-                      <div className="space-y-2 max-h-[460px] overflow-y-auto pr-1">
-                        {allDictionaryWords.map((entry) => {
-                          const rowKey = entry.id || entry.word;
-                          const isEditingRow = editingDictKey === rowKey;
-                          const isCustomRow =
-                            entry.id && !String(entry.id).startsWith('b-');
-                          return (
-                            <div
-                              key={rowKey}
-                              className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5"
-                            >
-                              {isEditingRow ? (
-                                <div className="space-y-2.5">
-                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                    <input
-                                      type="text"
-                                      value={editingDictWord}
-                                      onChange={(e) =>
-                                        setEditingDictWord(e.target.value)
-                                      }
-                                      placeholder="Peyv"
-                                      className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold"
-                                    />
-                                    <input
-                                      type="text"
-                                      value={editingDictPos}
-                                      onChange={(e) =>
-                                        setEditingDictPos(e.target.value)
-                                      }
-                                      placeholder="Cureyê peyvê (mînak navdêr)"
-                                      className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
-                                    />
-                                  </div>
-                                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                                    <input
-                                      type="text"
-                                      value={editingDictKu}
-                                      onChange={(e) =>
-                                        setEditingDictKu(e.target.value)
-                                      }
-                                      placeholder="Wate (KU)"
-                                      className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
-                                    />
-                                    <input
-                                      type="text"
-                                      value={editingDictTr}
-                                      onChange={(e) =>
-                                        setEditingDictTr(e.target.value)
-                                      }
-                                      placeholder="Wate (TR)"
-                                      className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
-                                    />
-                                    <input
-                                      type="text"
-                                      value={editingDictEn}
-                                      onChange={(e) =>
-                                        setEditingDictEn(e.target.value)
-                                      }
-                                      placeholder="Wate (EN)"
-                                      className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
-                                    />
-                                  </div>
-                                  <input
-                                    type="text"
-                                    value={editingDictExample}
-                                    onChange={(e) =>
-                                      setEditingDictExample(e.target.value)
-                                    }
-                                    placeholder="Hevoka mînak"
-                                    className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
-                                  />
-                                  <div className="flex justify-end gap-2">
-                                    <button
-                                      type="button"
-                                      onClick={() => setEditingDictKey('')}
-                                      className="px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold"
-                                    >
-                                      Betal
-                                    </button>
-                                    <button
-                                      type="button"
-                                      disabled={allTextSaving}
-                                      onClick={() =>
-                                        handleSaveEditedDictionaryEntry(entry)
-                                      }
-                                      className="px-3 py-1.5 rounded-lg bg-red-700 text-white text-xs font-extrabold"
-                                    >
-                                      Peyvê Tomar Bike
-                                    </button>
-                                  </div>
-                                </div>
-                              ) : (
-                                <div className="flex flex-wrap items-center justify-between gap-2">
-                                  <div className="space-y-0.5">
-                                    <div className="text-sm font-black text-slate-900">
-                                      {entry.word}{' '}
-                                      <span className="text-xs font-normal italic text-slate-500">
-                                        ({entry.part_of_speech || 'navdêr'})
-                                      </span>
-                                    </div>
-                                    <div className="text-xs text-slate-700">
-                                      KU: {entry.meanings_i18n?.KU || entry.meaning_ku} | TR:{' '}
-                                      {entry.meanings_i18n?.TR || entry.meaning_tr} | EN:{' '}
-                                      {entry.meanings_i18n?.EN || entry.meaning_en}
-                                    </div>
-                                  </div>
-                                  <div className="flex items-center gap-1.5">
-                                    <button
-                                      type="button"
-                                      onClick={() => startEditingDictionaryEntry(entry)}
-                                      className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-extrabold text-slate-800"
-                                    >
-                                      Biguherîne
-                                    </button>
-                                    {isCustomRow && (
-                                      <button
-                                        type="button"
-                                        onClick={() => handleDeleteDictionaryEntry(entry)}
-                                        className="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold"
-                                      >
-                                        Jê bibe
-                                      </button>
-                                    )}
-                                  </div>
-                                </div>
-                              )}
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-                </section>
-
-                <form
-                  onSubmit={handleSaveMaterial}
-                  className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4"
-                >
-                  <h2 className="text-lg font-black text-slate-900">
-                    {editingMaterialId
-                      ? ui.admin_edit_material_title
-                      : ui.admin_add_material_title}
-                  </h2>
-
-                  {formMessage && (
-                    <div className="p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs font-bold text-sky-900">
-                      {formMessage}
-                    </div>
-                  )}
-
-                  {uploadPercent > 0 && (
-                    <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                    <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
                       <div
-                        className="bg-red-700 h-full transition-all"
+                        className="h-full bg-red-700 transition-all"
                         style={{ width: `${uploadPercent}%` }}
                       />
                     </div>
-                  )}
+                  </div>
+                )}
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <div>
+                <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h2 className="text-lg font-black text-slate-900">
+                      {editingMaterialId
+                        ? ui.admin_edit_material_title
+                        : ui.admin_add_material_title}
+                    </h2>
+                    {editingMaterialId && (
+                      <button
+                        type="button"
+                        onClick={resetMaterialForm}
+                        className="px-3 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-700"
+                      >
+                        Betal Bike
+                      </button>
+                    )}
+                  </div>
+
+                  <form
+                    onSubmit={handleSaveMaterial}
+                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+                  >
+                    <div className="sm:col-span-2">
                       <label className="block text-xs font-bold text-slate-700 mb-1">
                         {ui.admin_field_title}
                       </label>
@@ -5074,7 +6579,7 @@ export default function App() {
                       >
                         {categories.map((c) => (
                           <option key={c.slug || c.name} value={c.slug || c.name}>
-                            {getCategoryDisplayName(c)}
+                            {c.name}
                           </option>
                         ))}
                       </select>
@@ -5089,9 +6594,9 @@ export default function App() {
                         onChange={(e) => setMediaType(e.target.value)}
                         className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
                       >
-                        {DEFAULT_MEDIA_TYPES.map((mt) => (
-                          <option key={mt.id} value={mt.id}>
-                            {getMediaTypeLabel(mt.id)}
+                        {DEFAULT_MEDIA_TYPES.map((m) => (
+                          <option key={m.id} value={m.id}>
+                            {m.label}
                           </option>
                         ))}
                       </select>
@@ -5130,36 +6635,33 @@ export default function App() {
                         ))}
                       </select>
                     </div>
-                  </div>
 
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
-                      {ui.admin_field_description}
-                    </label>
-                    <textarea
-                      rows={2}
-                      value={description}
-                      onChange={(e) => setDescription(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="space-y-1.5">
-                      <label className="block text-xs font-bold text-slate-700">
-                        {ui.admin_upload_content_btn}
+                    <div className="sm:col-span-2 lg:col-span-3">
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        {ui.admin_field_description}
                       </label>
+                      <textarea
+                        rows={2}
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                      />
+                    </div>
+
+                    <div className="sm:col-span-2 flex gap-2">
                       <input
                         type="text"
                         value={contentUrl}
                         onChange={(e) => setContentUrl(e.target.value)}
-                        placeholder="https://..."
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                        placeholder="URL-ya naverokê (Vîdyo, PDF, Slayt...)"
+                        className="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm"
                       />
-                      <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold cursor-pointer">
+                      <label className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold cursor-pointer flex items-center gap-1.5 shrink-0">
                         <Upload className="w-3.5 h-3.5" />
                         <span>
-                          {uploadingContent ? '...' : ui.admin_upload_content_btn}
+                          {uploadingContent
+                            ? '...'
+                            : ui.admin_upload_content_btn}
                         </span>
                         <input
                           type="file"
@@ -5170,18 +6672,15 @@ export default function App() {
                       </label>
                     </div>
 
-                    <div className="space-y-1.5">
-                      <label className="block text-xs font-bold text-slate-700">
-                        {ui.admin_upload_thumb_btn}
-                      </label>
+                    <div className="flex gap-2">
                       <input
                         type="text"
                         value={thumbnailUrl}
                         onChange={(e) => setThumbnailUrl(e.target.value)}
-                        placeholder="https://..."
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                        placeholder="URL-ya wêneyê bergê"
+                        className="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm"
                       />
-                      <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold cursor-pointer">
+                      <label className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold cursor-pointer flex items-center gap-1 shrink-0">
                         <Upload className="w-3.5 h-3.5" />
                         <span>
                           {uploadingThumb ? '...' : ui.admin_upload_thumb_btn}
@@ -5195,18 +6694,20 @@ export default function App() {
                       </label>
                     </div>
 
-                    <div className="space-y-1.5">
-                      <label className="block text-xs font-bold text-slate-700">
-                        {ui.admin_upload_guide_pdf_btn}
+                    <div className="sm:col-span-2">
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        {ui.guide_heading}
                       </label>
-                      <input
-                        type="text"
-                        value={guidePdfUrl}
-                        onChange={(e) => setGuidePdfUrl(e.target.value)}
-                        placeholder="https://..."
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      <textarea
+                        rows={2}
+                        value={teacherGuide}
+                        onChange={(e) => setTeacherGuide(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
                       />
-                      <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold cursor-pointer">
+                    </div>
+
+                    <div className="flex flex-col justify-end gap-2">
+                      <label className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1.5">
                         <Upload className="w-3.5 h-3.5" />
                         <span>
                           {uploadingGuidePdf
@@ -5221,61 +6722,245 @@ export default function App() {
                         />
                       </label>
                     </div>
-                  </div>
 
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
-                      {ui.guide_heading}
-                    </label>
-                    <textarea
-                      rows={3}
-                      value={teacherGuide}
-                      onChange={(e) => setTeacherGuide(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                    />
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="submit"
-                      disabled={saving}
-                      className="px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
-                    >
-                      {saving
-                        ? '...'
-                        : editingMaterialId
-                        ? ui.admin_update_material_btn
-                        : ui.admin_save_material_btn}
-                    </button>
-                    {editingMaterialId && (
+                    <div className="sm:col-span-2 lg:col-span-3 flex justify-end">
                       <button
-                        type="button"
-                        onClick={resetMaterialForm}
-                        className="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold"
+                        type="submit"
+                        disabled={saving}
+                        className="px-6 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
                       >
-                        Betal
+                        {saving
+                          ? 'Tê tomarkirin...'
+                          : editingMaterialId
+                          ? ui.admin_update_material_btn
+                          : ui.admin_save_material_btn}
                       </button>
-                    )}
-                  </div>
-                </form>
+                    </div>
+                  </form>
+                </div>
 
-                {/* ALFABE Kelime Bankası Yönetimi */}
-                <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-3">
+                  <h2 className="text-base font-black text-slate-900">
+                    Materyalên Tomarkirî ({materials.length})
+                  </h2>
+                  <div className="divide-y divide-slate-100">
+                    {materials.map((m) => (
+                      <div
+                        key={m.id}
+                        className="py-3 flex flex-wrap items-center justify-between gap-2"
+                      >
+                        <div>
+                          <div className="text-sm font-extrabold text-slate-900">
+                            {m.title}
+                          </div>
+                          <div className="text-xs text-slate-500">
+                            {m.category} • {m.media_type} • {m.level}
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleEditMaterial(m)}
+                            className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700"
+                          >
+                            <Edit3 className="w-4 h-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteMaterial(m.id)}
+                            className="p-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-700"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h2 className="text-lg font-black text-slate-900">
+                      Rêveberiya Lîstik û Rahênanan
+                    </h2>
+                    <button
+                      type="button"
+                      onClick={handleResetAllGamesInAdmin}
+                      className="px-3.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-extrabold"
+                    >
+                      Hemû Lîstikan Paqij Bike
+                    </button>
+                  </div>
+
+                  {exMsg && (
+                    <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                      {exMsg}
+                    </div>
+                  )}
+
+                  <form
+                    onSubmit={handleCreateExercise}
+                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+                  >
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        Navê Yekîneyê / Lîstikê
+                      </label>
+                      <input
+                        type="text"
+                        value={exUnitTitle}
+                        onChange={(e) => setExUnitTitle(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        Cureyê Rahênan / Lîstikê
+                      </label>
+                      <select
+                        value={exType}
+                        onChange={(e) => setExType(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                      >
+                        <option value="choice">Hilbijartin (Choice)</option>
+                        <option value="sentence">Hevok (Sentence)</option>
+                        <option value="match">Hevberkirin (Match: Peyv=Wêne)</option>
+                        <option value="first_letter">Tîpa Pêşîn (First Letter)</option>
+                        <option value="memory">Lîstika Bîrê (Memory: Tîp=Peyv)</option>
+                        <option value="missing_letter">Tîpa Kêm (Missing Letter)</option>
+                        <option value="fill">Valahî Dagirtin (Fill)</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        Bersiva Rast
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={exCorrectAnswer}
+                        onChange={(e) => setExCorrectAnswer(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                      />
+                    </div>
+
+                    <div className="sm:col-span-2 lg:col-span-3">
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        Pirs / Sernav
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={exQuestion}
+                        onChange={(e) => setExQuestion(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                      />
+                    </div>
+
+                    <div className="sm:col-span-2">
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        Vebijêrk (Her rêzek yek)
+                      </label>
+                      <textarea
+                        rows={3}
+                        value={exOptionsRaw}
+                        onChange={(e) => setExOptionsRaw(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                      />
+                    </div>
+
+                    <div className="space-y-3">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                          Peyva Armanc / Ravekirin
+                        </label>
+                        <input
+                          type="text"
+                          value={exExplanation}
+                          onChange={(e) => setExExplanation(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                          URL-ya Wêneyî
+                        </label>
+                        <input
+                          type="text"
+                          value={exImageUrl}
+                          onChange={(e) => setExImageUrl(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="sm:col-span-2 lg:col-span-3 flex justify-end">
+                      <button
+                        type="submit"
+                        disabled={exSaving}
+                        className="px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                      >
+                        {exSaving ? '...' : '+ Lîstik / Rahênan Zêde Bike'}
+                      </button>
+                    </div>
+                  </form>
+
+                  <div className="divide-y divide-slate-100 pt-2">
+                    {exercises.map((ex) => (
+                      <div
+                        key={ex.id}
+                        className="py-2.5 flex flex-wrap items-center justify-between gap-2"
+                      >
+                        <div>
+                          <span className="text-xs font-extrabold text-red-700 mr-2">
+                            [{ex.exercise_type}]
+                          </span>
+                          <span className="text-sm font-bold text-slate-900">
+                            {ex.question_text}
+                          </span>
+                          <span className="text-xs text-slate-500 ml-2">
+                            ({ex.unit_title})
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setEditingGameExercise(ex)}
+                            className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700"
+                          >
+                            Biguherîne
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteExercise(ex.id)}
+                            className="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <h2 className="text-lg font-black text-slate-900">
                       Bankeya Peyvên ALFABE ({alfabeWords.length})
                     </h2>
                     <button
                       type="button"
                       onClick={handleResetAlfabeWords}
-                      className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700"
+                      className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700"
                     >
                       Vegerîne Destpêkê
                     </button>
                   </div>
 
                   {alfabeMsg && (
-                    <div className="p-3 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-bold">
+                    <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
                       {alfabeMsg}
                     </div>
                   )}
@@ -5289,9 +6974,9 @@ export default function App() {
                       onChange={(e) => setNewWordLetter(e.target.value)}
                       className="px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold"
                     >
-                      {KURDISH_LETTERS_POOL.map((ltr) => (
-                        <option key={ltr} value={ltr}>
-                          {ltr}
+                      {KURDISH_LETTERS_POOL.map((l) => (
+                        <option key={l} value={l}>
+                          Tîp: {l}
                         </option>
                       ))}
                     </select>
@@ -5300,161 +6985,304 @@ export default function App() {
                       required
                       value={newWordText}
                       onChange={(e) => setNewWordText(e.target.value)}
-                      placeholder="Peyv (mînak: Stêrk)"
+                      placeholder="Peyva nû..."
                       className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
                     />
                     <input
                       type="text"
                       value={newWordImageUrl}
                       onChange={(e) => setNewWordImageUrl(e.target.value)}
-                      placeholder="URL-ya Wêneyî (opsiyonel)"
+                      placeholder="URL-ya wêneyî (opsiyonel)"
                       className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
                     />
                     <button
                       type="submit"
-                      className="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold inline-flex items-center justify-center gap-1"
+                      className="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
                     >
-                      <Plus className="w-4 h-4" />
-                      <span>Peyvê Zêde Bike</span>
+                      + Peyv Zêde Bike
                     </button>
                   </form>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 max-h-56 overflow-y-auto pt-1">
+                  <div className="flex flex-wrap gap-2 pt-1">
                     {alfabeWords.map((w) => (
                       <div
                         key={w.id}
-                        className="p-2 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-1 text-xs"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold"
                       >
-                        <span className="truncate font-bold text-slate-800">
-                          <strong className="text-red-700">{w.letter}</strong>: {w.word}
+                        <span className="text-red-700 font-black">
+                          {inferFirstLetter(w)}
                         </span>
+                        <span>{w.word}</span>
                         <button
                           type="button"
                           onClick={() => handleDeleteAlfabeWord(w.id)}
-                          className="p-1 text-rose-600 hover:bg-rose-50 rounded"
-                          title="Jê bibe"
+                          className="text-slate-400 hover:text-red-600 ml-1"
                         >
-                          <Trash2 className="w-3 h-3" />
+                          ×
                         </button>
                       </div>
                     ))}
                   </div>
-                </section>
+                </div>
 
-                <form
-                  onSubmit={handleCreateExercise}
-                  className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4"
-                >
+                <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
                   <h2 className="text-lg font-black text-slate-900">
-                    Lîstik / Pirs Zêde Bike (ALFABE & Hînbûn)
+                    Rêveberiya Ferhengê (Peyva Nû Zêde Bike)
                   </h2>
-                  {exMsg && (
-                    <div className="p-3 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-bold">
-                      {exMsg}
+
+                  {dictMsg && (
+                    <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                      {dictMsg}
                     </div>
                   )}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <input
-                      type="text"
-                      value={exUnitTitle}
-                      onChange={(e) => setExUnitTitle(e.target.value)}
-                      placeholder="Navê Qonaxê / Lîstikê"
-                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                    />
-                    <select
-                      value={exType}
-                      onChange={(e) => setExType(e.target.value)}
-                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                    >
-                      <option value="match">Hevberkirin (Match)</option>
-                      <option value="first_letter">Tîpa Pêşîn Bibîne (First Letter)</option>
-                      <option value="memory">Lîstika Bîrê (Memory Cards)</option>
-                      <option value="missing_letter">Tîpa Kêm Dagire (Missing Letter)</option>
-                      <option value="choice">Hilbijartin (Choice)</option>
-                      <option value="sentence">Hevok (Sentence)</option>
-                      <option value="fill">Valahî Dagirtin (Fill)</option>
-                      <option value="image">Wêne (Image)</option>
-                    </select>
-                  </div>
-                  <input
-                    type="text"
-                    required
-                    value={exQuestion}
-                    onChange={(e) => setExQuestion(e.target.value)}
-                    placeholder="Pirs an Sernav"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                  />
-                  <textarea
-                    rows={3}
-                    value={exOptionsRaw}
-                    onChange={(e) => setExOptionsRaw(e.target.value)}
-                    placeholder="Vebijêrk (her rêzek yek: mînak Peyv=https://...)"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                  />
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <input
-                      type="text"
-                      value={exCorrectAnswer}
-                      onChange={(e) => setExCorrectAnswer(e.target.value)}
-                      placeholder="Bersiva Rast (mînak A an pirtûk)"
-                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                    />
-                    <input
-                      type="text"
-                      value={exExplanation}
-                      onChange={(e) => setExExplanation(e.target.value)}
-                      placeholder="Peyva Armanc / Ravekirin"
-                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    disabled={exSaving}
-                    className="px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
-                  >
-                    {exSaving ? '...' : 'Pirsê Tomar Bike'}
-                  </button>
 
-                  {exercises.length > 0 && (
-                    <div className="space-y-2 pt-3 border-t border-slate-100">
-                      {exercises.map((ex) => (
+                  <form
+                    onSubmit={handleAddDictionaryEntry}
+                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
+                  >
+                    <input
+                      type="text"
+                      required
+                      value={newDictWord}
+                      onChange={(e) => setNewDictWord(e.target.value)}
+                      placeholder="Peyv (Kurmancî)"
+                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                    />
+                    <input
+                      type="text"
+                      value={newDictPos}
+                      onChange={(e) => setNewDictPos(e.target.value)}
+                      placeholder="Cure (navdêr, lêker...)"
+                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                    />
+                    <input
+                      type="text"
+                      value={newDictMeaningKu}
+                      onChange={(e) => setNewDictMeaningKu(e.target.value)}
+                      placeholder="Wate (Kurmancî)"
+                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                    />
+                    <input
+                      type="text"
+                      value={newDictMeaningTr}
+                      onChange={(e) => setNewDictMeaningTr(e.target.value)}
+                      placeholder="Karşılığı (Türkçe)"
+                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                    />
+                    <input
+                      type="text"
+                      value={newDictMeaningEn}
+                      onChange={(e) => setNewDictMeaningEn(e.target.value)}
+                      placeholder="Meaning (English)"
+                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                    />
+                    <input
+                      type="text"
+                      value={newDictExample}
+                      onChange={(e) => setNewDictExample(e.target.value)}
+                      placeholder="Hevoka mînak"
+                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                    />
+                    <div className="sm:col-span-2 lg:col-span-3 flex justify-end">
+                      <button
+                        type="submit"
+                        className="px-5 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                      >
+                        + Li Ferhengê Tomar Bike
+                      </button>
+                    </div>
+                  </form>
+
+                  <div className="border-t border-slate-100 pt-4 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="text-sm font-black text-slate-800">
+                        Hemû Peyvên Ferhengê ({allDictionaryWords.length}) — Biguherîne
+                      </h3>
+                    </div>
+
+                    {editingDictKey && (
+                      <form
+                        onSubmit={handleSaveEditedDictEntry}
+                        className="p-4 rounded-2xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
+                      >
+                        <input
+                          type="text"
+                          required
+                          value={editingDictWord}
+                          onChange={(e) => setEditingDictWord(e.target.value)}
+                          placeholder="Peyv"
+                          className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
+                        />
+                        <input
+                          type="text"
+                          value={editingDictPos}
+                          onChange={(e) => setEditingDictPos(e.target.value)}
+                          placeholder="Cure"
+                          className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
+                        />
+                        <input
+                          type="text"
+                          value={editingDictKu}
+                          onChange={(e) => setEditingDictKu(e.target.value)}
+                          placeholder="Wate (KU)"
+                          className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
+                        />
+                        <input
+                          type="text"
+                          value={editingDictTr}
+                          onChange={(e) => setEditingDictTr(e.target.value)}
+                          placeholder="Wate (TR)"
+                          className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
+                        />
+                        <input
+                          type="text"
+                          value={editingDictEn}
+                          onChange={(e) => setEditingDictEn(e.target.value)}
+                          placeholder="Wate (EN)"
+                          className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
+                        />
+                        <input
+                          type="text"
+                          value={editingDictExample}
+                          onChange={(e) =>
+                            setEditingDictExample(e.target.value)
+                          }
+                          placeholder="Hevoka mînak"
+                          className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
+                        />
+                        <div className="sm:col-span-2 lg:col-span-3 flex justify-end gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setEditingDictKey('')}
+                            className="px-4 py-2 rounded-xl bg-slate-200 text-xs font-extrabold text-slate-800"
+                          >
+                            Betal
+                          </button>
+                          <button
+                            type="submit"
+                            className="px-5 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                          >
+                            Peyvê Tomar Bike
+                          </button>
+                        </div>
+                      </form>
+                    )}
+
+                    <div className="max-h-72 overflow-y-auto divide-y divide-slate-100 border border-slate-100 rounded-xl px-3">
+                      {allDictionaryWords.map((dItem, idx) => (
                         <div
-                          key={ex.id}
-                          className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 text-xs"
+                          key={`${dItem.word}-${idx}`}
+                          className="py-2 flex items-center justify-between gap-2 text-xs"
                         >
-                          <span className="font-bold text-slate-800">
-                            [{ex.exercise_type}] {ex.question_text}
-                          </span>
-                          <div className="flex items-center gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => setEditingGameExercise(ex)}
-                              className="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold"
-                            >
-                              Biguherîne
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleDeleteExercise(ex.id)}
-                              className="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 font-bold"
-                            >
-                              Jê bibe
-                            </button>
+                          <div>
+                            <span className="font-extrabold text-slate-900 mr-2">
+                              {dItem.word}
+                            </span>
+                            <span className="text-slate-500">
+                              {dItem.meaning_tr || dItem.meaning_ku}
+                            </span>
                           </div>
+                          <button
+                            type="button"
+                            onClick={() => handleStartEditDictEntry(dItem)}
+                            className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700"
+                          >
+                            Biguherîne
+                          </button>
                         </div>
                       ))}
                     </div>
+                  </div>
+                </div>
+
+                <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <Settings className="w-5 h-5 text-red-700" />
+                      <h2 className="text-lg font-black text-slate-900">
+                        Rêveberiya Nivîs û Wergêrên Malperê
+                      </h2>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <select
+                        value={allTextLang}
+                        onChange={(e) => setAllTextLang(e.target.value)}
+                        className="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-extrabold"
+                      >
+                        {LANGUAGE_OPTIONS.map((l) => (
+                          <option key={l.code} value={l.code}>
+                            {l.nativeName} ({l.code})
+                          </option>
+                        ))}
+                      </select>
+
+                      <button
+                        type="button"
+                        disabled={allTextSaving}
+                        onClick={handleSaveAllTextBatch}
+                        className="px-4 py-1.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                      >
+                        {allTextSaving ? '...' : 'Hemûyan Tomar Bike'}
+                      </button>
+                    </div>
+                  </div>
+
+                  {allTextMsg && (
+                    <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                      {allTextMsg}
+                    </div>
                   )}
-                </form>
+
+                  <input
+                    type="text"
+                    value={allTextSearch}
+                    onChange={(e) => setAllTextSearch(e.target.value)}
+                    placeholder="Li qadên nivîsê bigere..."
+                    className="w-full max-w-md px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                  />
+
+                  <div className="max-h-96 overflow-y-auto space-y-2 pr-1">
+                    {filteredUiKeys.map((key) => (
+                      <div
+                        key={key}
+                        className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                      >
+                        <div className="text-xs font-extrabold text-slate-700 sm:w-56 shrink-0">
+                          {key}
+                        </div>
+                        <input
+                          type="text"
+                          value={allTextDrafts[key] ?? ''}
+                          onChange={(e) =>
+                            setAllTextDrafts((prev) => ({
+                              ...prev,
+                              [key]: e.target.value
+                            }))
+                          }
+                          className="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => handleSaveSingleAllTextKey(key)}
+                          className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shrink-0"
+                        >
+                          Tomar Bike
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </>
             )}
-          </div>
+          </section>
         )}
       </main>
 
-      <footer className="bg-white border-t border-slate-200 py-5 mt-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 text-center text-xs font-bold text-slate-500">
-          {ui.footer_text}
+      <footer className="bg-white border-t border-slate-200 py-5 px-4 sm:px-6 mt-10">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-semibold">
+          <span>{ui.footer_text}</span>
+          <span>Kurmancî • Kirmanckî • Soranî • TR • EN • DE • FR • IT</span>
         </div>
       </footer>
 
@@ -5462,8 +7290,11 @@ export default function App() {
         <AdminGameEditorModal
           exercise={editingGameExercise}
           onClose={() => setEditingGameExercise(null)}
-          onSaved={fetchExercises}
-          onUploadImage={uploadFileToStorage}
+          onSaved={async () => {
+            await fetchExercises();
+            setExMsg('Lîstik hate nûkirin.');
+          }}
+          onUploadImage={(file, folder) => uploadFileToStorage(file, folder)}
         />
       )}
     </div>
