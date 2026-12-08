@@ -181,6 +181,13 @@ function ALFABE({
   );
 
   const [gameMode, setGameMode] = useState('match');
+  const flipTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (flipTimerRef.current) clearTimeout(flipTimerRef.current);
+    };
+  }, []);
 
   const customMatchRounds = useMemo(() => {
     if (gamesReset || !Array.isArray(exercises)) return [];
@@ -613,7 +620,8 @@ function ALFABE({
           text: 'Li hev nehatin! Dîsa biceribîne.'
         });
         if (typeof onDeductHeartOrReset === 'function') onDeductHeartOrReset();
-        setTimeout(() => {
+        if (flipTimerRef.current) clearTimeout(flipTimerRef.current);
+        flipTimerRef.current = setTimeout(() => {
           setFlippedCardIds([]);
         }, 750);
       }
@@ -2577,17 +2585,11 @@ export default function App() {
 
   const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
   const [customTranslations, setCustomTranslations] = useState({});
-  const [editLang, setEditLang] = useState('KU');
-  const [editFieldKey, setEditFieldKey] = useState('hero_title');
-  const [editFieldValue, setEditFieldValue] = useState('');
-  const [siteConfigMsg, setSiteConfigMsg] = useState('');
-  const [siteConfigSaving, setSiteConfigSaving] = useState(false);
-
-  const [newCategoryName, setNewCategoryName] = useState('');
-  const [newCategorySlug, setNewCategorySlug] = useState('');
-  const [editingCategoryId, setEditingCategoryId] = useState(null);
-  const [editingCategoryName, setEditingCategoryName] = useState('');
-  const [editingCategorySlug, setEditingCategorySlug] = useState('');
+  const [allTextSearch, setAllTextSearch] = useState('');
+  const [allTextLang, setAllTextLang] = useState('KU');
+  const [allTextDrafts, setAllTextDrafts] = useState({});
+  const [allTextMsg, setAllTextMsg] = useState('');
+  const [allTextSaving, setAllTextSaving] = useState(false);
 
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedLevel, setSelectedLevel] = useState('all');
@@ -2634,8 +2636,6 @@ export default function App() {
   const [exImageUrl, setExImageUrl] = useState('');
   const [exAudioUrl, setExAudioUrl] = useState('');
   const [exSaving, setExSaving] = useState(false);
-  const [exUploadingImage, setExUploadingImage] = useState(false);
-  const [exUploadingAudio, setExUploadingAudio] = useState(false);
   const [exMsg, setExMsg] = useState('');
 
   const [alfabeWords, setAlfabeWords] = useState(() => {
@@ -2699,11 +2699,6 @@ export default function App() {
   const [dictMsg, setDictMsg] = useState('');
 
   const [adminTextScope, setAdminTextScope] = useState('ui');
-  const [allTextSearch, setAllTextSearch] = useState('');
-  const [allTextLang, setAllTextLang] = useState('KU');
-  const [allTextDrafts, setAllTextDrafts] = useState({});
-  const [allTextMsg, setAllTextMsg] = useState('');
-  const [allTextSaving, setAllTextSaving] = useState(false);
 
   const [editingUnitTitleKey, setEditingUnitTitleKey] = useState('');
   const [editingUnitTitleVal, setEditingUnitTitleVal] = useState('');
@@ -2729,14 +2724,6 @@ export default function App() {
     document.documentElement.dir = selectedLang === 'CKB' ? 'rtl' : 'ltr';
     document.documentElement.lang = selectedLang.toLowerCase();
   }, [selectedLang]);
-
-  useEffect(() => {
-    const baseForEdit = UI_TRANSLATIONS[editLang] || UI_TRANSLATIONS.KU;
-    const overrideVal = customTranslations[editLang]?.[editFieldKey];
-    setEditFieldValue(
-      overrideVal !== undefined ? overrideVal : baseForEdit[editFieldKey] || ''
-    );
-  }, [editLang, editFieldKey, customTranslations]);
 
   useEffect(() => {
     const baseMap = UI_TRANSLATIONS[allTextLang] || UI_TRANSLATIONS.KU;
@@ -3082,6 +3069,38 @@ export default function App() {
     }
   };
 
+  const handleAddAlfabeWord = (e) => {
+    e.preventDefault();
+    const cleanWord = newWordText.trim();
+    if (!cleanWord) return;
+    const cleanLetter =
+      String(newWordLetter || '').trim().charAt(0).toUpperCase() ||
+      inferFirstLetter({ word: cleanWord });
+    const entry = {
+      id: `alf-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      letter: cleanLetter,
+      word: cleanWord,
+      image_url: newWordImageUrl.trim()
+    };
+    setAlfabeWords((prev) => [...prev, entry]);
+    setNewWordText('');
+    setNewWordImageUrl('');
+    setAlfabeMsg(`Peyva "${cleanWord}" (${cleanLetter}) li bankeya ALFABE hate zêdekirin.`);
+  };
+
+  const handleDeleteAlfabeWord = (id) => {
+    setAlfabeWords((prev) => {
+      const next = prev.filter((w) => w.id !== id);
+      return next.length > 0 ? next : ALFABE_DEFAULT_WORDS;
+    });
+    setAlfabeMsg('Peyv hate jêbirin.');
+  };
+
+  const handleResetAlfabeWords = () => {
+    setAlfabeWords(ALFABE_DEFAULT_WORDS);
+    setAlfabeMsg('Bankeya peyvên ALFABE vegeriya rewşa destpêkê.');
+  };
+
   const filteredMaterials = useMemo(() => {
     return materials.filter((m) => {
       const matchesCat =
@@ -3288,6 +3307,37 @@ export default function App() {
     );
   };
 
+  const persistDictionaryEntry = async (payload, existingId) => {
+    const isCustomRow = existingId && !String(existingId).startsWith('b-');
+    if (isCustomRow) {
+      const { error } = await supabase
+        .from('dictionary_entries')
+        .update(payload)
+        .eq('id', existingId);
+      if (error) throw error;
+      return;
+    }
+
+    const { data: existingRows } = await supabase
+      .from('dictionary_entries')
+      .select('id')
+      .ilike('word', payload.word)
+      .limit(1);
+
+    if (Array.isArray(existingRows) && existingRows.length > 0) {
+      const { error } = await supabase
+        .from('dictionary_entries')
+        .update(payload)
+        .eq('id', existingRows[0].id);
+      if (error) throw error;
+    } else {
+      const { error } = await supabase
+        .from('dictionary_entries')
+        .insert([payload]);
+      if (error) throw error;
+    }
+  };
+
   const handleSaveEditedDictionaryEntry = async (entry) => {
     if (!editingDictWord.trim()) return;
     setAllTextSaving(true);
@@ -3313,19 +3363,7 @@ export default function App() {
     };
 
     try {
-      const isCustomRow = entry.id && !String(entry.id).startsWith('b-');
-      if (isCustomRow) {
-        const { error } = await supabase
-          .from('dictionary_entries')
-          .update(payload)
-          .eq('id', entry.id);
-        if (error) throw error;
-      } else {
-        const { error } = await supabase
-          .from('dictionary_entries')
-          .upsert([payload], { onConflict: 'word' });
-        if (error) throw error;
-      }
+      await persistDictionaryEntry(payload, entry.id);
       setEditingDictKey('');
       await fetchDictionaryEntries();
       const msg = `Peyva "${payload.word}" hate tomarkirin.`;
@@ -3364,10 +3402,7 @@ export default function App() {
       }
     };
     try {
-      const { error } = await supabase
-        .from('dictionary_entries')
-        .upsert([payload], { onConflict: 'word' });
-      if (error) throw error;
+      await persistDictionaryEntry(payload, null);
       setNewDictWord('');
       setNewDictPos('navdêr');
       setNewDictMeaningKu('');
@@ -5223,6 +5258,88 @@ export default function App() {
                     )}
                   </div>
                 </form>
+
+                {/* ALFABE Kelime Bankası Yönetimi */}
+                <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="text-lg font-black text-slate-900">
+                      Bankeya Peyvên ALFABE ({alfabeWords.length})
+                    </h2>
+                    <button
+                      type="button"
+                      onClick={handleResetAlfabeWords}
+                      className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700"
+                    >
+                      Vegerîne Destpêkê
+                    </button>
+                  </div>
+
+                  {alfabeMsg && (
+                    <div className="p-3 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-bold">
+                      {alfabeMsg}
+                    </div>
+                  )}
+
+                  <form
+                    onSubmit={handleAddAlfabeWord}
+                    className="grid grid-cols-1 sm:grid-cols-4 gap-3"
+                  >
+                    <select
+                      value={newWordLetter}
+                      onChange={(e) => setNewWordLetter(e.target.value)}
+                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold"
+                    >
+                      {KURDISH_LETTERS_POOL.map((ltr) => (
+                        <option key={ltr} value={ltr}>
+                          {ltr}
+                        </option>
+                      ))}
+                    </select>
+                    <input
+                      type="text"
+                      required
+                      value={newWordText}
+                      onChange={(e) => setNewWordText(e.target.value)}
+                      placeholder="Peyv (mînak: Stêrk)"
+                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                    />
+                    <input
+                      type="text"
+                      value={newWordImageUrl}
+                      onChange={(e) => setNewWordImageUrl(e.target.value)}
+                      placeholder="URL-ya Wêneyî (opsiyonel)"
+                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                    />
+                    <button
+                      type="submit"
+                      className="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold inline-flex items-center justify-center gap-1"
+                    >
+                      <Plus className="w-4 h-4" />
+                      <span>Peyvê Zêde Bike</span>
+                    </button>
+                  </form>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 max-h-56 overflow-y-auto pt-1">
+                    {alfabeWords.map((w) => (
+                      <div
+                        key={w.id}
+                        className="p-2 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-1 text-xs"
+                      >
+                        <span className="truncate font-bold text-slate-800">
+                          <strong className="text-red-700">{w.letter}</strong>: {w.word}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteAlfabeWord(w.id)}
+                          className="p-1 text-rose-600 hover:bg-rose-50 rounded"
+                          title="Jê bibe"
+                        >
+                          <Trash2 className="w-3 h-3" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </section>
 
                 <form
                   onSubmit={handleCreateExercise}
