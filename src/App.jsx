@@ -129,6 +129,30 @@ function sanitizeStorageFileName(fileName = 'dosya') {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${cleanBase}.${cleanExt}`;
 }
 
+function normalizeDictionaryEntry(entry = {}) {
+  const meanings = {
+    ...(entry.meanings_i18n || {}),
+    ...(entry.meaning_ku ? { KU: entry.meaning_ku } : {}),
+    ...(entry.meaning_tr ? { TR: entry.meaning_tr } : {}),
+    ...(entry.meaning_en ? { EN: entry.meaning_en } : {})
+  };
+  const examples = {
+    ...(entry.examples_i18n || {}),
+    ...(entry.example_sentence ? { KU: entry.example_sentence } : {})
+  };
+  return {
+    ...entry,
+    word: String(entry.word || '').trim(),
+    part_of_speech: String(entry.part_of_speech || 'navdêr').trim(),
+    meaning_ku: meanings.KU || entry.meaning_ku || '',
+    meaning_tr: meanings.TR || entry.meaning_tr || '',
+    meaning_en: meanings.EN || entry.meaning_en || '',
+    example_sentence: examples.KU || entry.example_sentence || '',
+    meanings_i18n: meanings,
+    examples_i18n: examples
+  };
+}
+
 function ALFABE({
   exercises = [],
   gamesReset = false,
@@ -2656,6 +2680,7 @@ export default function App() {
   const [unitFinished, setUnitFinished] = useState(false);
 
   const [dictQuery, setDictQuery] = useState('');
+  const [dictOnlyFavorites, setDictOnlyFavorites] = useState(false);
   const [customDictEntries, setCustomDictEntries] = useState([]);
   const [favoriteWords, setFavoriteWords] = useState(() => {
     try {
@@ -2848,7 +2873,7 @@ export default function App() {
         .select('*')
         .order('word', { ascending: true });
       if (!error && Array.isArray(data)) {
-        setCustomDictEntries(data);
+        setCustomDictEntries(data.map(normalizeDictionaryEntry));
       }
     } catch {}
   }, []);
@@ -3079,34 +3104,34 @@ export default function App() {
   const allDictionaryWords = useMemo(() => {
     const map = new Map();
     BUILTIN_DICTIONARY.forEach((entry) => {
-      map.set(entry.word.toLowerCase(), entry);
-    });
-    customDictEntries.forEach((entry) => {
-      if (entry.word) {
-        map.set(entry.word.toLowerCase(), {
-          ...entry,
-          meanings_i18n: entry.meanings_i18n || {
-            KU: entry.meaning_ku || '',
-            TR: entry.meaning_tr || '',
-            EN: entry.meaning_en || ''
-          },
-          examples_i18n: entry.examples_i18n || {
-            KU: entry.example_sentence || ''
-          }
-        });
+      const normalized = normalizeDictionaryEntry(entry);
+      if (normalized.word) {
+        map.set(normalized.word.toLowerCase(), normalized);
       }
     });
-    return Array.from(map.values());
+    customDictEntries.forEach((entry) => {
+      const normalized = normalizeDictionaryEntry(entry);
+      if (normalized.word) {
+        map.set(normalized.word.toLowerCase(), normalized);
+      }
+    });
+    return Array.from(map.values()).sort((a, b) =>
+      a.word.localeCompare(b.word, 'ku', { sensitivity: 'base' })
+    );
   }, [customDictEntries]);
 
   const filteredDictionaryWords = useMemo(() => {
     const q = dictQuery.trim().toLowerCase();
-    if (!q) return allDictionaryWords;
     return allDictionaryWords.filter((item) => {
+      if (dictOnlyFavorites && !favoriteWords.includes(item.word)) {
+        return false;
+      }
+      if (!q) return true;
       const meaningsText = Object.values(item.meanings_i18n || {}).join(' ');
       const examplesText = Object.values(item.examples_i18n || {}).join(' ');
       return (
         (item.word || '').toLowerCase().includes(q) ||
+        (item.part_of_speech || '').toLowerCase().includes(q) ||
         (item.meaning_ku || '').toLowerCase().includes(q) ||
         (item.meaning_tr || '').toLowerCase().includes(q) ||
         (item.meaning_en || '').toLowerCase().includes(q) ||
@@ -3114,7 +3139,17 @@ export default function App() {
         examplesText.toLowerCase().includes(q)
       );
     });
-  }, [allDictionaryWords, dictQuery]);
+  }, [allDictionaryWords, dictQuery, dictOnlyFavorites, favoriteWords]);
+
+  useEffect(() => {
+    if (!selectedDictWord) return;
+    const fresh = allDictionaryWords.find(
+      (item) => item.word.toLowerCase() === selectedDictWord.word.toLowerCase()
+    );
+    if (fresh) {
+      setSelectedDictWord(fresh);
+    }
+  }, [allDictionaryWords, selectedDictWord]);
 
   const speakWord = (wordText) => {
     if (!wordText || typeof window === 'undefined' || !('speechSynthesis' in window)) {
@@ -3241,14 +3276,15 @@ export default function App() {
   };
 
   const startEditingDictionaryEntry = (entry) => {
-    setEditingDictKey(entry.id || entry.word);
-    setEditingDictWord(entry.word || '');
-    setEditingDictPos(entry.part_of_speech || 'navdêr');
-    setEditingDictKu(entry.meanings_i18n?.KU || entry.meaning_ku || '');
-    setEditingDictTr(entry.meanings_i18n?.TR || entry.meaning_tr || '');
-    setEditingDictEn(entry.meanings_i18n?.EN || entry.meaning_en || '');
+    const normalized = normalizeDictionaryEntry(entry);
+    setEditingDictKey(normalized.id || normalized.word);
+    setEditingDictWord(normalized.word);
+    setEditingDictPos(normalized.part_of_speech || 'navdêr');
+    setEditingDictKu(normalized.meanings_i18n?.KU || normalized.meaning_ku || '');
+    setEditingDictTr(normalized.meanings_i18n?.TR || normalized.meaning_tr || '');
+    setEditingDictEn(normalized.meanings_i18n?.EN || normalized.meaning_en || '');
     setEditingDictExample(
-      entry.examples_i18n?.KU || entry.example_sentence || ''
+      normalized.examples_i18n?.KU || normalized.example_sentence || ''
     );
   };
 
@@ -3256,6 +3292,7 @@ export default function App() {
     if (!editingDictWord.trim()) return;
     setAllTextSaving(true);
     setAllTextMsg('');
+    setDictMsg('');
     const payload = {
       word: editingDictWord.trim(),
       part_of_speech: editingDictPos.trim() || 'navdêr',
@@ -3291,11 +3328,14 @@ export default function App() {
       }
       setEditingDictKey('');
       await fetchDictionaryEntries();
-      setAllTextMsg(`Peyva "${payload.word}" hate tomarkirin.`);
+      const msg = `Peyva "${payload.word}" hate tomarkirin.`;
+      setAllTextMsg(msg);
+      setDictMsg(msg);
     } catch (err) {
-      setAllTextMsg(
-        'Xeletiya tomarkirina peyvê: ' + (err?.message || 'Xeletiya nediyar')
-      );
+      const errText =
+        'Xeletiya tomarkirina peyvê: ' + (err?.message || 'Xeletiya nediyar');
+      setAllTextMsg(errText);
+      setDictMsg(errText);
     } finally {
       setAllTextSaving(false);
     }
@@ -3306,6 +3346,7 @@ export default function App() {
     if (!newDictWord.trim()) return;
     setAllTextSaving(true);
     setAllTextMsg('');
+    setDictMsg('');
     const payload = {
       word: newDictWord.trim(),
       part_of_speech: newDictPos.trim() || 'navdêr',
@@ -3334,11 +3375,14 @@ export default function App() {
       setNewDictMeaningEn('');
       setNewDictExample('');
       await fetchDictionaryEntries();
-      setAllTextMsg(`Peyva nû "${payload.word}" hate zêdekirin.`);
+      const msg = `Peyva nû "${payload.word}" hate zêdekirin.`;
+      setAllTextMsg(msg);
+      setDictMsg(msg);
     } catch (err) {
-      setAllTextMsg(
-        'Xeletiya zêdekirina peyvê: ' + (err?.message || 'Xeletiya nediyar')
-      );
+      const errText =
+        'Xeletiya zêdekirina peyvê: ' + (err?.message || 'Xeletiya nediyar');
+      setAllTextMsg(errText);
+      setDictMsg(errText);
     } finally {
       setAllTextSaving(false);
     }
@@ -3348,18 +3392,25 @@ export default function App() {
     if (!entry?.id || String(entry.id).startsWith('b-')) return;
     setAllTextSaving(true);
     setAllTextMsg('');
+    setDictMsg('');
     try {
       const { error } = await supabase
         .from('dictionary_entries')
         .delete()
         .eq('id', entry.id);
       if (error) throw error;
+      if (selectedDictWord?.word?.toLowerCase() === entry.word?.toLowerCase()) {
+        setSelectedDictWord(null);
+      }
       await fetchDictionaryEntries();
-      setAllTextMsg(`Peyva "${entry.word}" hate jêbirin.`);
+      const msg = `Peyva "${entry.word}" hate jêbirin.`;
+      setAllTextMsg(msg);
+      setDictMsg(msg);
     } catch (err) {
-      setAllTextMsg(
-        'Xeletiya jêbirina peyvê: ' + (err?.message || 'Xeletiya nediyar')
-      );
+      const errText =
+        'Xeletiya jêbirina peyvê: ' + (err?.message || 'Xeletiya nediyar');
+      setAllTextMsg(errText);
+      setDictMsg(errText);
     } finally {
       setAllTextSaving(false);
     }
@@ -4201,13 +4252,33 @@ export default function App() {
 
         {activeView === 'ferheng' && (
           <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h1 className="text-2xl font-black text-slate-900 flex items-center gap-2">
-                <BookA className="w-6 h-6 text-red-700" />
-                <span>{ui.nav_ferheng}</span>
-              </h1>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+              <div className="flex items-center gap-3">
+                <h1 className="text-2xl font-black text-slate-900 flex items-center gap-2">
+                  <BookA className="w-6 h-6 text-red-700" />
+                  <span>{ui.nav_ferheng}</span>
+                </h1>
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-100 text-slate-700">
+                  {filteredDictionaryWords.length} / {allDictionaryWords.length}
+                </span>
+              </div>
 
-              <div className="flex items-center gap-2 w-full sm:w-auto">
+              <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                <button
+                  type="button"
+                  onClick={() => setDictOnlyFavorites((v) => !v)}
+                  className={`px-3 py-2 rounded-xl border text-xs font-extrabold inline-flex items-center gap-1.5 transition ${
+                    dictOnlyFavorites
+                      ? 'bg-amber-50 border-amber-300 text-amber-800'
+                      : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                  }`}
+                >
+                  <Star className="w-3.5 h-3.5" />
+                  <span>
+                    {ui.favorite_label} ({favoriteWords.length})
+                  </span>
+                </button>
+
                 <input
                   type="text"
                   value={dictQuery}
@@ -4215,6 +4286,18 @@ export default function App() {
                   placeholder={ui.ferheng_search_placeholder}
                   className="flex-1 sm:w-72 px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
                 />
+
+                {dictQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setDictQuery('')}
+                    className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700"
+                    title="Paqij bike"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+
                 <button
                   type="button"
                   onClick={() => {}}
@@ -4224,6 +4307,101 @@ export default function App() {
                 </button>
               </div>
             </div>
+
+            {selectedDictWord && (
+              <div className="p-5 rounded-2xl border border-red-200 bg-red-50/40 space-y-3">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="space-y-1">
+                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-red-700">
+                      {ui.detail_label}
+                    </div>
+                    <div className="flex items-baseline gap-2">
+                      <h2 className="text-2xl font-black text-slate-900">
+                        {selectedDictWord.word}
+                      </h2>
+                      {selectedDictWord.part_of_speech && (
+                        <span className="text-xs italic text-slate-600">
+                          ({selectedDictWord.part_of_speech})
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => speakWord(selectedDictWord.word)}
+                      className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-800 inline-flex items-center gap-1"
+                    >
+                      <Volume2 className="w-3.5 h-3.5 text-red-700" />
+                      <span>{ui.pronounce_label}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => toggleFavoriteWord(selectedDictWord.word)}
+                      className={`px-3 py-1.5 rounded-lg border text-xs font-bold inline-flex items-center gap-1 ${
+                        favoriteWords.includes(selectedDictWord.word)
+                          ? 'bg-amber-50 border-amber-300 text-amber-800'
+                          : 'bg-white border-slate-200 text-slate-700'
+                      }`}
+                    >
+                      <Star className="w-3.5 h-3.5" />
+                      <span>
+                        {favoriteWords.includes(selectedDictWord.word)
+                          ? ui.in_favorite_label
+                          : ui.add_favorite_label}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedDictWord(null)}
+                      className="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                  {(selectedDictWord.meanings_i18n?.KU || selectedDictWord.meaning_ku) && (
+                    <div className="p-3 rounded-xl bg-white border border-slate-200">
+                      <div className="font-extrabold text-slate-500 mb-0.5">KU</div>
+                      <div className="text-slate-900 font-medium">
+                        {selectedDictWord.meanings_i18n?.KU || selectedDictWord.meaning_ku}
+                      </div>
+                    </div>
+                  )}
+                  {(selectedDictWord.meanings_i18n?.TR || selectedDictWord.meaning_tr) && (
+                    <div className="p-3 rounded-xl bg-white border border-slate-200">
+                      <div className="font-extrabold text-slate-500 mb-0.5">TR</div>
+                      <div className="text-slate-900 font-medium">
+                        {selectedDictWord.meanings_i18n?.TR || selectedDictWord.meaning_tr}
+                      </div>
+                    </div>
+                  )}
+                  {(selectedDictWord.meanings_i18n?.EN || selectedDictWord.meaning_en) && (
+                    <div className="p-3 rounded-xl bg-white border border-slate-200">
+                      <div className="font-extrabold text-slate-500 mb-0.5">EN</div>
+                      <div className="text-slate-900 font-medium">
+                        {selectedDictWord.meanings_i18n?.EN || selectedDictWord.meaning_en}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {(selectedDictWord.examples_i18n?.[selectedLang] ||
+                  selectedDictWord.examples_i18n?.KU ||
+                  selectedDictWord.example_sentence) && (
+                  <p className="text-xs italic text-slate-700 bg-white/80 p-3 rounded-xl border border-slate-200">
+                    “
+                    {selectedDictWord.examples_i18n?.[selectedLang] ||
+                      selectedDictWord.examples_i18n?.KU ||
+                      selectedDictWord.example_sentence}
+                    ”
+                  </p>
+                )}
+              </div>
+            )}
 
             {filteredDictionaryWords.length === 0 ? (
               <p className="text-sm text-slate-500 py-6 text-center">
@@ -4251,7 +4429,11 @@ export default function App() {
                       className="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-2"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-baseline gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedDictWord(entry)}
+                          className="flex items-baseline gap-2 text-left hover:text-red-700 transition"
+                        >
                           <span className="text-lg font-black text-slate-900">
                             {entry.word}
                           </span>
@@ -4260,7 +4442,7 @@ export default function App() {
                               ({entry.part_of_speech})
                             </span>
                           )}
-                        </div>
+                        </button>
 
                         <div className="flex items-center gap-1.5">
                           <button
