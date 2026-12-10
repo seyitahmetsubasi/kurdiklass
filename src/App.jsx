@@ -1381,8 +1381,6 @@ function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
   );
 }
 
-const ADMIN_PASSCODE = 'kurdiklass2026';
-
 const ACCEPTED_CONTENT_TYPES =
   'video/*,audio/*,application/pdf,.ppt,.pptx,.odp,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.oasis.opendocument.presentation,image/*';
 
@@ -4472,7 +4470,9 @@ export default function App() {
   const [activeMaterialTab, setActiveMaterialTab] = useState('content');
 
   const [isAdmin, setIsAdmin] = useState(false);
-  const [passcodeInput, setPasscodeInput] = useState('');
+  const [adminEmail, setAdminEmail] = useState('');
+  const [adminPassword, setAdminPassword] = useState('');
+  const [authLoading, setAuthLoading] = useState(false);
   const [passcodeError, setPasscodeError] = useState('');
 
   const [editingMaterialId, setEditingMaterialId] = useState(null);
@@ -4590,6 +4590,22 @@ export default function App() {
   }, [selectedLang, customTranslations]);
 
   useEffect(() => {
+    let active = true;
+    const syncAdminSession = (user) => {
+      if (!active) return;
+      setIsAdmin(user?.app_metadata?.role === 'admin');
+    };
+    supabase.auth.getUser().then(({ data: { user } }) => syncAdminSession(user));
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      syncAdminSession(session?.user || null);
+    });
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  useEffect(() => {
     try {
       localStorage.setItem('kurdiklass_lang', selectedLang);
     } catch {}
@@ -4684,7 +4700,7 @@ export default function App() {
       const { data: catData, error: catErr } = await supabase
         .from('categories')
         .select('*')
-        .order('id', { ascending: true });
+        .order('sort_order', { ascending: true });
 
       if (!catErr && Array.isArray(catData) && catData.length > 0) {
         const hiddenSlugs = new Set(['ders', 'ferheng', 'listik']);
@@ -4728,7 +4744,7 @@ export default function App() {
   const fetchDictionaryEntries = useCallback(async () => {
     try {
       const { data, error } = await supabase
-        .from('dictionary_entries')
+        .from('dictionary')
         .select('*')
         .order('word', { ascending: true });
       if (!error && Array.isArray(data)) {
@@ -5208,13 +5224,13 @@ export default function App() {
       );
       if (existingCustom?.id) {
         const { error } = await supabase
-          .from('dictionary_entries')
+          .from('dictionary')
           .update(payload)
           .eq('id', existingCustom.id);
         if (error) throw error;
       } else {
         const { error } = await supabase
-          .from('dictionary_entries')
+          .from('dictionary')
           .insert([payload]);
         if (error) throw error;
       }
@@ -5328,7 +5344,7 @@ export default function App() {
 
     try {
       const { error } = await supabase
-        .from('dictionary_entries')
+        .from('dictionary')
         .insert([payload]);
       if (error) throw error;
       setNewDictWord('');
@@ -5488,15 +5504,31 @@ export default function App() {
     }
   };
 
-  const handleAdminLogin = (e) => {
+  const handleAdminLogin = async (e) => {
     e.preventDefault();
-    if (passcodeInput.trim() === ADMIN_PASSCODE) {
+    setAuthLoading(true);
+    setPasscodeError('');
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({ email: adminEmail.trim(), password: adminPassword });
+      if (error) throw error;
+      if (data.user?.app_metadata?.role !== 'admin') {
+        await supabase.auth.signOut();
+        throw new Error('Bu hesapta yönetici yetkisi bulunmuyor.');
+      }
       setIsAdmin(true);
-      setPasscodeError('');
-      setPasscodeInput('');
-    } else {
-      setPasscodeError('Şîfre şaş e.');
+      setAdminPassword('');
+    } catch (error) {
+      setPasscodeError(error?.message || 'Giriş yapılamadı.');
+    } finally {
+      setAuthLoading(false);
     }
+  };
+
+  const handleAdminLogout = async () => {
+    await supabase.auth.signOut();
+    setIsAdmin(false);
+    setAdminEmail('');
+    setAdminPassword('');
   };
 
   const renderMaterialMediaPreview = (item) => {
@@ -6468,7 +6500,7 @@ export default function App() {
                   <Lock className="w-5 h-5 text-red-700" />
                   <span>{ui.admin_login_title}</span>
                 </div>
-                <p className="text-xs text-slate-500">{ui.admin_login_desc}</p>
+                <p className="text-xs text-slate-500">Yönetici hesabınızın e-posta adresi ve şifresiyle giriş yapın.</p>
 
                 {passcodeError && (
                   <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold">
@@ -6478,17 +6510,29 @@ export default function App() {
 
                 <form onSubmit={handleAdminLogin} className="space-y-3">
                   <input
+                    type="email"
+                    autoComplete="username"
+                    value={adminEmail}
+                    onChange={(e) => setAdminEmail(e.target.value)}
+                    placeholder="E-posta adresi"
+                    required
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                  />
+                  <input
                     type="password"
-                    value={passcodeInput}
-                    onChange={(e) => setPasscodeInput(e.target.value)}
-                    placeholder="Şîfre..."
+                    autoComplete="current-password"
+                    value={adminPassword}
+                    onChange={(e) => setAdminPassword(e.target.value)}
+                    placeholder="Şifre"
+                    required
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
                   />
                   <button
                     type="submit"
-                    className="w-full py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-sm font-extrabold"
+                    disabled={authLoading}
+                    className="w-full py-2.5 rounded-xl bg-red-700 hover:bg-red-800 disabled:opacity-60 text-white text-sm font-extrabold"
                   >
-                    {ui.admin_login_btn}
+                    {authLoading ? 'Giriş yapılıyor…' : ui.admin_login_btn}
                   </button>
                 </form>
               </div>
@@ -6504,7 +6548,7 @@ export default function App() {
 
                   <button
                     type="button"
-                    onClick={() => setIsAdmin(false)}
+                    onClick={handleAdminLogout}
                     className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-800"
                   >
                     <LogOut className="w-3.5 h-3.5" />
