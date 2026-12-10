@@ -4603,6 +4603,9 @@ export default function App() {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       syncAdminSession(session?.user || null);
       if (event === 'PASSWORD_RECOVERY') {
+        // Keep the recovery session active and show the password form,
+        // rather than rendering the admin dashboard for an admin-role user.
+        setIsAdmin(false);
         setIsPasswordRecovery(true);
         setActiveView('admin');
         setPasscodeError('');
