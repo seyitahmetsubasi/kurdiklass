@@ -4474,6 +4474,10 @@ export default function App() {
   const [adminPassword, setAdminPassword] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
   const [passcodeError, setPasscodeError] = useState('');
+  const [isPasswordRecovery, setIsPasswordRecovery] = useState(false);
+  const [recoveryEmailSent, setRecoveryEmailSent] = useState(false);
+  const [newAdminPassword, setNewAdminPassword] = useState('');
+  const [confirmAdminPassword, setConfirmAdminPassword] = useState('');
 
   const [editingMaterialId, setEditingMaterialId] = useState(null);
   const [title, setTitle] = useState('');
@@ -4596,8 +4600,13 @@ export default function App() {
       setIsAdmin(user?.app_metadata?.role === 'admin');
     };
     supabase.auth.getUser().then(({ data: { user } }) => syncAdminSession(user));
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       syncAdminSession(session?.user || null);
+      if (event === 'PASSWORD_RECOVERY') {
+        setIsPasswordRecovery(true);
+        setActiveView('admin');
+        setPasscodeError('');
+      }
     });
     return () => {
       active = false;
@@ -5529,6 +5538,57 @@ export default function App() {
     setIsAdmin(false);
     setAdminEmail('');
     setAdminPassword('');
+  };
+
+  const handleForgotPassword = async () => {
+    const email = adminEmail.trim();
+    if (!email) {
+      setPasscodeError('Önce e-posta adresinizi yazın.');
+      return;
+    }
+    setAuthLoading(true);
+    setPasscodeError('');
+    setRecoveryEmailSent(false);
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin
+      });
+      if (error) throw error;
+      setRecoveryEmailSent(true);
+    } catch (error) {
+      setPasscodeError(error?.message || 'Şifre sıfırlama e-postası gönderilemedi.');
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
+  const handleAdminPasswordUpdate = async (e) => {
+    e.preventDefault();
+    setPasscodeError('');
+    if (newAdminPassword.length < 8) {
+      setPasscodeError('Yeni şifreniz en az 8 karakter olmalı.');
+      return;
+    }
+    if (newAdminPassword !== confirmAdminPassword) {
+      setPasscodeError('Şifreler birbiriyle eşleşmiyor.');
+      return;
+    }
+    setAuthLoading(true);
+    try {
+      const { data, error } = await supabase.auth.updateUser({ password: newAdminPassword });
+      if (error) throw error;
+      setIsAdmin(data.user?.app_metadata?.role === 'admin');
+      setIsPasswordRecovery(false);
+      setNewAdminPassword('');
+      setConfirmAdminPassword('');
+      setAdminPassword('');
+      setPasscodeError('');
+      window.history.replaceState({}, document.title, window.location.pathname);
+    } catch (error) {
+      setPasscodeError(error?.message || 'Şifre güncellenemedi. E-postadaki bağlantı süresi dolmuş olabilir.');
+    } finally {
+      setAuthLoading(false);
+    }
   };
 
   const renderMaterialMediaPreview = (item) => {
@@ -6498,43 +6558,94 @@ export default function App() {
               <div className="max-w-md mx-auto bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-xs">
                 <div className="flex items-center gap-2 text-lg font-black text-slate-900">
                   <Lock className="w-5 h-5 text-red-700" />
-                  <span>{ui.admin_login_title}</span>
+                  <span>{isPasswordRecovery ? 'Yeni yönetici şifresi belirle' : ui.admin_login_title}</span>
                 </div>
-                <p className="text-xs text-slate-500">Yönetici hesabınızın e-posta adresi ve şifresiyle giriş yapın.</p>
+                <p className="text-xs text-slate-500">
+                  {isPasswordRecovery
+                    ? 'E-postanıza gelen güvenli bağlantıyı doğruladınız. Yeni şifrenizi belirleyin.'
+                    : 'Yönetici hesabınızın e-posta adresi ve şifresiyle giriş yapın.'}
+                </p>
 
                 {passcodeError && (
                   <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold">
                     {passcodeError}
                   </div>
                 )}
+                {recoveryEmailSent && !isPasswordRecovery && (
+                  <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                    Şifre yenileme bağlantısı e-posta adresinize gönderildi. Gelen kutunuzu ve spam klasörünü kontrol edin.
+                  </div>
+                )}
 
-                <form onSubmit={handleAdminLogin} className="space-y-3">
-                  <input
-                    type="email"
-                    autoComplete="username"
-                    value={adminEmail}
-                    onChange={(e) => setAdminEmail(e.target.value)}
-                    placeholder="E-posta adresi"
-                    required
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-                  />
-                  <input
-                    type="password"
-                    autoComplete="current-password"
-                    value={adminPassword}
-                    onChange={(e) => setAdminPassword(e.target.value)}
-                    placeholder="Şifre"
-                    required
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-                  />
-                  <button
-                    type="submit"
-                    disabled={authLoading}
-                    className="w-full py-2.5 rounded-xl bg-red-700 hover:bg-red-800 disabled:opacity-60 text-white text-sm font-extrabold"
-                  >
-                    {authLoading ? 'Giriş yapılıyor…' : ui.admin_login_btn}
-                  </button>
-                </form>
+                {isPasswordRecovery ? (
+                  <form onSubmit={handleAdminPasswordUpdate} className="space-y-3">
+                    <input
+                      type="password"
+                      autoComplete="new-password"
+                      value={newAdminPassword}
+                      onChange={(e) => setNewAdminPassword(e.target.value)}
+                      placeholder="Yeni şifre (en az 8 karakter)"
+                      minLength={8}
+                      required
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                    />
+                    <input
+                      type="password"
+                      autoComplete="new-password"
+                      value={confirmAdminPassword}
+                      onChange={(e) => setConfirmAdminPassword(e.target.value)}
+                      placeholder="Yeni şifreyi tekrar yazın"
+                      minLength={8}
+                      required
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                    />
+                    <button
+                      type="submit"
+                      disabled={authLoading}
+                      className="w-full py-2.5 rounded-xl bg-red-700 hover:bg-red-800 disabled:opacity-60 text-white text-sm font-extrabold"
+                    >
+                      {authLoading ? 'Şifre güncelleniyor…' : 'Yeni şifreyi kaydet'}
+                    </button>
+                  </form>
+                ) : (
+                  <>
+                    <form onSubmit={handleAdminLogin} className="space-y-3">
+                      <input
+                        type="email"
+                        autoComplete="username"
+                        value={adminEmail}
+                        onChange={(e) => setAdminEmail(e.target.value)}
+                        placeholder="E-posta adresi"
+                        required
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                      />
+                      <input
+                        type="password"
+                        autoComplete="current-password"
+                        value={adminPassword}
+                        onChange={(e) => setAdminPassword(e.target.value)}
+                        placeholder="Şifre"
+                        required
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                      />
+                      <button
+                        type="submit"
+                        disabled={authLoading}
+                        className="w-full py-2.5 rounded-xl bg-red-700 hover:bg-red-800 disabled:opacity-60 text-white text-sm font-extrabold"
+                      >
+                        {authLoading ? 'Giriş yapılıyor…' : ui.admin_login_btn}
+                      </button>
+                    </form>
+                    <button
+                      type="button"
+                      onClick={handleForgotPassword}
+                      disabled={authLoading}
+                      className="w-full text-center text-sm font-bold text-red-700 hover:underline disabled:opacity-60"
+                    >
+                      {authLoading ? 'E-posta gönderiliyor…' : 'Şifremi unuttum'}
+                    </button>
+                  </>
+                )}
               </div>
             ) : (
               <>
