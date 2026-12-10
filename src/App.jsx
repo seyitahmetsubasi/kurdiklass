@@ -7167,22 +7167,38 @@ export default function App() {
                     </button>
                   </form>
 
-                  <div className="flex flex-wrap gap-2 pt-1">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-1">
                     {alfabeWords.map((w) => (
                       <div
                         key={w.id}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold"
+                        className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200"
                       >
-                        <span className="text-red-700 font-black">
-                          {inferFirstLetter(w)}
-                        </span>
-                        <span>{w.word}</span>
+                        <div className="w-14 h-14 shrink-0 rounded-lg bg-white border border-slate-200 overflow-hidden flex items-center justify-center">
+                          {w.image_url ? (
+                            <img src={w.image_url} alt={w.word} className="w-full h-full object-cover" />
+                          ) : (
+                            <span className="text-xl font-black text-slate-300">{inferFirstLetter(w)}</span>
+                          )}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="text-xs font-black text-red-700">{inferFirstLetter(w)}</div>
+                          <div className="text-sm font-bold text-slate-800 truncate">{w.word}</div>
+                          <button
+                            type="button"
+                            onClick={(e) => handleTriggerInlinePhotoUpload(e, { wordItem: w })}
+                            disabled={inlinePhotoSaving}
+                            className="mt-1 text-[11px] font-extrabold text-blue-700 hover:text-blue-900 disabled:opacity-50"
+                          >
+                            {w.image_url ? 'Görseli değiştir' : '＋ Görsel yükle'}
+                          </button>
+                        </div>
                         <button
                           type="button"
                           onClick={() => handleDeleteAlfabeWord(w.id)}
-                          className="text-slate-400 hover:text-red-600 ml-1"
+                          aria-label={w.word + ' kelimesini sil'}
+                          className="shrink-0 p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50"
                         >
-                          ×
+                          <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
                     ))}
