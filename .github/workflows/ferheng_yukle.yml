@@ -20,6 +20,6 @@ jobs:
 
       - name: Kelimeleri çek ve Supabase'e gönder
         env:
-          SUPABASE_URL: 'https://mzsxryxuvyllljvbrzul.supabase.co'
-          SUPABASE_KEY: 'sb_publishable_a_Ujek9gxuIV9vESF2xl4A_ibpGwUV_'
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python scripts/sync_ferheng.py
