@@ -5554,7 +5554,7 @@ export default function App() {
     setRecoveryEmailSent(false);
     try {
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: window.location.origin
+        redirectTo: 'https://kurdiklass1.vercel.app'
       });
       if (error) throw error;
       setRecoveryEmailSent(true);
