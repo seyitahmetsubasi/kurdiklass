@@ -777,7 +777,7 @@ function ALFABE({
               title="Vê lîstikê biguherîne"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-extrabold"
             >
-              <Pencil className="w-3.5 h-3.5" />
+              <Edit3 className="w-3.5 h-3.5" />
               <span>Vê lîstikê biguherîne</span>
             </button>
           )}
