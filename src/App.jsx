@@ -4475,6 +4475,7 @@ export default function App() {
   const [authLoading, setAuthLoading] = useState(false);
   const [passcodeError, setPasscodeError] = useState('');
   const [isPasswordRecovery, setIsPasswordRecovery] = useState(false);
+  const passwordRecoveryRef = useRef(false);
   const [recoveryEmailSent, setRecoveryEmailSent] = useState(false);
   const [newAdminPassword, setNewAdminPassword] = useState('');
   const [confirmAdminPassword, setConfirmAdminPassword] = useState('');
@@ -4596,20 +4597,22 @@ export default function App() {
   useEffect(() => {
     let active = true;
     const syncAdminSession = (user) => {
-      if (!active) return;
+      if (!active || passwordRecoveryRef.current) return;
       setIsAdmin(user?.app_metadata?.role === 'admin');
     };
     supabase.auth.getUser().then(({ data: { user } }) => syncAdminSession(user));
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      syncAdminSession(session?.user || null);
       if (event === 'PASSWORD_RECOVERY') {
-        // Keep the recovery session active and show the password form,
-        // rather than rendering the admin dashboard for an admin-role user.
+        // Lock the UI into recovery mode so a late getUser() result cannot
+        // switch to the admin dashboard before the new password is saved.
+        passwordRecoveryRef.current = true;
         setIsAdmin(false);
         setIsPasswordRecovery(true);
         setActiveView('admin');
         setPasscodeError('');
+        return;
       }
+      syncAdminSession(session?.user || null);
     });
     return () => {
       active = false;
@@ -5538,6 +5541,8 @@ export default function App() {
 
   const handleAdminLogout = async () => {
     await supabase.auth.signOut();
+    passwordRecoveryRef.current = false;
+    setIsPasswordRecovery(false);
     setIsAdmin(false);
     setAdminEmail('');
     setAdminPassword('');
@@ -5580,6 +5585,7 @@ export default function App() {
     try {
       const { data, error } = await supabase.auth.updateUser({ password: newAdminPassword });
       if (error) throw error;
+      passwordRecoveryRef.current = false;
       setIsAdmin(data.user?.app_metadata?.role === 'admin');
       setIsPasswordRecovery(false);
       setNewAdminPassword('');
