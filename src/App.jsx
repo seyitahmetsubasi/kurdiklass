@@ -167,6 +167,7 @@ function ALFABE({
   onDeductHeartOrReset,
   onCompleteUnit,
   onEditGameInAdmin,
+  onOpenAdminPanel,
   onTriggerPhotoUpload,
   inlinePhotoSaving = false,
   exMsg = '',
@@ -770,15 +771,21 @@ function ALFABE({
         </div>
 
         <div className="flex items-center gap-2">
-          {isAdmin && activeGameExercise && typeof onEditGameInAdmin === 'function' && (
+          {isAdmin && (
             <button
               type="button"
-              onClick={() => onEditGameInAdmin(activeGameExercise)}
-              title="Vê lîstikê biguherîne"
+              onClick={() => {
+                if (activeGameExercise && typeof onEditGameInAdmin === 'function') {
+                  onEditGameInAdmin(activeGameExercise);
+                } else if (typeof onOpenAdminPanel === 'function') {
+                  onOpenAdminPanel();
+                }
+              }}
+              title="Oyun yazılarını düzenle"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-extrabold"
             >
               <Edit3 className="w-3.5 h-3.5" />
-              <span>Vê lîstikê biguherîne</span>
+              <span>Oyun yazılarını düzenle</span>
             </button>
           )}
           <button
@@ -6185,6 +6192,7 @@ export default function App() {
               onDeductHeartOrReset={handleDeductHeart}
               onCompleteUnit={handleCompleteUnit}
               onEditGameInAdmin={(exObj) => setEditingGameExercise(exObj)}
+              onOpenAdminPanel={() => setActiveView('admin')}
               onTriggerPhotoUpload={handleTriggerInlinePhotoUpload}
               inlinePhotoSaving={inlinePhotoSaving}
               exMsg={exMsg}
