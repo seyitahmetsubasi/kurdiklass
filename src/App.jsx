@@ -4584,6 +4584,7 @@ export default function App() {
   const [unitFinished, setUnitFinished] = useState(false);
 
   const [dictQuery, setDictQuery] = useState('');
+  const [dictVisibleCount, setDictVisibleCount] = useState(60);
   const [dictOnlyFavorites, setDictOnlyFavorites] = useState(false);
   const [customDictEntries, setCustomDictEntries] = useState([]);
   const [favoriteWords, setFavoriteWords] = useState(() => {
@@ -4785,12 +4786,28 @@ export default function App() {
 
   const fetchDictionaryEntries = useCallback(async () => {
     try {
-      const { data, error } = await supabase
-        .from('dictionary')
-        .select('*')
-        .order('word', { ascending: true });
-      if (!error && Array.isArray(data)) {
-        setCustomDictEntries(data.map(normalizeDictionaryEntry));
+      // Supabase tek istekte en fazla 1000 satır döndürür; bu yüzden sayfa sayfa çekiyoruz.
+      const PAGE_SIZE = 1000;
+      const MAX_PAGES = 200;
+      const collected = [];
+      for (let page = 0; page < MAX_PAGES; page++) {
+        const from = page * PAGE_SIZE;
+        const { data, error } = await supabase
+          .from('dictionary')
+          .select('*')
+          .order('word', { ascending: true })
+          .order('id', { ascending: true })
+          .range(from, from + PAGE_SIZE - 1);
+        if (error) {
+          if (page === 0) return;
+          break;
+        }
+        if (!Array.isArray(data) || data.length === 0) break;
+        collected.push(...data);
+        if (data.length < PAGE_SIZE) break;
+      }
+      if (collected.length > 0) {
+        setCustomDictEntries(collected.map(normalizeDictionaryEntry));
       }
     } catch {}
   }, []);
@@ -5089,6 +5106,10 @@ export default function App() {
       );
     });
   }, [allDictionaryWords, dictQuery, dictOnlyFavorites, favoriteWords]);
+
+  useEffect(() => {
+    setDictVisibleCount(60);
+  }, [dictQuery, dictOnlyFavorites]);
 
   useEffect(() => {
     if (!selectedDictWord) return;
@@ -6523,7 +6544,7 @@ export default function App() {
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {filteredDictionaryWords.map((item, idx) => {
+                {filteredDictionaryWords.slice(0, dictVisibleCount).map((item, idx) => {
                   const isFav = favoriteWords.includes(item.word);
                   return (
                     <div
@@ -6584,6 +6605,21 @@ export default function App() {
                     </div>
                   );
                 })}
+              </div>
+            )}
+
+            {filteredDictionaryWords.length > dictVisibleCount && (
+              <div className="flex flex-col items-center gap-2 pt-2">
+                <span className="text-xs font-bold text-slate-500">
+                  {dictVisibleCount} / {filteredDictionaryWords.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setDictVisibleCount((c) => c + 120)}
+                  className="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold"
+                >
+                  Zêdetir Nîşan Bide (+120)
+                </button>
               </div>
             )}
           </section>
