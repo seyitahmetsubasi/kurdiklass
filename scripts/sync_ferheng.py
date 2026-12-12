@@ -1,3 +1,5 @@
+import base64
+import json
 import os
 import re
 import sys
@@ -41,6 +43,26 @@ def http_get_json(url, params=None, headers=None, tries=4):
             last_err = err
             time.sleep(1.5 * (attempt + 1))
     raise RuntimeError(f"İstek başarısız: {url} -> {last_err}")
+
+
+def preflight_key_check():
+    """Yanlış anahtar (anon/publishable) girilmişse, saatlerce taramadan önce hemen durdurur."""
+    key = SUPABASE_KEY.strip()
+    if key.startswith("sb_publishable_"):
+        sys.exit("HATA: SUPABASE_SERVICE_ROLE_KEY olarak 'publishable' anahtar girilmiş. "
+                 "Supabase > Project Settings > API Keys bölümündeki 'service_role' (secret) anahtarını kullan.")
+    if key.startswith("sb_secret_"):
+        return
+    parts = key.split(".")
+    if len(parts) == 3:
+        try:
+            payload = parts[1] + "=" * (-len(parts[1]) % 4)
+            role = json.loads(base64.urlsafe_b64decode(payload)).get("role")
+        except Exception:  # noqa: BLE001
+            return
+        if role != "service_role":
+            sys.exit(f"HATA: Girilen anahtarın rolü '{role}'. Burada 'service_role' anahtarı gerekir "
+                     "(Supabase > Project Settings > API Keys > Legacy anon, service_role API keys).")
 
 
 def get_existing_words():
@@ -153,27 +175,31 @@ def parse_page(title, wikitext, default_pos):
 
 
 def upload_to_supabase(rows):
+    """Bir parçayı yükler. Başarısız olursa hemen durur ve hata nedenini yazar."""
     url = f"{SUPABASE_URL}/rest/v1/dictionary"
     headers = dict(SB_HEADERS)
     headers["Prefer"] = "return=minimal"
-    failed = 0
-    for i in range(0, len(rows), 250):
-        chunk = rows[i:i + 250]
-        r = requests.post(url, json=chunk, headers=headers, timeout=60)
-        ok = 200 <= r.status_code < 300
-        print(f"Supabase yükleme ({i + len(chunk)}/{len(rows)}): HTTP {r.status_code}")
-        if not ok:
-            failed += 1
-            print("  Hata:", r.text[:300])
-    return failed
+    for attempt in range(3):
+        r = requests.post(url, json=rows, headers=headers, timeout=60)
+        if 200 <= r.status_code < 300:
+            return
+        if r.status_code in (429, 500, 502, 503, 504):
+            time.sleep(3 * (attempt + 1))
+            continue
+        break
+    print(f"HATA: Supabase yükleme başarısız: HTTP {r.status_code}")
+    print("  ", r.text[:300])
+    sys.exit(1)
 
 
 def main():
+    preflight_key_check()
     existing = get_existing_words()
     print(f"Supabase'te mevcut kelime: {len(existing)} (bunlar tekrar eklenmeyecek)")
 
     seen = set(existing)
-    new_records = []
+    buffer = []
+    total_uploaded = 0
 
     for cat_name, pos in KATEGORILER:
         titles = get_category_titles(cat_name, MAX_PER_CATEGORY)
@@ -206,17 +232,19 @@ def main():
                 parsed = parse_page(title, wikitext, pos)
                 if parsed:
                     seen.add(title.lower())
-                    new_records.append(parsed)
+                    buffer.append(parsed)
+            if len(buffer) >= 250:
+                upload_to_supabase(buffer)
+                total_uploaded += len(buffer)
+                buffer = []
             if (i // 50) % 20 == 0:
-                print(f"  ...{min(i + 50, len(todo))}/{len(todo)} işlendi, eklenecek: {len(new_records)}")
+                print(f"  ...{min(i + 50, len(todo))}/{len(todo)} işlendi, yüklenen: {total_uploaded}")
             time.sleep(0.2)
 
-    print(f"Toplam yeni eklenecek kelime: {len(new_records)}")
-    if new_records:
-        failed = upload_to_supabase(new_records)
-        if failed:
-            print(f"UYARI: {failed} parça yüklenemedi.")
-            sys.exit(1)
+    if buffer:
+        upload_to_supabase(buffer)
+        total_uploaded += len(buffer)
+    print(f"Toplam yüklenen yeni kelime: {total_uploaded}")
     print("Bitti.")
 
 
