@@ -45,6 +45,9 @@ import HomePage from './home/HomePage';
 import { BottomBar, PageHeader, SiteFooter, SiteHeader } from './home/SiteChrome';
 import { EbookPage, TeacherPage } from './home/SectionPages';
 import { getSiteText } from './home/siteText';
+import { setOverrideStore, withOverrides, getOverrideAll } from './textOverrides';
+import { buildTextCatalog } from './admin/textCatalog';
+import { InlineTextEditor, TextEditorPanel } from './admin/TextEditing';
 
 // Her beş navnîşana xwe heye, da ku bê parvekirin û vekirin.
 const VIEW_PATHS = {
@@ -5490,6 +5493,9 @@ export default function App() {
     return { ...extra, ...base, ...overrides };
   }, [selectedLang, customTranslations]);
 
+  // Nivîsên ku rêveber guherandine ji bo beşên din (sêwirana nû, Ferheng, Rêya Hînbûnê).
+  const textVersion = useMemo(() => setOverrideStore(customTranslations), [customTranslations]);
+
   useEffect(() => {
     let active = true;
     const syncAdminSession = (user) => {
@@ -6227,7 +6233,67 @@ export default function App() {
   }, [allDictionaryWords]);
 
   // ---- Sêwirana nû: beş, navnîşan û Destpêk ----
-  const siteText = useMemo(() => getSiteText(selectedLang), [selectedLang]);
+  const siteText = useMemo(
+    () => withOverrides(getSiteText(selectedLang), selectedLang, 'site.'),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [selectedLang, textVersion]
+  );
+
+  // ---- Rêveber: guherandina hemû nivîsan ----
+  const alfabeWordsShown = useMemo(
+    () =>
+      alfabeWords.map((w) => {
+        const v = w && w.id ? getOverrideAll(`alfabe.${w.id}.word`) : undefined;
+        return v ? { ...w, word: v } : w;
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [alfabeWords, textVersion]
+  );
+  const textCatalog = useMemo(
+    () =>
+      buildTextCatalog({
+        langs: LANGUAGE_OPTIONS.map((l) => l.code),
+        ui: { base: UI_TRANSLATIONS, extra: EXTRA_UI_TEXT, labels: UI_FIELD_LABELS },
+        ferheng: { keys: Object.keys(FERHENG_TEXT.KU || {}), get: getFerhengText },
+        alfabeWords: ALFABE_DEFAULT_WORDS
+      }),
+    []
+  );
+  const textCatalogIndex = useMemo(() => new Map(textCatalog.map((e) => [e.id, e])), [textCatalog]);
+  const [textEditMode, setTextEditMode] = useState(false);
+  useEffect(() => {
+    if (!isAdmin) setTextEditMode(false);
+  }, [isAdmin]);
+
+  const removeLocalText = (lang, key) =>
+    setCustomTranslations((prev) => {
+      const next = { ...prev, [lang]: { ...(prev[lang] || {}) } };
+      delete next[lang][key];
+      return next;
+    });
+
+  const handleResetSiteText = async (lang, key) => {
+    const { error } = await supabase.from('site_translations').delete().eq('lang', lang).eq('field_key', key);
+    if (error) throw error;
+    removeLocalText(lang, key);
+  };
+
+  const handleSaveSiteText = async (lang, key, value, def) => {
+    const next = String(value ?? '');
+    if (next === String(def ?? '')) {
+      await handleResetSiteText(lang, key);
+      return;
+    }
+    const { data, error } = await supabase
+      .from('site_translations')
+      .upsert([{ lang, field_key: key, field_value: next, updated_at: new Date().toISOString() }], {
+        onConflict: 'lang,field_key'
+      })
+      .select('field_key');
+    if (error) throw error;
+    if (!data || data.length === 0) throw new Error('Destûra tomarkirinê tune. Dîsa wek rêveber têkeve.');
+    setCustomTranslations((prev) => ({ ...prev, [lang]: { ...(prev[lang] || {}), [key]: next } }));
+  };
 
   const navigateTo = useCallback((view, anchor = null) => {
     setActiveView(view);
@@ -6270,7 +6336,8 @@ export default function App() {
 
   const homeUnit = useMemo(
     () => (LEARN_PATH_UNITS[0] ? localizeUnit(LEARN_PATH_UNITS[0], selectedLang) : null),
-    [selectedLang]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [selectedLang, textVersion]
   );
   const homeLessonsDone = useMemo(
     () => (activeView === 'home' ? loadProgress().done || {} : {}),
@@ -7453,6 +7520,7 @@ export default function App() {
 
             <LearnPath
               selectedLang={selectedLang}
+              textVersion={textVersion}
               ui={ui}
               streak={streak}
               onAwardXp={handleAwardXp}
@@ -7467,7 +7535,7 @@ export default function App() {
               xpPoints={xp}
               streakDays={streak}
               completedUnits={completedUnits}
-              wordBank={alfabeWords}
+              wordBank={alfabeWordsShown}
               dictionaryItems={allDictionaryWords}
               selectedLang={selectedLang}
               onAwardXp={handleAwardXp}
@@ -7658,7 +7726,7 @@ export default function App() {
 
         {activeView === 'ferheng' &&
           (() => {
-            const ft = getFerhengText(selectedLang);
+            const ft = withOverrides(getFerhengText(selectedLang), selectedLang, 'ferheng.');
             const qn = dictSearch.qn;
             const isSearching = qn.length > 0;
             const showList =
@@ -9034,84 +9102,14 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-2">
-                      <Settings className="w-5 h-5 text-brand-700" />
-                      <h2 className="text-lg font-black text-slate-900">
-                        Rêveberiya Nivîs û Wergêrên Malperê
-                      </h2>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <select
-                        value={allTextLang}
-                        onChange={(e) => setAllTextLang(e.target.value)}
-                        className="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-extrabold"
-                      >
-                        {LANGUAGE_OPTIONS.map((l) => (
-                          <option key={l.code} value={l.code}>
-                            {l.nativeName} ({l.code})
-                          </option>
-                        ))}
-                      </select>
-
-                      <button
-                        type="button"
-                        disabled={allTextSaving}
-                        onClick={handleSaveAllTextBatch}
-                        className="px-4 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-extrabold"
-                      >
-                        {allTextSaving ? '...' : 'Hemûyan Tomar Bike'}
-                      </button>
-                    </div>
-                  </div>
-
-                  {allTextMsg && (
-                    <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
-                      {allTextMsg}
-                    </div>
-                  )}
-
-                  <input
-                    type="text"
-                    value={allTextSearch}
-                    onChange={(e) => setAllTextSearch(e.target.value)}
-                    placeholder="Li qadên nivîsê bigere..."
-                    className="w-full max-w-md px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                  />
-
-                  <div className="max-h-96 overflow-y-auto space-y-2 pr-1">
-                    {filteredUiKeys.map((key) => (
-                      <div
-                        key={key}
-                        className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
-                      >
-                        <div className="text-xs font-extrabold text-slate-700 sm:w-56 shrink-0">
-                          {key}
-                        </div>
-                        <input
-                          type="text"
-                          value={allTextDrafts[key] ?? ''}
-                          onChange={(e) =>
-                            setAllTextDrafts((prev) => ({
-                              ...prev,
-                              [key]: e.target.value
-                            }))
-                          }
-                          className="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => handleSaveSingleAllTextKey(key)}
-                          className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shrink-0"
-                        >
-                          Tomar Bike
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                <TextEditorPanel
+                  catalog={textCatalog}
+                  catalogIndex={textCatalogIndex}
+                  overrides={customTranslations}
+                  langOptions={LANGUAGE_OPTIONS}
+                  onSave={handleSaveSiteText}
+                  onReset={handleResetSiteText}
+                />
               </>
             )}
           </section>
@@ -9127,6 +9125,20 @@ export default function App() {
       />
 
       <BottomBar t={siteText} activeView={activeView} onNavigate={navigateTo} paths={VIEW_PATHS} />
+
+      {isAdmin && !isPasswordRecovery && (
+        <InlineTextEditor
+          active={textEditMode}
+          onToggle={() => setTextEditMode((v) => !v)}
+          catalog={textCatalog}
+          catalogIndex={textCatalogIndex}
+          overrides={customTranslations}
+          lang={selectedLang}
+          langOptions={LANGUAGE_OPTIONS}
+          onSave={handleSaveSiteText}
+          onReset={handleResetSiteText}
+        />
+      )}
 
       {editingGameExercise && (
         <AdminGameEditorModal

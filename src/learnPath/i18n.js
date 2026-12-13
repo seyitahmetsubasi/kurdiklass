@@ -5,6 +5,8 @@
 // Zimanek nû lê zêde bike: bloka wê li UI, PROMPTS û NAMES zêde bike,
 // û di yekîneyan de (unit.text) jî nivîsên wê binivîse. Kêmasî → EN.
 
+import { getOverride, getOverrideAll, withOverrides } from '../textOverrides';
+
 export const LEARN_LANGS = ['KU', 'ZZA', 'CKB', 'TR', 'EN', 'DE', 'FR', 'IT', 'AR', 'FA'];
 
 const UI = {
@@ -462,16 +464,18 @@ const fill = (tpl, vars) =>
   String(tpl || '').replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? vars[k] : ''));
 
 export function getLearnTexts(lang, ui = {}) {
-  const base = UI[lang] || UI.EN;
+  const base = withOverrides(UI[lang] || UI.EN, lang, 'learn.');
   return {
     ...base,
-    check: ui.learn_check_btn || base.check,
-    correct: ui.learn_correct_msg || base.correct,
-    wrong_prefix: ui.learn_wrong_prefix || base.wrong_prefix
+    check: getOverride(lang, 'learn.check') || ui.learn_check_btn || base.check,
+    correct: getOverride(lang, 'learn.correct') || ui.learn_correct_msg || base.correct,
+    wrong_prefix: getOverride(lang, 'learn.wrong_prefix') || ui.learn_wrong_prefix || base.wrong_prefix
   };
 }
 
 export function characterName(who, lang) {
+  const own = getOverride(lang, `learn.name.${who}`);
+  if (own) return own;
   const map = NAMES[lang] || NAMES.EN;
   return map[who] || DEFAULT_NAMES[who] || NAMES.EN[who] || who;
 }
@@ -480,10 +484,12 @@ export function characterName(who, lang) {
 function unitText(unit, lang) {
   const en = (unit.text && unit.text.EN) || {};
   const cur = (unit.text && unit.text[lang]) || {};
-  const merge = (key) => ({ ...(en[key] || {}), ...(cur[key] || {}) });
+  const pre = `unit.${unit.id}.`;
+  const merge = (key) =>
+    withOverrides({ ...(en[key] || {}), ...(cur[key] || {}) }, lang, `${pre}${key}.`);
   return {
-    subtitle: cur.subtitle || en.subtitle || '',
-    description: cur.description || en.description || '',
+    subtitle: getOverride(lang, `${pre}subtitle`) || cur.subtitle || en.subtitle || '',
+    description: getOverride(lang, `${pre}description`) || cur.description || en.description || '',
     meanings: merge('meanings'),
     notes: merge('notes'),
     lessons: merge('lessons'),
@@ -494,14 +500,22 @@ function unitText(unit, lang) {
 // Yekîneya bê ziman (bi id) dike yekîneyeke amade ji bo zimanê hilbijartî.
 export function localizeUnit(unit, lang) {
   const T = unitText(unit, lang);
-  const P = PROMPTS[lang] || PROMPTS.EN;
+  const P = withOverrides(PROMPTS[lang] || PROMPTS.EN, lang, 'learn.prompt.');
+  const pre = `unit.${unit.id}.`;
+  // Rêzên axaftinê (Kurmancî) ji bo hemû zimanan dikarin bên guhertin.
+  const lines = (lessonId, exIdx, list) =>
+    (list || []).map((l, i) => {
+      if (l.blank) return l;
+      const v = getOverrideAll(`${pre}line.${lessonId}.${exIdx}.${i}`);
+      return v ? { ...l, text: v } : l;
+    });
   const byId = new Map(unit.words.map((w) => [w.id, w]));
   const ku = (id) => byId.get(id).ku;
   const meaning = (id) => T.meanings[id] || ku(id);
   const name = (who) => characterName(who, lang);
   const scene = (s) => (s ? { ...s, caption: T.captions[s.caption] || '' } : s);
 
-  const localizeExercise = (ex) => {
+  const localizeExercise = (lessonId) => (ex, exIdx) => {
     switch (ex.type) {
       case 'intro':
         return {
@@ -510,7 +524,7 @@ export function localizeUnit(unit, lang) {
           meaning: meaning(ex.word),
           note: T.notes[ex.word] || '',
           scene: scene(ex.scene),
-          lines: ex.lines
+          lines: lines(lessonId, exIdx, ex.lines)
         };
       case 'translate':
         if (ex.dir === 'ku-x') {
@@ -558,7 +572,7 @@ export function localizeUnit(unit, lang) {
           type: 'dialogue',
           prompt: fill(P[`d_${ex.ask || 'reply'}`] || P.d_reply, { name: name(blank?.who) }),
           scene: scene(ex.scene),
-          lines: ex.lines,
+          lines: lines(lessonId, exIdx, ex.lines),
           answer: ku(ex.word),
           options: ex.options.map(ku)
         };
@@ -570,7 +584,7 @@ export function localizeUnit(unit, lang) {
 
   return {
     id: unit.id,
-    title: unit.title,
+    title: getOverrideAll(`${pre}title`) || unit.title,
     subtitle: T.subtitle,
     description: T.description,
     words: unit.words.map((w) => ({
@@ -582,10 +596,32 @@ export function localizeUnit(unit, lang) {
     })),
     lessons: unit.lessons.map((l) => ({
       id: l.id,
-      title: l.title,
+      title: getOverrideAll(`${pre}lesson_title.${l.id}`) || l.title,
       icon: l.icon,
       subtitle: T.lessons[l.id] || '',
-      exercises: l.exercises.map(localizeExercise)
+      exercises: l.exercises.map(localizeExercise(l.id))
     }))
+  };
+}
+
+// Ji bo rûpela rêveberiyê: nivîsên bingehîn (bê guhertin).
+export const LEARN_TEXT_SOURCES = { UI, PROMPTS, NAMES, DEFAULT_NAMES };
+
+export function baseCharacterName(who, lang) {
+  const map = NAMES[lang] || NAMES.EN;
+  return map[who] || DEFAULT_NAMES[who] || NAMES.EN[who] || who;
+}
+
+export function baseUnitText(unit, lang) {
+  const en = (unit.text && unit.text.EN) || {};
+  const cur = (unit.text && unit.text[lang]) || {};
+  const merge = (key) => ({ ...(en[key] || {}), ...(cur[key] || {}) });
+  return {
+    subtitle: cur.subtitle || en.subtitle || '',
+    description: cur.description || en.description || '',
+    meanings: merge('meanings'),
+    notes: merge('notes'),
+    lessons: merge('lessons'),
+    captions: merge('captions')
   };
 }

@@ -623,15 +623,18 @@ export default function LearnPath({
   ui = {},
   streak = 0,
   onAwardXp,
-  onDailyActivity
+  onDailyActivity,
+  textVersion = 0
 }) {
   const t = useMemo(
     () => ({ ...getLearnTexts(selectedLang, ui), lang: selectedLang }),
-    [selectedLang, ui]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [selectedLang, ui, textVersion]
   );
   const units = useMemo(
     () => LEARN_PATH_UNITS.map((u) => localizeUnit(u, selectedLang)),
-    [selectedLang]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [selectedLang, textVersion]
   );
   const [progress, setProgress] = useState(() => regenHearts(loadProgress()));
   const [now, setNow] = useState(Date.now());

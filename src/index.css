@@ -29,3 +29,10 @@
 .kk-safe-bottom {
   padding-bottom: env(safe-area-inset-bottom);
 }
+
+/* Moda guherandina nivîsan (tenê rêveber) */
+body.kk-edit-mode :not([data-kk-editor]):not([data-kk-editor] *):hover:not(:has(*:hover)) {
+  outline: 2px dashed #f2b630;
+  outline-offset: 2px;
+  cursor: text;
+}
