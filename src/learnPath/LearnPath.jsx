@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Heart, Lock, Star, X } from 'lucide-react';
 import LEARN_PATH_UNITS from './units/index.js';
 import CHARACTERS from './characters';
@@ -267,11 +267,13 @@ function Bubbles({ lines, blankValue }) {
 }
 
 // ---------- Cureyên rahênanê ----------
-function OptionButtons({ options, value, setValue, locked }) {
+function OptionButtons({ options, value, setValue, locked, answer }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
       {options.map((opt) => {
         const active = value === opt;
+        const showRight = locked && opt === answer;
+        const showWrong = locked && active && opt !== answer;
         return (
           <button
             key={opt}
@@ -279,7 +281,11 @@ function OptionButtons({ options, value, setValue, locked }) {
             disabled={locked}
             onClick={() => setValue(opt)}
             className={`p-3.5 rounded-xl border-2 border-b-4 text-left text-base font-extrabold transition ${
-              active
+              showRight
+                ? 'bg-emerald-50 border-emerald-500 text-emerald-800'
+                : showWrong
+                ? 'bg-rose-50 border-rose-500 text-rose-800'
+                : active
                 ? 'bg-red-50 border-red-600 text-red-800'
                 : 'bg-white border-slate-200 text-slate-800 hover:bg-slate-50'
             } disabled:cursor-default`}
@@ -329,7 +335,13 @@ function ChoiceExercise({ ex, value, setValue, locked }) {
           <Bubbles lines={ex.lines} blankValue={value} />
         </>
       )}
-      <OptionButtons options={options} value={value} setValue={setValue} locked={locked} />
+      <OptionButtons
+        options={options}
+        value={value}
+        setValue={setValue}
+        locked={locked}
+        answer={ex.answer}
+      />
     </div>
   );
 }
@@ -708,6 +720,21 @@ export default function LearnPath({
   const [now, setNow] = useState(Date.now());
   const [active, setActive] = useState(null); // { unitId, lessonId, practice }
   const [openWords, setOpenWords] = useState(null);
+  const boxRef = useRef(null);
+  const firstRenderRef = useRef(true);
+
+  // Dema ders dest pê dike an diqede, qutîkê bîne ber çavan.
+  useEffect(() => {
+    if (firstRenderRef.current) {
+      firstRenderRef.current = false;
+      return;
+    }
+    if (!boxRef.current) return;
+    const top = boxRef.current.getBoundingClientRect().top;
+    if (top < 0 || top > window.innerHeight * 0.4) {
+      boxRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [active]);
 
   useEffect(() => {
     saveProgress(progress);
@@ -770,7 +797,10 @@ export default function LearnPath({
   const nextHeartIn = msUntilNextHeart(progress, now);
 
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-6 shadow-sm">
+    <div
+      ref={boxRef}
+      className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-6 shadow-sm scroll-mt-20"
+    >
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
         <div className="space-y-1">
           <h2 className="text-xl sm:text-2xl font-black text-slate-900">{t.path_title}</h2>
