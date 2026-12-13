@@ -1,6 +1,5 @@
 import React, {
   useCallback,
-  useDeferredValue,
   useEffect,
   useMemo,
   useRef,
@@ -4747,18 +4746,11 @@ function runFerhengSearch(index, { qn, qraw = '', favSet, pos, letter }) {
     return { qn, heads: [], meanings: [], list, posCounts, letterCounts, total: list.length };
   }
 
-  const needle = ` ${qn}`;
   const heads = [];
   const meanings = [];
   index.forEach((r) => {
     if (favSet && !favSet.has(r.item.word)) return;
-    let tier = -1;
-    if (r.wordNorm === qn) tier = r.wordRaw === qraw ? 0 : 0.5;
-    else if (r.wordNorm.startsWith(qn)) tier = r.wordRaw.startsWith(qraw) ? 1 : 1.5;
-    else if (` ${r.wordNorm}`.includes(needle)) tier = 2;
-    else if (r.glosses.includes(qn)) tier = r.glossesRaw.includes(qraw) ? 3 : 3.5;
-    else if (r.meaningFold.includes(`${needle} `)) tier = 4;
-    else if (qn.length >= 3 && r.meaningFold.includes(needle)) tier = 5;
+    const tier = ferhengTier(r, qn, qraw);
     if (tier < 0) return;
     bumpPos(r);
     if (!posOk(r)) return;
@@ -4776,6 +4768,121 @@ function runFerhengSearch(index, { qn, qraw = '', favSet, pos, letter }) {
     letterCounts,
     total: heads.length + meanings.length
   };
+}
+
+function ferhengTier(r, qn, qraw) {
+  const needle = ` ${qn}`;
+  if (r.wordNorm === qn) return r.wordRaw === qraw ? 0 : 0.5;
+  if (r.wordNorm.startsWith(qn)) return r.wordRaw.startsWith(qraw) ? 1 : 1.5;
+  if (` ${r.wordNorm}`.includes(needle)) return 2;
+  if (r.glosses.includes(qn)) return r.glossesRaw.includes(qraw) ? 3 : 3.5;
+  if (r.meaningFold.includes(`${needle} `)) return 4;
+  if (qn.length >= 3 && r.meaningFold.includes(needle)) return 5;
+  return -1;
+}
+
+// ---- Sunucu (Supabase) araması ----
+// Sözlüğün tamamı artık tarayıcıya indirilmiyor; arama ve A–Z listesi Supabase
+// fonksiyonlarından (ferheng_search, ferheng_browse, ferheng_by_words) geliyor.
+// Yerleşik küçük sözlük (BUILTIN_DICTIONARY) sonuçlara eklenmeye devam ediyor.
+const FERHENG_SERVER_POS = ['navdêr', 'lêker', 'rengdêr', 'hoker'];
+
+const BUILTIN_ROWS = BUILTIN_DICTIONARY.map(normalizeDictionaryEntry);
+const BUILTIN_ROWS_BY_KEY = new Map();
+BUILTIN_ROWS.forEach((row) => {
+  const k = row.word.toLowerCase();
+  if (!k) return;
+  if (!BUILTIN_ROWS_BY_KEY.has(k)) BUILTIN_ROWS_BY_KEY.set(k, []);
+  BUILTIN_ROWS_BY_KEY.get(k).push(row);
+});
+
+function builtinRowsFor(letter, pos) {
+  return BUILTIN_ROWS.filter(
+    (r) =>
+      getFerhengLetter(r.word) === letter &&
+      (!pos || String(r.part_of_speech || '').trim().toLowerCase() === pos)
+  );
+}
+
+// Yerel sıralamayı sunucunun ölçeğine çevirir (0.6 / 0.8 = anlamı tam bu kelime).
+const LOCAL_TO_SERVER_TIER = { 0: 0, 0.5: 0.7, 1: 1, 1.5: 1.5, 2: 2, 3: 0.6, 3.5: 0.8, 4: 4, 5: 5 };
+
+function builtinSearchHits(index, qn, qraw, pos) {
+  if (!qn) return [];
+  const out = [];
+  index.forEach((r) => {
+    if (pos && pos !== 'all' && !r.poss.includes(pos)) return;
+    const t = ferhengTier(r, qn, qraw);
+    if (t < 0) return;
+    out.push({ key: r.item.word.toLowerCase(), grp: t <= 2 ? 'head' : 'meaning', tier: LOCAL_TO_SERVER_TIER[t] });
+  });
+  return out;
+}
+
+function compareFold(a, b) {
+  const fa = foldKurdish(a);
+  const fb = foldKurdish(b);
+  if (fa !== fb) return fa < fb ? -1 : 1;
+  const la = String(a).toLowerCase();
+  const lb = String(b).toLowerCase();
+  return la < lb ? -1 : la > lb ? 1 : 0;
+}
+
+// ferheng_search satırlarını (her anlam ayrı satır) kelime başına birleştirir,
+// "kelimeler" ve "anlamında geçenler" diye iki gruba ayırıp sıralar.
+function groupServerSearch(rows, hits) {
+  const meta = new Map();
+  const note = (key, word, grp, tier) => {
+    let m = meta.get(key);
+    if (!m) {
+      m = { head: null, mean: null, len: foldKurdish(word).length, word };
+      meta.set(key, m);
+    }
+    if (grp === 'head') m.head = m.head == null ? tier : Math.min(m.head, tier);
+    else m.mean = m.mean == null ? tier : Math.min(m.mean, tier);
+  };
+  const serverRows = [];
+  rows.forEach((row) => {
+    const w = String(row.word || '').trim();
+    if (!w) return;
+    note(w.toLowerCase(), w, row.grp === 'meaning' ? 'meaning' : 'head', Number(row.tier) || 0);
+    serverRows.push(normalizeDictionaryEntry(row));
+  });
+  const builtinRows = [];
+  hits.forEach((h) => {
+    const bRows = BUILTIN_ROWS_BY_KEY.get(h.key) || [];
+    if (!bRows.length) return;
+    bRows.forEach((r) => builtinRows.push(r));
+    note(h.key, bRows[0].word, h.grp, h.tier);
+  });
+  const merged = mergeFerhengEntries(builtinRows, serverRows);
+  const heads = [];
+  const meanings = [];
+  merged.forEach((item) => {
+    const m = meta.get(item.word.toLowerCase());
+    if (!m) return;
+    if (m.head != null) heads.push({ item, tier: m.head, len: m.len });
+    else meanings.push({ item, tier: m.mean, len: m.len });
+  });
+  const byRank = (a, b) => a.tier - b.tier || a.len - b.len || compareFold(a.item.word, b.item.word);
+  heads.sort(byRank);
+  meanings.sort(byRank);
+  return { heads: heads.map((x) => x.item), meanings: meanings.map((x) => x.item) };
+}
+
+// ferheng_browse sayfalarını birleştirir; yerleşik sözlükteki aynı harfli kelimeleri
+// yüklenen aralığa denk geliyorsa araya ekler.
+function mergeBrowseRows(serverRows, builtinRows, complete) {
+  let lastWord = null;
+  serverRows.forEach((r) => {
+    if (r.word && (lastWord === null || compareFold(r.word, lastWord) > 0)) lastWord = r.word;
+  });
+  const extra = builtinRows.filter(
+    (r) => complete || (lastWord !== null && compareFold(r.word, lastWord) <= 0)
+  );
+  const merged = mergeFerhengEntries(extra, serverRows.map(normalizeDictionaryEntry));
+  merged.sort((a, b) => compareFold(a.word, b.word));
+  return merged;
 }
 
 // Aranan harfleri (şapkasız eşleşmeyle) kalın gösterir.
@@ -4942,7 +5049,15 @@ export default function App() {
   const [adminDictQuery, setAdminDictQuery] = useState('');
   const dictLoadedRef = useRef(false);
   const [dictOnlyFavorites, setDictOnlyFavorites] = useState(false);
-  const [customDictEntries, setCustomDictEntries] = useState([]);
+  const [dictTotalWords, setDictTotalWords] = useState(0);
+  const [dictLetterCounts, setDictLetterCounts] = useState(() => new Map());
+  const [dictRefreshKey, setDictRefreshKey] = useState(0);
+  const [dictServer, setDictServer] = useState({ mode: 'idle', heads: [], meanings: [], list: [], total: 0, hasMore: false, moreCount: null });
+  const [favDictRows, setFavDictRows] = useState([]);
+  const [adminDictRows, setAdminDictRows] = useState([]);
+  const dictReqRef = useRef(0);
+  const adminReqRef = useRef(0);
+  const browseAccRef = useRef(null);
   const [favoriteWords, setFavoriteWords] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem('kurdiklass_fav_words') || '[]');
@@ -4965,6 +5080,7 @@ export default function App() {
   const [editingUnitTitleVal, setEditingUnitTitleVal] = useState('');
 
   const [editingDictKey, setEditingDictKey] = useState('');
+  const [editingDictId, setEditingDictId] = useState(null);
   const [editingDictWord, setEditingDictWord] = useState('');
   const [editingDictPos, setEditingDictPos] = useState('navdêr');
   const [editingDictKu, setEditingDictKu] = useState('');
@@ -5140,62 +5256,27 @@ export default function App() {
     setExercisesLoading(false);
   }, []);
 
-  const fetchDictionaryEntries = useCallback(async () => {
-    setDictLoading(true);
-    setDictLoadError(false);
+  // Sözlük istatistikleri (toplam kelime, harf sayıları) sunucudan gelir.
+  const loadDictionaryStats = useCallback(async () => {
     try {
-      // Supabase tek istekte en fazla 1000 satır verir; sayfaları paralel çekiyoruz.
-      // Hız için yalnızca gerekli sütunlar alınır.
-      const PAGE_SIZE = 1000;
-      const COLUMNS =
-        'id,word,part_of_speech,meaning_ku,meaning_tr,meaning_en,example_sentence';
-
-      const { count, error: countError } = await supabase
-        .from('dictionary')
-        .select('id', { count: 'exact', head: true });
-      if (countError || !count) {
-        if (countError) setDictLoadError(true);
-        return;
+      const [statsRes, lettersRes] = await Promise.all([
+        supabase.rpc('ferheng_stats'),
+        supabase.rpc('ferheng_letter_counts')
+      ]);
+      if (!statsRes.error && statsRes.data != null) {
+        setDictTotalWords(Number(statsRes.data) || 0);
       }
-
-      const pageCount = Math.ceil(count / PAGE_SIZE);
-      const pages = new Array(pageCount).fill(null);
-      let hadError = false;
-
-      const loadPage = async (index) => {
-        for (let attempt = 0; attempt < 2; attempt++) {
-          const from = index * PAGE_SIZE;
-          const { data, error } = await supabase
-            .from('dictionary')
-            .select(COLUMNS)
-            .order('id', { ascending: true })
-            .range(from, from + PAGE_SIZE - 1);
-          if (!error && Array.isArray(data)) {
-            pages[index] = data;
-            return;
-          }
-        }
-        hadError = true;
-      };
-
-      const CONCURRENCY = 5;
-      for (let i = 0; i < pageCount; i += CONCURRENCY) {
-        const group = [];
-        for (let j = i; j < Math.min(i + CONCURRENCY, pageCount); j++) {
-          group.push(loadPage(j));
-        }
-        await Promise.all(group);
+      if (!lettersRes.error && Array.isArray(lettersRes.data)) {
+        const counts = new Map();
+        lettersRes.data.forEach((r) => {
+          const l = FERHENG_ALPHABET.includes(r.letter) ? r.letter : '#';
+          counts.set(l, (counts.get(l) || 0) + (Number(r.words) || 0));
+        });
+        setDictLetterCounts(counts);
       }
-
-      const collected = pages.flatMap((pg) => pg || []);
-      if (collected.length > 0) {
-        setCustomDictEntries(collected.map(normalizeDictionaryEntry));
-      }
-      if (hadError) setDictLoadError(true);
+      if (statsRes.error || lettersRes.error) setDictLoadError(true);
     } catch {
       setDictLoadError(true);
-    } finally {
-      setDictLoading(false);
     }
   }, []);
 
@@ -5205,16 +5286,14 @@ export default function App() {
     fetchExercises();
   }, [fetchMaterials, fetchSiteConfig, fetchExercises]);
 
-  // Sözlük büyük olduğu için yalnızca Ferheng ya da Admin sayfası açılınca yüklenir.
+  // Sözlük istatistikleri yalnızca Ferheng ya da Admin sayfası açılınca yüklenir.
   useEffect(() => {
-    if (
-      (activeView === 'ferheng' || activeView === 'admin') &&
-      !dictLoadedRef.current
-    ) {
-      dictLoadedRef.current = true;
-      fetchDictionaryEntries();
-    }
-  }, [activeView, fetchDictionaryEntries]);
+    if (activeView !== 'ferheng' && activeView !== 'admin') return;
+    const loadKey = dictRefreshKey + 1;
+    if (dictLoadedRef.current === loadKey) return;
+    dictLoadedRef.current = loadKey;
+    loadDictionaryStats();
+  }, [activeView, dictRefreshKey, loadDictionaryStats]);
 
   const formatStorageErrorMessage = (
     err,
@@ -5464,11 +5543,9 @@ export default function App() {
     });
   }, [materials, selectedCategory, selectedLevel, selectedMedia, searchQuery]);
 
+  // Yerleşik sözlük: günün kelimesi, oyunlar ve aramada ek sonuç için.
   const allDictionaryWords = useMemo(() => {
-    const merged = mergeFerhengEntries(
-      BUILTIN_DICTIONARY.map(normalizeDictionaryEntry),
-      customDictEntries
-    );
+    const merged = mergeFerhengEntries(BUILTIN_ROWS, []);
     const rows = merged.map((item) => {
       const idx = FERHENG_ALPHABET.indexOf(getFerhengLetter(item.word));
       return { item, letterIdx: idx === -1 ? 999 : idx };
@@ -5479,26 +5556,259 @@ export default function App() {
         ferhengCollator.compare(a.item.word, b.item.word)
     );
     return rows.map((r) => r.item);
-  }, [customDictEntries]);
+  }, []);
 
-  const dictIndex = useMemo(
+  const builtinIndex = useMemo(
     () => buildFerhengIndex(allDictionaryWords),
     [allDictionaryWords]
   );
 
-  const deferredDictQuery = useDeferredValue(dictQuery);
+  const dictQn = normalizeForSearch(dictQuery);
+  const dictQraw = String(dictQuery).trim().toLowerCase();
+  const dictMode = dictOnlyFavorites
+    ? 'fav'
+    : dictQn
+    ? 'search'
+    : dictBrowse || dictPos !== 'all' || dictLetter !== 'all'
+    ? 'browse'
+    : 'idle';
+  // Sunucu "hepsi" listesini harf harf verir; harf seçilmemişse A ile başlar.
+  const dictBrowseLetter = dictLetter !== 'all' ? dictLetter : 'A';
 
-  const dictSearch = useMemo(
-    () =>
-      runFerhengSearch(dictIndex, {
-        qn: normalizeForSearch(deferredDictQuery),
-        qraw: String(deferredDictQuery).trim().toLowerCase(),
-        favSet: dictOnlyFavorites ? new Set(favoriteWords) : null,
+  // Arama/göz atma yokken bekleyen istekleri geçersiz say.
+  useEffect(() => {
+    if (activeView !== 'ferheng' || dictMode === 'idle') {
+      dictReqRef.current += 1;
+      setDictLoading(false);
+    }
+  }, [activeView, dictMode]);
+
+  // Arama: yazmayı bırakınca (250 ms) sunucuya sorulur; eski cevaplar request-id ile atılır.
+  useEffect(() => {
+    if (activeView !== 'ferheng' || dictMode !== 'search') return undefined;
+    const reqId = ++dictReqRef.current;
+    const headShow = 30 * dictPages;
+    const meanShow = 15 * dictPages;
+    const pos = dictPos === 'all' ? null : dictPos;
+    const q = dictQuery.trim();
+    setDictLoading(true);
+    const timer = setTimeout(async () => {
+      try {
+        const { data, error } = await supabase.rpc('ferheng_search', {
+          q,
+          pos_filter: pos,
+          head_limit: Math.min(headShow + 1, 300),
+          meaning_limit: Math.min(meanShow + 1, 300)
+        });
+        if (reqId !== dictReqRef.current) return;
+        if (error) throw error;
+        const rows = Array.isArray(data) ? data : [];
+        const g = groupServerSearch(
+          rows,
+          builtinSearchHits(builtinIndex, dictQn, dictQraw, dictPos)
+        );
+        const countWords = (grp) =>
+          new Set(
+            rows
+              .filter((r) => (r.grp === 'meaning') === (grp === 'meaning'))
+              .map((r) => String(r.word || '').toLowerCase())
+          ).size;
+        const hasMore =
+          (countWords('head') > headShow && headShow < 300) ||
+          (countWords('meaning') > meanShow && meanShow < 300);
+        const heads = g.heads.slice(0, headShow);
+        const meanings = g.meanings.slice(0, meanShow);
+        setDictServer({
+          mode: 'search',
+          heads,
+          meanings,
+          list: [],
+          total: heads.length + meanings.length,
+          hasMore,
+          moreCount: null
+        });
+        setDictLoadError(false);
+      } catch {
+        if (reqId === dictReqRef.current) setDictLoadError(true);
+      } finally {
+        if (reqId === dictReqRef.current) setDictLoading(false);
+      }
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [activeView, dictMode, dictQuery, dictQn, dictQraw, dictPos, dictPages, dictRefreshKey, builtinIndex]);
+
+  // A–Z göz atma: seçili harfin kelimeleri 100'erli sayfalarla sunucudan gelir.
+  useEffect(() => {
+    if (activeView !== 'ferheng' || dictMode !== 'browse') return;
+    const pos = dictPos === 'all' ? null : dictPos;
+    const letter = dictBrowseLetter;
+    const key = `${letter}|${pos || ''}|${dictRefreshKey}`;
+    const reqId = ++dictReqRef.current;
+    const target = 100 * dictPages;
+    const prev = browseAccRef.current;
+    const acc = prev && prev.key === key ? prev : { key, rows: [], loaded: 0, total: null };
+
+    const show = (a) => {
+      const complete = a.total != null && a.loaded >= a.total;
+      const list = mergeBrowseRows(a.rows, builtinRowsFor(letter, pos), complete);
+      const total = Math.max(a.total || 0, list.length);
+      setDictServer({
+        mode: 'browse',
+        key,
+        heads: [],
+        meanings: [],
+        list,
+        total,
+        hasMore: !complete,
+        moreCount: complete ? 0 : Math.max((a.total || 0) - a.loaded, 0)
+      });
+    };
+
+    if (acc.loaded >= target || (acc.total != null && acc.loaded >= acc.total)) {
+      browseAccRef.current = acc;
+      show(acc);
+      setDictLoading(false);
+      return;
+    }
+
+    setDictLoading(true);
+    (async () => {
+      try {
+        let { rows, loaded, total } = acc;
+        rows = rows.slice();
+        while (loaded < target && (total == null || loaded < total)) {
+          const size = Math.min(target - loaded, 300);
+          const { data, error } = await supabase.rpc('ferheng_browse', {
+            letter_filter: letter,
+            pos_filter: pos,
+            page_offset: loaded,
+            page_size: size
+          });
+          if (reqId !== dictReqRef.current) return;
+          if (error) throw error;
+          const page = Array.isArray(data) ? data : [];
+          const words = new Set(page.map((r) => String(r.word || '').toLowerCase())).size;
+          rows = rows.concat(page);
+          loaded += words;
+          total = page.length ? Number(page[0].total_words) || loaded : loaded;
+          if (words < size) {
+            total = loaded;
+            break;
+          }
+        }
+        const next = { key, rows, loaded, total };
+        browseAccRef.current = next;
+        show(next);
+        setDictLoadError(false);
+      } catch {
+        if (reqId === dictReqRef.current) setDictLoadError(true);
+      } finally {
+        if (reqId === dictReqRef.current) setDictLoading(false);
+      }
+    })();
+  }, [activeView, dictMode, dictBrowseLetter, dictPos, dictPages, dictRefreshKey]);
+
+  // Favoriler: yalnızca favori kelimeler sunucudan istenir, filtreleme tarayıcıda yapılır.
+  useEffect(() => {
+    if (activeView !== 'ferheng' || dictMode !== 'fav') return;
+    const words = favoriteWords.slice(0, 1000);
+    if (words.length === 0) {
+      setFavDictRows([]);
+      return;
+    }
+    const reqId = ++dictReqRef.current;
+    setDictLoading(true);
+    supabase
+      .rpc('ferheng_by_words', { words })
+      .then(({ data, error }) => {
+        if (reqId !== dictReqRef.current) return;
+        if (error) {
+          setDictLoadError(true);
+          return;
+        }
+        setDictLoadError(false);
+        setFavDictRows(Array.isArray(data) ? data : []);
+      })
+      .catch(() => {
+        if (reqId === dictReqRef.current) setDictLoadError(true);
+      })
+      .finally(() => {
+        if (reqId === dictReqRef.current) setDictLoading(false);
+      });
+  }, [activeView, dictMode, favoriteWords, dictRefreshKey]);
+
+  const dictSearch = useMemo(() => {
+    const empty = {
+      qn: dictQn,
+      heads: [],
+      meanings: [],
+      list: [],
+      posCounts: new Map(),
+      letterCounts: dictLetterCounts,
+      total: 0,
+      totalPlus: false,
+      hasMore: false,
+      moreCount: 0
+    };
+    const serverPos = new Map(FERHENG_SERVER_POS.map((p) => [p, null]));
+
+    if (dictMode === 'fav') {
+      const favSet = new Set(favoriteWords);
+      const favKeys = new Set(favoriteWords.map((w) => String(w).toLowerCase()));
+      const builtinFav = BUILTIN_ROWS.filter((r) => favKeys.has(r.word.toLowerCase()));
+      const merged = mergeFerhengEntries(
+        builtinFav,
+        favDictRows.map(normalizeDictionaryEntry)
+      ).filter((item) => favSet.has(item.word) || favKeys.has(item.word.toLowerCase()));
+      merged.sort(
+        (a, b) =>
+          FERHENG_ALPHABET.indexOf(getFerhengLetter(a.word)) -
+            FERHENG_ALPHABET.indexOf(getFerhengLetter(b.word)) ||
+          ferhengCollator.compare(a.word, b.word)
+      );
+      const r = runFerhengSearch(buildFerhengIndex(merged), {
+        qn: dictQn,
+        qraw: dictQraw,
+        favSet: null,
         pos: dictPos,
         letter: dictLetter
-      }),
-    [dictIndex, deferredDictQuery, dictOnlyFavorites, favoriteWords, dictPos, dictLetter]
-  );
+      });
+      const heads = r.heads.slice(0, 30 * dictPages);
+      const meanings = r.meanings.slice(0, 15 * dictPages);
+      const list = r.list.slice(0, 100 * dictPages);
+      const moreCount = dictQn
+        ? r.heads.length - heads.length + (r.meanings.length - meanings.length)
+        : r.list.length - list.length;
+      return {
+        ...empty,
+        heads,
+        meanings,
+        list,
+        posCounts: r.posCounts,
+        letterCounts: r.letterCounts,
+        total: r.total,
+        hasMore: moreCount > 0,
+        moreCount
+      };
+    }
+
+    if (dictMode === 'search' || dictMode === 'browse') {
+      const base = { ...empty, posCounts: serverPos };
+      if (dictServer.mode !== dictMode) return base;
+      return {
+        ...base,
+        heads: dictServer.heads,
+        meanings: dictServer.meanings,
+        list: dictServer.list,
+        total: dictServer.total,
+        totalPlus: dictMode === 'search' && dictServer.hasMore,
+        hasMore: dictServer.hasMore,
+        moreCount: dictServer.moreCount
+      };
+    }
+
+    return empty;
+  }, [dictMode, dictQn, dictQraw, dictServer, dictLetterCounts, favoriteWords, favDictRows, dictPos, dictLetter, dictPages]);
 
   const dictSuggestions = useMemo(
     () =>
@@ -5528,32 +5838,47 @@ export default function App() {
     setDictSuggestIdx(-1);
   }, [dictQuery]);
 
-  const adminDictRows = useMemo(() => {
-    const q = normalizeForSearch(adminDictQuery);
-    if (!q) return allDictionaryWords.slice(0, 200);
-    const out = [];
-    for (const item of allDictionaryWords) {
-      if (
-        normalizeForSearch(
-          `${item.word} ${item.meaning_tr || ''} ${item.meaning_ku || ''}`
-        ).includes(q)
-      ) {
-        out.push(item);
-        if (out.length >= 200) break;
-      }
-    }
-    return out;
-  }, [allDictionaryWords, adminDictQuery]);
-
+  // Admin listesi de sunucu aramasını kullanır (ilk 200 sonuç).
   useEffect(() => {
-    if (!selectedDictWord) return;
-    const fresh = allDictionaryWords.find(
-      (item) => item.word.toLowerCase() === selectedDictWord.word.toLowerCase()
-    );
-    if (fresh) {
-      setSelectedDictWord(fresh);
-    }
-  }, [allDictionaryWords, selectedDictWord]);
+    if (activeView !== 'admin') return undefined;
+    const reqId = ++adminReqRef.current;
+    const q = adminDictQuery.trim();
+    const qn = normalizeForSearch(q);
+    const timer = setTimeout(async () => {
+      try {
+        let items;
+        if (!qn) {
+          const { data, error } = await supabase.rpc('ferheng_browse', {
+            letter_filter: 'A',
+            pos_filter: null,
+            page_offset: 0,
+            page_size: 200
+          });
+          if (error) throw error;
+          items = mergeBrowseRows(Array.isArray(data) ? data : [], builtinRowsFor('A', null), false);
+        } else {
+          const { data, error } = await supabase.rpc('ferheng_search', {
+            q,
+            pos_filter: null,
+            head_limit: 150,
+            meaning_limit: 60
+          });
+          if (error) throw error;
+          const g = groupServerSearch(
+            Array.isArray(data) ? data : [],
+            builtinSearchHits(builtinIndex, qn, q.toLowerCase(), 'all')
+          );
+          items = [...g.heads, ...g.meanings];
+        }
+        if (reqId !== adminReqRef.current) return;
+        setAdminDictRows(items.slice(0, 200));
+      } catch (err) {
+        if (reqId !== adminReqRef.current) return;
+        setDictMsg('Lîsteya ferhengê nehat barkirin: ' + (err?.message || 'Xeletiya nediyar'));
+      }
+    }, qn ? 300 : 0);
+    return () => clearTimeout(timer);
+  }, [activeView, adminDictQuery, dictRefreshKey, builtinIndex]);
 
   const speakWord = (wordText) => {
     if (!wordText || typeof window === 'undefined' || !('speechSynthesis' in window)) {
@@ -5683,6 +6008,9 @@ export default function App() {
 
   const handleStartEditDictEntry = (item) => {
     setEditingDictKey(item.word);
+    setEditingDictId(
+      item.id && !String(item.id).startsWith('b-') ? item.id : null
+    );
     setEditingDictWord(item.word);
     setEditingDictPos(item.part_of_speech || 'navdêr');
     setEditingDictKu(item.meaning_ku || item.meanings_i18n?.KU || '');
@@ -5716,14 +6044,11 @@ export default function App() {
     };
 
     try {
-      const existingCustom = customDictEntries.find(
-        (d) => d.word.toLowerCase() === editingDictKey.toLowerCase()
-      );
-      if (existingCustom?.id) {
+      if (editingDictId) {
         const { error } = await supabase
           .from('dictionary')
           .update(payload)
-          .eq('id', existingCustom.id);
+          .eq('id', editingDictId);
         if (error) throw error;
       } else {
         const { error } = await supabase
@@ -5731,8 +6056,9 @@ export default function App() {
           .insert([payload]);
         if (error) throw error;
       }
-      await fetchDictionaryEntries();
+      setDictRefreshKey((k) => k + 1);
       setEditingDictKey('');
+      setEditingDictId(null);
       setDictMsg(`Peyva "${cleanWord}" hate nûkirin.`);
     } catch (err) {
       setDictMsg(
@@ -5850,7 +6176,7 @@ export default function App() {
       setNewDictMeaningEn('');
       setNewDictExample('');
       setDictMsg(`Peyva "${payload.word}" li ferhengê hate zêdekirin.`);
-      await fetchDictionaryEntries();
+      setDictRefreshKey((k) => k + 1);
     } catch (err) {
       setDictMsg(
         'Peyv nehat zêdekirin: ' + (err?.message || 'Xeletiya nediyar')
@@ -6846,18 +7172,15 @@ export default function App() {
               dictPos !== 'all' ||
               dictLetter !== 'all';
 
-            const headsShown = dictSearch.heads.slice(0, 30 * dictPages);
-            const meaningsShown = dictSearch.meanings.slice(0, 15 * dictPages);
-            const listShown = dictSearch.list.slice(0, 100 * dictPages);
-            const remainingCount = isSearching
-              ? dictSearch.heads.length -
-                headsShown.length +
-                (dictSearch.meanings.length - meaningsShown.length)
-              : dictSearch.list.length - listShown.length;
+            const headsShown = dictSearch.heads;
+            const meaningsShown = dictSearch.meanings;
+            const listShown = dictSearch.list;
+            const remainingCount = dictSearch.moreCount;
+            const serverBrowse = dictMode === 'browse';
 
             const posChips = Array.from(dictSearch.posCounts.entries())
               .filter(([pos]) => pos)
-              .sort((a, b) => b[1] - a[1]);
+              .sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0));
 
             const clearAllFilters = () => {
               setDictQuery('');
@@ -7048,7 +7371,7 @@ export default function App() {
                   </div>
                 )}
 
-                {dictLoading && customDictEntries.length === 0 && (
+                {dictLoading && showList && dictSearch.total === 0 && (
                   <div className="p-4 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold text-center">
                     {ft.loading}
                   </div>
@@ -7109,7 +7432,7 @@ export default function App() {
                           {ft.browse}
                         </button>
                         <span className="text-xs font-bold text-slate-500">
-                          {allDictionaryWords.length} {ft.words}
+                          {(dictTotalWords || allDictionaryWords.length).toLocaleString('tr-TR')} {ft.words}
                         </span>
                       </div>
                     </div>
@@ -7122,7 +7445,8 @@ export default function App() {
                       <h2 className="text-sm font-black text-slate-800">
                         {isSearching ? ft.results : ft.allWords}
                         <span className="ml-2 text-xs font-extrabold text-slate-500">
-                          {dictSearch.total} {isSearching ? '' : ft.words}
+                          {dictSearch.total}
+                          {dictSearch.totalPlus ? '+' : ''} {isSearching ? '' : ft.words}
                         </span>
                       </h2>
                       {hasFilters && (
@@ -7160,7 +7484,8 @@ export default function App() {
                                 : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                             }`}
                           >
-                            {getFerhengPosLabel(pos, selectedLang)} · {count}
+                            {getFerhengPosLabel(pos, selectedLang)}
+                            {count != null ? ` · ${count}` : ''}
                           </button>
                         ))}
                       </div>
@@ -7170,14 +7495,18 @@ export default function App() {
                       <div className="flex flex-wrap gap-1.5">
                         {FERHENG_ALPHABET.map((letter) => {
                           const count = dictSearch.letterCounts.get(letter) || 0;
-                          const active = dictLetter === letter;
+                          const active = serverBrowse
+                            ? dictBrowseLetter === letter
+                            : dictLetter === letter;
                           return (
                             <button
                               key={letter}
                               type="button"
                               disabled={count === 0 && !active}
                               title={`${letter}: ${count}`}
-                              onClick={() => setDictLetter(active ? 'all' : letter)}
+                              onClick={() =>
+                                setDictLetter(active && !serverBrowse ? 'all' : letter)
+                              }
                               className={`min-w-[2.25rem] h-9 px-2 rounded-lg text-sm font-black border transition ${
                                 active
                                   ? 'bg-slate-900 text-white border-slate-900'
@@ -7194,9 +7523,11 @@ export default function App() {
                     )}
 
                     {dictSearch.total === 0 ? (
+                      dictLoading ? null : (
                       <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm font-bold text-slate-500">
                         {ui.ferheng_empty_text}
                       </div>
+                      )
                     ) : isSearching ? (
                       <div className="space-y-5">
                         {headsShown.length > 0 && (
@@ -7235,14 +7566,15 @@ export default function App() {
                       </div>
                     )}
 
-                    {remainingCount > 0 && (
+                    {dictSearch.hasMore && (
                       <div className="flex justify-center pt-1">
                         <button
                           type="button"
                           onClick={() => setDictPages((p) => p + 1)}
                           className="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold"
                         >
-                          {ft.more} ({remainingCount})
+                          {ft.more}
+                          {remainingCount ? ` (${remainingCount})` : ''}
                         </button>
                       </div>
                     )}
@@ -8085,7 +8417,7 @@ export default function App() {
                   <div className="border-t border-slate-100 pt-4 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h3 className="text-sm font-black text-slate-800">
-                        Hemû Peyvên Ferhengê ({allDictionaryWords.length}) — Biguherîne
+                        Hemû Peyvên Ferhengê ({dictTotalWords || allDictionaryWords.length}) — Biguherîne
                       </h3>
                     </div>
 
@@ -8142,7 +8474,10 @@ export default function App() {
                         <div className="sm:col-span-2 lg:col-span-3 flex justify-end gap-2">
                           <button
                             type="button"
-                            onClick={() => setEditingDictKey('')}
+                            onClick={() => {
+                              setEditingDictKey('');
+                              setEditingDictId(null);
+                            }}
                             className="px-4 py-2 rounded-xl bg-slate-200 text-xs font-extrabold text-slate-800"
                           >
                             Betal
