@@ -742,6 +742,86 @@ function UnitWords({ unit }) {
   );
 }
 
+// Posterê alfabeyê: berî dersa yekem a yekîneyê tevahî tê nîşandan.
+// Bi tikandinê mezin dibe (li ser telefonê dikare were kişandin û mezinkirin).
+function UnitPoster({ poster, t, canStart, onStart }) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
+  return (
+    <div className="space-y-3">
+      {t.poster_intro && (
+        <p className="text-sm font-bold text-slate-700 text-center">{t.poster_intro}</p>
+      )}
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="block w-full max-w-xl mx-auto rounded-2xl overflow-hidden border-2 border-slate-200 shadow-sm hover:shadow-md transition focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200"
+        aria-label={t.poster_zoom}
+      >
+        <img
+          src={poster.src}
+          width={poster.width}
+          height={poster.height}
+          alt="Alfabeya Kurdî"
+          lang="ku"
+          className="block w-full h-auto"
+          decoding="async"
+        />
+      </button>
+      <div className="flex flex-col items-center gap-3">
+        <span className="text-xs font-bold text-slate-500">🔍 {t.poster_zoom}</span>
+        {canStart && (
+          <button
+            type="button"
+            onClick={onStart}
+            className="px-6 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 border-b-4 border-brand-800 text-white text-sm font-black"
+          >
+            {t.poster_start}
+          </button>
+        )}
+      </div>
+      {open && (
+        <div
+          className="fixed inset-0 z-[100] bg-slate-900/90 overflow-auto"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Alfabeya Kurdî"
+          onClick={() => setOpen(false)}
+        >
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            className="fixed top-3 right-3 rtl:right-auto rtl:left-3 z-10 flex items-center gap-1 px-3 py-2 rounded-xl bg-white text-slate-900 text-sm font-black shadow"
+          >
+            <X className="w-4 h-4" /> {t.poster_close}
+          </button>
+          <div className="min-h-full flex items-start justify-center p-3 pt-16">
+            <img
+              src={poster.full}
+              alt="Alfabeya Kurdî"
+              lang="ku"
+              onClick={(e) => e.stopPropagation()}
+              className="block w-[180vw] max-w-[1792px] sm:w-auto sm:max-w-full h-auto rounded-xl"
+            />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function LearnPath({
   selectedLang = 'KU',
   ui = {},
@@ -925,6 +1005,19 @@ export default function LearnPath({
                 </div>
 
                 {openWords === unit.id && <UnitWords unit={unit} />}
+
+                {unit.poster && (
+                  <UnitPoster
+                    poster={unit.poster}
+                    t={t}
+                    canStart={
+                      unit.lessons.length > 0 &&
+                      lessonState(unit.lessons[0].id) === 'current' &&
+                      progress.hearts > 0
+                    }
+                    onStart={() => startLesson(unit, unit.lessons[0])}
+                  />
+                )}
 
                 <div className="relative flex flex-col items-center gap-5 py-2">
                   <div className="hidden sm:block absolute left-2 top-6">

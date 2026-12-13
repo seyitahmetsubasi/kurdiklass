@@ -87,6 +87,13 @@ const alfabe = {
   // Di van zimanan de wate nayên nîşandan (wêne têra xwe dike),
   // û wateya Îngilîzî wek cîgir nayê bikaranîn.
   noMeaningLangs: ['KU', 'ZZA'],
+  // Posterê "Alfabeya Kurdî": berî dersa yekem tevahî tê nîşandan.
+  poster: {
+    src: '/alfabe/alfabeya-kurdi.webp',
+    full: '/alfabe/alfabeya-kurdi-full.webp',
+    width: 900,
+    height: 1199
+  },
   words: WORDS,
   lessons: [
     {
