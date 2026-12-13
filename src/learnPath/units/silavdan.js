@@ -1,18 +1,22 @@
 // Yekîne 1: Silavdan (selamlaşma).
-// Kurmancî naverok tenê ev çar silav û navên karakteran e:
-// Beyanîbaş, Rojbaş, Êvarbaş, Şevbaş — Barîn, Çiyager.
-// Talîmat, sahne û wate bi Tirkî ne (ji bo xwendekarên Tirkîaxêv).
+// Naveroka Kurmancî: çar silav (Beyanîbaş, Rojbaş, Êvarbaş, Şevbaş) û
+// navên karakteran (Barîn, Çiyager).
 //
-// Alıştırma türleri (bkz. src/learnPath/README.md):
-//   intro     – yeni kelime kartı (kalp harcamaz)
-//   picture   – sahne/saat resmine bakıp doğru selamı seç
-//   translate – çeviri seçimi (dir: 'ku-tr' veya 'tr-ku')
-//   build     – parçalardan kelime/cümle kur
-//   match     – Kurmancî ↔ Türkçe eşleştir
-//   dialogue  – Barîn ve Çiyager'in konuşmasındaki boşluğu doldur
+// Ev pel bê ziman e: rahênan bi id-yên peyvan (morning, day, evening, night)
+// û id-yên sahneyan (c1, c2...) têne nivîsîn. Pirs, wate, not û sahne
+// ji ./silavdan.text.js li gorî zimanê malperê tên (bkz. ../i18n.js).
+//
+// Cureyên rahênanê (bkz. src/learnPath/README.md):
+//   intro     – kartê peyva nû (dil naxwe)
+//   picture   – li sahneyê/saetê binêre, silava rast hilbijêre
+//   translate – dir 'ku-x' (Kurmancî → wate) an 'x-ku' (wate → Kurmancî)
+//   build     – peyvê ji perçeyan ava bike
+//   match     – Kurmancî ↔ wate
+//   dialogue  – di axaftina karakteran de valahiyê dagire (ask: reply|first|bedtime)
 
-const GREETINGS = ['Beyanîbaş', 'Rojbaş', 'Êvarbaş', 'Şevbaş'];
-const MEANINGS = ['Günaydın', 'İyi günler', 'İyi akşamlar', 'İyi geceler'];
+import text from './silavdan.text';
+
+const ALL = ['morning', 'day', 'evening', 'night'];
 
 const SCENES = {
   morning: { icon: '🌅', tone: 'morning' },
@@ -26,391 +30,195 @@ const scene = (part, time, caption) => ({ ...SCENES[part], time, caption });
 const silavdan = {
   id: 'silavdan',
   title: 'Silavdan',
-  subtitle: 'Selamlaşma',
-  description:
-    'Barîn ve Çiyager ile günün her saatinde nasıl selam verildiğini öğren.',
+  text,
   words: [
-    {
-      ku: 'Beyanîbaş',
-      tr: 'Günaydın',
-      note: 'Sabah erken saatlerde söylenir.',
-      icon: '🌅'
-    },
-    {
-      ku: 'Rojbaş',
-      tr: 'İyi günler',
-      note: 'Gün içinde, “merhaba” der gibi söylenir.',
-      icon: '☀️'
-    },
-    {
-      ku: 'Êvarbaş',
-      tr: 'İyi akşamlar',
-      note: 'Akşamüstü ve akşam söylenir.',
-      icon: '🌇'
-    },
-    {
-      ku: 'Şevbaş',
-      tr: 'İyi geceler',
-      note: 'Gece, ayrılırken ya da yatarken söylenir.',
-      icon: '🌙'
-    }
+    { id: 'morning', ku: 'Beyanîbaş', parts: ['Beyanî', 'baş'], icon: '🌅' },
+    { id: 'day', ku: 'Rojbaş', parts: ['Roj', 'baş'], icon: '☀️' },
+    { id: 'evening', ku: 'Êvarbaş', parts: ['Êvar', 'baş'], icon: '🌇' },
+    { id: 'night', ku: 'Şevbaş', parts: ['Şev', 'baş'], icon: '🌙' }
   ],
   lessons: [
     {
       id: 'silavdan-1',
       title: 'Beyanîbaş · Rojbaş',
-      subtitle: 'Sabah ve gün içinde selam',
       icon: '🌅',
       exercises: [
         {
           type: 'intro',
-          word: 'Beyanîbaş',
-          meaning: 'Günaydın',
-          note: 'Sabah erken saatlerde söylenir.',
-          scene: scene(
-            'morning',
-            '07:30',
-            'Sabah. Barîn okula giderken Çiyager’i görüyor.'
-          ),
+          word: 'morning',
+          scene: scene('morning', '07:30', 'c1'),
           lines: [
             { who: 'barin', text: 'Beyanîbaş!' },
             { who: 'ciyager', text: 'Beyanîbaş!' }
           ]
         },
-        {
-          type: 'translate',
-          dir: 'ku-tr',
-          prompt: '“Beyanîbaş” ne demek?',
-          answer: 'Günaydın',
-          options: ['İyi geceler', 'Günaydın', 'İyi akşamlar']
-        },
+        { type: 'translate', dir: 'ku-x', word: 'morning', options: ['night', 'morning', 'evening'] },
         {
           type: 'intro',
-          word: 'Rojbaş',
-          meaning: 'İyi günler',
-          note: 'Gün içinde, “merhaba” der gibi söylenir.',
-          scene: scene(
-            'day',
-            '12:30',
-            'Öğle arası. Çiyager parkta Barîn’e rastlıyor.'
-          ),
+          word: 'day',
+          scene: scene('day', '12:30', 'c2'),
           lines: [
             { who: 'ciyager', text: 'Rojbaş!' },
             { who: 'barin', text: 'Rojbaş!' }
           ]
         },
-        {
-          type: 'picture',
-          prompt: 'Bu saatte ne dersin?',
-          scene: scene('morning', '07:00', 'Sabah, güneş yeni doğuyor.'),
-          answer: 'Beyanîbaş',
-          options: ['Rojbaş', 'Beyanîbaş']
-        },
-        {
-          type: 'picture',
-          prompt: 'Bu saatte ne dersin?',
-          scene: scene('day', '13:00', 'Öğleden sonra, güneş tepede.'),
-          answer: 'Rojbaş',
-          options: ['Beyanîbaş', 'Rojbaş']
-        },
-        {
-          type: 'translate',
-          dir: 'tr-ku',
-          prompt: '“İyi günler” Kurmancî nasıl söylenir?',
-          answer: 'Rojbaş',
-          options: ['Beyanîbaş', 'Rojbaş']
-        },
-        {
-          type: 'build',
-          prompt: '“Günaydın” kelimesini parçalardan kur.',
-          answer: ['Beyanî', 'baş'],
-          tiles: ['baş', 'Roj', 'Beyanî']
-        },
+        { type: 'picture', word: 'morning', scene: scene('morning', '07:00', 'c3'), options: ['day', 'morning'] },
+        { type: 'picture', word: 'day', scene: scene('day', '13:00', 'c4'), options: ['morning', 'day'] },
+        { type: 'translate', dir: 'x-ku', word: 'day', options: ['morning', 'day'] },
+        { type: 'build', word: 'morning', tiles: ['baş', 'Roj', 'Beyanî'] },
         {
           type: 'dialogue',
-          prompt: 'Barîn ne cevap verir?',
-          scene: scene(
-            'morning',
-            '08:00',
-            'Okul. Öğretmen sınıfa giriyor.'
-          ),
+          ask: 'reply',
+          scene: scene('morning', '08:00', 'c5'),
           lines: [
             { who: 'ogretmen', text: 'Beyanîbaş!' },
             { who: 'barin', blank: true }
           ],
-          answer: 'Beyanîbaş',
-          options: ['Rojbaş', 'Beyanîbaş']
+          word: 'morning',
+          options: ['day', 'morning']
         }
       ]
     },
     {
       id: 'silavdan-2',
       title: 'Êvarbaş · Şevbaş',
-      subtitle: 'Akşam ve gece selamı',
       icon: '🌙',
       exercises: [
         {
           type: 'intro',
-          word: 'Êvarbaş',
-          meaning: 'İyi akşamlar',
-          note: 'Akşamüstü ve akşam söylenir.',
-          scene: scene(
-            'evening',
-            '19:00',
-            'Akşam. Barîn eve dönüyor, kapıda Çiyager’i görüyor.'
-          ),
+          word: 'evening',
+          scene: scene('evening', '19:00', 'c6'),
           lines: [
             { who: 'barin', text: 'Êvarbaş!' },
             { who: 'ciyager', text: 'Êvarbaş!' }
           ]
         },
-        {
-          type: 'translate',
-          dir: 'ku-tr',
-          prompt: '“Êvarbaş” ne demek?',
-          answer: 'İyi akşamlar',
-          options: ['İyi akşamlar', 'Günaydın', 'İyi günler']
-        },
+        { type: 'translate', dir: 'ku-x', word: 'evening', options: ['evening', 'morning', 'day'] },
         {
           type: 'intro',
-          word: 'Şevbaş',
-          meaning: 'İyi geceler',
-          note: 'Gece, ayrılırken ya da yatarken söylenir.',
-          scene: scene(
-            'night',
-            '22:00',
-            'Gece. Barîn yatmadan önce ninesine iyi geceler diyor.'
-          ),
+          word: 'night',
+          scene: scene('night', '22:00', 'c7'),
           lines: [
             { who: 'barin', text: 'Şevbaş!' },
             { who: 'nine', text: 'Şevbaş!' }
           ]
         },
-        {
-          type: 'picture',
-          prompt: 'Bu saatte ne dersin?',
-          scene: scene('night', '22:30', 'Gece, herkes uyumaya gidiyor.'),
-          answer: 'Şevbaş',
-          options: ['Êvarbaş', 'Şevbaş', 'Beyanîbaş']
-        },
-        {
-          type: 'picture',
-          prompt: 'Bu saatte ne dersin?',
-          scene: scene('evening', '19:00', 'Akşam, güneş batıyor.'),
-          answer: 'Êvarbaş',
-          options: ['Şevbaş', 'Rojbaş', 'Êvarbaş']
-        },
-        {
-          type: 'translate',
-          dir: 'tr-ku',
-          prompt: '“İyi geceler” Kurmancî nasıl söylenir?',
-          answer: 'Şevbaş',
-          options: ['Şevbaş', 'Êvarbaş', 'Rojbaş']
-        },
-        {
-          type: 'build',
-          prompt: '“İyi akşamlar” kelimesini parçalardan kur.',
-          answer: ['Êvar', 'baş'],
-          tiles: ['Şev', 'baş', 'Êvar', 'Roj']
-        },
+        { type: 'picture', word: 'night', scene: scene('night', '22:30', 'c8'), options: ['evening', 'night', 'morning'] },
+        { type: 'picture', word: 'evening', scene: scene('evening', '19:00', 'c9'), options: ['night', 'day', 'evening'] },
+        { type: 'translate', dir: 'x-ku', word: 'night', options: ['night', 'evening', 'day'] },
+        { type: 'build', word: 'evening', tiles: ['Şev', 'baş', 'Êvar', 'Roj'] },
         {
           type: 'dialogue',
-          prompt: 'Barîn ne cevap verir?',
-          scene: scene(
-            'night',
-            '21:45',
-            'Gece. Çiyager telefonu kapatmadan önce iyi geceler diyor.'
-          ),
+          ask: 'reply',
+          scene: scene('night', '21:45', 'c10'),
           lines: [
             { who: 'ciyager', text: 'Şevbaş!' },
             { who: 'barin', blank: true }
           ],
-          answer: 'Şevbaş',
-          options: ['Êvarbaş', 'Şevbaş']
+          word: 'night',
+          options: ['evening', 'night']
         }
       ]
     },
     {
       id: 'silavdan-3',
       title: 'Kîjan saet?',
-      subtitle: 'Hangi saatte hangi selam?',
       icon: '🕖',
       exercises: [
-        {
-          type: 'match',
-          prompt: 'Eşleri bul.',
-          pairs: GREETINGS.map((ku, i) => [ku, MEANINGS[i]])
-        },
-        {
-          type: 'picture',
-          prompt: 'Bu saatte ne dersin?',
-          scene: scene('morning', '06:45', 'Sabah erkenden kahvaltı.'),
-          answer: 'Beyanîbaş',
-          options: [...GREETINGS]
-        },
-        {
-          type: 'picture',
-          prompt: 'Bu saatte ne dersin?',
-          scene: scene('day', '14:00', 'Öğleden sonra, çarşıda.'),
-          answer: 'Rojbaş',
-          options: ['Şevbaş', 'Rojbaş', 'Êvarbaş', 'Beyanîbaş']
-        },
-        {
-          type: 'picture',
-          prompt: 'Bu saatte ne dersin?',
-          scene: scene('evening', '18:30', 'Akşamüstü, iş çıkışı.'),
-          answer: 'Êvarbaş',
-          options: ['Beyanîbaş', 'Êvarbaş', 'Rojbaş', 'Şevbaş']
-        },
-        {
-          type: 'picture',
-          prompt: 'Bu saatte ne dersin?',
-          scene: scene('night', '23:00', 'Gece yarısına doğru.'),
-          answer: 'Şevbaş',
-          options: ['Rojbaş', 'Beyanîbaş', 'Şevbaş', 'Êvarbaş']
-        },
-        {
-          type: 'translate',
-          dir: 'ku-tr',
-          prompt: '“Rojbaş” ne demek?',
-          answer: 'İyi günler',
-          options: ['İyi geceler', 'İyi günler', 'Günaydın', 'İyi akşamlar']
-        },
-        {
-          type: 'build',
-          prompt: '“İyi geceler” kelimesini parçalardan kur.',
-          answer: ['Şev', 'baş'],
-          tiles: ['Êvar', 'baş', 'Beyanî', 'Şev']
-        }
+        { type: 'match', words: [...ALL] },
+        { type: 'picture', word: 'morning', scene: scene('morning', '06:45', 'c11'), options: [...ALL] },
+        { type: 'picture', word: 'day', scene: scene('day', '14:00', 'c12'), options: ['night', 'day', 'evening', 'morning'] },
+        { type: 'picture', word: 'evening', scene: scene('evening', '18:30', 'c13'), options: ['morning', 'evening', 'day', 'night'] },
+        { type: 'picture', word: 'night', scene: scene('night', '23:00', 'c14'), options: ['day', 'morning', 'night', 'evening'] },
+        { type: 'translate', dir: 'ku-x', word: 'day', options: ['night', 'day', 'morning', 'evening'] },
+        { type: 'build', word: 'night', tiles: ['Êvar', 'baş', 'Beyanî', 'Şev'] }
       ]
     },
     {
       id: 'silavdan-4',
       title: 'Rojek bi Barîn û Çiyager re',
-      subtitle: 'Barîn ve Çiyager’in bir günü',
       icon: '📖',
       exercises: [
         {
           type: 'dialogue',
-          prompt: 'Barîn ne cevap verir?',
-          scene: scene('morning', '07:15', 'Evde. Barîn uyanıyor, ninesi mutfakta.'),
+          ask: 'reply',
+          scene: scene('morning', '07:15', 'c15'),
           lines: [
             { who: 'nine', text: 'Beyanîbaş!' },
             { who: 'barin', blank: true }
           ],
-          answer: 'Beyanîbaş',
-          options: ['Şevbaş', 'Beyanîbaş', 'Êvarbaş']
+          word: 'morning',
+          options: ['night', 'morning', 'evening']
         },
         {
           type: 'dialogue',
-          prompt: 'Barîn ilk ne der?',
-          scene: scene('morning', '08:00', 'Okul kapısı. Barîn, Çiyager’i görüyor.'),
+          ask: 'first',
+          scene: scene('morning', '08:00', 'c16'),
           lines: [
             { who: 'barin', blank: true },
             { who: 'ciyager', text: 'Beyanîbaş!' }
           ],
-          answer: 'Beyanîbaş',
-          options: ['Beyanîbaş', 'Şevbaş', 'Êvarbaş']
+          word: 'morning',
+          options: ['morning', 'night', 'evening']
         },
         {
           type: 'dialogue',
-          prompt: 'Çiyager ne cevap verir?',
-          scene: scene('day', '12:30', 'Öğle arası. Öğretmen bahçede.'),
+          ask: 'reply',
+          scene: scene('day', '12:30', 'c17'),
           lines: [
             { who: 'ogretmen', text: 'Rojbaş!' },
             { who: 'ciyager', blank: true }
           ],
-          answer: 'Rojbaş',
-          options: ['Êvarbaş', 'Rojbaş', 'Şevbaş']
+          word: 'day',
+          options: ['evening', 'day', 'night']
         },
         {
           type: 'dialogue',
-          prompt: 'Barîn ne cevap verir?',
-          scene: scene('evening', '18:45', 'Akşam. Barîn ve Çiyager parkta buluşuyor.'),
+          ask: 'reply',
+          scene: scene('evening', '18:45', 'c18'),
           lines: [
             { who: 'ciyager', text: 'Êvarbaş!' },
             { who: 'barin', blank: true }
           ],
-          answer: 'Êvarbaş',
-          options: ['Beyanîbaş', 'Êvarbaş', 'Rojbaş']
+          word: 'evening',
+          options: ['morning', 'evening', 'day']
         },
         {
           type: 'dialogue',
-          prompt: 'Barîn yatmadan önce ne der?',
-          scene: scene('night', '22:00', 'Gece. Barîn odasına gidiyor.'),
+          ask: 'bedtime',
+          scene: scene('night', '22:00', 'c19'),
           lines: [
             { who: 'barin', blank: true },
             { who: 'nine', text: 'Şevbaş!' }
           ],
-          answer: 'Şevbaş',
-          options: ['Rojbaş', 'Êvarbaş', 'Şevbaş']
+          word: 'night',
+          options: ['day', 'evening', 'night']
         },
-        {
-          type: 'translate',
-          dir: 'tr-ku',
-          prompt: '“Günaydın” Kurmancî nasıl söylenir?',
-          answer: 'Beyanîbaş',
-          options: ['Rojbaş', 'Beyanîbaş', 'Êvarbaş', 'Şevbaş']
-        }
+        { type: 'translate', dir: 'x-ku', word: 'morning', options: ['day', 'morning', 'evening', 'night'] }
       ]
     },
     {
       id: 'silavdan-5',
       title: 'Dubarekirin',
-      subtitle: 'Ünite tekrarı',
       icon: '⭐',
       exercises: [
-        {
-          type: 'match',
-          prompt: 'Eşleri bul.',
-          pairs: [...GREETINGS]
-            .reverse()
-            .map((ku) => [ku, MEANINGS[GREETINGS.indexOf(ku)]])
-        },
-        {
-          type: 'translate',
-          dir: 'tr-ku',
-          prompt: '“İyi akşamlar” Kurmancî nasıl söylenir?',
-          answer: 'Êvarbaş',
-          options: [...GREETINGS]
-        },
-        {
-          type: 'translate',
-          dir: 'ku-tr',
-          prompt: '“Şevbaş” ne demek?',
-          answer: 'İyi geceler',
-          options: ['Günaydın', 'İyi akşamlar', 'İyi geceler', 'İyi günler']
-        },
-        {
-          type: 'build',
-          prompt: '“İyi günler” kelimesini parçalardan kur.',
-          answer: ['Roj', 'baş'],
-          tiles: ['baş', 'Şev', 'Roj', 'Beyanî']
-        },
-        {
-          type: 'picture',
-          prompt: 'Saat 21:30. Ne dersin?',
-          scene: scene('night', '21:30', 'Barîn, Çiyager’den ayrılıp eve gidiyor.'),
-          answer: 'Şevbaş',
-          options: ['Êvarbaş', 'Şevbaş', 'Rojbaş', 'Beyanîbaş']
-        },
+        { type: 'match', words: [...ALL].reverse() },
+        { type: 'translate', dir: 'x-ku', word: 'evening', options: [...ALL] },
+        { type: 'translate', dir: 'ku-x', word: 'night', options: ['morning', 'evening', 'night', 'day'] },
+        { type: 'build', word: 'day', tiles: ['baş', 'Şev', 'Roj', 'Beyanî'] },
+        { type: 'picture', word: 'night', scene: scene('night', '21:30', 'c20'), options: ['evening', 'night', 'day', 'morning'] },
         {
           type: 'dialogue',
-          prompt: 'Çiyager ne cevap verir?',
-          scene: scene('evening', '19:30', 'Akşam. Öğretmen kursa geliyor.'),
+          ask: 'reply',
+          scene: scene('evening', '19:30', 'c21'),
           lines: [
             { who: 'ogretmen', text: 'Êvarbaş!' },
             { who: 'ciyager', blank: true }
           ],
-          answer: 'Êvarbaş',
-          options: ['Rojbaş', 'Şevbaş', 'Êvarbaş', 'Beyanîbaş']
+          word: 'evening',
+          options: ['day', 'night', 'evening', 'morning']
         },
-        {
-          type: 'build',
-          prompt: '“Günaydın” kelimesini parçalardan kur.',
-          answer: ['Beyanî', 'baş'],
-          tiles: ['Roj', 'Beyanî', 'baş', 'Êvar']
-        }
+        { type: 'build', word: 'morning', tiles: ['Roj', 'Beyanî', 'baş', 'Êvar'] }
       ]
     }
   ]

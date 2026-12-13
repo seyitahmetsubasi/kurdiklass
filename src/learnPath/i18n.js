@@ -1,0 +1,591 @@
+// Nivîsên Rêya Hînbûnê bi hemû zimanên malperê.
+// Her tişt (rêber, pirs, bişkok, sahne, navên karakteran) li gorî zimanê
+// hilbijartî tê nîşandan. Peyvên ku tên hînkirin (silav) her tim Kurmancî ne.
+//
+// Zimanek nû lê zêde bike: bloka wê li UI, PROMPTS û NAMES zêde bike,
+// û di yekîneyan de (unit.text) jî nivîsên wê binivîse. Kêmasî → EN.
+
+export const LEARN_LANGS = ['KU', 'ZZA', 'CKB', 'TR', 'EN', 'DE', 'FR', 'IT', 'AR', 'FA'];
+
+const UI = {
+  KU: {
+    path_title: 'Rêya Hînbûnê',
+    path_sub: 'Ders bi ders pêş de here; Barîn û Çiyager bi te re ne.',
+    unit: 'Yekîne',
+    lesson: 'Ders',
+    start: 'Dest pê bike',
+    continue: 'Bidomîne',
+    practice: 'Dîsa bilîze',
+    locked: 'Girtî',
+    new_word: 'Peyva nû',
+    done_title: 'Pîroz be!',
+    done_sub: 'Te ders qedand.',
+    mistakes: 'Şaşî',
+    perfect: 'Bê şaşî!',
+    fail_title: 'Dilên te qediyan',
+    fail_sub:
+      'Gava dilekî nû were dîsa biceribîne, an jî dersek qedandî dubare bike û dilekî bi dest bixe.',
+    hearts: 'Dil',
+    next_heart: 'Dilê din',
+    words_btn: 'Peyv',
+    exit: 'Derkeve',
+    match_done: 'Hemû cot hatin dîtin!',
+    build_hint: 'Li perçeyan bitikîne û ava bike. Ji bo vegerandinê li perçeya jorîn bitikîne.',
+    no_hearts: 'Dilê te nema. Dersek qedandî dubare bike û +1 dil bistîne.',
+    practice_note: 'Dersên dubarekirinê dil naxwin; dema biqedin +1 dil didin.',
+    unit_done: 'Yekîne qediya',
+    heart_bonus: '+1 dil',
+    check: 'Kontrol Bike',
+    correct: 'Bijî! Bersiva te rast e.',
+    wrong_prefix: 'Bersiva rast:',
+    streak: 'Roj Rêz',
+    lesson_count: 'ders'
+  },
+  ZZA: {
+    path_title: 'Rayîra Musayîşî',
+    path_sub: 'Ders bi ders vera şo; Barîn û Çiyager to reyde yê.',
+    unit: 'Yewîye',
+    lesson: 'Ders',
+    start: 'Dest pêke',
+    continue: 'Dewam bike',
+    practice: 'Reyna kay bike',
+    locked: 'Kilitkerde',
+    new_word: 'Vateyo newe',
+    done_title: 'Bimbarek bo!',
+    done_sub: 'To ders temam kerd.',
+    mistakes: 'Xeletî',
+    perfect: 'Bê xeletî!',
+    fail_title: 'Canê to qedîyay',
+    fail_sub:
+      'Wexto ke canêko newe ame, reyna biceribne; ya zi dersêko temamkerde dubare bike û can bigîre.',
+    hearts: 'Can',
+    next_heart: 'Canê bînî',
+    words_btn: 'Vateyî',
+    exit: 'Vecî',
+    match_done: 'Pêro cutî dîyayî!',
+    build_hint: 'Parçeyan bitikne û virazî. Qey peyser girewtişî parçeyê corênî bitikne.',
+    no_hearts: 'Canê to nêmend. Dersêko temamkerde dubare bike, +1 can bigîre.',
+    practice_note: 'Dersê dubarekerdişî can nêwenê; peynîye de +1 can danê.',
+    unit_done: 'Yewîye qedîye',
+    heart_bonus: '+1 can',
+    check: 'Kontrol Bike',
+    correct: 'Zaf weş! Cewabê to raşt o.',
+    wrong_prefix: 'Cewabê raştî:',
+    streak: 'Roje Rêze',
+    lesson_count: 'dersî'
+  },
+  CKB: {
+    path_title: 'ڕێگای فێربوون',
+    path_sub: 'وانە بە وانە بڕۆ پێشەوە؛ بارین و چیاگەر لەگەڵتن.',
+    unit: 'یەکە',
+    lesson: 'وانە',
+    start: 'دەست پێبکە',
+    continue: 'بەردەوام بە',
+    practice: 'دووبارەی بکەرەوە',
+    locked: 'داخراو',
+    new_word: 'وشەی نوێ',
+    done_title: 'پیرۆزە!',
+    done_sub: 'وانەکەت تەواو کرد.',
+    mistakes: 'هەڵە',
+    perfect: 'بێ هەڵە!',
+    fail_title: 'دڵەکانت نەمان',
+    fail_sub:
+      'کاتێک دڵێکی نوێ هات دووبارە هەوڵ بدەرەوە، یان وانەیەکی تەواوکراو دووبارە بکەرەوە و دڵێک بەدەست بهێنە.',
+    hearts: 'دڵ',
+    next_heart: 'دڵی داهاتوو',
+    words_btn: 'وشەکان',
+    exit: 'دەرچوون',
+    match_done: 'هەموو جووتەکان دۆزرانەوە!',
+    build_hint: 'دەست لە پارچەکان بدە بۆ دروستکردن. بۆ گەڕاندنەوە دەست لە پارچەی سەرەوە بدە.',
+    no_hearts: 'دڵت نەماوە. وانەیەکی تەواوکراو دووبارە بکەرەوە بۆ +1 دڵ.',
+    practice_note: 'وانەکانی دووبارەکردنەوە دڵ ناخۆن و لە کۆتاییدا +1 دڵ دەدەن.',
+    unit_done: 'یەکە تەواو بوو',
+    heart_bonus: '+1 دڵ',
+    check: 'پشکنین',
+    correct: 'نایابە! وەڵامەکەت ڕاستە.',
+    wrong_prefix: 'وەڵامی ڕاست:',
+    streak: 'ڕۆژی بەردەوام',
+    lesson_count: 'وانە'
+  },
+  TR: {
+    path_title: 'Öğrenme Yolu',
+    path_sub: 'Ders ders ilerle; Barîn ve Çiyager seninle.',
+    unit: 'Ünite',
+    lesson: 'Ders',
+    start: 'Başla',
+    continue: 'Devam',
+    practice: 'Tekrar et',
+    locked: 'Kilitli',
+    new_word: 'Yeni kelime',
+    done_title: 'Tebrikler!',
+    done_sub: 'Dersi bitirdin.',
+    mistakes: 'Hata',
+    perfect: 'Hatasız!',
+    fail_title: 'Kalplerin bitti',
+    fail_sub:
+      'Yeni kalp gelince tekrar dene ya da bitirdiğin bir dersi tekrar ederek kalp kazan.',
+    hearts: 'Kalp',
+    next_heart: 'Sonraki kalp',
+    words_btn: 'Kelimeler',
+    exit: 'Çık',
+    match_done: 'Tüm eşler bulundu!',
+    build_hint: 'Parçalara dokunarak kur. Geri almak için üstteki parçaya dokun.',
+    no_hearts: 'Kalbin kalmadı. Bitirdiğin bir dersi tekrar edersen +1 kalp kazanırsın.',
+    practice_note: 'Tekrar dersleri kalp harcamaz, bitince +1 kalp verir.',
+    unit_done: 'Ünite tamamlandı',
+    heart_bonus: '+1 kalp',
+    check: 'Kontrol Et',
+    correct: 'Harika! Cevabın doğru.',
+    wrong_prefix: 'Doğru cevap:',
+    streak: 'gün seri',
+    lesson_count: 'ders'
+  },
+  EN: {
+    path_title: 'Learning Path',
+    path_sub: 'Go lesson by lesson; Barîn and Çiyager are with you.',
+    unit: 'Unit',
+    lesson: 'Lesson',
+    start: 'Start',
+    continue: 'Continue',
+    practice: 'Practice',
+    locked: 'Locked',
+    new_word: 'New word',
+    done_title: 'Well done!',
+    done_sub: 'You finished the lesson.',
+    mistakes: 'Mistakes',
+    perfect: 'No mistakes!',
+    fail_title: 'Out of hearts',
+    fail_sub: 'Try again when a heart refills, or practice a finished lesson to earn one.',
+    hearts: 'Hearts',
+    next_heart: 'Next heart',
+    words_btn: 'Words',
+    exit: 'Exit',
+    match_done: 'All pairs found!',
+    build_hint: 'Tap the pieces to build it. Tap a piece above to take it back.',
+    no_hearts: 'No hearts left. Practice a finished lesson to earn +1 heart.',
+    practice_note: 'Practice lessons cost no hearts and give +1 heart when finished.',
+    unit_done: 'Unit complete',
+    heart_bonus: '+1 heart',
+    check: 'Check',
+    correct: 'Great! Your answer is correct.',
+    wrong_prefix: 'Correct answer:',
+    streak: 'day streak',
+    lesson_count: 'lessons'
+  },
+  DE: {
+    path_title: 'Lernpfad',
+    path_sub: 'Lektion für Lektion; Barîn und Çiyager sind dabei.',
+    unit: 'Einheit',
+    lesson: 'Lektion',
+    start: 'Start',
+    continue: 'Weiter',
+    practice: 'Üben',
+    locked: 'Gesperrt',
+    new_word: 'Neues Wort',
+    done_title: 'Super!',
+    done_sub: 'Du hast die Lektion geschafft.',
+    mistakes: 'Fehler',
+    perfect: 'Fehlerfrei!',
+    fail_title: 'Keine Herzen mehr',
+    fail_sub:
+      'Versuch es wieder, wenn ein Herz nachgewachsen ist, oder übe eine fertige Lektion, um eins zu bekommen.',
+    hearts: 'Herzen',
+    next_heart: 'Nächstes Herz',
+    words_btn: 'Wörter',
+    exit: 'Beenden',
+    match_done: 'Alle Paare gefunden!',
+    build_hint: 'Tippe auf die Teile, um das Wort zu bilden. Tippe oben auf ein Teil, um es zurückzunehmen.',
+    no_hearts: 'Keine Herzen mehr. Übe eine fertige Lektion für +1 Herz.',
+    practice_note: 'Übungslektionen kosten keine Herzen und geben am Ende +1 Herz.',
+    unit_done: 'Einheit geschafft',
+    heart_bonus: '+1 Herz',
+    check: 'Prüfen',
+    correct: 'Super! Deine Antwort ist richtig.',
+    wrong_prefix: 'Richtige Antwort:',
+    streak: 'Tage in Folge',
+    lesson_count: 'Lektionen'
+  },
+  FR: {
+    path_title: 'Parcours',
+    path_sub: 'Leçon après leçon ; Barîn et Çiyager t’accompagnent.',
+    unit: 'Unité',
+    lesson: 'Leçon',
+    start: 'Commencer',
+    continue: 'Continuer',
+    practice: 'Réviser',
+    locked: 'Verrouillé',
+    new_word: 'Nouveau mot',
+    done_title: 'Bravo !',
+    done_sub: 'Tu as terminé la leçon.',
+    mistakes: 'Erreurs',
+    perfect: 'Sans faute !',
+    fail_title: 'Plus de cœurs',
+    fail_sub:
+      'Réessaie quand un cœur revient, ou révise une leçon terminée pour en gagner un.',
+    hearts: 'Cœurs',
+    next_heart: 'Prochain cœur',
+    words_btn: 'Mots',
+    exit: 'Quitter',
+    match_done: 'Toutes les paires sont trouvées !',
+    build_hint: 'Touche les morceaux pour former le mot. Touche un morceau en haut pour le retirer.',
+    no_hearts: 'Plus de cœurs. Révise une leçon terminée pour gagner +1 cœur.',
+    practice_note: 'Les révisions ne coûtent pas de cœur et donnent +1 cœur à la fin.',
+    unit_done: 'Unité terminée',
+    heart_bonus: '+1 cœur',
+    check: 'Vérifier',
+    correct: 'Bravo ! Ta réponse est correcte.',
+    wrong_prefix: 'Bonne réponse :',
+    streak: 'jours de suite',
+    lesson_count: 'leçons'
+  },
+  IT: {
+    path_title: 'Percorso',
+    path_sub: 'Lezione dopo lezione; Barîn e Çiyager sono con te.',
+    unit: 'Unità',
+    lesson: 'Lezione',
+    start: 'Inizia',
+    continue: 'Continua',
+    practice: 'Ripassa',
+    locked: 'Bloccata',
+    new_word: 'Parola nuova',
+    done_title: 'Bravo!',
+    done_sub: 'Hai finito la lezione.',
+    mistakes: 'Errori',
+    perfect: 'Nessun errore!',
+    fail_title: 'Cuori finiti',
+    fail_sub:
+      'Riprova quando torna un cuore, oppure ripassa una lezione finita per guadagnarne uno.',
+    hearts: 'Cuori',
+    next_heart: 'Prossimo cuore',
+    words_btn: 'Parole',
+    exit: 'Esci',
+    match_done: 'Tutte le coppie trovate!',
+    build_hint: 'Tocca i pezzi per comporre la parola. Tocca un pezzo in alto per toglierlo.',
+    no_hearts: 'Niente cuori. Ripassa una lezione finita per avere +1 cuore.',
+    practice_note: 'I ripassi non costano cuori e danno +1 cuore alla fine.',
+    unit_done: 'Unità completata',
+    heart_bonus: '+1 cuore',
+    check: 'Controlla',
+    correct: 'Ottimo! La tua risposta è giusta.',
+    wrong_prefix: 'Risposta giusta:',
+    streak: 'giorni di fila',
+    lesson_count: 'lezioni'
+  },
+  AR: {
+    path_title: 'مسار التعلّم',
+    path_sub: 'تقدّم درسًا بعد درس؛ بارين وچياگر معك.',
+    unit: 'الوحدة',
+    lesson: 'الدرس',
+    start: 'ابدأ',
+    continue: 'متابعة',
+    practice: 'مراجعة',
+    locked: 'مقفل',
+    new_word: 'كلمة جديدة',
+    done_title: 'أحسنت!',
+    done_sub: 'أنهيت الدرس.',
+    mistakes: 'الأخطاء',
+    perfect: 'بلا أخطاء!',
+    fail_title: 'نفدت القلوب',
+    fail_sub: 'حاول مجددًا عندما يعود قلب، أو راجع درسًا منتهيًا لتربح قلبًا.',
+    hearts: 'القلوب',
+    next_heart: 'القلب التالي',
+    words_btn: 'الكلمات',
+    exit: 'خروج',
+    match_done: 'وجدت كل الأزواج!',
+    build_hint: 'اضغط على القطع لتكوين الكلمة. اضغط على قطعة في الأعلى لإرجاعها.',
+    no_hearts: 'لم يبق لديك قلوب. راجع درسًا منتهيًا لتحصل على +1 قلب.',
+    practice_note: 'دروس المراجعة لا تستهلك قلوبًا وتمنح +1 قلب عند انتهائها.',
+    unit_done: 'اكتملت الوحدة',
+    heart_bonus: '+1 قلب',
+    check: 'تحقّق',
+    correct: 'رائع! إجابتك صحيحة.',
+    wrong_prefix: 'الإجابة الصحيحة:',
+    streak: 'أيام متتالية',
+    lesson_count: 'دروس'
+  },
+  FA: {
+    path_title: 'مسیر یادگیری',
+    path_sub: 'درس به درس پیش برو؛ بارین و چیاگر همراه تو هستند.',
+    unit: 'واحد',
+    lesson: 'درس',
+    start: 'شروع',
+    continue: 'ادامه',
+    practice: 'مرور',
+    locked: 'قفل',
+    new_word: 'واژه نو',
+    done_title: 'آفرین!',
+    done_sub: 'درس را تمام کردی.',
+    mistakes: 'اشتباه‌ها',
+    perfect: 'بدون اشتباه!',
+    fail_title: 'قلب‌ها تمام شد',
+    fail_sub:
+      'وقتی قلب تازه آمد دوباره امتحان کن، یا یک درس تمام‌شده را مرور کن تا قلب بگیری.',
+    hearts: 'قلب',
+    next_heart: 'قلب بعدی',
+    words_btn: 'واژه‌ها',
+    exit: 'خروج',
+    match_done: 'همه جفت‌ها پیدا شد!',
+    build_hint: 'روی تکه‌ها بزن تا واژه را بسازی. برای برگرداندن، روی تکه بالا بزن.',
+    no_hearts: 'قلبی نمانده. یک درس تمام‌شده را مرور کن تا +1 قلب بگیری.',
+    practice_note: 'درس‌های مرور قلب مصرف نمی‌کنند و در پایان +1 قلب می‌دهند.',
+    unit_done: 'واحد تمام شد',
+    heart_bonus: '+1 قلب',
+    check: 'بررسی',
+    correct: 'عالی! پاسخت درست است.',
+    wrong_prefix: 'پاسخ درست:',
+    streak: 'روز پیاپی',
+    lesson_count: 'درس'
+  }
+};
+
+// Şablonên pirsan. {w} = peyva Kurmancî, {m} = wateya wê, {name} = navê karakterê.
+const PROMPTS = {
+  KU: {
+    q_meaning: '“{w}” çi ye?',
+    q_say: '“{m}” kîjan e?',
+    q_picture: 'Di vê demê de tu çi dibêjî?',
+    q_build: '“{m}” ji perçeyan ava bike.',
+    q_match: 'Cotan bibîne.',
+    d_reply: '{name} çi bersiv dide?',
+    d_first: '{name} pêşî çi dibêje?',
+    d_bedtime: '{name} berî razanê çi dibêje?'
+  },
+  ZZA: {
+    q_meaning: '“{w}” yanî çi?',
+    q_say: '“{m}” bi Kurmanckî senî vajîyeno?',
+    q_picture: 'Na saete de to çi vana?',
+    q_build: '“{m}” parçeyan ra virazî.',
+    q_match: 'Cutan bivîne.',
+    d_reply: '{name} çi cewab dano?',
+    d_first: '{name} verê çi vano?',
+    d_bedtime: '{name} verê rakewtişî çi vano?'
+  },
+  CKB: {
+    q_meaning: '«{w}» واتای چییە؟',
+    q_say: '«{m}» بە کرمانجی چۆن دەڵێیت؟',
+    q_picture: 'لەم کاتەدا چی دەڵێیت؟',
+    q_build: '«{m}» لە پارچەکان دروست بکە.',
+    q_match: 'جووتەکان بدۆزەرەوە.',
+    d_reply: '{name} چی وەڵام دەداتەوە؟',
+    d_first: '{name} یەکەمجار چی دەڵێت؟',
+    d_bedtime: '{name} پێش خەوتن چی دەڵێت؟'
+  },
+  TR: {
+    q_meaning: '“{w}” ne demek?',
+    q_say: '“{m}” Kurmancî nasıl söylenir?',
+    q_picture: 'Bu saatte ne dersin?',
+    q_build: '“{m}” kelimesini parçalardan kur.',
+    q_match: 'Eşleri bul.',
+    d_reply: '{name} ne cevap verir?',
+    d_first: '{name} ilk ne der?',
+    d_bedtime: '{name} yatmadan önce ne der?'
+  },
+  EN: {
+    q_meaning: 'What does “{w}” mean?',
+    q_say: 'How do you say “{m}” in Kurmanji?',
+    q_picture: 'What do you say at this time?',
+    q_build: 'Build “{m}” from the pieces.',
+    q_match: 'Find the pairs.',
+    d_reply: 'What does {name} answer?',
+    d_first: 'What does {name} say first?',
+    d_bedtime: 'What does {name} say before bed?'
+  },
+  DE: {
+    q_meaning: 'Was bedeutet „{w}“?',
+    q_say: 'Wie sagt man „{m}“ auf Kurmandschi?',
+    q_picture: 'Was sagst du um diese Uhrzeit?',
+    q_build: 'Bilde „{m}“ aus den Teilen.',
+    q_match: 'Finde die Paare.',
+    d_reply: 'Was antwortet {name}?',
+    d_first: 'Was sagt {name} zuerst?',
+    d_bedtime: 'Was sagt {name} vor dem Schlafengehen?'
+  },
+  FR: {
+    q_meaning: 'Que veut dire « {w} » ?',
+    q_say: 'Comment dit-on « {m} » en kurmandji ?',
+    q_picture: 'Que dis-tu à cette heure-ci ?',
+    q_build: 'Forme « {m} » avec les morceaux.',
+    q_match: 'Trouve les paires.',
+    d_reply: 'Que répond {name} ?',
+    d_first: 'Que dit {name} en premier ?',
+    d_bedtime: 'Que dit {name} avant d’aller dormir ?'
+  },
+  IT: {
+    q_meaning: 'Che cosa significa «{w}»?',
+    q_say: 'Come si dice «{m}» in curdo kurmanji?',
+    q_picture: 'Che cosa dici a quest’ora?',
+    q_build: 'Componi «{m}» con i pezzi.',
+    q_match: 'Trova le coppie.',
+    d_reply: 'Che cosa risponde {name}?',
+    d_first: 'Che cosa dice {name} per primo?',
+    d_bedtime: 'Che cosa dice {name} prima di dormire?'
+  },
+  AR: {
+    q_meaning: 'ما معنى «{w}»؟',
+    q_say: 'كيف تقول «{m}» بالكرمانجية؟',
+    q_picture: 'ماذا تقول في هذا الوقت؟',
+    q_build: 'كوّن «{m}» من القطع.',
+    q_match: 'اعثر على الأزواج.',
+    d_reply: 'ما ردّ {name}؟',
+    d_first: 'ما أول تحية من {name}؟',
+    d_bedtime: 'ما تحية {name} قبل النوم؟'
+  },
+  FA: {
+    q_meaning: '«{w}» یعنی چه؟',
+    q_say: '«{m}» را به کرمانجی چگونه می‌گویند؟',
+    q_picture: 'در این ساعت چه می‌گویی؟',
+    q_build: '«{m}» را با تکه‌ها بساز.',
+    q_match: 'جفت‌ها را پیدا کن.',
+    d_reply: '{name} چه جواب می‌دهد؟',
+    d_first: '{name} اول چه می‌گوید؟',
+    d_bedtime: '{name} پیش از خواب چه می‌گوید؟'
+  }
+};
+
+// Navên karakteran li gorî ziman (navên Latînî di nivîsa Erebî de).
+const NAMES = {
+  KU: { ogretmen: 'Mamoste', nine: 'Dapîr' },
+  ZZA: { ogretmen: 'Mamoste', nine: 'Dapîre' },
+  CKB: { barin: 'بارین', ciyager: 'چیاگەر', ogretmen: 'مامۆستا', nine: 'داپیرە' },
+  TR: { ogretmen: 'Öğretmen', nine: 'Nine' },
+  EN: { ogretmen: 'Teacher', nine: 'Grandma' },
+  DE: { ogretmen: 'Lehrer', nine: 'Oma' },
+  FR: { ogretmen: 'Professeur', nine: 'Mamie' },
+  IT: { ogretmen: 'Insegnante', nine: 'Nonna' },
+  AR: { barin: 'بارين', ciyager: 'چياگر', ogretmen: 'المعلم', nine: 'الجدة' },
+  FA: { barin: 'بارین', ciyager: 'چیاگر', ogretmen: 'معلم', nine: 'مادربزرگ' }
+};
+
+const DEFAULT_NAMES = { barin: 'Barîn', ciyager: 'Çiyager' };
+
+const fill = (tpl, vars) =>
+  String(tpl || '').replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? vars[k] : ''));
+
+export function getLearnTexts(lang, ui = {}) {
+  const base = UI[lang] || UI.EN;
+  return {
+    ...base,
+    check: ui.learn_check_btn || base.check,
+    correct: ui.learn_correct_msg || base.correct,
+    wrong_prefix: ui.learn_wrong_prefix || base.wrong_prefix
+  };
+}
+
+export function characterName(who, lang) {
+  const map = NAMES[lang] || NAMES.EN;
+  return map[who] || DEFAULT_NAMES[who] || NAMES.EN[who] || who;
+}
+
+// Nivîsa yekîneyê ji bo zimanekî; tiştê kêm ji EN tê.
+function unitText(unit, lang) {
+  const en = (unit.text && unit.text.EN) || {};
+  const cur = (unit.text && unit.text[lang]) || {};
+  const merge = (key) => ({ ...(en[key] || {}), ...(cur[key] || {}) });
+  return {
+    subtitle: cur.subtitle || en.subtitle || '',
+    description: cur.description || en.description || '',
+    meanings: merge('meanings'),
+    notes: merge('notes'),
+    lessons: merge('lessons'),
+    captions: merge('captions')
+  };
+}
+
+// Yekîneya bê ziman (bi id) dike yekîneyeke amade ji bo zimanê hilbijartî.
+export function localizeUnit(unit, lang) {
+  const T = unitText(unit, lang);
+  const P = PROMPTS[lang] || PROMPTS.EN;
+  const byId = new Map(unit.words.map((w) => [w.id, w]));
+  const ku = (id) => byId.get(id).ku;
+  const meaning = (id) => T.meanings[id] || ku(id);
+  const name = (who) => characterName(who, lang);
+  const scene = (s) => (s ? { ...s, caption: T.captions[s.caption] || '' } : s);
+
+  const localizeExercise = (ex) => {
+    switch (ex.type) {
+      case 'intro':
+        return {
+          type: 'intro',
+          word: ku(ex.word),
+          meaning: meaning(ex.word),
+          note: T.notes[ex.word] || '',
+          scene: scene(ex.scene),
+          lines: ex.lines
+        };
+      case 'translate':
+        if (ex.dir === 'ku-x') {
+          return {
+            type: 'translate',
+            dir: 'ku-x',
+            prompt: fill(P.q_meaning, { w: ku(ex.word) }),
+            text: ku(ex.word),
+            answer: meaning(ex.word),
+            options: ex.options.map(meaning)
+          };
+        }
+        return {
+          type: 'translate',
+          dir: 'x-ku',
+          prompt: fill(P.q_say, { m: meaning(ex.word) }),
+          text: meaning(ex.word),
+          answer: ku(ex.word),
+          options: ex.options.map(ku)
+        };
+      case 'picture':
+        return {
+          type: 'picture',
+          prompt: P.q_picture,
+          scene: scene(ex.scene),
+          answer: ku(ex.word),
+          options: ex.options.map(ku)
+        };
+      case 'build':
+        return {
+          type: 'build',
+          prompt: fill(P.q_build, { m: meaning(ex.word) }),
+          answer: byId.get(ex.word).parts,
+          tiles: ex.tiles
+        };
+      case 'match':
+        return {
+          type: 'match',
+          prompt: P.q_match,
+          pairs: ex.words.map((id) => [ku(id), meaning(id)])
+        };
+      case 'dialogue': {
+        const blank = ex.lines.find((l) => l.blank);
+        return {
+          type: 'dialogue',
+          prompt: fill(P[`d_${ex.ask || 'reply'}`] || P.d_reply, { name: name(blank?.who) }),
+          scene: scene(ex.scene),
+          lines: ex.lines,
+          answer: ku(ex.word),
+          options: ex.options.map(ku)
+        };
+      }
+      default:
+        return ex;
+    }
+  };
+
+  return {
+    id: unit.id,
+    title: unit.title,
+    subtitle: T.subtitle,
+    description: T.description,
+    words: unit.words.map((w) => ({
+      id: w.id,
+      ku: w.ku,
+      icon: w.icon,
+      meaning: meaning(w.id),
+      note: T.notes[w.id] || ''
+    })),
+    lessons: unit.lessons.map((l) => ({
+      id: l.id,
+      title: l.title,
+      icon: l.icon,
+      subtitle: T.lessons[l.id] || '',
+      exercises: l.exercises.map(localizeExercise)
+    }))
+  };
+}

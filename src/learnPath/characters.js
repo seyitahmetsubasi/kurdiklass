@@ -17,13 +17,13 @@ const CHARACTERS = {
     look: { skin: '#e8b98d', hair: '#1f1a17', shirt: '#16a34a', longHair: false }
   },
   ogretmen: {
-    name: 'Öğretmen',
+    name: 'Mamoste',
     side: 'left',
     bg: '#dbeafe',
     look: { skin: '#eac09a', hair: '#6b6b6b', shirt: '#2563eb', longHair: false, glasses: true }
   },
   nine: {
-    name: 'Nine',
+    name: 'Dapîr',
     side: 'left',
     bg: '#f3e8ff',
     look: { skin: '#efc6a3', hair: '#d4d4d8', shirt: '#9333ea', longHair: false, scarf: true }

@@ -1506,11 +1506,11 @@ const DEFAULT_CATEGORIES = [
 ];
 
 const CATEGORY_I18N = {
-  zarok: { KU: 'ZAROK', ZZA: 'DOMANÎ', CKB: 'منداڵان', TR: 'ÇOCUK', EN: 'KIDS', DE: 'KINDER', FR: 'ENFANTS', IT: 'BAMBINI' },
-  pirtuk: { KU: 'PIRTÛK', ZZA: 'KITABÎ', CKB: 'کتێب', TR: 'KİTAP', EN: 'BOOKS', DE: 'BÜCHER', FR: 'LIVRES', IT: 'LIBRI' },
-  ziman: { KU: 'ZIMAN', ZZA: 'ZIWAN', CKB: 'زمان', TR: 'DİL', EN: 'LANGUAGE', DE: 'SPRACHE', FR: 'LANGUE', IT: 'LINGUA' },
-  birkari: { KU: 'BÎRKARÎ', ZZA: 'HÎSAB', CKB: 'بیرکاری', TR: 'MATEMATİK', EN: 'MATH', DE: 'MATHEMATIK', FR: 'MATHS', IT: 'MATEMATICA' },
-  weje: { KU: 'WÊJE', ZZA: 'EDEBÎYAT', CKB: 'وێژە', TR: 'EDEBİYAT', EN: 'LITERATURE', DE: 'LITERATUR', FR: 'LITTÉRATURE', IT: 'LETTERATURA' },
+  zarok: { KU: 'ZAROK', ZZA: 'DOMANÎ', CKB: 'منداڵان', TR: 'ÇOCUK', EN: 'KIDS', DE: 'KINDER', FR: 'ENFANTS', IT: 'BAMBINI', AR: 'الأطفال', FA: 'کودکان' },
+  pirtuk: { KU: 'PIRTÛK', ZZA: 'KITABÎ', CKB: 'کتێب', TR: 'KİTAP', EN: 'BOOKS', DE: 'BÜCHER', FR: 'LIVRES', IT: 'LIBRI', AR: 'الكتب', FA: 'کتاب' },
+  ziman: { KU: 'ZIMAN', ZZA: 'ZIWAN', CKB: 'زمان', TR: 'DİL', EN: 'LANGUAGE', DE: 'SPRACHE', FR: 'LANGUE', IT: 'LINGUA', AR: 'اللغة', FA: 'زبان' },
+  birkari: { KU: 'BÎRKARÎ', ZZA: 'HÎSAB', CKB: 'بیرکاری', TR: 'MATEMATİK', EN: 'MATH', DE: 'MATHEMATIK', FR: 'MATHS', IT: 'MATEMATICA', AR: 'الرياضيات', FA: 'ریاضی' },
+  weje: { KU: 'WÊJE', ZZA: 'EDEBÎYAT', CKB: 'وێژە', TR: 'EDEBİYAT', EN: 'LITERATURE', DE: 'LITERATUR', FR: 'LITTÉRATURE', IT: 'LETTERATURA', AR: 'الأدب', FA: 'ادبیات' },
   'wejeya-kurdi': {
     KU: 'WÊJEYA KURDÎ',
     ZZA: 'EDEBÎYATÊ KURDKÎ',
@@ -1519,7 +1519,7 @@ const CATEGORY_I18N = {
     EN: 'KURDISH LITERATURE',
     DE: 'KURDISCHE LITERATUR',
     FR: 'LITTÉRATURE KURDE',
-    IT: 'LETTERATURA CURDA'
+    IT: 'LETTERATURA CURDA', AR: 'الأدب الكردي', FA: 'ادبیات کردی'
   },
   huner: {
     KU: 'HUNER',
@@ -1529,7 +1529,7 @@ const CATEGORY_I18N = {
     EN: 'ART',
     DE: 'KUNST',
     FR: 'ART',
-    IT: 'ARTE'
+    IT: 'ARTE', AR: 'الفن', FA: 'هنر'
   },
   zanist: {
     KU: 'ZANIST',
@@ -1539,9 +1539,9 @@ const CATEGORY_I18N = {
     EN: 'SCIENCE',
     DE: 'WISSENSCHAFT',
     FR: 'SCIENCE',
-    IT: 'SCIENZA'
+    IT: 'SCIENZA', AR: 'العلوم', FA: 'علم'
   },
-  teknoloji: { KU: 'TEKNOLOJÎ', ZZA: 'TEKNOLOJÎ', CKB: 'تەکنۆلۆژیا', TR: 'TEKNOLOJİ', EN: 'TECHNOLOGY', DE: 'TECHNOLOGIE', FR: 'TECHNOLOGIE', IT: 'TECNOLOGIA' }
+  teknoloji: { KU: 'TEKNOLOJÎ', ZZA: 'TEKNOLOJÎ', CKB: 'تەکنۆلۆژیا', TR: 'TEKNOLOJİ', EN: 'TECHNOLOGY', DE: 'TECHNOLOGIE', FR: 'TECHNOLOGIE', IT: 'TECNOLOGIA', AR: 'التكنولوجيا', FA: 'فناوری' }
 };
 
 const CATEGORY_NAME_TO_KEY = {
@@ -1565,10 +1565,10 @@ const DEFAULT_MEDIA_TYPES = [
 ];
 
 const MEDIA_LABELS_I18N = {
-  video: { KU: 'Vîdyo', ZZA: 'Vîdeo', CKB: 'ڤیدیۆ', TR: 'Video', EN: 'Video', DE: 'Video', FR: 'Vidéo', IT: 'Video' },
-  audio: { KU: 'Deng', ZZA: 'Veng', CKB: 'دەنگ', TR: 'Ses', EN: 'Audio', DE: 'Audio', FR: 'Audio', IT: 'Audio' },
-  pdf: { KU: 'PDF / Belge', ZZA: 'PDF / Belge', CKB: 'PDF / بەڵگە', TR: 'PDF / Belge', EN: 'PDF / Document', DE: 'PDF / Dokument', FR: 'PDF / Document', IT: 'PDF / Documento' },
-  image: { KU: 'Wêne / Infografîk', ZZA: 'Dîmen / Înfografîk', CKB: 'وێنە / ئینفۆگرافیک', TR: 'Görsel / İnfografik', EN: 'Image / Infographic', DE: 'Bild / Infografik', FR: 'Image / Infographie', IT: 'Immagine / Infografica' }
+  video: { KU: 'Vîdyo', ZZA: 'Vîdeo', CKB: 'ڤیدیۆ', TR: 'Video', EN: 'Video', DE: 'Video', FR: 'Vidéo', IT: 'Video', AR: 'فيديو', FA: 'ویدیو' },
+  audio: { KU: 'Deng', ZZA: 'Veng', CKB: 'دەنگ', TR: 'Ses', EN: 'Audio', DE: 'Audio', FR: 'Audio', IT: 'Audio', AR: 'صوت', FA: 'صوت' },
+  pdf: { KU: 'PDF / Belge', ZZA: 'PDF / Belge', CKB: 'PDF / بەڵگە', TR: 'PDF / Belge', EN: 'PDF / Document', DE: 'PDF / Dokument', FR: 'PDF / Document', IT: 'PDF / Documento', AR: 'PDF / مستند', FA: 'PDF / سند' },
+  image: { KU: 'Wêne / Infografîk', ZZA: 'Dîmen / Înfografîk', CKB: 'وێنە / ئینفۆگرافیک', TR: 'Görsel / İnfografik', EN: 'Image / Infographic', DE: 'Bild / Infografik', FR: 'Image / Infographie', IT: 'Immagine / Infografica', AR: 'صورة / إنفوجرافيك', FA: 'تصویر / اینفوگرافیک' }
 };
 
 const DEFAULT_LEVELS = [
@@ -1585,6 +1585,22 @@ const DEFAULT_GRADES = [
   'Hemû Ast'
 ];
 
+// Fêrbûnê/malperê: çend nivîsên piçûk ku berê tenê bi Kurmancî bûn.
+const EXTRA_UI_TEXT = {
+  KU: { open_new_window: 'Di Pencereya Nû de Veke / Daxe', practice_units_title: 'Yekîneyên Rahênanê', clear_btn: 'Paqij Bike' },
+  ZZA: { open_new_window: 'Pençereya Neweye de Ake / Bar Ke', practice_units_title: 'Yewîyê Hewldayîşî', clear_btn: 'Pak Ke' },
+  CKB: { open_new_window: 'لە پەنجەرەی نوێ بیکەرەوە / دایبگرە', practice_units_title: 'یەکەکانی ڕاهێنان', clear_btn: 'پاککردنەوە' },
+  TR: { open_new_window: 'Yeni Pencerede Aç / İndir', practice_units_title: 'Alıştırma Üniteleri', clear_btn: 'Temizle' },
+  EN: { open_new_window: 'Open in New Window / Download', practice_units_title: 'Practice Units', clear_btn: 'Clear' },
+  DE: { open_new_window: 'In neuem Fenster öffnen / Herunterladen', practice_units_title: 'Übungseinheiten', clear_btn: 'Leeren' },
+  FR: { open_new_window: 'Ouvrir dans une nouvelle fenêtre / Télécharger', practice_units_title: "Unités d'exercice", clear_btn: 'Effacer' },
+  IT: { open_new_window: 'Apri in una nuova finestra / Scarica', practice_units_title: 'Unità di esercizio', clear_btn: 'Cancella' },
+  AR: { open_new_window: 'افتح في نافذة جديدة / تنزيل', practice_units_title: 'وحدات التدريب', clear_btn: 'مسح' },
+  FA: { open_new_window: 'باز کردن در پنجره جدید / دانلود', practice_units_title: 'واحدهای تمرین', clear_btn: 'پاک کردن' }
+};
+
+const RTL_LANGS = ['CKB', 'AR', 'FA'];
+
 const LANGUAGE_OPTIONS = [
   { code: 'KU', nativeName: 'Kurmancî' },
   { code: 'ZZA', nativeName: 'Kirmanckî (Zazakî)' },
@@ -1593,7 +1609,9 @@ const LANGUAGE_OPTIONS = [
   { code: 'EN', nativeName: 'English' },
   { code: 'DE', nativeName: 'Deutsch' },
   { code: 'FR', nativeName: 'Français' },
-  { code: 'IT', nativeName: 'Italiano' }
+  { code: 'IT', nativeName: 'Italiano' },
+  { code: 'AR', nativeName: 'العربية' },
+  { code: 'FA', nativeName: 'فارسی' }
 ];
 
 const UI_FIELD_LABELS = [
@@ -2508,6 +2526,212 @@ const UI_TRANSLATIONS = {
     admin_save_material_btn: 'Salva materiale',
     admin_update_material_btn: 'Salva modifiche',
     footer_text: 'KurdiKlass — Piattaforma educativa curda'
+  },
+  AR: {
+    brand_first: 'Kurdi',
+    brand_second: 'Klass',
+    nav_site: 'الموقع',
+    nav_learn: 'تعلّم / ألعاب',
+    nav_ferheng: 'القاموس',
+    nav_admin: 'الإدارة',
+    hero_badge: 'منصة تعليمية كردية (الكرمانجية)',
+    hero_title: 'مواد ودروس وألعاب وقاموس كردي في مكان واحد',
+    hero_subtitle:
+      'فيديوهات وتسجيلات صوتية وكتب وألعاب تفاعلية وقاموس كلمات للمتعلمين والمعلمين.',
+    search_placeholder: 'ابحث عن درس أو مادة أو كتاب...',
+    all_categories_label: 'كل الأقسام',
+    filter_title: 'التصفية',
+    filter_level_all: 'كل المستويات',
+    filter_media_all: 'كل أنواع الوسائط',
+    reset_filters_btn: 'إعادة ضبط التصفية',
+    list_all_title: 'كل المواد',
+    list_count_suffix: 'مادة',
+    loading_text: 'جارٍ تحميل المواد...',
+    empty_title: 'لم يتم العثور على مواد',
+    empty_subtitle:
+      'لا توجد مواد تطابق التصفية المختارة أو لم تُضف أي مادة بعد.',
+    empty_button: 'الذهاب إلى لوحة الإدارة',
+    card_guide_badge: 'دليل المعلم',
+    meta_level_prefix: 'المستوى:',
+    meta_grade_prefix: 'الصف:',
+    btn_open_material: 'افتح المادة',
+    tab_content: 'المحتوى',
+    tab_guide: 'دليل المعلم',
+    guide_heading: 'دليل المعلم وملاحظات',
+    guide_empty_text: 'لم تُكتب ملاحظات دليل لهذه المادة بعد.',
+    guide_download_btn: 'تنزيل دليل المعلم PDF',
+    learn_title: 'تعلّم اللغة والألعاب',
+    learn_subtitle:
+      'تعلّم الحروف والكلمات الكردية من خلال ألعاب المطابقة والحرف الأول والذاكرة والحرف الناقص.',
+    learn_xp_label: 'XP',
+    learn_streak_suffix: 'أيام متتالية',
+    learn_done_badge: 'وحدات مكتملة',
+    learn_stage_prefix: 'المرحلة',
+    learn_win_title: 'أحسنت! أكملت المرحلة.',
+    learn_lose_title: 'نفدت القلوب، حاول مرة أخرى!',
+    learn_replay_btn: 'العب مرة أخرى',
+    learn_back_units_btn: 'العودة إلى المراحل',
+    learn_sentence_placeholder: 'اختر الكلمات لتكوين جملة...',
+    learn_check_btn: 'تحقّق',
+    learn_next_btn: 'السؤال التالي',
+    learn_correct_msg: 'رائع! إجابتك صحيحة.',
+    learn_wrong_prefix: 'الإجابة الصحيحة:',
+    learn_type_choice: 'اختيار من متعدد',
+    learn_type_sentence: 'تكوين جملة',
+    learn_type_match: 'مطابقة',
+    learn_type_fill: 'املأ الفراغ',
+    learn_type_image: 'التعرّف على الصورة',
+    mode_match_tab: '1. مطابقة (كلمة + صورة)',
+    mode_first_letter_tab: '2. اعثر على الحرف الأول',
+    mode_memory_tab: '3. لعبة الذاكرة (حرف - كلمة)',
+    mode_missing_letter_tab: '4. أكمل الحرف الناقص',
+    first_letter_title: 'لعبة الحرف الأول: بأي حرف تبدأ الكلمة؟',
+    first_letter_desc: 'انظر إلى الكلمة أو الصورة واختر الحرف الأول الصحيح.',
+    memory_title: 'لعبة الذاكرة: طابق الحرف مع كلمته',
+    memory_desc: 'اقلب بطاقتين؛ الحرف وكلمته يكوّنان زوجًا.',
+    missing_letter_title: 'لعبة الحرف الناقص: اختر الحرف الناقص وأكمل الكلمة',
+    missing_letter_desc: 'املأ الفراغ (_) في الكلمة بالحرف الصحيح.',
+    alfabe_game_title: 'لعبة مطابقة الكلمة والصورة (ALFABE)',
+    alfabe_game_desc: 'اختر كلمة ثم انقر على الصورة المطابقة لها.',
+    alfabe_letters_suffix: 'حرف/كلمة',
+    alfabe_prev_btn: 'السابق',
+    alfabe_round_prefix: 'الجولة',
+    alfabe_next_btn: 'التالي',
+    alfabe_words_col: 'الكلمات',
+    alfabe_images_col: 'الصور',
+    alfabe_match_ok: 'صحيح! تطابقت الكلمة والصورة.',
+    alfabe_match_err: 'خطأ! حاول مرة أخرى.',
+    alfabe_add_photo_title: 'رفع صورة من الحاسوب',
+    alfabe_photo_btn: 'صورة',
+    ferheng_search_placeholder: 'اكتب كلمة بالكردية أو التركية أو الإنجليزية...',
+    ferheng_search_btn: 'بحث',
+    ferheng_empty_text: 'لم يتم العثور على كلمة.',
+    pronounce_label: 'النطق',
+    favorite_label: 'المفضلة',
+    add_favorite_label: 'أضف إلى المفضلة',
+    in_favorite_label: 'في المفضلة',
+    detail_label: 'التفاصيل',
+    admin_login_title: 'دخول الإدارة',
+    admin_login_desc: 'أدخل رمز الإدارة',
+    admin_login_btn: 'دخول',
+    admin_logout_btn: 'خروج',
+    admin_add_material_title: 'رفع مادة',
+    admin_edit_material_title: 'تعديل المادة',
+    admin_field_title: 'عنوان المادة',
+    admin_field_category: 'القسم',
+    admin_field_media_type: 'نوع الوسائط',
+    admin_field_level: 'المستوى',
+    admin_field_grade: 'الصف',
+    admin_field_description: 'الوصف',
+    admin_upload_content_btn: 'رفع فيديو / PDF / شرائح / ملف',
+    admin_upload_thumb_btn: 'رفع صورة مصغّرة',
+    admin_upload_guide_pdf_btn: 'رفع دليل المعلم PDF',
+    admin_save_material_btn: 'حفظ المادة',
+    admin_update_material_btn: 'حفظ التغييرات',
+    footer_text: 'KurdiKlass — منصة تعليمية كردية'
+  },
+  FA: {
+    brand_first: 'Kurdi',
+    brand_second: 'Klass',
+    nav_site: 'سایت',
+    nav_learn: 'یادگیری / بازی‌ها',
+    nav_ferheng: 'فرهنگ لغت',
+    nav_admin: 'مدیریت',
+    hero_badge: 'سکوی آموزشی کردی (کرمانجی)',
+    hero_title: 'مطالب، درس‌ها، بازی‌ها و فرهنگ لغت کردی در یک جا',
+    hero_subtitle:
+      'ویدیو، صوت، کتاب، بازی‌های تعاملی و فرهنگ لغت برای زبان‌آموزان و معلمان.',
+    search_placeholder: 'درس، مطلب یا کتاب را جستجو کنید...',
+    all_categories_label: 'همه دسته‌ها',
+    filter_title: 'فیلترها',
+    filter_level_all: 'همه سطح‌ها',
+    filter_media_all: 'همه رسانه‌ها',
+    reset_filters_btn: 'پاک کردن فیلترها',
+    list_all_title: 'همه مطالب',
+    list_count_suffix: 'مطلب',
+    loading_text: 'در حال بارگذاری مطالب...',
+    empty_title: 'مطلبی پیدا نشد',
+    empty_subtitle:
+      'هیچ مطلبی با فیلترهای انتخاب‌شده مطابقت ندارد یا هنوز مطلبی اضافه نشده است.',
+    empty_button: 'رفتن به پنل مدیریت',
+    card_guide_badge: 'راهنمای معلم',
+    meta_level_prefix: 'سطح:',
+    meta_grade_prefix: 'پایه:',
+    btn_open_material: 'باز کردن مطلب',
+    tab_content: 'محتوا',
+    tab_guide: 'راهنمای معلم',
+    guide_heading: 'راهنما و یادداشت‌های معلم',
+    guide_empty_text: 'هنوز یادداشت راهنمایی برای این مطلب نوشته نشده است.',
+    guide_download_btn: 'دانلود راهنمای معلم PDF',
+    learn_title: 'یادگیری زبان و بازی‌ها',
+    learn_subtitle:
+      'حروف و واژه‌های کردی را با بازی‌های جفت‌کردن، حرف اول، حافظه و حرف جاافتاده یاد بگیرید.',
+    learn_xp_label: 'XP',
+    learn_streak_suffix: 'روز پیاپی',
+    learn_done_badge: 'واحدهای تمام‌شده',
+    learn_stage_prefix: 'مرحله',
+    learn_win_title: 'آفرین! مرحله را تمام کردی.',
+    learn_lose_title: 'قلب‌ها تمام شد، دوباره امتحان کن!',
+    learn_replay_btn: 'دوباره بازی کن',
+    learn_back_units_btn: 'بازگشت به مرحله‌ها',
+    learn_sentence_placeholder: 'برای ساختن جمله واژه‌ها را انتخاب کن...',
+    learn_check_btn: 'بررسی',
+    learn_next_btn: 'سؤال بعدی',
+    learn_correct_msg: 'عالی! پاسخت درست است.',
+    learn_wrong_prefix: 'پاسخ درست:',
+    learn_type_choice: 'چندگزینه‌ای',
+    learn_type_sentence: 'ساختن جمله',
+    learn_type_match: 'جفت‌کردن',
+    learn_type_fill: 'جای خالی را پر کن',
+    learn_type_image: 'شناختن تصویر',
+    mode_match_tab: '1. جفت‌کردن (واژه + تصویر)',
+    mode_first_letter_tab: '2. حرف اول را پیدا کن',
+    mode_memory_tab: '3. بازی حافظه (حرف - واژه)',
+    mode_missing_letter_tab: '4. حرف جاافتاده را پر کن',
+    first_letter_title: 'بازی حرف اول: واژه با کدام حرف شروع می‌شود؟',
+    first_letter_desc: 'به واژه یا تصویر نگاه کن و حرف اول درست را انتخاب کن.',
+    memory_title: 'بازی حافظه: حرف را با واژه‌اش جفت کن',
+    memory_desc: 'دو کارت را برگردان؛ حرف و واژه‌اش یک جفت می‌سازند.',
+    missing_letter_title: 'بازی حرف جاافتاده: حرف جاافتاده را انتخاب کن و واژه را کامل کن',
+    missing_letter_desc: 'جای خالی (_) را با حرف درست پر کن.',
+    alfabe_game_title: 'بازی جفت‌کردن واژه و تصویر (ALFABE)',
+    alfabe_game_desc: 'یک واژه را انتخاب کن و سپس روی تصویر مربوط به آن کلیک کن.',
+    alfabe_letters_suffix: 'حرف/واژه',
+    alfabe_prev_btn: 'قبلی',
+    alfabe_round_prefix: 'دور',
+    alfabe_next_btn: 'بعدی',
+    alfabe_words_col: 'واژه‌ها',
+    alfabe_images_col: 'تصویرها',
+    alfabe_match_ok: 'درست است! واژه و تصویر جفت شدند.',
+    alfabe_match_err: 'اشتباه است! دوباره امتحان کن.',
+    alfabe_add_photo_title: 'بارگذاری تصویر از رایانه',
+    alfabe_photo_btn: 'تصویر',
+    ferheng_search_placeholder: 'یک واژه به کردی، ترکی یا انگلیسی بنویسید...',
+    ferheng_search_btn: 'جستجو',
+    ferheng_empty_text: 'واژه‌ای پیدا نشد.',
+    pronounce_label: 'تلفظ',
+    favorite_label: 'علاقه‌مندی',
+    add_favorite_label: 'افزودن به علاقه‌مندی‌ها',
+    in_favorite_label: 'در علاقه‌مندی‌ها',
+    detail_label: 'جزئیات',
+    admin_login_title: 'ورود مدیر',
+    admin_login_desc: 'رمز مدیریت را وارد کنید',
+    admin_login_btn: 'ورود',
+    admin_logout_btn: 'خروج',
+    admin_add_material_title: 'بارگذاری مطلب',
+    admin_edit_material_title: 'ویرایش مطلب',
+    admin_field_title: 'عنوان مطلب',
+    admin_field_category: 'دسته',
+    admin_field_media_type: 'نوع رسانه',
+    admin_field_level: 'سطح',
+    admin_field_grade: 'پایه',
+    admin_field_description: 'توضیحات',
+    admin_upload_content_btn: 'بارگذاری ویدیو / PDF / اسلاید / فایل',
+    admin_upload_thumb_btn: 'بارگذاری تصویر کوچک',
+    admin_upload_guide_pdf_btn: 'بارگذاری راهنمای معلم PDF',
+    admin_save_material_btn: 'ذخیره مطلب',
+    admin_update_material_btn: 'ذخیره تغییرات',
+    footer_text: 'KurdiKlass — سکوی آموزشی کردی'
   }
 };
 
@@ -4627,6 +4851,46 @@ const FERHENG_TEXT = {
     tryThese: 'Try these',
     results: 'results',
     hintLine: 'Search in Kurmanji, Turkish or English'
+  },
+  AR: {
+    subtitle: 'ابحث عن كلمة. يمكنك الكتابة بدون الأحرف الخاصة.',
+    all: 'الكل',
+    words: 'كلمة',
+    allWords: 'كل الكلمات',
+    more: 'عرض المزيد',
+    clear: 'مسح التصفية',
+    loading: 'جارٍ تحميل القاموس...',
+    example: 'مثال',
+    close: 'إغلاق',
+    loadError: 'تعذّر تحميل بعض الكلمات. حدّث الصفحة.',
+    sectionWords: 'كلمات كرمانجية',
+    sectionMeanings: 'وردت في المعاني',
+    browse: 'تصفّح A–Z',
+    back: 'رجوع',
+    wordOfDay: 'كلمة اليوم',
+    tryThese: 'جرّب هذه',
+    results: 'نتيجة',
+    hintLine: 'ابحث بالكرمانجية أو التركية أو الإنجليزية'
+  },
+  FA: {
+    subtitle: 'یک واژه را جستجو کنید. می‌توانید بدون حروف ویژه بنویسید.',
+    all: 'همه',
+    words: 'واژه',
+    allWords: 'همه واژه‌ها',
+    more: 'نمایش بیشتر',
+    clear: 'پاک کردن فیلترها',
+    loading: 'در حال بارگذاری فرهنگ لغت...',
+    example: 'نمونه',
+    close: 'بستن',
+    loadError: 'برخی واژه‌ها بارگذاری نشدند. صفحه را تازه کنید.',
+    sectionWords: 'واژه‌های کرمانجی',
+    sectionMeanings: 'در معناها آمده',
+    browse: 'مرور A–Z',
+    back: 'بازگشت',
+    wordOfDay: 'واژه روز',
+    tryThese: 'این‌ها را امتحان کنید',
+    results: 'نتیجه',
+    hintLine: 'به کرمانجی، ترکی یا انگلیسی جستجو کنید'
   }
 };
 
@@ -5182,8 +5446,9 @@ export default function App() {
 
   const ui = useMemo(() => {
     const base = UI_TRANSLATIONS[selectedLang] || UI_TRANSLATIONS.KU;
+    const extra = EXTRA_UI_TEXT[selectedLang] || EXTRA_UI_TEXT.KU;
     const overrides = customTranslations[selectedLang] || {};
-    return { ...base, ...overrides };
+    return { ...extra, ...base, ...overrides };
   }, [selectedLang, customTranslations]);
 
   useEffect(() => {
@@ -5216,7 +5481,7 @@ export default function App() {
     try {
       localStorage.setItem('kurdiklass_lang', selectedLang);
     } catch {}
-    document.documentElement.dir = selectedLang === 'CKB' ? 'rtl' : 'ltr';
+    document.documentElement.dir = RTL_LANGS.includes(selectedLang) ? 'rtl' : 'ltr';
     document.documentElement.lang = selectedLang.toLowerCase();
   }, [selectedLang]);
 
@@ -6611,7 +6876,7 @@ export default function App() {
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold"
           >
             <ExternalLink className="w-3.5 h-3.5" />
-            <span>Di Pencereya Nû de Veke / Daxe</span>
+            <span>{ui.open_new_window}</span>
           </a>
         </div>
       </div>
@@ -7105,7 +7370,7 @@ export default function App() {
               <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
                 <div className="flex items-center justify-between">
                   <h2 className="text-lg font-black text-slate-900">
-                    Yekîneyên Rahênanê
+                    {ui.practice_units_title}
                   </h2>
                   {selectedUnit && (
                     <button
@@ -7213,7 +7478,7 @@ export default function App() {
                               onClick={() => setSentenceWords([])}
                               className="px-3 py-1.5 rounded-xl bg-red-50 text-red-700 text-xs font-extrabold"
                             >
-                              Paqij Bike
+                              {ui.clear_btn}
                             </button>
                           )}
                         </div>

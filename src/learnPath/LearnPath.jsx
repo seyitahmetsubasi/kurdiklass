@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Heart, Lock, Star, X } from 'lucide-react';
 import LEARN_PATH_UNITS from './units/index.js';
 import CHARACTERS from './characters';
+import { characterName, getLearnTexts, localizeUnit } from './i18n';
 import {
   MAX_HEARTS,
   XP_LESSON,
@@ -15,111 +16,6 @@ import {
   regenHearts,
   saveProgress
 } from './progress';
-
-// ---------- Nivîsên navrûyê ----------
-const TXT_TR = {
-  path_title: 'Öğrenme Yolu',
-  path_sub: 'Ders ders ilerle; Barîn ve Çiyager seninle.',
-  unit: 'Ünite',
-  lesson: 'Ders',
-  start: 'Başla',
-  continue: 'Devam',
-  practice: 'Tekrar et',
-  locked: 'Kilitli',
-  new_word: 'Yeni kelime',
-  done_title: 'Tebrikler!',
-  done_sub: 'Dersi bitirdin.',
-  mistakes: 'Hata',
-  perfect: 'Hatasız!',
-  fail_title: 'Kalplerin bitti',
-  fail_sub:
-    'Yeni kalp gelince tekrar dene ya da bitirdiğin bir dersi tekrar ederek kalp kazan.',
-  hearts: 'Kalp',
-  next_heart: 'Sonraki kalp',
-  words_btn: 'Kelimeler',
-  exit: 'Çık',
-  match_done: 'Tüm eşler bulundu!',
-  build_hint: 'Parçalara dokunarak kur. Geri almak için üstteki parçaya dokun.',
-  no_hearts: 'Kalbin kalmadı. Bitirdiğin bir dersi tekrar edersen +1 kalp kazanırsın.',
-  practice_note: 'Tekrar dersleri kalp harcamaz, bitince +1 kalp verir.',
-  unit_done: 'Ünite tamamlandı',
-  heart_bonus: '+1 kalp',
-  check: 'Kontrol Et',
-  correct: 'Harika! Cevabın doğru.',
-  wrong_prefix: 'Doğru cevap:',
-  streak: 'gün seri',
-  lesson_count: 'ders'
-};
-
-const TXT_KU = {
-  ...TXT_TR,
-  path_title: 'Rêya Hînbûnê',
-  unit: 'Yekîne',
-  lesson: 'Ders',
-  start: 'Dest pê bike',
-  continue: 'Bidomîne',
-  practice: 'Dîsa bilîze',
-  locked: 'Girtî',
-  new_word: 'Peyva nû',
-  done_title: 'Pîroz be!',
-  mistakes: 'Şaşî',
-  perfect: 'Bê şaşî!',
-  fail_title: 'Dilên te qediyan',
-  hearts: 'Dil',
-  next_heart: 'Dilê din',
-  words_btn: 'Peyv',
-  exit: 'Derkeve',
-  unit_done: 'Yekîne qediya',
-  heart_bonus: '+1 dil',
-  check: 'Kontrol Bike',
-  correct: 'Bijî! Bersiva te rast e.',
-  wrong_prefix: 'Bersiva rast:',
-  streak: 'Roj Rêz',
-  lesson_count: 'ders'
-};
-
-const TXT_EN = {
-  path_title: 'Learning Path',
-  path_sub: 'Go lesson by lesson; Barîn and Çiyager are with you.',
-  unit: 'Unit',
-  lesson: 'Lesson',
-  start: 'Start',
-  continue: 'Continue',
-  practice: 'Practice',
-  locked: 'Locked',
-  new_word: 'New word',
-  done_title: 'Well done!',
-  done_sub: 'You finished the lesson.',
-  mistakes: 'Mistakes',
-  perfect: 'No mistakes!',
-  fail_title: 'Out of hearts',
-  fail_sub: 'Try again when a heart refills, or practice a finished lesson to earn one.',
-  hearts: 'Hearts',
-  next_heart: 'Next heart',
-  words_btn: 'Words',
-  exit: 'Exit',
-  match_done: 'All pairs found!',
-  build_hint: 'Tap the pieces to build it. Tap a piece above to take it back.',
-  no_hearts: 'No hearts left. Practice a finished lesson to earn +1 heart.',
-  practice_note: 'Practice lessons cost no hearts and give +1 heart when finished.',
-  unit_done: 'Unit complete',
-  heart_bonus: '+1 heart',
-  check: 'Check',
-  correct: 'Great! Your answer is correct.',
-  wrong_prefix: 'Correct answer:',
-  streak: 'day streak',
-  lesson_count: 'lessons'
-};
-
-function getTexts(lang, ui = {}) {
-  const base = lang === 'KU' ? TXT_KU : lang === 'TR' ? TXT_TR : TXT_EN;
-  return {
-    ...base,
-    check: ui.learn_check_btn || base.check,
-    correct: ui.learn_correct_msg || base.correct,
-    wrong_prefix: ui.learn_wrong_prefix || base.wrong_prefix
-  };
-}
 
 // ---------- Alîkar ----------
 function shuffle(list) {
@@ -233,20 +129,21 @@ function SceneCard({ scene, big = false }) {
   );
 }
 
-function Bubbles({ lines, blankValue }) {
+function Bubbles({ lines, blankValue, lang }) {
   return (
     <div className="space-y-3">
       {lines.map((line, idx) => {
         const right = idx % 2 === 1;
-        const c = CHARACTERS[line.who];
         return (
           <div
             key={idx}
-            className={`flex items-end gap-2 ${right ? 'flex-row-reverse text-right' : ''}`}
+            className={`flex items-end gap-2 ${right ? 'flex-row-reverse text-end' : ''}`}
           >
             <Avatar who={line.who} size={48} />
             <div className={`space-y-0.5 ${right ? 'items-end' : ''}`}>
-              <div className="text-[11px] font-extrabold text-slate-500">{c?.name}</div>
+              <div className="text-[11px] font-extrabold text-slate-500">
+                {characterName(line.who, lang)}
+              </div>
               <div
                 className={`inline-block px-4 py-2.5 rounded-2xl text-base font-black border-2 ${
                   line.blank
@@ -256,7 +153,7 @@ function Bubbles({ lines, blankValue }) {
                     : 'bg-white border-slate-200 text-slate-900'
                 } ${right ? 'rounded-br-md' : 'rounded-bl-md'}`}
               >
-                {line.blank ? blankValue || '_____' : line.text}
+                <bdi>{line.blank ? blankValue || '_____' : line.text}</bdi>
               </div>
             </div>
           </div>
@@ -280,7 +177,7 @@ function OptionButtons({ options, value, setValue, locked, answer }) {
             type="button"
             disabled={locked}
             onClick={() => setValue(opt)}
-            className={`p-3.5 rounded-xl border-2 border-b-4 text-left text-base font-extrabold transition ${
+            className={`p-3.5 rounded-xl border-2 border-b-4 text-start text-base font-extrabold transition ${
               showRight
                 ? 'bg-emerald-50 border-emerald-500 text-emerald-800'
                 : showWrong
@@ -290,7 +187,7 @@ function OptionButtons({ options, value, setValue, locked, answer }) {
                 : 'bg-white border-slate-200 text-slate-800 hover:bg-slate-50'
             } disabled:cursor-default`}
           >
-            {opt}
+            <bdi>{opt}</bdi>
           </button>
         );
       })}
@@ -305,17 +202,21 @@ function IntroExercise({ ex, t }) {
         {t.new_word}
       </div>
       <div className="flex flex-wrap items-baseline gap-3">
-        <div className="text-3xl sm:text-4xl font-black text-slate-900">{ex.word}</div>
-        <div className="text-lg font-bold text-slate-500">= {ex.meaning}</div>
+        <div className="text-3xl sm:text-4xl font-black text-slate-900">
+          <bdi>{ex.word}</bdi>
+        </div>
+        <div className="text-lg font-bold text-slate-500">
+          = <bdi>{ex.meaning}</bdi>
+        </div>
       </div>
       {ex.note && <p className="text-sm text-slate-600">{ex.note}</p>}
       <SceneCard scene={ex.scene} />
-      <Bubbles lines={ex.lines || []} />
+      <Bubbles lines={ex.lines || []} lang={t.lang} />
     </div>
   );
 }
 
-function ChoiceExercise({ ex, value, setValue, locked }) {
+function ChoiceExercise({ ex, value, setValue, locked, t }) {
   const options = useMemo(() => shuffle(ex.options), [ex]);
   return (
     <div className="space-y-4">
@@ -323,16 +224,16 @@ function ChoiceExercise({ ex, value, setValue, locked }) {
       {ex.type === 'picture' && <SceneCard scene={ex.scene} big />}
       {ex.type === 'translate' && (
         <div className="flex items-center gap-3">
-          <Avatar who={ex.dir === 'tr-ku' ? 'ciyager' : 'barin'} size={52} />
-          <div className="px-4 py-2.5 rounded-2xl rounded-bl-md bg-white border-2 border-slate-200 text-xl font-black text-slate-900">
-            {ex.text || (ex.prompt.match(/“([^”]+)”/) || [])[1]}
+          <Avatar who={ex.dir === 'x-ku' ? 'ciyager' : 'barin'} size={52} />
+          <div className="px-4 py-2.5 rounded-2xl bg-white border-2 border-slate-200 text-xl font-black text-slate-900">
+            <bdi>{ex.text}</bdi>
           </div>
         </div>
       )}
       {ex.type === 'dialogue' && (
         <>
           <SceneCard scene={ex.scene} />
-          <Bubbles lines={ex.lines} blankValue={value} />
+          <Bubbles lines={ex.lines} blankValue={value} lang={t.lang} />
         </>
       )}
       <OptionButtons
@@ -353,7 +254,10 @@ function BuildExercise({ ex, value, setValue, locked, t }) {
     <div className="space-y-4">
       <h3 className="text-lg sm:text-xl font-black text-slate-900">{ex.prompt}</h3>
       <p className="text-xs font-bold text-slate-500">{t.build_hint}</p>
-      <div className="min-h-[64px] p-3 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 flex flex-wrap items-center gap-1.5">
+      <div
+        dir="ltr"
+        className="min-h-[64px] p-3 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 flex flex-wrap items-center gap-1.5"
+      >
         {chosen.map((tileIdx, pos) => (
           <button
             key={`${tileIdx}-${pos}`}
@@ -371,7 +275,7 @@ function BuildExercise({ ex, value, setValue, locked, t }) {
           </span>
         )}
       </div>
-      <div className="flex flex-wrap gap-2">
+      <div dir="ltr" className="flex flex-wrap gap-2">
         {order.map((tileIdx) => {
           const used = chosen.includes(tileIdx);
           return (
@@ -444,7 +348,7 @@ function MatchExercise({ ex, setValue, locked, onMistake, t }) {
               onClick={() => setSelLeft(w)}
               className={cls(matched.includes(w), selLeft === w, wrongFlash?.[0] === w)}
             >
-              {w}
+              <bdi>{w}</bdi>
             </button>
           ))}
         </div>
@@ -457,7 +361,7 @@ function MatchExercise({ ex, setValue, locked, onMistake, t }) {
               onClick={() => setSelRight(w)}
               className={cls(matchedRight.includes(w), selRight === w, wrongFlash?.[1] === w)}
             >
-              {w}
+              <bdi>{w}</bdi>
             </button>
           ))}
         </div>
@@ -648,13 +552,16 @@ function LessonPlayer({ unit, lesson, practice, hearts, t, onLoseHeart, onExit, 
         <div className="text-sm font-extrabold">
           {status === 'correct' && ex?.type !== 'intro' && (
             <span className="text-emerald-800">
-              <Check className="inline w-4 h-4 mr-1" />
+              <Check className="inline w-4 h-4 me-1" />
               {t.correct}
             </span>
           )}
           {status === 'wrong' && (
             <span className="text-rose-800">
-              {t.wrong_prefix} <span className="font-black">{answerText(ex)}</span>
+              {t.wrong_prefix}{' '}
+              <span className="font-black">
+                <bdi>{answerText(ex)}</bdi>
+              </span>
             </span>
           )}
         </div>
@@ -692,13 +599,16 @@ function UnitWords({ unit }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
       {unit.words.map((w) => (
-        <div key={w.ku} className="p-3 rounded-xl bg-white border border-slate-200 flex gap-3 items-start">
+        <div key={w.id} className="p-3 rounded-xl bg-white border border-slate-200 flex gap-3 items-start">
           <div className="text-2xl leading-none" aria-hidden>
             {w.icon}
           </div>
           <div>
             <div className="text-base font-black text-slate-900">
-              {w.ku} <span className="text-slate-500 font-bold">= {w.tr}</span>
+              <bdi>{w.ku}</bdi>{' '}
+              <span className="text-slate-500 font-bold">
+                = <bdi>{w.meaning}</bdi>
+              </span>
             </div>
             {w.note && <div className="text-xs text-slate-600">{w.note}</div>}
           </div>
@@ -715,7 +625,14 @@ export default function LearnPath({
   onAwardXp,
   onDailyActivity
 }) {
-  const t = useMemo(() => getTexts(selectedLang, ui), [selectedLang, ui]);
+  const t = useMemo(
+    () => ({ ...getLearnTexts(selectedLang, ui), lang: selectedLang }),
+    [selectedLang, ui]
+  );
+  const units = useMemo(
+    () => LEARN_PATH_UNITS.map((u) => localizeUnit(u, selectedLang)),
+    [selectedLang]
+  );
   const [progress, setProgress] = useState(() => regenHearts(loadProgress()));
   const [now, setNow] = useState(Date.now());
   const [active, setActive] = useState(null); // { unitId, lessonId, practice }
@@ -751,8 +668,8 @@ export default function LearnPath({
 
   // Hemû dersan bi rêz, ji bo vekirin/girtinê.
   const flatLessons = useMemo(
-    () => LEARN_PATH_UNITS.flatMap((u) => u.lessons.map((l) => ({ unit: u, lesson: l }))),
-    []
+    () => units.flatMap((u) => u.lessons.map((l) => ({ unit: u, lesson: l }))),
+    [units]
   );
   const currentLessonId = useMemo(() => {
     const next = flatLessons.find(({ lesson }) => !progress.done[lesson.id]);
@@ -791,7 +708,7 @@ export default function LearnPath({
     setActive(null);
   };
 
-  const activeUnit = active && LEARN_PATH_UNITS.find((u) => u.id === active.unitId);
+  const activeUnit = active && units.find((u) => u.id === active.unitId);
   const activeLesson = activeUnit && activeUnit.lessons.find((l) => l.id === active.lessonId);
 
   const nextHeartIn = msUntilNextHeart(progress, now);
@@ -827,7 +744,7 @@ export default function LearnPath({
 
       {active && activeUnit && activeLesson ? (
         <LessonPlayer
-          key={`${active.lessonId}-${active.practice}`}
+          key={`${active.lessonId}-${active.practice}-${selectedLang}`}
           unit={activeUnit}
           lesson={activeLesson}
           practice={active.practice}
@@ -844,7 +761,7 @@ export default function LearnPath({
               {t.no_hearts}
             </div>
           )}
-          {LEARN_PATH_UNITS.map((unit, unitIdx) => {
+          {units.map((unit, unitIdx) => {
             const doneCount = unit.lessons.filter((l) => progress.done[l.id]).length;
             const unitDone = doneCount === unit.lessons.length;
             return (
@@ -876,13 +793,13 @@ export default function LearnPath({
                   <div className="hidden sm:block absolute left-2 top-6">
                     <Avatar who="barin" size={84} />
                     <div className="text-center text-xs font-extrabold text-slate-600 mt-1">
-                      {CHARACTERS.barin.name}
+                      {characterName('barin', selectedLang)}
                     </div>
                   </div>
                   <div className="hidden sm:block absolute right-2 bottom-6">
                     <Avatar who="ciyager" size={84} />
                     <div className="text-center text-xs font-extrabold text-slate-600 mt-1">
-                      {CHARACTERS.ciyager.name}
+                      {characterName('ciyager', selectedLang)}
                     </div>
                   </div>
 
