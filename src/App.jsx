@@ -3591,7 +3591,8 @@ const FERHENG_TEXT = {
     tryThese: 'Van biceribîne',
     results: 'encam',
     hintLine: 'Bi Kurmancî, Tirkî an Îngilîzî bigere',
-    sourceCredit: 'Gelek peyv û gotinên pêşiyan ji Wîkîferhengê ne, bi lîsansa CC BY-SA 4.0.'
+    sourceCredit: 'Gelek peyv û gotinên pêşiyan ji Wîkîferhengê ne, bi lîsansa CC BY-SA 4.0.',
+    formOf: '«{form}» formeke peyva {base} e.'
   },
   TR: {
     subtitle: 'Kelimeyi ara. Şapkalı harfleri yazmasan da bulunur.',
@@ -3612,7 +3613,8 @@ const FERHENG_TEXT = {
     tryThese: 'Şunları dene',
     results: 'sonuç',
     hintLine: 'Kurmancî, Türkçe veya İngilizce ara',
-    sourceCredit: 'Kelime ve atasözlerinin birçoğu Wîkîferheng’den alınmıştır, CC BY-SA 4.0 lisansıyla.'
+    sourceCredit: 'Kelime ve atasözlerinin birçoğu Wîkîferheng’den alınmıştır, CC BY-SA 4.0 lisansıyla.',
+    formOf: '«{form}», {base} kelimesinin çekimli bir biçimidir.'
   },
   EN: {
     subtitle: 'Search for a word. You can type without special characters.',
@@ -3633,7 +3635,8 @@ const FERHENG_TEXT = {
     tryThese: 'Try these',
     results: 'results',
     hintLine: 'Search in Kurmanji, Turkish or English',
-    sourceCredit: 'Many words and proverbs come from Wîkîferheng (Kurdish Wiktionary), under CC BY-SA 4.0.'
+    sourceCredit: 'Many words and proverbs come from Wîkîferheng (Kurdish Wiktionary), under CC BY-SA 4.0.',
+    formOf: '“{form}” is an inflected form of {base}.'
   },
   AR: {
     subtitle: 'ابحث عن كلمة. يمكنك الكتابة بدون الأحرف الخاصة.',
@@ -3654,7 +3657,8 @@ const FERHENG_TEXT = {
     tryThese: 'جرّب هذه',
     results: 'نتيجة',
     hintLine: 'ابحث بالكرمانجية أو التركية أو الإنجليزية',
-    sourceCredit: 'كثير من الكلمات والأمثال مأخوذ من Wîkîferheng (ويكاموس الكردي) بترخيص CC BY-SA 4.0.'
+    sourceCredit: 'كثير من الكلمات والأمثال مأخوذ من Wîkîferheng (ويكاموس الكردي) بترخيص CC BY-SA 4.0.',
+    formOf: '«{form}» صيغة مُصرَّفة من الكلمة {base}.'
   },
   FA: {
     subtitle: 'یک واژه را جستجو کنید. می‌توانید بدون حروف ویژه بنویسید.',
@@ -3675,7 +3679,8 @@ const FERHENG_TEXT = {
     tryThese: 'این‌ها را امتحان کنید',
     results: 'نتیجه',
     hintLine: 'به کرمانجی، ترکی یا انگلیسی جستجو کنید',
-    sourceCredit: 'بسیاری از واژه‌ها و ضرب‌المثل‌ها از Wîkîferheng (ویکی‌واژه کردی) با مجوز CC BY-SA 4.0 گرفته شده‌اند.'
+    sourceCredit: 'بسیاری از واژه‌ها و ضرب‌المثل‌ها از Wîkîferheng (ویکی‌واژه کردی) با مجوز CC BY-SA 4.0 گرفته شده‌اند.',
+    formOf: '«{form}» شکل صرف‌شده‌ای از واژهٔ {base} است.'
   }
 };
 
@@ -4159,6 +4164,7 @@ export default function App() {
   const [dictTotalWords, setDictTotalWords] = useState(0);
   const [dictLetterCounts, setDictLetterCounts] = useState(() => new Map());
   const [dictRefreshKey, setDictRefreshKey] = useState(0);
+  const [dictForms, setDictForms] = useState({ q: '', rows: [] });
   const [dictServer, setDictServer] = useState({ mode: 'idle', heads: [], meanings: [], list: [], total: 0, hasMore: false, moreCount: null });
   const [favDictRows, setFavDictRows] = useState([]);
   const [adminDictRows, setAdminDictRows] = useState([]);
@@ -4682,13 +4688,21 @@ export default function App() {
     setDictLoading(true);
     const timer = setTimeout(async () => {
       try {
-        const { data, error } = await supabase.rpc('ferheng_search', {
-          q,
-          pos_filter: pos,
-          head_limit: Math.min(headShow + 1, 300),
-          meaning_limit: Math.min(meanShow + 1, 300)
-        });
+        const [{ data, error }, formsRes] = await Promise.all([
+          supabase.rpc('ferheng_search', {
+            q,
+            pos_filter: pos,
+            head_limit: Math.min(headShow + 1, 300),
+            meaning_limit: Math.min(meanShow + 1, 300)
+          }),
+          // Çekimli biçim (ör. "pirtûkên") ise kök kelimesi; hata olursa sessizce boş geçilir.
+          supabase.rpc('ferheng_forms', { q }).then(
+            (res) => res,
+            () => ({ data: [] })
+          )
+        ]);
         if (reqId !== dictReqRef.current) return;
+        setDictForms({ q, rows: Array.isArray(formsRes?.data) ? formsRes.data : [] });
         if (error) throw error;
         const rows = Array.isArray(data) ? data : [];
         const g = groupServerSearch(
@@ -6701,8 +6715,32 @@ export default function App() {
                       </div>
                     )}
 
+                    {isSearching && dictForms.q === dictQuery.trim() && dictForms.rows.length > 0 && (
+                      <div className="bg-brand-50 border border-brand-100 rounded-2xl p-4 space-y-2">
+                        {dictForms.rows.map((f, i) => {
+                          const parts = String(ft.formOf || '').replace('{form}', f.form).split('{base}');
+                          return (
+                            <div key={`${f.form}-${f.base}-${i}`} className="text-sm font-semibold text-slate-700">
+                              <span>{parts[0]}</span>
+                              <button
+                                type="button"
+                                onClick={() => setDictQuery(f.base)}
+                                className="font-black text-brand-700 underline underline-offset-2 hover:text-brand-800"
+                              >
+                                {f.base}
+                              </button>
+                              <span>{parts.slice(1).join(f.base)}</span>
+                              {f.label && (
+                                <span className="block text-xs font-medium text-slate-500" dir="ltr">{f.label}</span>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+
                     {dictSearch.total === 0 ? (
-                      dictLoading ? null : (
+                      dictLoading || (isSearching && dictForms.q === dictQuery.trim() && dictForms.rows.length > 0) ? null : (
                       <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm font-bold text-slate-500">
                         {ui.ferheng_empty_text}
                       </div>
