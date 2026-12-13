@@ -838,7 +838,7 @@ function ALFABE({
             onClick={handlePrevRound}
             className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition"
           >
-            ← {ui.alfabe_prev_btn}
+            <span className="inline-block rtl:-scale-x-100">←</span> {ui.alfabe_prev_btn}
           </button>
           <span className="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">
             {ui.alfabe_round_prefix} {roundIndex + 1} / {totalRounds}
@@ -848,7 +848,7 @@ function ALFABE({
             onClick={handleNextRound}
             className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition"
           >
-            {ui.alfabe_next_btn} →
+            {ui.alfabe_next_btn} <span className="inline-block rtl:-scale-x-100">→</span>
           </button>
         </div>
       </div>
@@ -7530,7 +7530,7 @@ export default function App() {
                         onClick={handleNextQuestion}
                         className="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
                       >
-                        {ui.learn_next_btn} →
+                        {ui.learn_next_btn} <span className="inline-block rtl:-scale-x-100">→</span>
                       </button>
                     </div>
                   </div>
@@ -9005,7 +9005,7 @@ export default function App() {
       <footer className="bg-white border-t border-slate-200 py-5 px-4 sm:px-6 mt-10">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-semibold">
           <span>{ui.footer_text}</span>
-          <span>Kurmancî • Kirmanckî • Soranî • TR • EN • DE • FR • IT</span>
+          <span>Kurmancî • Kirmanckî • Soranî • TR • EN • DE • FR • IT • AR • FA</span>
         </div>
       </footer>
 

@@ -525,7 +525,7 @@ function LessonPlayer({ unit, lesson, practice, hearts, t, onLoseHeart, onExit, 
       </div>
 
       <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-        {unit.title} · {lesson.title}
+        <bdi>{unit.title} · {lesson.title}</bdi>
       </div>
 
       {ex && (
