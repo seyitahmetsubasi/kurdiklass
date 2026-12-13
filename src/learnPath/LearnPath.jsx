@@ -148,7 +148,7 @@ function Bubbles({ lines, blankValue, lang }) {
                 className={`inline-block px-4 py-2.5 rounded-2xl text-base font-black border-2 ${
                   line.blank
                     ? blankValue
-                      ? 'bg-red-50 border-red-300 text-red-800'
+                      ? 'bg-brand-50 border-brand-300 text-brand-800'
                       : 'bg-white border-dashed border-slate-300 text-slate-400'
                     : 'bg-white border-slate-200 text-slate-900'
                 } ${right ? 'rounded-br-md' : 'rounded-bl-md'}`}
@@ -183,7 +183,7 @@ function OptionButtons({ options, value, setValue, locked, answer }) {
                 : showWrong
                 ? 'bg-rose-50 border-rose-500 text-rose-800'
                 : active
-                ? 'bg-red-50 border-red-600 text-red-800'
+                ? 'bg-brand-50 border-brand-600 text-brand-800'
                 : 'bg-white border-slate-200 text-slate-800 hover:bg-slate-50'
             } disabled:cursor-default`}
           >
@@ -198,7 +198,7 @@ function OptionButtons({ options, value, setValue, locked, answer }) {
 function IntroExercise({ ex, t }) {
   return (
     <div className="space-y-4">
-      <div className="text-[11px] font-extrabold uppercase tracking-wider text-red-700">
+      <div className="text-[11px] font-extrabold uppercase tracking-wider text-brand-700">
         {t.new_word}
       </div>
       <div className="flex flex-wrap items-baseline gap-3">
@@ -270,7 +270,7 @@ function BuildExercise({ ex, value, setValue, locked, t }) {
           </button>
         ))}
         {chosen.length > 0 && (
-          <span className="ml-auto text-lg font-black text-red-700">
+          <span className="ml-auto text-lg font-black text-brand-700">
             = {chosen.map((i) => ex.tiles[i]).join('')}
           </span>
         )}
@@ -331,7 +331,7 @@ function MatchExercise({ ex, setValue, locked, onMistake, t }) {
         : isWrong
         ? 'bg-rose-50 border-rose-400 text-rose-700'
         : isSel
-        ? 'bg-red-50 border-red-600 text-red-800'
+        ? 'bg-brand-50 border-brand-600 text-brand-800'
         : 'bg-white border-slate-200 text-slate-800 hover:bg-slate-50'
     }`;
 
@@ -456,7 +456,7 @@ function LessonPlayer({ unit, lesson, practice, hearts, t, onLoseHeart, onExit, 
   if (result?.done) {
     const xp = practice ? XP_PRACTICE : XP_LESSON + (mistakes === 0 ? XP_PERFECT_BONUS : 0);
     return (
-      <div className="p-6 rounded-2xl bg-gradient-to-br from-red-50 via-white to-emerald-50 border border-slate-200 text-center space-y-4">
+      <div className="p-6 rounded-2xl bg-gradient-to-br from-sun-50 via-white to-emerald-50 border border-slate-200 text-center space-y-4">
         <div className="flex items-end justify-center gap-3">
           <Avatar who="barin" size={72} />
           <div className="text-5xl pb-2">🎉</div>
@@ -488,7 +488,7 @@ function LessonPlayer({ unit, lesson, practice, hearts, t, onLoseHeart, onExit, 
         <button
           type="button"
           onClick={() => onFinish({ mistakes, xp })}
-          className="px-6 py-3 rounded-xl bg-red-700 hover:bg-red-800 text-white text-sm font-extrabold border-b-4 border-red-900"
+          className="px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-extrabold border-b-4 border-brand-900"
         >
           {t.continue}
         </button>
@@ -582,7 +582,7 @@ function LessonPlayer({ unit, lesson, practice, hearts, t, onLoseHeart, onExit, 
             type="button"
             onClick={handleCheck}
             disabled={!canCheck}
-            className="px-6 py-3 rounded-xl bg-red-700 hover:bg-red-800 disabled:bg-slate-300 disabled:border-slate-400 text-white text-sm font-extrabold border-b-4 border-red-900"
+            className="px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 disabled:bg-slate-300 disabled:border-slate-400 text-white text-sm font-extrabold border-b-4 border-brand-900"
           >
             {t.check}
           </button>
@@ -766,14 +766,14 @@ export default function LearnPath({
             const unitDone = doneCount === unit.lessons.length;
             return (
               <div key={unit.id} className="space-y-6">
-                <div className="rounded-2xl bg-red-700 text-white p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+                <div className="rounded-2xl bg-brand-700 text-white p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-red-100">
+                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-brand-100">
                       {t.unit} {unitIdx + 1} · {doneCount}/{unit.lessons.length} {t.lesson_count}
                       {unitDone && ` · ✓ ${t.unit_done}`}
                     </div>
                     <div className="text-2xl font-black">{unit.title}</div>
-                    <div className="text-sm font-bold text-red-100">
+                    <div className="text-sm font-bold text-brand-100">
                       {unit.subtitle}
                       {unit.description ? ` — ${unit.description}` : ''}
                     </div>
@@ -815,7 +815,7 @@ export default function LearnPath({
                         style={{ transform: `translateX(${offset}px)` }}
                       >
                         {state === 'current' && (
-                          <div className="mb-2 px-3 py-1 rounded-xl bg-white border-2 border-red-600 text-red-700 text-xs font-black shadow-sm">
+                          <div className="mb-2 px-3 py-1 rounded-xl bg-white border-2 border-brand-600 text-brand-700 text-xs font-black shadow-sm">
                             {t.start}
                           </div>
                         )}
@@ -829,7 +829,7 @@ export default function LearnPath({
                             state === 'done'
                               ? 'bg-emerald-500 border-emerald-700 hover:bg-emerald-600'
                               : state === 'current'
-                              ? 'bg-red-600 border-red-800 hover:bg-red-700 ring-4 ring-red-200 disabled:opacity-60'
+                              ? 'bg-brand-600 border-brand-800 hover:bg-brand-700 ring-4 ring-brand-200 disabled:opacity-60'
                               : 'bg-slate-200 border-slate-300 cursor-not-allowed'
                           }`}
                         >

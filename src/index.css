@@ -1,3 +1,31 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html[dir='rtl'] body,
+  html[dir='rtl'] .font-display {
+    font-family: 'Noto Sans Arabic', 'Noto Sans', system-ui, sans-serif;
+  }
+  html[dir='rtl'] p {
+    line-height: 1.8;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid #f2b630;
+    outline-offset: 2px;
+  }
+}
+
+.kk-kilim {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18'%3E%3Cpath d='M0 9 L9 0 L18 9 L9 18 Z' fill='%23F2B630'/%3E%3Cpath d='M18 9 L27 0 L36 9 L27 18 Z' fill='%23C8102E'/%3E%3Cpath d='M6 9 L9 6 L12 9 L9 12 Z' fill='%231F5A45'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 36px 18px;
+}
+
+.kk-safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}

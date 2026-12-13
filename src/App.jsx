@@ -38,7 +38,30 @@ import {
 } from 'lucide-react';
 import { supabase } from './supabaseClient';
 import LearnPath from './learnPath/LearnPath';
-import { localDay, previousDay } from './learnPath/progress';
+import { localDay, previousDay, loadProgress } from './learnPath/progress';
+import LEARN_PATH_UNITS from './learnPath/units';
+import { localizeUnit } from './learnPath/i18n';
+import HomePage from './home/HomePage';
+import { BottomBar, PageHeader, SiteFooter, SiteHeader } from './home/SiteChrome';
+import { EbookPage, TeacherPage } from './home/SectionPages';
+import { getSiteText } from './home/siteText';
+
+// Her beş navnîşana xwe heye, da ku bê parvekirin û vekirin.
+const VIEW_PATHS = {
+  home: '/',
+  learn: '/hin-bibe',
+  ferheng: '/ferheng',
+  ders: '/ders',
+  ebook: '/e-pirtuk',
+  teacher: '/mamoste',
+  admin: '/reveber'
+};
+
+function viewFromPath(pathname) {
+  const clean = String(pathname || '/').replace(/\/+$/, '') || '/';
+  const found = Object.entries(VIEW_PATHS).find(([, path]) => path === clean);
+  return found ? found[0] : 'home';
+}
 
 // Peyv û wêne li gorî posterê "Alfabeya Kurdî". Ji bo I, O, U, Û, V, Y
 // tîp ne di destpêka peyvê de ye (Tivir, Roj, Guh, Gûz, Nivîn, Heyv).
@@ -81,23 +104,6 @@ const KURDISH_LETTERS_POOL = [
   'A', 'B', 'C', 'Ç', 'D', 'E', 'Ê', 'F', 'G', 'H', 'I', 'Î', 'J', 'K', 'L',
   'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'Ş', 'T', 'U', 'Û', 'V', 'W', 'X', 'Y', 'Z'
 ];
-
-const RED_BG_CATEGORY_LABELS = new Set([
-  'hemû beş',
-  'zarok',
-  'pirtûk',
-  'ziman',
-  'bîrkarî',
-  'wêje',
-  'wêjeya kurdî',
-  'huner',
-  'zanist',
-  'teknolojî'
-]);
-
-function isRedCategoryLabel(label) {
-  return RED_BG_CATEGORY_LABELS.has(String(label || '').trim().toLowerCase());
-}
 
 function inferFirstLetter(item) {
   if (item?.letter && String(item.letter).trim()) {
@@ -795,7 +801,7 @@ function ALFABE({
             <h2 className="text-xl sm:text-2xl font-black text-slate-900">
               {ui.alfabe_game_title}
             </h2>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-red-50 text-red-700 border border-red-200">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-brand-50 text-brand-700 border border-brand-200">
               {effectiveBank.length} {ui.alfabe_letters_suffix}
             </span>
             {activeCustomRound && (
@@ -859,7 +865,7 @@ function ALFABE({
           onClick={() => setGameMode('match')}
           className={`px-3 py-2.5 rounded-xl text-xs font-extrabold border text-left transition ${
             gameMode === 'match'
-              ? 'bg-red-700 text-white border-red-700 shadow-xs'
+              ? 'bg-brand-700 text-white border-brand-700 shadow-xs'
               : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
           }`}
         >
@@ -871,7 +877,7 @@ function ALFABE({
           onClick={() => setGameMode('first_letter')}
           className={`px-3 py-2.5 rounded-xl text-xs font-extrabold border text-left transition ${
             gameMode === 'first_letter'
-              ? 'bg-red-700 text-white border-red-700 shadow-xs'
+              ? 'bg-brand-700 text-white border-brand-700 shadow-xs'
               : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
           }`}
         >
@@ -883,7 +889,7 @@ function ALFABE({
           onClick={() => setGameMode('memory')}
           className={`px-3 py-2.5 rounded-xl text-xs font-extrabold border text-left transition ${
             gameMode === 'memory'
-              ? 'bg-red-700 text-white border-red-700 shadow-xs'
+              ? 'bg-brand-700 text-white border-brand-700 shadow-xs'
               : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
           }`}
         >
@@ -895,7 +901,7 @@ function ALFABE({
           onClick={() => setGameMode('missing_letter')}
           className={`px-3 py-2.5 rounded-xl text-xs font-extrabold border text-left transition ${
             gameMode === 'missing_letter'
-              ? 'bg-red-700 text-white border-red-700 shadow-xs'
+              ? 'bg-brand-700 text-white border-brand-700 shadow-xs'
               : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
           }`}
         >
@@ -956,12 +962,12 @@ function ALFABE({
                       isMatched
                         ? 'bg-emerald-50 border-emerald-300 text-emerald-900 opacity-75'
                         : isSelected
-                        ? 'bg-red-50 border-red-600 text-red-900 ring-2 ring-red-200'
+                        ? 'bg-brand-50 border-brand-600 text-brand-900 ring-2 ring-brand-200'
                         : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-900'
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <span className="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-sm font-black text-red-700">
+                      <span className="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-sm font-black text-brand-700">
                         {inferFirstLetter(item)}
                       </span>
                       <span className="text-base font-extrabold">
@@ -1020,7 +1026,7 @@ function ALFABE({
         <div className="space-y-5">
           <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="space-y-1 text-center sm:text-left">
-              <div className="text-xs font-extrabold text-red-700 uppercase">
+              <div className="text-xs font-extrabold text-brand-700 uppercase">
                 {ui.first_letter_title}
               </div>
               <div
@@ -1079,7 +1085,7 @@ function ALFABE({
                 key={ltr}
                 type="button"
                 onClick={() => handlePickFirstLetter(ltr)}
-                className="py-4 rounded-2xl border-2 border-slate-200 hover:border-red-600 bg-white hover:bg-red-50 text-2xl font-black text-slate-900 transition"
+                className="py-4 rounded-2xl border-2 border-slate-200 hover:border-brand-600 bg-white hover:bg-brand-50 text-2xl font-black text-slate-900 transition"
               >
                 {ltr}
               </button>
@@ -1123,7 +1129,7 @@ function ALFABE({
                     isMatched
                       ? 'bg-emerald-50 border-emerald-400 text-emerald-900'
                       : isFlipped
-                      ? 'bg-white border-red-600 text-slate-900 shadow-xs'
+                      ? 'bg-white border-brand-600 text-slate-900 shadow-xs'
                       : 'bg-slate-900 border-slate-900 text-white hover:bg-slate-800'
                   }`}
                 >
@@ -1142,7 +1148,7 @@ function ALFABE({
                       <span
                         className={
                           card.kind === 'letter'
-                            ? 'text-2xl font-black text-red-700'
+                            ? 'text-2xl font-black text-brand-700'
                             : 'text-base font-extrabold text-slate-900'
                         }
                       >
@@ -1167,7 +1173,7 @@ function ALFABE({
         <div className="space-y-5">
           <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="space-y-1 text-center sm:text-left">
-              <div className="text-xs font-extrabold text-red-700 uppercase">
+              <div className="text-xs font-extrabold text-brand-700 uppercase">
                 {ui.missing_letter_title}
               </div>
               <div className="text-3xl font-black tracking-widest text-slate-900">
@@ -1205,7 +1211,7 @@ function ALFABE({
                 key={ltr}
                 type="button"
                 onClick={() => handlePickMissingLetter(ltr)}
-                className="py-4 rounded-2xl border-2 border-slate-200 hover:border-red-600 bg-white hover:bg-red-50 text-2xl font-black text-slate-900 transition"
+                className="py-4 rounded-2xl border-2 border-slate-200 hover:border-brand-600 bg-white hover:bg-brand-50 text-2xl font-black text-slate-900 transition"
               >
                 {ltr}
               </button>
@@ -1477,7 +1483,7 @@ function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-bold"
+              className="px-5 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold"
             >
               {saving ? 'Tê tomarkirin...' : 'Guherandinê Tomar Bike'}
             </button>
@@ -5245,7 +5251,7 @@ function renderFerhengHighlight(text, qn) {
   return (
     <>
       {str.slice(0, start)}
-      <mark className="bg-red-100 text-red-800 rounded px-0.5">{str.slice(start, end)}</mark>
+      <mark className="bg-sun-200 text-ink rounded px-0.5">{str.slice(start, end)}</mark>
       {str.slice(end)}
     </>
   );
@@ -5267,7 +5273,11 @@ export default function App() {
     }
   });
 
-  const [activeView, setActiveView] = useState('site');
+  const [activeView, setActiveView] = useState(() =>
+    typeof window === 'undefined' ? 'home' : viewFromPath(window.location.pathname)
+  );
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [pendingAnchor, setPendingAnchor] = useState(null);
   const [materials, setMaterials] = useState([]);
   const [loading, setLoading] = useState(true);
   const [dbError, setDbError] = useState('');
@@ -6187,6 +6197,86 @@ export default function App() {
     return pool[(day * 7919) % pool.length];
   }, [allDictionaryWords]);
 
+  // ---- Sêwirana nû: beş, navnîşan û Destpêk ----
+  const siteText = useMemo(() => getSiteText(selectedLang), [selectedLang]);
+
+  const navigateTo = useCallback((view, anchor = null) => {
+    setActiveView(view);
+    setActiveMaterial(null);
+    setMenuOpen(false);
+    setPendingAnchor(anchor);
+    if (!anchor && typeof window !== 'undefined') window.scrollTo(0, 0);
+  }, []);
+
+  // Navnîşana rûpelê bi beşê re li hev tîne.
+  useEffect(() => {
+    const path = VIEW_PATHS[activeView] || '/';
+    if (window.location.pathname !== path) {
+      window.history.pushState({ view: activeView }, '', path);
+    }
+    const label = siteText[`nav_${activeView}`] || (activeView === 'admin' ? siteText.admin : '');
+    document.title = activeView === 'home' || !label ? 'KurdiKlass | Kurdî hîn bibe' : `${label} · KurdiKlass`;
+  }, [activeView, siteText]);
+
+  useEffect(() => {
+    const onPop = () => {
+      setActiveView(viewFromPath(window.location.pathname));
+      setActiveMaterial(null);
+      setMenuOpen(false);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  // Piştî guhertina beşê, here cihê xwestî (mînak: lîstika Alfabeyê).
+  useEffect(() => {
+    if (!pendingAnchor) return undefined;
+    const timer = setTimeout(() => {
+      const el = document.getElementById(pendingAnchor);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setPendingAnchor(null);
+    }, 80);
+    return () => clearTimeout(timer);
+  }, [pendingAnchor, activeView]);
+
+  const homeUnit = useMemo(
+    () => (LEARN_PATH_UNITS[0] ? localizeUnit(LEARN_PATH_UNITS[0], selectedLang) : null),
+    [selectedLang]
+  );
+  const homeLessonsDone = useMemo(
+    () => (activeView === 'home' ? loadProgress().done || {} : {}),
+    [activeView]
+  );
+
+  const homeWordOfDay = useMemo(() => {
+    if (!wordOfTheDay) return null;
+    const sense = (wordOfTheDay.senses || []).find((x) => x.example_sentence) || {};
+    const meaning = getFerhengMeaning(wordOfTheDay, selectedLang).split(';')[0].trim();
+    return {
+      word: wordOfTheDay.word,
+      pos: getFerhengPosLabel(wordOfTheDay.part_of_speech, selectedLang),
+      meaning,
+      example: sense.example_sentence || ''
+    };
+  }, [wordOfTheDay, selectedLang]);
+
+  const guideMaterialsCount = useMemo(
+    () => materials.filter((m) => m.teacher_guide || m.guide_pdf_url).length,
+    [materials]
+  );
+  const ebookMaterials = useMemo(
+    () =>
+      materials.filter((m) => {
+        const c = String(m.category || '').toLowerCase();
+        return c === 'pirtuk' || c === 'pirtûk';
+      }),
+    [materials]
+  );
+  const categoryLabelBySlug = useCallback(
+    (slug) => getCategoryDisplayName({ slug, name: slug }),
+    [getCategoryDisplayName]
+  );
+
   useEffect(() => {
     setDictPages(1);
   }, [dictQuery, dictOnlyFavorites, dictPos, dictLetter]);
@@ -6884,7 +6974,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+    <div className="min-h-screen bg-cream text-ink flex flex-col">
       <input
         ref={inlinePhotoInputRef}
         type="file"
@@ -6893,104 +6983,114 @@ export default function App() {
         className="hidden"
       />
 
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={() => {
-              setActiveView('site');
-              setActiveMaterial(null);
+      <a
+        href="#naverok"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-white focus:text-ink focus:shadow"
+      >
+        {siteText.skip}
+      </a>
+
+      <SiteHeader
+        t={siteText}
+        activeView={activeView}
+        onNavigate={navigateTo}
+        lang={selectedLang}
+        onLang={setSelectedLang}
+        languageOptions={LANGUAGE_OPTIONS}
+        isAdmin={isAdmin}
+        menuOpen={menuOpen}
+        setMenuOpen={setMenuOpen}
+        paths={VIEW_PATHS}
+      />
+
+      <main
+        id="naverok"
+        className={
+          activeView === 'home'
+            ? 'flex-1 w-full'
+            : 'flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6'
+        }
+      >
+        {activeView === 'home' && (
+          <HomePage
+            t={siteText}
+            letters={FERHENG_ALPHABET}
+            unit={homeUnit}
+            lessonsDone={homeLessonsDone}
+            wordOfDay={homeWordOfDay}
+            categoryLabel={categoryLabelBySlug}
+            onNavigate={navigateTo}
+            onSearch={(q) => {
+              setDictOnlyFavorites(false);
+              setDictQuery(q);
+              if (!q) setDictBrowse(true);
+              navigateTo('ferheng');
             }}
-            className="flex items-center gap-2.5 text-left shrink-0"
-          >
-            <div className="w-9 h-9 rounded-xl bg-red-700 text-white flex items-center justify-center font-black text-lg shadow-xs">
-              K
-            </div>
-            <span className="text-xl font-black tracking-tight text-slate-900">
-              {ui.brand_first}
-              <span className="text-red-700">{ui.brand_second}</span>
-            </span>
-          </button>
+            onLetter={(letter) => {
+              setDictOnlyFavorites(false);
+              setDictQuery('');
+              setDictPos('all');
+              setDictLetter(letter);
+              navigateTo('ferheng');
+            }}
+            onOpenWord={(word) => {
+              setDictOnlyFavorites(false);
+              setDictQuery(word);
+              navigateTo('ferheng');
+            }}
+            onLevel={(lvl) => {
+              setSelectedCategory('all');
+              setSelectedMedia('all');
+              setSearchQuery('');
+              setSelectedLevel(lvl);
+              navigateTo('ders');
+            }}
+            onTopic={(slug) => {
+              setSelectedLevel('all');
+              setSelectedMedia('all');
+              setSearchQuery('');
+              setSelectedCategory(slug);
+              navigateTo('ders');
+            }}
+          />
+        )}
 
-          <nav className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-1">
-            <button
-              type="button"
-              onClick={() => {
-                setActiveView('site');
-                setActiveMaterial(null);
-              }}
-              className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition ${
-                activeView === 'site'
-                  ? 'bg-red-700 text-white'
-                  : 'text-slate-700 hover:bg-slate-100'
-              }`}
-            >
-              {ui.nav_site}
-            </button>
+        {activeView === 'ebook' && (
+          <EbookPage
+            t={siteText}
+            books={ebookMaterials}
+            onOpenMaterial={(item) => {
+              navigateTo('ders');
+              setActiveMaterial(item);
+              setActiveMaterialTab('content');
+            }}
+          />
+        )}
 
-            <button
-              type="button"
-              onClick={() => setActiveView('learn')}
-              className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition ${
-                activeView === 'learn'
-                  ? 'bg-red-700 text-white'
-                  : 'text-slate-700 hover:bg-slate-100'
-              }`}
-            >
-              {ui.nav_learn}
-            </button>
+        {activeView === 'teacher' && (
+          <TeacherPage
+            t={siteText}
+            guideCount={guideMaterialsCount}
+            isAdmin={isAdmin}
+            onShowGuides={() => {
+              setSelectedCategory('all');
+              setSelectedLevel('all');
+              setSelectedMedia('all');
+              setSearchQuery('');
+              navigateTo('ders');
+            }}
+            onAdmin={() => navigateTo('admin')}
+          />
+        )}
 
-            <button
-              type="button"
-              onClick={() => setActiveView('ferheng')}
-              className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition ${
-                activeView === 'ferheng'
-                  ? 'bg-red-700 text-white'
-                  : 'text-slate-700 hover:bg-slate-100'
-              }`}
-            >
-              {ui.nav_ferheng}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveView('admin')}
-              className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition ${
-                activeView === 'admin'
-                  ? 'bg-slate-900 text-white'
-                  : 'text-slate-700 hover:bg-slate-100'
-              }`}
-            >
-              {ui.nav_admin}
-            </button>
-          </nav>
-
-          <div className="flex items-center gap-2 shrink-0">
-            <select
-              aria-label="Ziman"
-              value={selectedLang}
-              onChange={(e) => setSelectedLang(e.target.value)}
-              className="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold text-slate-800"
-            >
-              {LANGUAGE_OPTIONS.map((opt) => (
-                <option key={opt.code} value={opt.code}>
-                  {opt.nativeName}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-      </header>
-
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-        {activeView === 'site' && (
+        {activeView === 'ders' && (
           <>
             {activeMaterial ? (
               <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 space-y-5 shadow-xs">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold">
-                      <span className="px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200">
+                      <span className="px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200">
                         {activeMaterial.category}
                       </span>
                       <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
@@ -7038,7 +7138,7 @@ export default function App() {
                     onClick={() => setActiveMaterialTab('content')}
                     className={`px-4 py-2 rounded-xl text-xs font-extrabold transition ${
                       activeMaterialTab === 'content'
-                        ? 'bg-red-700 text-white'
+                        ? 'bg-brand-700 text-white'
                         : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                     }`}
                   >
@@ -7049,7 +7149,7 @@ export default function App() {
                     onClick={() => setActiveMaterialTab('guide')}
                     className={`px-4 py-2 rounded-xl text-xs font-extrabold transition ${
                       activeMaterialTab === 'guide'
-                        ? 'bg-red-700 text-white'
+                        ? 'bg-brand-700 text-white'
                         : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                     }`}
                   >
@@ -7079,7 +7179,7 @@ export default function App() {
                         href={activeMaterial.guide_pdf_url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-extrabold"
                       >
                         <Download className="w-4 h-4" />
                         <span>{ui.guide_download_btn}</span>
@@ -7090,39 +7190,26 @@ export default function App() {
               </div>
             ) : (
               <>
-                <section className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-red-950 text-white p-6 sm:p-10 space-y-5 shadow-sm">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-extrabold tracking-wide">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                    <span>{ui.hero_badge}</span>
-                  </div>
-
-                  <div className="space-y-2 max-w-3xl">
-                    <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
-                      {ui.hero_title}
-                    </h1>
-                    <p className="text-sm sm:text-base text-slate-200">
-                      {ui.hero_subtitle}
-                    </p>
-                  </div>
-
-                  <div className="max-w-xl relative">
-                    <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <PageHeader title={siteText.ders_title} sub={siteText.ders_sub}>
+                  <div className="max-w-xl relative pt-2">
+                    <Search className="w-5 h-5 text-muted absolute start-4 top-1/2 -translate-y-1/2 mt-1" />
                     <input
-                      type="text"
+                      type="search"
+                      aria-label={ui.search_placeholder}
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder={ui.search_placeholder}
-                      className="w-full pl-10 pr-4 py-3 rounded-2xl bg-white text-slate-900 placeholder:text-slate-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-red-500"
+                      className="w-full ps-12 pe-4 h-[52px] rounded-2xl bg-white text-ink placeholder:text-muted/70 text-base font-medium focus:outline-none focus:ring-4 focus:ring-sun-400"
                     />
                   </div>
 
-                  <div className="flex flex-wrap gap-2 pt-1">
+                  <div className="flex flex-wrap gap-2 pt-2">
                     <button
                       type="button"
                       onClick={() => setSelectedCategory('all')}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition ${
+                      className={`min-h-[40px] px-3.5 rounded-full text-sm font-bold transition ${
                         selectedCategory === 'all'
-                          ? 'bg-red-600 text-white'
+                          ? 'bg-sun-400 text-ink'
                           : 'bg-white/10 text-white hover:bg-white/20'
                       }`}
                     >
@@ -7139,11 +7226,9 @@ export default function App() {
                           key={cat.slug || cat.name}
                           type="button"
                           onClick={() => setSelectedCategory(slugVal)}
-                          className={`px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition ${
+                          className={`min-h-[40px] px-3.5 rounded-full text-sm font-bold transition ${
                             isActive
-                              ? 'bg-red-600 text-white'
-                              : isRedCategoryLabel(cat.name)
-                              ? 'bg-red-800/80 text-white hover:bg-red-700'
+                              ? 'bg-sun-400 text-ink'
                               : 'bg-white/10 text-white hover:bg-white/20'
                           }`}
                         >
@@ -7152,11 +7237,11 @@ export default function App() {
                       );
                     })}
                   </div>
-                </section>
+                </PageHeader>
 
                 <section className="bg-white border border-slate-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2 text-xs font-extrabold text-slate-700">
-                    <Filter className="w-4 h-4 text-red-700" />
+                    <Filter className="w-4 h-4 text-brand-700" />
                     <span>{ui.filter_title}</span>
                   </div>
 
@@ -7238,8 +7323,8 @@ export default function App() {
                       </p>
                       <button
                         type="button"
-                        onClick={() => setActiveView('admin')}
-                        className="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                        onClick={() => navigateTo('admin')}
+                        className="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-extrabold"
                       >
                         {ui.empty_button}
                       </button>
@@ -7266,14 +7351,14 @@ export default function App() {
                                 {getMediaTypeLabel(item.media_type)}
                               </span>
                               {(item.teacher_guide || item.guide_pdf_url) && (
-                                <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-red-700 text-white text-[11px] font-extrabold">
+                                <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-brand-700 text-white text-[11px] font-extrabold">
                                   {ui.card_guide_badge}
                                 </span>
                               )}
                             </div>
 
                             <div className="p-4 space-y-2">
-                              <div className="text-[11px] font-extrabold uppercase text-red-700">
+                              <div className="text-[11px] font-extrabold uppercase text-brand-700">
                                 {item.category}
                               </div>
                               <h3 className="text-base font-extrabold text-slate-900 line-clamp-2">
@@ -7297,7 +7382,7 @@ export default function App() {
                                 setActiveMaterial(item);
                                 setActiveMaterialTab('content');
                               }}
-                              className="px-3.5 py-1.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                              className="px-3.5 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-extrabold"
                             >
                               {ui.btn_open_material}
                             </button>
@@ -7314,12 +7399,12 @@ export default function App() {
 
         {activeView === 'learn' && (
           <section className="space-y-6">
-            <div className="bg-white border border-slate-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="bg-white border border-sand rounded-3xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1">
-                <h1 className="text-xl sm:text-2xl font-black text-slate-900">
-                  {ui.learn_title}
+                <h1 className="font-display text-2xl sm:text-3xl font-black text-ink">
+                  {siteText.nav_learn}
                 </h1>
-                <p className="text-xs sm:text-sm text-slate-600">
+                <p className="text-sm sm:text-base text-muted">
                   {ui.learn_subtitle}
                 </p>
               </div>
@@ -7328,7 +7413,7 @@ export default function App() {
                 <span className="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200">
                   {xp} {ui.learn_xp_label}
                 </span>
-                <span className="px-3 py-1.5 rounded-xl bg-red-50 text-red-800 border border-red-200">
+                <span className="px-3 py-1.5 rounded-xl bg-sun-50 text-sun-700 border border-sun-200">
                   {streak} {ui.learn_streak_suffix}
                 </span>
                 <span className="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">
@@ -7345,6 +7430,7 @@ export default function App() {
               onDailyActivity={handleDailyActivity}
             />
 
+            <div id="alfabe" className="scroll-mt-24">
             <ALFABE
               exercises={exercises}
               gamesReset={gamesReset}
@@ -7359,12 +7445,13 @@ export default function App() {
               onDeductHeartOrReset={handleDeductHeart}
               onCompleteUnit={handleCompleteUnit}
               onEditGameInAdmin={(exObj) => setEditingGameExercise(exObj)}
-              onOpenAdminPanel={() => setActiveView('admin')}
+              onOpenAdminPanel={() => navigateTo('admin')}
               onTriggerPhotoUpload={handleTriggerInlinePhotoUpload}
               inlinePhotoSaving={inlinePhotoSaving}
               exMsg={exMsg}
               ui={ui}
             />
+            </div>
 
             {unitsList.length > 0 && (
               <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
@@ -7392,10 +7479,10 @@ export default function App() {
                           key={uName}
                           type="button"
                           onClick={() => startUnit(uName)}
-                          className="p-4 rounded-2xl border border-slate-200 hover:border-red-600 bg-slate-50 hover:bg-red-50/40 text-left flex items-center justify-between gap-3 transition"
+                          className="p-4 rounded-2xl border border-slate-200 hover:border-brand-600 bg-slate-50 hover:bg-brand-50/60 text-left flex items-center justify-between gap-3 transition"
                         >
                           <div>
-                            <div className="text-[11px] font-extrabold text-red-700 uppercase">
+                            <div className="text-[11px] font-extrabold text-brand-700 uppercase">
                               {ui.learn_stage_prefix} {idx + 1}
                             </div>
                             <div className="text-sm font-extrabold text-slate-900">
@@ -7418,7 +7505,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => startUnit(selectedUnit)}
-                        className="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                        className="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-extrabold"
                       >
                         {ui.learn_replay_btn}
                       </button>
@@ -7494,7 +7581,7 @@ export default function App() {
                               onClick={() => setSelectedOption(opt)}
                               className={`p-3.5 rounded-xl border text-left text-sm font-bold transition ${
                                 active
-                                  ? 'bg-red-50 border-red-600 text-red-900'
+                                  ? 'bg-brand-50 border-brand-600 text-brand-900'
                                   : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-800'
                               }`}
                             >
@@ -7528,7 +7615,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={handleNextQuestion}
-                        className="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                        className="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-extrabold"
                       >
                         {ui.learn_next_btn} <span className="inline-block rtl:-scale-x-100">→</span>
                       </button>
@@ -7589,7 +7676,7 @@ export default function App() {
               return (
                 <div
                   key={`${item.id ?? ''}-${item.word}`}
-                  className="flex items-center gap-2 px-4 py-3 hover:bg-red-50/40 transition"
+                  className="flex items-center gap-2 px-4 py-3 hover:bg-brand-50/60 transition"
                 >
                   <button
                     type="button"
@@ -7665,7 +7752,7 @@ export default function App() {
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <BookA className="w-6 h-6 text-red-700" />
+                        <BookA className="w-6 h-6 text-brand-700" />
                         <h1 className="text-xl sm:text-2xl font-black text-slate-900">
                           {ui.nav_ferheng}
                         </h1>
@@ -7703,7 +7790,7 @@ export default function App() {
                       onBlur={() => setDictSuggestOpen(false)}
                       onKeyDown={handleSearchKeyDown}
                       placeholder={ui.ferheng_search_placeholder}
-                      className="w-full pl-12 pr-11 py-4 rounded-2xl border-2 border-slate-200 text-base font-semibold focus:outline-none focus:border-red-500"
+                      className="w-full pl-12 pr-11 py-4 rounded-2xl border-2 border-slate-200 text-base font-semibold focus:outline-none focus:border-brand-500"
                     />
                     {dictQuery && (
                       <button
@@ -7730,7 +7817,7 @@ export default function App() {
                                 openEntry(item);
                               }}
                               className={`w-full text-left px-4 py-2.5 flex items-baseline gap-2 ${
-                                i === dictSuggestIdx ? 'bg-red-50' : 'hover:bg-slate-50'
+                                i === dictSuggestIdx ? 'bg-brand-50' : 'hover:bg-slate-50'
                               }`}
                             >
                               <span className="text-sm font-black text-slate-900">
@@ -7766,7 +7853,7 @@ export default function App() {
                 {!showList && (
                   <div className="space-y-5">
                     {wordOfTheDay && (
-                      <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-red-950 text-white rounded-2xl p-5 sm:p-6 space-y-2">
+                      <div className="bg-gradient-to-br from-brand-800 via-brand-700 to-brand-600 text-white rounded-2xl p-5 sm:p-6 space-y-2">
                         <div className="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
                           {ft.wordOfDay}
                         </div>
@@ -7803,7 +7890,7 @@ export default function App() {
                             key={w}
                             type="button"
                             onClick={() => setDictQuery(w)}
-                            className="px-3.5 py-1.5 rounded-full bg-slate-50 hover:bg-red-50 border border-slate-200 hover:border-red-300 text-sm font-bold text-slate-800 transition"
+                            className="px-3.5 py-1.5 rounded-full bg-slate-50 hover:bg-brand-50 border border-slate-200 hover:border-brand-300 text-sm font-bold text-slate-800 transition"
                           >
                             {w}
                           </button>
@@ -7839,7 +7926,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={clearAllFilters}
-                          className="text-xs font-extrabold text-red-700 hover:underline"
+                          className="text-xs font-extrabold text-brand-700 hover:underline"
                         >
                           {isSearching ? ft.clear : ft.back}
                         </button>
@@ -7853,7 +7940,7 @@ export default function App() {
                           onClick={() => setDictPos('all')}
                           className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${
                             dictPos === 'all'
-                              ? 'bg-red-700 text-white border-red-700'
+                              ? 'bg-brand-700 text-white border-brand-700'
                               : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                           }`}
                         >
@@ -7866,7 +7953,7 @@ export default function App() {
                             onClick={() => setDictPos(dictPos === pos ? 'all' : pos)}
                             className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${
                               dictPos === pos
-                                ? 'bg-red-700 text-white border-red-700'
+                                ? 'bg-brand-700 text-white border-brand-700'
                                 : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                             }`}
                           >
@@ -7898,7 +7985,7 @@ export default function App() {
                                   ? 'bg-slate-900 text-white border-slate-900'
                                   : count === 0
                                   ? 'bg-white text-slate-300 border-slate-100 cursor-not-allowed'
-                                  : 'bg-white text-slate-800 border-slate-200 hover:border-red-500 hover:text-red-700'
+                                  : 'bg-white text-slate-800 border-slate-200 hover:border-brand-500 hover:text-brand-700'
                               }`}
                             >
                               {letter}
@@ -7918,7 +8005,7 @@ export default function App() {
                       <div className="space-y-5">
                         {headsShown.length > 0 && (
                           <div className="space-y-2">
-                            <h3 className="px-1 text-xs font-extrabold uppercase tracking-wider text-red-700">
+                            <h3 className="px-1 text-xs font-extrabold uppercase tracking-wider text-brand-700">
                               {ft.sectionWords}
                             </h3>
                             <div className="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-100 overflow-hidden">
@@ -7941,7 +8028,7 @@ export default function App() {
                       <div className="space-y-5">
                         {groups.map((group, gIdx) => (
                           <div key={`${group.letter}-${gIdx}`} className="space-y-2">
-                            <h3 className="px-1 text-2xl font-black text-red-700">
+                            <h3 className="px-1 text-2xl font-black text-brand-700">
                               {group.letter}
                             </h3>
                             <div className="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-100 overflow-hidden">
@@ -8033,7 +8120,7 @@ export default function App() {
                                 </span>
                               )}
                               {sense.pos && (
-                                <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-red-50 text-red-700">
+                                <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-brand-50 text-brand-700">
                                   {getFerhengPosLabel(sense.pos, selectedLang)}
                                 </span>
                               )}
@@ -8070,7 +8157,7 @@ export default function App() {
                             )}
                             {sense.example_sentence && (
                               <div className="pt-1 text-sm">
-                                <span className="text-xs font-extrabold text-red-700 mr-2">
+                                <span className="text-xs font-extrabold text-brand-700 mr-2">
                                   {ft.example}:
                                 </span>
                                 <span className="font-semibold text-slate-800 italic">
@@ -8093,7 +8180,7 @@ export default function App() {
             {!isAdmin ? (
               <div className="max-w-md mx-auto bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-xs">
                 <div className="flex items-center gap-2 text-lg font-black text-slate-900">
-                  <Lock className="w-5 h-5 text-red-700" />
+                  <Lock className="w-5 h-5 text-brand-700" />
                   <span>{isPasswordRecovery ? 'Yeni yönetici şifresi belirle' : ui.admin_login_title}</span>
                 </div>
                 <p className="text-xs text-slate-500">
@@ -8138,7 +8225,7 @@ export default function App() {
                     <button
                       type="submit"
                       disabled={authLoading}
-                      className="w-full py-2.5 rounded-xl bg-red-700 hover:bg-red-800 disabled:opacity-60 text-white text-sm font-extrabold"
+                      className="w-full py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 disabled:opacity-60 text-white text-sm font-extrabold"
                     >
                       {authLoading ? 'Şifre güncelleniyor…' : 'Yeni şifreyi kaydet'}
                     </button>
@@ -8167,7 +8254,7 @@ export default function App() {
                       <button
                         type="submit"
                         disabled={authLoading}
-                        className="w-full py-2.5 rounded-xl bg-red-700 hover:bg-red-800 disabled:opacity-60 text-white text-sm font-extrabold"
+                        className="w-full py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 disabled:opacity-60 text-white text-sm font-extrabold"
                       >
                         {authLoading ? 'Giriş yapılıyor…' : ui.admin_login_btn}
                       </button>
@@ -8176,7 +8263,7 @@ export default function App() {
                       type="button"
                       onClick={handleForgotPassword}
                       disabled={authLoading}
-                      className="w-full text-center text-sm font-bold text-red-700 hover:underline disabled:opacity-60"
+                      className="w-full text-center text-sm font-bold text-brand-700 hover:underline disabled:opacity-60"
                     >
                       {authLoading ? 'E-posta gönderiliyor…' : 'Şifremi unuttum'}
                     </button>
@@ -8187,7 +8274,7 @@ export default function App() {
               <>
                 <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <LayoutDashboard className="w-5 h-5 text-red-700" />
+                    <LayoutDashboard className="w-5 h-5 text-brand-700" />
                     <h1 className="text-lg sm:text-xl font-black text-slate-900">
                       Panela Rêveberiyê (KurdiKlass)
                     </h1>
@@ -8217,7 +8304,7 @@ export default function App() {
                     </div>
                     <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-red-700 transition-all"
+                        className="h-full bg-brand-700 transition-all"
                         style={{ width: `${uploadPercent}%` }}
                       />
                     </div>
@@ -8418,7 +8505,7 @@ export default function App() {
                       <button
                         type="submit"
                         disabled={saving}
-                        className="px-6 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                        className="px-6 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-extrabold"
                       >
                         {saving
                           ? 'Tê tomarkirin...'
@@ -8591,7 +8678,7 @@ export default function App() {
                       <button
                         type="submit"
                         disabled={exSaving}
-                        className="px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                        className="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-extrabold"
                       >
                         {exSaving ? '...' : '+ Lîstik / Rahênan Zêde Bike'}
                       </button>
@@ -8605,7 +8692,7 @@ export default function App() {
                         className="py-2.5 flex flex-wrap items-center justify-between gap-2"
                       >
                         <div>
-                          <span className="text-xs font-extrabold text-red-700 mr-2">
+                          <span className="text-xs font-extrabold text-brand-700 mr-2">
                             [{ex.exercise_type}]
                           </span>
                           <span className="text-sm font-bold text-slate-900">
@@ -8688,7 +8775,7 @@ export default function App() {
                     />
                     <button
                       type="submit"
-                      className="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                      className="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-extrabold"
                     >
                       + Peyv Zêde Bike
                     </button>
@@ -8708,7 +8795,7 @@ export default function App() {
                           )}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="text-xs font-black text-red-700">{inferFirstLetter(w)}</div>
+                          <div className="text-xs font-black text-brand-700">{inferFirstLetter(w)}</div>
                           <div className="text-sm font-bold text-slate-800 truncate">{w.word}</div>
                           <button
                             type="button"
@@ -8793,7 +8880,7 @@ export default function App() {
                     <div className="sm:col-span-2 lg:col-span-3 flex justify-end">
                       <button
                         type="submit"
-                        className="px-5 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                        className="px-5 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-extrabold"
                       >
                         + Li Ferhengê Tomar Bike
                       </button>
@@ -8870,7 +8957,7 @@ export default function App() {
                           </button>
                           <button
                             type="submit"
-                            className="px-5 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                            className="px-5 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-extrabold"
                           >
                             Peyvê Tomar Bike
                           </button>
@@ -8921,7 +9008,7 @@ export default function App() {
                 <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
-                      <Settings className="w-5 h-5 text-red-700" />
+                      <Settings className="w-5 h-5 text-brand-700" />
                       <h2 className="text-lg font-black text-slate-900">
                         Rêveberiya Nivîs û Wergêrên Malperê
                       </h2>
@@ -8944,7 +9031,7 @@ export default function App() {
                         type="button"
                         disabled={allTextSaving}
                         onClick={handleSaveAllTextBatch}
-                        className="px-4 py-1.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold"
+                        className="px-4 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-extrabold"
                       >
                         {allTextSaving ? '...' : 'Hemûyan Tomar Bike'}
                       </button>
@@ -9002,12 +9089,15 @@ export default function App() {
         )}
       </main>
 
-      <footer className="bg-white border-t border-slate-200 py-5 px-4 sm:px-6 mt-10">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-semibold">
-          <span>{ui.footer_text}</span>
-          <span>Kurmancî • Kirmanckî • Soranî • TR • EN • DE • FR • IT • AR • FA</span>
-        </div>
-      </footer>
+      <SiteFooter
+        t={siteText}
+        onNavigate={navigateTo}
+        paths={VIEW_PATHS}
+        languageOptions={LANGUAGE_OPTIONS}
+        onLang={setSelectedLang}
+      />
+
+      <BottomBar t={siteText} activeView={activeView} onNavigate={navigateTo} paths={VIEW_PATHS} />
 
       {editingGameExercise && (
         <AdminGameEditorModal
