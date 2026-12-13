@@ -37,6 +37,8 @@ import {
   X
 } from 'lucide-react';
 import { supabase } from './supabaseClient';
+import LearnPath from './learnPath/LearnPath';
+import { localDay, previousDay } from './learnPath/progress';
 
 // Peyv û wêne li gorî posterê "Alfabeya Kurdî". Ji bo I, O, U, Û, V, Y
 // tîp ne di destpêka peyvê de ye (Tivir, Roj, Guh, Gûz, Nivîn, Heyv).
@@ -6366,6 +6368,27 @@ export default function App() {
     });
   }, []);
 
+  // Rêza rojane: her roja ku dersek tê qedandin tê hejmartin.
+  useEffect(() => {
+    try {
+      const last = localStorage.getItem('kurdiklass_streak_day');
+      const today = localDay();
+      if (last && last !== today && last !== previousDay(today)) {
+        setStreak(0);
+      }
+    } catch {}
+  }, []);
+
+  const handleDailyActivity = useCallback(() => {
+    try {
+      const today = localDay();
+      const last = localStorage.getItem('kurdiklass_streak_day');
+      if (last === today) return;
+      setStreak((prev) => (last === previousDay(today) ? Math.max(1, prev + 1) : 1));
+      localStorage.setItem('kurdiklass_streak_day', today);
+    } catch {}
+  }, []);
+
   const handleCompleteUnit = useCallback((unitKey) => {
     if (!unitKey) return;
     setCompletedUnits((prev) => (prev.includes(unitKey) ? prev : [...prev, unitKey]));
@@ -7048,6 +7071,14 @@ export default function App() {
                 </span>
               </div>
             </div>
+
+            <LearnPath
+              selectedLang={selectedLang}
+              ui={ui}
+              streak={streak}
+              onAwardXp={handleAwardXp}
+              onDailyActivity={handleDailyActivity}
+            />
 
             <ALFABE
               exercises={exercises}
