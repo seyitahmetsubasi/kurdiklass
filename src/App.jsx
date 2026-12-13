@@ -66,93 +66,6 @@ function viewFromPath(pathname) {
   return found ? found[0] : 'home';
 }
 
-// Peyv û wêne li gorî posterê "Alfabeya Kurdî". Ji bo I, O, U, Û, V, Y
-// tîp ne di destpêka peyvê de ye (Tivir, Roj, Guh, Gûz, Nivîn, Heyv).
-const ALFABE_STORAGE_VERSION = '2026-12-13-poster-v1';
-const ALFABE_DEFAULT_WORDS = [
-  { id: 'alf-1', letter: 'A', word: 'Agir', image_url: '/alfabe/agir.webp' },
-  { id: 'alf-2', letter: 'B', word: 'Bilbil', image_url: '/alfabe/bilbil.webp' },
-  { id: 'alf-3', letter: 'C', word: 'Cemed', image_url: '/alfabe/cemed.webp' },
-  { id: 'alf-4', letter: 'Ç', word: 'Çay', image_url: '/alfabe/cay.webp' },
-  { id: 'alf-5', letter: 'D', word: 'Dar', image_url: '/alfabe/dar.webp' },
-  { id: 'alf-6', letter: 'E', word: 'Endezyar', image_url: '/alfabe/endezyar.webp' },
-  { id: 'alf-7', letter: 'Ê', word: 'Êlek', image_url: '/alfabe/elek.webp' },
-  { id: 'alf-8', letter: 'F', word: 'Ferheng', image_url: '/alfabe/ferheng.webp' },
-  { id: 'alf-9', letter: 'G', word: 'Gore', image_url: '/alfabe/gore.webp' },
-  { id: 'alf-10', letter: 'H', word: 'Hesp', image_url: '/alfabe/hesp.webp' },
-  { id: 'alf-11', letter: 'I', word: 'Tivir', image_url: '/alfabe/tivir.webp' },
-  { id: 'alf-12', letter: 'Î', word: 'Îsot', image_url: '/alfabe/isot.webp' },
-  { id: 'alf-13', letter: 'J', word: 'Jûjî', image_url: '/alfabe/juji.webp' },
-  { id: 'alf-14', letter: 'K', word: 'Ker', image_url: '/alfabe/ker.webp' },
-  { id: 'alf-15', letter: 'L', word: 'Lembe', image_url: '/alfabe/lembe.webp' },
-  { id: 'alf-16', letter: 'M', word: 'Masî', image_url: '/alfabe/masi.webp' },
-  { id: 'alf-17', letter: 'N', word: 'Nan', image_url: '/alfabe/nan.webp' },
-  { id: 'alf-18', letter: 'O', word: 'Roj', image_url: '/alfabe/roj.webp' },
-  { id: 'alf-19', letter: 'P', word: 'Pisîk', image_url: '/alfabe/pisik.webp' },
-  { id: 'alf-20', letter: 'Q', word: 'Qaz', image_url: '/alfabe/qaz.webp' },
-  { id: 'alf-21', letter: 'R', word: 'Rovî', image_url: '/alfabe/rovi.webp' },
-  { id: 'alf-22', letter: 'S', word: 'Stêrk', image_url: '/alfabe/sterk.webp' },
-  { id: 'alf-23', letter: 'Ş', word: 'Şêr', image_url: '/alfabe/ser.webp' },
-  { id: 'alf-24', letter: 'T', word: 'Telefon', image_url: '/alfabe/telefon.webp' },
-  { id: 'alf-25', letter: 'U', word: 'Guh', image_url: '/alfabe/guh.webp' },
-  { id: 'alf-26', letter: 'Û', word: 'Gûz', image_url: '/alfabe/guz.webp' },
-  { id: 'alf-27', letter: 'V', word: 'Nivîn', image_url: '/alfabe/nivin.webp' },
-  { id: 'alf-28', letter: 'W', word: 'Werdek', image_url: '/alfabe/werdek.webp' },
-  { id: 'alf-29', letter: 'X', word: 'Xiyar', image_url: '/alfabe/xiyar.webp' },
-  { id: 'alf-30', letter: 'Y', word: 'Heyv', image_url: '/alfabe/heyv.webp' },
-  { id: 'alf-31', letter: 'Z', word: 'Zebeş', image_url: '/alfabe/zebes.webp' }
-];
-
-const KURDISH_LETTERS_POOL = [
-  'A', 'B', 'C', 'Ç', 'D', 'E', 'Ê', 'F', 'G', 'H', 'I', 'Î', 'J', 'K', 'L',
-  'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'Ş', 'T', 'U', 'Û', 'V', 'W', 'X', 'Y', 'Z'
-];
-
-function inferFirstLetter(item) {
-  if (item?.letter && String(item.letter).trim()) {
-    return String(item.letter).trim().charAt(0).toUpperCase();
-  }
-  const w = String(item?.word || '').trim();
-  if (!w) return 'A';
-  const first = w.charAt(0).toUpperCase();
-  if (first === 'İ') return 'Î';
-  return first;
-}
-
-function maskWordLetter(word) {
-  const clean = String(word || '').trim();
-  if (clean.length <= 1) {
-    return { masked: '_', missingChar: clean || 'A' };
-  }
-  const idx = clean.length > 2 ? 1 : 0;
-  const missingChar = clean.charAt(idx);
-  const masked = clean.slice(0, idx) + '_' + clean.slice(idx + 1);
-  return { masked, missingChar };
-}
-
-// Cihê tîpê di nav peyvê de (mînak: I di "Tivir" de => 1). -1 heke tune be.
-function findLetterIndex(word, letter) {
-  const w = String(word || '');
-  const l = String(letter || '').trim().charAt(0);
-  if (!w || !l) return -1;
-  return w.toLowerCase().indexOf(l.toLowerCase());
-}
-
-// Heke tîp ne di destpêka peyvê de be (Tivir, Roj, Guh...), wê tîpê sor nîşan dide,
-// wek li ser posterê "Alfabeya Kurdî".
-function HighlightedWord({ word, letter }) {
-  const w = String(word || '');
-  const idx = findLetterIndex(w, letter);
-  if (idx <= 0) return <>{w}</>;
-  return (
-    <>
-      {w.slice(0, idx)}
-      <span className="text-red-600">{w.charAt(idx)}</span>
-      {w.slice(idx + 1)}
-    </>
-  );
-}
-
 function sanitizeStorageFileName(fileName = 'dosya') {
   const parts = String(fileName).split('.');
   const rawExt = parts.length > 1 ? parts.pop() : 'bin';
@@ -193,1047 +106,6 @@ function normalizeDictionaryEntry(entry = {}) {
     meanings_i18n: meanings,
     examples_i18n: examples
   };
-}
-
-function ALFABE({
-  exercises = [],
-  gamesReset = false,
-  isAdmin = false,
-  xpPoints = 0,
-  streakDays = 0,
-  completedUnits = [],
-  wordBank = ALFABE_DEFAULT_WORDS,
-  dictionaryItems = [],
-  selectedLang = 'KU',
-  onAwardXp,
-  onDeductHeartOrReset,
-  onCompleteUnit,
-  onEditGameInAdmin,
-  onOpenAdminPanel,
-  onTriggerPhotoUpload,
-  inlinePhotoSaving = false,
-  exMsg = '',
-  ui
-}) {
-  const effectiveBank = useMemo(
-    () =>
-      Array.isArray(wordBank) && wordBank.length > 0
-        ? wordBank
-        : ALFABE_DEFAULT_WORDS,
-    [wordBank]
-  );
-
-  const [gameMode, setGameMode] = useState('match');
-  const flipTimerRef = useRef(null);
-
-  useEffect(() => {
-    return () => {
-      if (flipTimerRef.current) clearTimeout(flipTimerRef.current);
-    };
-  }, []);
-
-  const customMatchRounds = useMemo(() => {
-    if (gamesReset || !Array.isArray(exercises)) return [];
-    const grouped = new Map();
-    exercises.forEach((ex) => {
-      if (!ex || ex.exercise_type !== 'match') return;
-      const uTitle = (ex.unit_title || '').trim() || 'Lîstika Hevberkirinê';
-      if (!grouped.has(uTitle)) {
-        grouped.set(uTitle, {
-          roundTitle: uTitle,
-          sourceExercise: ex,
-          items: []
-        });
-      }
-      const roundObj = grouped.get(uTitle);
-      const opts = Array.isArray(ex.options) ? ex.options : [];
-      if (opts.length > 0) {
-        opts.forEach((optStr, idx) => {
-          const parts = String(optStr).split('=');
-          const wPart = (parts[0] || ex.question_text || '').trim();
-          const imgPart = (parts[1] || ex.image_url || '').trim();
-          if (wPart && roundObj.items.length < 4) {
-            roundObj.items.push({
-              id: `${ex.id}-${idx}`,
-              exerciseId: ex.id,
-              unitTitle: uTitle,
-              word: wPart,
-              image_url: imgPart
-            });
-          }
-        });
-      } else if (ex.question_text && roundObj.items.length < 4) {
-        roundObj.items.push({
-          id: `${ex.id}-main`,
-          exerciseId: ex.id,
-          unitTitle: uTitle,
-          word: ex.question_text.trim(),
-          image_url: (ex.image_url || '').trim()
-        });
-      }
-    });
-    return Array.from(grouped.values()).filter((r) => r.items.length > 0);
-  }, [exercises, gamesReset]);
-
-  const [roundIndex, setRoundIndex] = useState(0);
-  const [selectedWordId, setSelectedWordId] = useState(null);
-  const [matchedIds, setMatchedIds] = useState([]);
-  const [feedback, setFeedback] = useState(null);
-  const [localHearts, setLocalHearts] = useState(5);
-  const [firstLetterIdx, setFirstLetterIdx] = useState(0);
-  const [firstLetterSolved, setFirstLetterSolved] = useState(false);
-  const [memoryCards, setMemoryCards] = useState([]);
-  const [flippedCardIds, setFlippedCardIds] = useState([]);
-  const [matchedPairKeys, setMatchedPairKeys] = useState([]);
-  const [missingIdx, setMissingIdx] = useState(0);
-  const [missingSolved, setMissingSolved] = useState(false);
-
-  const activeFirstLetterExercise = useMemo(() => {
-    if (gamesReset || !Array.isArray(exercises)) return null;
-    const list = exercises.filter((e) => e.exercise_type === 'first_letter');
-    if (list.length === 0) return null;
-    return list[firstLetterIdx % list.length];
-  }, [exercises, gamesReset, firstLetterIdx]);
-
-  const activeMissingLetterExercise = useMemo(() => {
-    if (gamesReset || !Array.isArray(exercises)) return null;
-    const list = exercises.filter((e) => e.exercise_type === 'missing_letter');
-    if (list.length === 0) return null;
-    return list[missingIdx % list.length];
-  }, [exercises, gamesReset, missingIdx]);
-
-  const activeMemoryExercise = useMemo(() => {
-    if (gamesReset || !Array.isArray(exercises)) return null;
-    return exercises.find((e) => e.exercise_type === 'memory') || null;
-  }, [exercises, gamesReset]);
-
-  const totalRounds =
-    customMatchRounds.length + Math.max(1, Math.ceil(effectiveBank.length / 4));
-
-  useEffect(() => {
-    setRoundIndex(0);
-    setFirstLetterIdx(0);
-    setMissingIdx(0);
-    setFeedback(null);
-  }, [gameMode]);
-
-  const currentRoundItems = useMemo(() => {
-    if (roundIndex < customMatchRounds.length) {
-      return customMatchRounds[roundIndex].items;
-    }
-    const bankOffset = (roundIndex - customMatchRounds.length) * 4;
-    return effectiveBank.slice(bankOffset, bankOffset + 4);
-  }, [roundIndex, customMatchRounds, effectiveBank]);
-
-  const activeCustomRound =
-    roundIndex < customMatchRounds.length ? customMatchRounds[roundIndex] : null;
-
-  const [shuffledImages, setShuffledImages] = useState([]);
-
-  const roundSignature = useMemo(
-    () =>
-      `${roundIndex}|${customMatchRounds.length}|${currentRoundItems
-        .map((i) => `${i.id}:${i.word}:${i.image_url}`)
-        .join(',')}`,
-    [roundIndex, customMatchRounds.length, currentRoundItems]
-  );
-
-  useEffect(() => {
-    setSelectedWordId(null);
-    setMatchedIds([]);
-    setFeedback(null);
-    const copy = [...currentRoundItems];
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    setShuffledImages(copy);
-  }, [roundSignature, currentRoundItems]);
-
-  useEffect(() => {
-    setFirstLetterSolved(false);
-    setFeedback(null);
-  }, [firstLetterIdx, roundIndex, gameMode]);
-
-  useEffect(() => {
-    setMissingSolved(false);
-    setFeedback(null);
-  }, [missingIdx, roundIndex, gameMode]);
-
-  const memorySourceSignature = useMemo(() => {
-    if (
-      activeMemoryExercise &&
-      Array.isArray(activeMemoryExercise.options) &&
-      activeMemoryExercise.options.length > 0
-    ) {
-      return `custom-${activeMemoryExercise.id}-${activeMemoryExercise.options.join('|')}`;
-    }
-    return `bank-${currentRoundItems.map((i) => `${i.id}:${i.word}`).join(',')}`;
-  }, [activeMemoryExercise, currentRoundItems]);
-
-  useEffect(() => {
-    if (gameMode !== 'memory') return;
-    const deck = [];
-    if (
-      activeMemoryExercise &&
-      Array.isArray(activeMemoryExercise.options) &&
-      activeMemoryExercise.options.length > 0
-    ) {
-      activeMemoryExercise.options.slice(0, 4).forEach((line, idx) => {
-        const [rawLetter, rawWord] = String(line).split('=');
-        const ltr =
-          (rawLetter || '').trim().charAt(0).toUpperCase() ||
-          inferFirstLetter({ word: rawWord });
-        const wordLabel =
-          (rawWord || rawLetter || '').trim() || `Peyv ${idx + 1}`;
-        const pairKey = `custom-mem-${activeMemoryExercise.id}-${idx}`;
-        deck.push({
-          uid: `${pairKey}-L`,
-          pairKey,
-          kind: 'letter',
-          label: ltr,
-          subLabel: 'Tîp'
-        });
-        deck.push({
-          uid: `${pairKey}-W`,
-          pairKey,
-          kind: 'word',
-          label: wordLabel,
-          subLabel: ltr,
-          image_url: activeMemoryExercise.image_url || ''
-        });
-      });
-    } else {
-      const pairItems = currentRoundItems.slice(0, 4);
-      pairItems.forEach((item, idx) => {
-        const ltr = inferFirstLetter(item);
-        const pairKey = item.id || `pair-${idx}`;
-        deck.push({
-          uid: `${pairKey}-L`,
-          pairKey,
-          kind: 'letter',
-          label: ltr,
-          subLabel: 'Tîp'
-        });
-        deck.push({
-          uid: `${pairKey}-W`,
-          pairKey,
-          kind: 'word',
-          label: item.word,
-          subLabel: ltr,
-          letter: ltr,
-          image_url: item.image_url || ''
-        });
-      });
-    }
-    for (let i = deck.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [deck[i], deck[j]] = [deck[j], deck[i]];
-    }
-    setMemoryCards(deck);
-    setFlippedCardIds([]);
-    setMatchedPairKeys([]);
-    setFeedback(null);
-  }, [gameMode, roundIndex, memorySourceSignature, activeMemoryExercise, currentRoundItems]);
-
-  const currentFirstLetterTarget = useMemo(() => {
-    if (activeFirstLetterExercise) {
-      const targetWord =
-        (activeFirstLetterExercise.explanation || '').trim() ||
-        (activeFirstLetterExercise.question_text || '').trim() ||
-        'Agir';
-      const correctLetter = (
-        activeFirstLetterExercise.correct_answer ||
-        inferFirstLetter({ word: targetWord })
-      )
-        .trim()
-        .charAt(0)
-        .toUpperCase();
-      const opts =
-        Array.isArray(activeFirstLetterExercise.options) &&
-        activeFirstLetterExercise.options.length > 0
-          ? activeFirstLetterExercise.options.map((o) =>
-              String(o).trim().charAt(0).toUpperCase()
-            )
-          : null;
-      return {
-        id: activeFirstLetterExercise.id,
-        word: targetWord,
-        image_url: activeFirstLetterExercise.image_url || '',
-        correctLetter,
-        customOptions: opts,
-        customQuestion: activeFirstLetterExercise.question_text || '',
-        sourceExercise: activeFirstLetterExercise
-      };
-    }
-
-    const baseItem =
-      currentRoundItems[firstLetterIdx % Math.max(1, currentRoundItems.length)] ||
-      effectiveBank[0];
-    const correctLetter = inferFirstLetter(baseItem);
-    const letterIdx = findLetterIndex(baseItem.word, correctLetter);
-    const inside = letterIdx > 0;
-    return {
-      id: baseItem.id,
-      word: baseItem.word,
-      image_url: baseItem.image_url || '',
-      correctLetter,
-      customOptions: null,
-      customQuestion: '',
-      sourceExercise: null,
-      letterInside: inside,
-      maskedWord: inside
-        ? baseItem.word.slice(0, letterIdx) + '_' + baseItem.word.slice(letterIdx + 1)
-        : ''
-    };
-  }, [
-    activeFirstLetterExercise,
-    currentRoundItems,
-    firstLetterIdx,
-    effectiveBank
-  ]);
-
-  const firstLetterChoices = useMemo(() => {
-    if (
-      Array.isArray(currentFirstLetterTarget.customOptions) &&
-      currentFirstLetterTarget.customOptions.length > 0
-    ) {
-      return Array.from(new Set(currentFirstLetterTarget.customOptions)).slice(
-        0,
-        6
-      );
-    }
-    const target = currentFirstLetterTarget.correctLetter;
-    const pool = KURDISH_LETTERS_POOL.filter((l) => l !== target);
-    const distractors = [];
-    const seed =
-      (roundIndex * 7 + firstLetterIdx * 3 + target.charCodeAt(0)) %
-      Math.max(1, pool.length);
-    for (let i = 0; i < 5 && distractors.length < 3; i++) {
-      const cand = pool[(seed + i * 5) % pool.length];
-      if (cand && !distractors.includes(cand)) distractors.push(cand);
-    }
-    const combined = [target, ...distractors];
-    combined.sort(
-      (a, b) =>
-        ((a.charCodeAt(0) * 13 + roundIndex) % 17) -
-        ((b.charCodeAt(0) * 13 + roundIndex) % 17)
-    );
-    return combined;
-  }, [currentFirstLetterTarget, roundIndex, firstLetterIdx]);
-
-  const currentMissingTarget = useMemo(() => {
-    if (activeMissingLetterExercise) {
-      const rawWord =
-        (activeMissingLetterExercise.explanation || '').trim() ||
-        (activeMissingLetterExercise.question_text || '').trim() ||
-        'Pirtûk';
-      const hasBlank = rawWord.includes('_');
-      const maskedWord = hasBlank ? rawWord : maskWordLetter(rawWord).masked;
-      const missingChar = (
-        activeMissingLetterExercise.correct_answer ||
-        maskWordLetter(rawWord).missingChar
-      )
-        .trim()
-        .charAt(0);
-      const opts =
-        Array.isArray(activeMissingLetterExercise.options) &&
-        activeMissingLetterExercise.options.length > 0
-          ? activeMissingLetterExercise.options.map((o) => String(o).trim())
-          : null;
-      return {
-        id: activeMissingLetterExercise.id,
-        fullWord: rawWord.replace(/_/g, missingChar),
-        maskedWord,
-        missingChar,
-        image_url: activeMissingLetterExercise.image_url || '',
-        customOptions: opts,
-        customQuestion: activeMissingLetterExercise.question_text || '',
-        sourceExercise: activeMissingLetterExercise
-      };
-    }
-
-    const baseItem =
-      currentRoundItems[missingIdx % Math.max(1, currentRoundItems.length)] ||
-      effectiveBank[0];
-    const { masked, missingChar } = maskWordLetter(baseItem.word);
-    return {
-      id: baseItem.id,
-      fullWord: baseItem.word,
-      maskedWord: masked,
-      missingChar,
-      image_url: baseItem.image_url || '',
-      customOptions: null,
-      customQuestion: '',
-      sourceExercise: null
-    };
-  }, [
-    activeMissingLetterExercise,
-    currentRoundItems,
-    missingIdx,
-    effectiveBank
-  ]);
-
-  const missingLetterChoices = useMemo(() => {
-    if (
-      Array.isArray(currentMissingTarget.customOptions) &&
-      currentMissingTarget.customOptions.length > 0
-    ) {
-      return Array.from(new Set(currentMissingTarget.customOptions)).slice(0, 6);
-    }
-    const target = currentMissingTarget.missingChar;
-    const upperTarget = target.toUpperCase();
-    const pool = KURDISH_LETTERS_POOL.filter((l) => l !== upperTarget);
-    const distractors = [];
-    const seed =
-      (roundIndex * 11 + missingIdx * 5 + upperTarget.charCodeAt(0)) %
-      Math.max(1, pool.length);
-    for (let i = 0; i < 6 && distractors.length < 3; i++) {
-      const candRaw = pool[(seed + i * 4) % pool.length];
-      const cand =
-        target === target.toLowerCase() ? candRaw.toLowerCase() : candRaw;
-      if (cand && cand !== target && !distractors.includes(cand)) {
-        distractors.push(cand);
-      }
-    }
-    const combined = [target, ...distractors];
-    combined.sort(
-      (a, b) =>
-        ((a.charCodeAt(0) * 7 + missingIdx) % 13) -
-        ((b.charCodeAt(0) * 7 + missingIdx) % 13)
-    );
-    return combined;
-  }, [currentMissingTarget, roundIndex, missingIdx]);
-
-  const handlePickFirstLetter = (letterChoice) => {
-    if (firstLetterSolved) return;
-    if (
-      letterChoice.toUpperCase() ===
-      currentFirstLetterTarget.correctLetter.toUpperCase()
-    ) {
-      setFirstLetterSolved(true);
-      setFeedback({
-        type: 'ok',
-        text: currentFirstLetterTarget.letterInside
-          ? `Rast e! Tîpa "${currentFirstLetterTarget.correctLetter}" di peyva "${currentFirstLetterTarget.word}" de ye.`
-          : `Rast e! "${currentFirstLetterTarget.word}" bi tîpa "${currentFirstLetterTarget.correctLetter}" dest pê dike.`
-      });
-      if (typeof onAwardXp === 'function') onAwardXp(10);
-    } else {
-      setLocalHearts((h) => Math.max(0, h - 1));
-      setFeedback({
-        type: 'err',
-        text: currentFirstLetterTarget.letterInside
-          ? `Şaş e! Tîpa vala ne "${letterChoice}" ye. Careke din biceribîne.`
-          : `Şaş e! Tîpa "${letterChoice}" ne tîpa pêşîn a "${currentFirstLetterTarget.word}" ye.`
-      });
-      if (typeof onDeductHeartOrReset === 'function') onDeductHeartOrReset();
-    }
-  };
-
-  const handleFlipMemoryCard = (card) => {
-    if (
-      matchedPairKeys.includes(card.pairKey) ||
-      flippedCardIds.includes(card.uid) ||
-      flippedCardIds.length >= 2
-    ) {
-      return;
-    }
-
-    const nextFlipped = [...flippedCardIds, card.uid];
-    setFlippedCardIds(nextFlipped);
-
-    if (nextFlipped.length === 2) {
-      const firstCard = memoryCards.find((c) => c.uid === nextFlipped[0]);
-      const secondCard = memoryCards.find((c) => c.uid === nextFlipped[1]);
-      if (
-        firstCard &&
-        secondCard &&
-        firstCard.pairKey === secondCard.pairKey &&
-        firstCard.kind !== secondCard.kind
-      ) {
-        const nextMatched = [...matchedPairKeys, firstCard.pairKey];
-        setMatchedPairKeys(nextMatched);
-        setFlippedCardIds([]);
-        setFeedback({
-          type: 'ok',
-          text: `Cot hate dîtin: ${firstCard.label} ↔ ${secondCard.label}`
-        });
-        if (typeof onAwardXp === 'function') onAwardXp(10);
-
-        const totalPairs = Math.floor(memoryCards.length / 2);
-        if (totalPairs > 0 && nextMatched.length === totalPairs) {
-          const unitKey =
-            activeMemoryExercise?.unit_title ||
-            `ALFABE-Memory-Ger-${roundIndex + 1}`;
-          if (typeof onCompleteUnit === 'function') onCompleteUnit(unitKey);
-        }
-      } else {
-        setLocalHearts((h) => Math.max(0, h - 1));
-        setFeedback({
-          type: 'err',
-          text: 'Li hev nehatin! Dîsa biceribîne.'
-        });
-        if (typeof onDeductHeartOrReset === 'function') onDeductHeartOrReset();
-        if (flipTimerRef.current) clearTimeout(flipTimerRef.current);
-        flipTimerRef.current = setTimeout(() => {
-          setFlippedCardIds([]);
-        }, 750);
-      }
-    }
-  };
-
-  const handlePickMissingLetter = (letterChoice) => {
-    if (missingSolved) return;
-    if (
-      letterChoice.toLowerCase() ===
-      currentMissingTarget.missingChar.toLowerCase()
-    ) {
-      setMissingSolved(true);
-      setFeedback({
-        type: 'ok',
-        text: `Bijî! Peyva rast: "${currentMissingTarget.fullWord}"`
-      });
-      if (typeof onAwardXp === 'function') onAwardXp(10);
-    } else {
-      setLocalHearts((h) => Math.max(0, h - 1));
-      setFeedback({
-        type: 'err',
-        text: `Şaş e! Tîpa "${letterChoice}" li cihê vala nayê.`
-      });
-      if (typeof onDeductHeartOrReset === 'function') onDeductHeartOrReset();
-    }
-  };
-
-  const handleSelectWord = (id) => {
-    if (matchedIds.includes(id)) return;
-    setSelectedWordId(id);
-    setFeedback(null);
-  };
-
-  const handleSelectImage = (imgItem) => {
-    if (!selectedWordId) return;
-    if (matchedIds.includes(imgItem.id)) return;
-
-    if (selectedWordId === imgItem.id) {
-      const nextMatched = [...matchedIds, imgItem.id];
-      setMatchedIds(nextMatched);
-      setSelectedWordId(null);
-      setFeedback({ type: 'ok', text: ui.alfabe_match_ok });
-      if (typeof onAwardXp === 'function') onAwardXp(10);
-
-      if (nextMatched.length === currentRoundItems.length) {
-        const completedKey =
-          activeCustomRound?.roundTitle || `ALFABE-Ger-${roundIndex + 1}`;
-        if (typeof onCompleteUnit === 'function') {
-          onCompleteUnit(completedKey);
-        }
-      }
-    } else {
-      setLocalHearts((h) => Math.max(0, h - 1));
-      setFeedback({ type: 'err', text: ui.alfabe_match_err });
-      if (typeof onDeductHeartOrReset === 'function') onDeductHeartOrReset();
-    }
-  };
-
-  const activeGameExercise =
-    gameMode === 'first_letter'
-      ? activeFirstLetterExercise
-      : gameMode === 'missing_letter'
-      ? activeMissingLetterExercise
-      : gameMode === 'memory'
-      ? activeMemoryExercise
-      : activeCustomRound?.sourceExercise || null;
-
-  const handlePrevRound = () => {
-    setRoundIndex((prev) => (prev - 1 + totalRounds) % totalRounds);
-  };
-
-  const handleNextRound = () => {
-    setRoundIndex((prev) => (prev + 1) % totalRounds);
-  };
-
-  const renderWordImageVisual = (item, sizeClass = 'w-20 h-20') => {
-    const hasCustomImage =
-      item?.image_url && String(item.image_url).trim().length > 0;
-
-    return (
-      <div className="relative inline-flex flex-col items-center gap-1">
-        <div
-          className={`${sizeClass} rounded-xl overflow-hidden border border-slate-200 bg-white flex items-center justify-center shrink-0 shadow-2xs`}
-        >
-          {hasCustomImage ? (
-            <img
-              src={item.image_url}
-              alt={item.word || 'Wêne'}
-              className="w-full h-full object-cover"
-            />
-          ) : (
-            <span className="text-2xl font-black text-slate-700 select-none">
-              {(item?.word || '?').charAt(0).toUpperCase()}
-            </span>
-          )}
-        </div>
-
-        {isAdmin && typeof onTriggerPhotoUpload === 'function' && (
-          <button
-            type="button"
-            onClick={(e) =>
-              onTriggerPhotoUpload(e, {
-                exerciseId: item?.exerciseId || null,
-                wordItem: item
-              })
-            }
-            disabled={inlinePhotoSaving}
-            title={ui.alfabe_add_photo_title}
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-slate-700 border border-slate-200 transition"
-          >
-            <Upload className="w-2.5 h-2.5" />
-            <span>{inlinePhotoSaving ? '...' : ui.alfabe_photo_btn}</span>
-          </button>
-        )}
-      </div>
-    );
-  };
-
-  return (
-    <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-6 shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900">
-              {ui.alfabe_game_title}
-            </h2>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-brand-50 text-brand-700 border border-brand-200">
-              {effectiveBank.length} {ui.alfabe_letters_suffix}
-            </span>
-            {activeCustomRound && (
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                {activeCustomRound.roundTitle}
-              </span>
-            )}
-          </div>
-          <p className="text-xs sm:text-sm text-slate-600">
-            {gameMode === 'first_letter'
-              ? ui.first_letter_desc
-              : gameMode === 'memory'
-              ? ui.memory_desc
-              : gameMode === 'missing_letter'
-              ? ui.missing_letter_desc
-              : ui.alfabe_game_desc}
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          {isAdmin && (
-            <button
-              type="button"
-              onClick={() => {
-                if (activeGameExercise && typeof onEditGameInAdmin === 'function') {
-                  onEditGameInAdmin(activeGameExercise);
-                } else if (typeof onOpenAdminPanel === 'function') {
-                  onOpenAdminPanel();
-                }
-              }}
-              title="Oyun yazılarını düzenle"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-extrabold"
-            >
-              <Edit3 className="w-3.5 h-3.5" />
-              <span>Oyun yazılarını düzenle</span>
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={handlePrevRound}
-            className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition"
-          >
-            <span className="inline-block rtl:-scale-x-100">←</span> {ui.alfabe_prev_btn}
-          </button>
-          <span className="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">
-            {ui.alfabe_round_prefix} {roundIndex + 1} / {totalRounds}
-          </span>
-          <button
-            type="button"
-            onClick={handleNextRound}
-            className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition"
-          >
-            {ui.alfabe_next_btn} <span className="inline-block rtl:-scale-x-100">→</span>
-          </button>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-        <button
-          type="button"
-          onClick={() => setGameMode('match')}
-          className={`px-3 py-2.5 rounded-xl text-xs font-extrabold border text-left transition ${
-            gameMode === 'match'
-              ? 'bg-brand-700 text-white border-brand-700 shadow-xs'
-              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-          }`}
-        >
-          {ui.mode_match_tab}
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setGameMode('first_letter')}
-          className={`px-3 py-2.5 rounded-xl text-xs font-extrabold border text-left transition ${
-            gameMode === 'first_letter'
-              ? 'bg-brand-700 text-white border-brand-700 shadow-xs'
-              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-          }`}
-        >
-          {ui.mode_first_letter_tab}
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setGameMode('memory')}
-          className={`px-3 py-2.5 rounded-xl text-xs font-extrabold border text-left transition ${
-            gameMode === 'memory'
-              ? 'bg-brand-700 text-white border-brand-700 shadow-xs'
-              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-          }`}
-        >
-          {ui.mode_memory_tab}
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setGameMode('missing_letter')}
-          className={`px-3 py-2.5 rounded-xl text-xs font-extrabold border text-left transition ${
-            gameMode === 'missing_letter'
-              ? 'bg-brand-700 text-white border-brand-700 shadow-xs'
-              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-          }`}
-        >
-          {ui.mode_missing_letter_tab}
-        </button>
-      </div>
-
-      {exMsg && (
-        <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
-          {exMsg}
-        </div>
-      )}
-
-      {feedback && (
-        <div
-          className={`p-3 rounded-xl text-xs font-extrabold border ${
-            feedback.type === 'ok'
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-              : 'bg-rose-50 border-rose-200 text-rose-800'
-          }`}
-        >
-          {feedback.text}
-        </div>
-      )}
-
-      {gameMode === 'match' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                {ui.alfabe_words_col}
-              </h3>
-              {isAdmin && activeCustomRound?.sourceExercise && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    onEditGameInAdmin &&
-                    onEditGameInAdmin(activeCustomRound.sourceExercise)
-                  }
-                  className="text-[11px] font-bold text-amber-700 hover:underline"
-                >
-                  Admin: Biguherîne
-                </button>
-              )}
-            </div>
-
-            <div className="space-y-2.5">
-              {currentRoundItems.map((item) => {
-                const isMatched = matchedIds.includes(item.id);
-                const isSelected = selectedWordId === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    disabled={isMatched}
-                    onClick={() => handleSelectWord(item.id)}
-                    className={`w-full p-3.5 rounded-xl border text-left flex items-center justify-between transition ${
-                      isMatched
-                        ? 'bg-emerald-50 border-emerald-300 text-emerald-900 opacity-75'
-                        : isSelected
-                        ? 'bg-brand-50 border-brand-600 text-brand-900 ring-2 ring-brand-200'
-                        : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-900'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-sm font-black text-brand-700">
-                        {inferFirstLetter(item)}
-                      </span>
-                      <span className="text-base font-extrabold">
-                        <HighlightedWord word={item.word} letter={inferFirstLetter(item)} />
-                      </span>
-                    </div>
-                    {isMatched && (
-                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="space-y-3">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-              {ui.alfabe_images_col}
-            </h3>
-
-            <div className="grid grid-cols-2 gap-3">
-              {shuffledImages.map((imgItem) => {
-                const isMatched = matchedIds.includes(imgItem.id);
-                return (
-                  <div
-                    key={`img-${imgItem.id}`}
-                    onClick={() => !isMatched && handleSelectImage(imgItem)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' && !isMatched) {
-                        handleSelectImage(imgItem);
-                      }
-                    }}
-                    className={`p-3 rounded-xl border flex flex-col items-center justify-center gap-2 cursor-pointer transition ${
-                      isMatched
-                        ? 'bg-emerald-50 border-emerald-300'
-                        : 'bg-slate-50 hover:bg-slate-100 border-slate-200'
-                    }`}
-                  >
-                    {renderWordImageVisual(imgItem, 'w-20 h-20')}
-                    {isMatched && (
-                      <span className="text-xs font-extrabold text-emerald-700">
-                        {imgItem.word}
-                      </span>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {gameMode === 'first_letter' && (
-        <div className="space-y-5">
-          <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="space-y-1 text-center sm:text-left">
-              <div className="text-xs font-extrabold text-brand-700 uppercase">
-                {ui.first_letter_title}
-              </div>
-              <div
-                className={`text-3xl font-black text-slate-900 ${
-                  currentFirstLetterTarget.letterInside && !firstLetterSolved
-                    ? 'tracking-widest'
-                    : ''
-                }`}
-              >
-                {currentFirstLetterTarget.customQuestion ||
-                  (currentFirstLetterTarget.letterInside ? (
-                    firstLetterSolved ? (
-                      <HighlightedWord
-                        word={currentFirstLetterTarget.word}
-                        letter={currentFirstLetterTarget.correctLetter}
-                      />
-                    ) : (
-                      currentFirstLetterTarget.maskedWord
-                    )
-                  ) : (
-                    currentFirstLetterTarget.word
-                  ))}
-              </div>
-              {currentFirstLetterTarget.letterInside && (
-                <div className="text-sm font-bold text-slate-600">
-                  Ev peyv bi vê tîpê dest pê nake: tîpa vala kîjan e?
-                </div>
-              )}
-              {currentFirstLetterTarget.customQuestion && (
-                <div className="text-sm font-bold text-slate-600">
-                  Peyv: {currentFirstLetterTarget.word}
-                </div>
-              )}
-            </div>
-
-            <div className="flex items-center gap-3">
-              {renderWordImageVisual(currentFirstLetterTarget, 'w-24 h-24')}
-              {isAdmin && currentFirstLetterTarget.sourceExercise && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    onEditGameInAdmin &&
-                    onEditGameInAdmin(currentFirstLetterTarget.sourceExercise)
-                  }
-                  className="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold"
-                >
-                  Biguherîne
-                </button>
-              )}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {firstLetterChoices.map((ltr) => (
-              <button
-                key={ltr}
-                type="button"
-                onClick={() => handlePickFirstLetter(ltr)}
-                className="py-4 rounded-2xl border-2 border-slate-200 hover:border-brand-600 bg-white hover:bg-brand-50 text-2xl font-black text-slate-900 transition"
-              >
-                {ltr}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex justify-end">
-            <button
-              type="button"
-              onClick={() => setFirstLetterIdx((i) => i + 1)}
-              className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold"
-            >
-              Peyva Din →
-            </button>
-          </div>
-        </div>
-      )}
-
-      {gameMode === 'memory' && (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between text-xs font-bold text-slate-600">
-            <span>{ui.memory_title}</span>
-            <span>
-              Cot: {matchedPairKeys.length} / {Math.floor(memoryCards.length / 2)}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {memoryCards.map((card) => {
-              const isFlipped =
-                flippedCardIds.includes(card.uid) ||
-                matchedPairKeys.includes(card.pairKey);
-              const isMatched = matchedPairKeys.includes(card.pairKey);
-
-              return (
-                <button
-                  key={card.uid}
-                  type="button"
-                  onClick={() => handleFlipMemoryCard(card)}
-                  className={`min-h-[104px] p-3 rounded-2xl border-2 flex flex-col items-center justify-center text-center transition ${
-                    isMatched
-                      ? 'bg-emerald-50 border-emerald-400 text-emerald-900'
-                      : isFlipped
-                      ? 'bg-white border-brand-600 text-slate-900 shadow-xs'
-                      : 'bg-slate-900 border-slate-900 text-white hover:bg-slate-800'
-                  }`}
-                >
-                  {isFlipped ? (
-                    <>
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">
-                        {card.kind === 'letter' ? 'TÎP' : 'PEYV'}
-                      </span>
-                      {card.kind === 'word' && card.image_url && (
-                        <img
-                          src={card.image_url}
-                          alt=""
-                          className="w-12 h-12 object-contain mb-1"
-                        />
-                      )}
-                      <span
-                        className={
-                          card.kind === 'letter'
-                            ? 'text-2xl font-black text-brand-700'
-                            : 'text-base font-extrabold text-slate-900'
-                        }
-                      >
-                        {card.kind === 'word' && card.letter ? (
-                          <HighlightedWord word={card.label} letter={card.letter} />
-                        ) : (
-                          card.label
-                        )}
-                      </span>
-                    </>
-                  ) : (
-                    <span className="text-xl font-black">?</span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {gameMode === 'missing_letter' && (
-        <div className="space-y-5">
-          <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="space-y-1 text-center sm:text-left">
-              <div className="text-xs font-extrabold text-brand-700 uppercase">
-                {ui.missing_letter_title}
-              </div>
-              <div className="text-3xl font-black tracking-widest text-slate-900">
-                {missingSolved
-                  ? currentMissingTarget.fullWord
-                  : currentMissingTarget.maskedWord}
-              </div>
-              {currentMissingTarget.customQuestion && (
-                <div className="text-xs font-bold text-slate-500">
-                  {currentMissingTarget.customQuestion}
-                </div>
-              )}
-            </div>
-
-            <div className="flex items-center gap-3">
-              {renderWordImageVisual(currentMissingTarget, 'w-24 h-24')}
-              {isAdmin && currentMissingTarget.sourceExercise && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    onEditGameInAdmin &&
-                    onEditGameInAdmin(currentMissingTarget.sourceExercise)
-                  }
-                  className="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold"
-                >
-                  Biguherîne
-                </button>
-              )}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {missingLetterChoices.map((ltr) => (
-              <button
-                key={ltr}
-                type="button"
-                onClick={() => handlePickMissingLetter(ltr)}
-                className="py-4 rounded-2xl border-2 border-slate-200 hover:border-brand-600 bg-white hover:bg-brand-50 text-2xl font-black text-slate-900 transition"
-              >
-                {ltr}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex justify-end">
-            <button
-              type="button"
-              onClick={() => setMissingIdx((i) => i + 1)}
-              className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold"
-            >
-              Peyva Din →
-            </button>
-          </div>
-        </div>
-      )}
-    </div>
-  );
 }
 
 function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
@@ -1703,18 +575,6 @@ const UI_FIELD_LABELS = [
   { key: 'learn_type_match', label: 'Cureyê Pirsê: Hevberkirin' },
   { key: 'learn_type_fill', label: 'Cureyê Pirsê: Valahî Dagirtin' },
   { key: 'learn_type_image', label: 'Cureyê Pirsê: Wêne' },
-  { key: 'alfabe_game_title', label: 'Sernavê Lîstika ALFABE' },
-  { key: 'alfabe_game_desc', label: 'Şiroveya Lîstika ALFABE' },
-  { key: 'alfabe_letters_suffix', label: 'Paşgira Hejmara Tîpan' },
-  { key: 'alfabe_prev_btn', label: 'Bişkojka Paş' },
-  { key: 'alfabe_round_prefix', label: 'Pêşgira Gerê' },
-  { key: 'alfabe_next_btn', label: 'Bişkojka Pêş' },
-  { key: 'alfabe_words_col', label: 'Stûna Peyvan' },
-  { key: 'alfabe_images_col', label: 'Stûna Wêneyan' },
-  { key: 'alfabe_match_ok', label: 'Peyama Hevberkirina Rast' },
-  { key: 'alfabe_match_err', label: 'Peyama Hevberkirina Şaş' },
-  { key: 'alfabe_add_photo_title', label: 'Sernavê Barkirina Wêneyî' },
-  { key: 'alfabe_photo_btn', label: 'Bişkojka Wêneyî' },
   { key: 'ferheng_search_placeholder', label: 'Cihê Lêgerîna Ferhengê' },
   { key: 'ferheng_search_btn', label: 'Bişkojka Lêgerînê (Ferheng)' },
   { key: 'ferheng_empty_text', label: 'Nivîsa Vala ya Ferhengê' },
@@ -1771,7 +631,7 @@ const UI_TRANSLATIONS = {
     guide_download_btn: 'PDF-ya Rêberê Daxe',
     learn_title: 'Hînbûn û Lîstikên Ziman',
     learn_subtitle:
-      'Bi lîstikên hevberkirin, tîpa pêşîn, bîr û tîpa kêm peyv û tîpên Kurdî fêr bibe.',
+      'Bi Barîn û Çiyager re gav bi gav Kurdî fêr bibe: pêşî alfabe, paşê silavdan.',
     learn_xp_label: 'XP',
     learn_streak_suffix: 'Roj Rêz',
     learn_done_badge: 'Qonax Qediya',
@@ -1803,19 +663,6 @@ const UI_TRANSLATIONS = {
     missing_letter_title:
       'Lîstika Tîpa Kêm: Tîpa winda hilbijêre û peyvê temam bike',
     missing_letter_desc: 'Tîpa vala (_) di peyvê de bi tîpa rast dagire.',
-    alfabe_game_title: 'Lîstika Hevberkirina Peyv û Wêneyan (ALFABE)',
-    alfabe_game_desc:
-      'Peyvekê hilbijêre û piştre wêneyê li gorî wê yekê bitikîne.',
-    alfabe_letters_suffix: 'tîp/peyv',
-    alfabe_prev_btn: 'Paş',
-    alfabe_round_prefix: 'Ger',
-    alfabe_next_btn: 'Pêş',
-    alfabe_words_col: 'Peyv',
-    alfabe_images_col: 'Wêne',
-    alfabe_match_ok: 'Rast e! Peyv û wêne li hev hatin.',
-    alfabe_match_err: 'Şaş e! Careke din biceribîne.',
-    alfabe_add_photo_title: 'Wêneyekî ji komputerê bar bike',
-    alfabe_photo_btn: 'Wêne',
     ferheng_search_placeholder:
       'Peyvekê bi Kurdî, Tirkî an Îngilîzî binivîse...',
     ferheng_search_btn: 'Bigere',
@@ -1879,7 +726,7 @@ const UI_TRANSLATIONS = {
     guide_download_btn: 'PDF-yê Rehberî Ronê War',
     learn_title: 'Musayîş û Kayê Ziwanî',
     learn_subtitle:
-      'Bi kayanê pêardişî, herfa verêne, vîr û herfa kemîye vatan û herfanê Kurdkî bimus.',
+      'Barîn û Çiyager reyde gam bi gam Kurdkî bimuse: verê alfabe, dima silamdayîş.',
     learn_xp_label: 'XP',
     learn_streak_suffix: 'Roje Rêze',
     learn_done_badge: 'Merhale Temam Bi',
@@ -1908,18 +755,6 @@ const UI_TRANSLATIONS = {
     memory_desc: 'Dî qertan rake; herfe û vate pê kewtî, cût beno.',
     missing_letter_title: 'Kayê Herfa Kemîye: Herfa kemîye weçîne û vateyî temam bike',
     missing_letter_desc: 'Caê vengî (_) vateyî de bi herfa raşte pir bike.',
-    alfabe_game_title: 'Kayê Pêardişê Vate û Dîmenan (ALFABE)',
-    alfabe_game_desc: 'Vateyêk weçîne û dima dîmenê ci bitikne.',
-    alfabe_letters_suffix: 'herfe/vate',
-    alfabe_prev_btn: 'Pey',
-    alfabe_round_prefix: 'Dor',
-    alfabe_next_btn: 'Ver',
-    alfabe_words_col: 'Vateyî',
-    alfabe_images_col: 'Dîmenî',
-    alfabe_match_ok: 'Raşt o! Vate û dîmen pê kewtî.',
-    alfabe_match_err: 'Şaş o! Reyêna biceribne.',
-    alfabe_add_photo_title: 'Komputerî ra dîmen bar bike',
-    alfabe_photo_btn: 'Dîmen',
     ferheng_search_placeholder: 'Bi Kurdkî, Tirkî ya zi Îngîlîzkî vateyêk binuse...',
     ferheng_search_btn: 'Bigêre',
     ferheng_empty_text: 'Vate nêame dîyene.',
@@ -1982,7 +817,7 @@ const UI_TRANSLATIONS = {
     guide_download_btn: 'داگرتنی PDF ڕێبەر',
     learn_title: 'فێربوون و یارییەکانی زمان',
     learn_subtitle:
-      'بە یارییەکانی گونجاندن، پیتی یەکەم، یادەوەری و پیتی ونبوو وشە و پیتەکان فێربە.',
+      'لەگەڵ بارین و چیاگەر هەنگاو بە هەنگاو کوردی فێربە: سەرەتا ئەلفوبێ، پاشان سڵاوکردن.',
     learn_xp_label: 'XP',
     learn_streak_suffix: 'ڕۆژ بەدوای یەک',
     learn_done_badge: 'قۆناغ تەواو بوو',
@@ -2011,18 +846,6 @@ const UI_TRANSLATIONS = {
     memory_desc: 'دوو کارت هەڵبدەرەوە؛ ئەگەر پیت و وشەکە گونجان دەبێتە جووت.',
     missing_letter_title: 'یاری پیتی ونبوو: پیتی ونبوو هەڵبژێرە و وشەکە تەواو بکە',
     missing_letter_desc: 'بۆشایی (_) لە وشەکەدا بە پیتی ڕاست پڕ بکەرەوە.',
-    alfabe_game_title: 'یاری گونجاندنی وشە و وێنە (ALFABE)',
-    alfabe_game_desc: 'وشەیەک هەڵبژێرە و پاشان کلیک لە وێنە گونجاوەکەی بکە.',
-    alfabe_letters_suffix: 'پیت/وشە',
-    alfabe_prev_btn: 'پێشوو',
-    alfabe_round_prefix: 'گەڕ',
-    alfabe_next_btn: 'دواتر',
-    alfabe_words_col: 'وشەکان',
-    alfabe_images_col: 'وێنەکان',
-    alfabe_match_ok: 'ڕاستە! وشە و وێنە گونجان.',
-    alfabe_match_err: 'هەڵەیە! دووبارە هەوڵ بدە.',
-    alfabe_add_photo_title: 'بارکردنی وێنە لە کۆمپیوتەر',
-    alfabe_photo_btn: 'وێنە',
     ferheng_search_placeholder: 'وشەیەک بە کوردی، تورکی یان ئینگلیزی بنووسە...',
     ferheng_search_btn: 'گەڕان',
     ferheng_empty_text: 'هیچ وشەیەک نەدۆزرایەوە.',
@@ -2085,7 +908,7 @@ const UI_TRANSLATIONS = {
     guide_download_btn: 'Rehber PDF İndir',
     learn_title: 'Dil Öğrenme ve Oyunlar',
     learn_subtitle:
-      'Eşleştirme, ilk harf, hafıza ve eksik harf oyunlarıyla Kürtçe harf ve kelimeleri öğren.',
+      'Barîn ve Çiyager ile adım adım Kürtçe öğren: önce alfabe, sonra selamlaşma.',
     learn_xp_label: 'XP',
     learn_streak_suffix: 'Gün Seri',
     learn_done_badge: 'Aşama Tamamlandı',
@@ -2114,18 +937,6 @@ const UI_TRANSLATIONS = {
     memory_desc: 'İki kart aç; harf ve ilgili kelime eşleşirse çift bulunur.',
     missing_letter_title: 'Eksik Harf Oyunu: Eksik harfi seç ve kelimeyi tamamla',
     missing_letter_desc: 'Kelimedeki boşluğu (_) doğru harfle doldur.',
-    alfabe_game_title: 'Kelime ve Görsel Eşleştirme Oyunu (ALFABE)',
-    alfabe_game_desc: 'Bir kelime seç ve ardından ona uygun görsele tıkla.',
-    alfabe_letters_suffix: 'harf/kelime',
-    alfabe_prev_btn: 'Geri',
-    alfabe_round_prefix: 'Tur',
-    alfabe_next_btn: 'İleri',
-    alfabe_words_col: 'Kelimeler',
-    alfabe_images_col: 'Görseller',
-    alfabe_match_ok: 'Doğru! Kelime ve görsel eşleşti.',
-    alfabe_match_err: 'Yanlış! Bir daha dene.',
-    alfabe_add_photo_title: 'Bilgisayardan görsel yükle',
-    alfabe_photo_btn: 'Görsel',
     ferheng_search_placeholder: 'Kürtçe, Türkçe veya İngilizce kelime yaz...',
     ferheng_search_btn: 'Ara',
     ferheng_empty_text: 'Kelime bulunamadı.',
@@ -2188,7 +999,7 @@ const UI_TRANSLATIONS = {
     guide_download_btn: 'Download Guide PDF',
     learn_title: 'Language Learning & Games',
     learn_subtitle:
-      'Learn Kurdish letters and words through matching, first letter, memory, and missing letter games.',
+      'Learn Kurdish step by step with Barîn and Çiyager: the alphabet first, then greetings.',
     learn_xp_label: 'XP',
     learn_streak_suffix: 'Day Streak',
     learn_done_badge: 'Units Done',
@@ -2217,18 +1028,6 @@ const UI_TRANSLATIONS = {
     memory_desc: 'Flip two cards; matching a letter and its word makes a pair.',
     missing_letter_title: 'Missing Letter Game: Pick the missing letter and complete the word',
     missing_letter_desc: 'Fill the blank (_) in the word with the right letter.',
-    alfabe_game_title: 'Word & Image Matching Game (ALFABE)',
-    alfabe_game_desc: 'Select a word and then click its matching image.',
-    alfabe_letters_suffix: 'letters/words',
-    alfabe_prev_btn: 'Prev',
-    alfabe_round_prefix: 'Round',
-    alfabe_next_btn: 'Next',
-    alfabe_words_col: 'Words',
-    alfabe_images_col: 'Images',
-    alfabe_match_ok: 'Correct! Word and image matched.',
-    alfabe_match_err: 'Wrong! Try again.',
-    alfabe_add_photo_title: 'Upload image from computer',
-    alfabe_photo_btn: 'Image',
     ferheng_search_placeholder: 'Type a word in Kurdish, Turkish, or English...',
     ferheng_search_btn: 'Search',
     ferheng_empty_text: 'No word found.',
@@ -2291,7 +1090,7 @@ const UI_TRANSLATIONS = {
     guide_download_btn: 'Handreichung als PDF laden',
     learn_title: 'Sprachenlernen & Spiele',
     learn_subtitle:
-      'Lerne kurdische Buchstaben und Wörter durch Zuordnen, Anfangsbuchstaben, Memory und Lückentext.',
+      'Lerne Kurdisch Schritt für Schritt mit Barîn und Çiyager: zuerst das Alphabet, dann Begrüßungen.',
     learn_xp_label: 'XP',
     learn_streak_suffix: 'Tage Serie',
     learn_done_badge: 'Einheiten fertig',
@@ -2320,18 +1119,6 @@ const UI_TRANSLATIONS = {
     memory_desc: 'Decke zwei Karten auf; Buchstabe und passendes Wort bilden ein Paar.',
     missing_letter_title: 'Lückenspiel: Fehlenden Buchstaben wählen und Wort vervollständigen',
     missing_letter_desc: 'Fülle die Lücke (_) im Wort mit dem richtigen Buchstaben.',
-    alfabe_game_title: 'Wort- & Bild-Zuordnungsspiel (ALFABE)',
-    alfabe_game_desc: 'Wähle ein Wort und klicke dann auf das passende Bild.',
-    alfabe_letters_suffix: 'Buchstaben/Wörter',
-    alfabe_prev_btn: 'Zurück',
-    alfabe_round_prefix: 'Runde',
-    alfabe_next_btn: 'Weiter',
-    alfabe_words_col: 'Wörter',
-    alfabe_images_col: 'Bilder',
-    alfabe_match_ok: 'Richtig! Wort und Bild passen zusammen.',
-    alfabe_match_err: 'Falsch! Versuche es noch einmal.',
-    alfabe_add_photo_title: 'Bild vom Computer hochladen',
-    alfabe_photo_btn: 'Bild',
     ferheng_search_placeholder: 'Wort auf Kurdisch, Türkisch oder Englisch eingeben...',
     ferheng_search_btn: 'Suchen',
     ferheng_empty_text: 'Kein Wort gefunden.',
@@ -2394,7 +1181,7 @@ const UI_TRANSLATIONS = {
     guide_download_btn: 'Télécharger le guide PDF',
     learn_title: 'Apprentissage des langues et jeux',
     learn_subtitle:
-      'Apprenez les lettres et mots kurdes avec l’association, la première lettre, la mémoire et la lettre manquante.',
+      'Apprenez le kurde pas à pas avec Barîn et Çiyager : d’abord l’alphabet, puis les salutations.',
     learn_xp_label: 'XP',
     learn_streak_suffix: 'Jours de suite',
     learn_done_badge: 'Unités terminées',
@@ -2423,18 +1210,6 @@ const UI_TRANSLATIONS = {
     memory_desc: 'Retournez deux cartes ; la lettre et le mot correspondant forment une paire.',
     missing_letter_title: 'Jeu de la lettre manquante : choisissez la lettre et complétez le mot',
     missing_letter_desc: 'Remplissez le blanc (_) dans le mot avec la bonne lettre.',
-    alfabe_game_title: 'Jeu d’association mot et image (ALFABE)',
-    alfabe_game_desc: 'Sélectionnez un mot puis cliquez sur l’image correspondante.',
-    alfabe_letters_suffix: 'lettres/mots',
-    alfabe_prev_btn: 'Préc.',
-    alfabe_round_prefix: 'Manche',
-    alfabe_next_btn: 'Suiv.',
-    alfabe_words_col: 'Mots',
-    alfabe_images_col: 'Images',
-    alfabe_match_ok: 'Correct ! Le mot et l’image correspondent.',
-    alfabe_match_err: 'Incorrect ! Réessayez.',
-    alfabe_add_photo_title: 'Téléverser une image depuis l’ordinateur',
-    alfabe_photo_btn: 'Image',
     ferheng_search_placeholder: 'Écrire un mot en kurde, turc ou anglais...',
     ferheng_search_btn: 'Rechercher',
     ferheng_empty_text: 'Aucun mot trouvé.',
@@ -2497,7 +1272,7 @@ const UI_TRANSLATIONS = {
     guide_download_btn: 'Scarica guida PDF',
     learn_title: 'Apprendimento lingue e giochi',
     learn_subtitle:
-      'Impara lettere e parole curde con abbinamento, prima lettera, memoria e lettera mancante.',
+      'Impara il curdo passo dopo passo con Barîn e Çiyager: prima l’alfabeto, poi i saluti.',
     learn_xp_label: 'XP',
     learn_streak_suffix: 'Giorni di fila',
     learn_done_badge: 'Unità completate',
@@ -2526,18 +1301,6 @@ const UI_TRANSLATIONS = {
     memory_desc: 'Gira due carte; lettera e parola corrispondente formano una coppia.',
     missing_letter_title: 'Gioco lettera mancante: scegli la lettera e completa la parola',
     missing_letter_desc: 'Riempi lo spazio (_) nella parola con la lettera giusta.',
-    alfabe_game_title: 'Gioco di abbinamento parola e immagine (ALFABE)',
-    alfabe_game_desc: 'Seleziona una parola e poi clicca sull’immagine corrispondente.',
-    alfabe_letters_suffix: 'lettere/parole',
-    alfabe_prev_btn: 'Indietro',
-    alfabe_round_prefix: 'Turno',
-    alfabe_next_btn: 'Avanti',
-    alfabe_words_col: 'Parole',
-    alfabe_images_col: 'Immagini',
-    alfabe_match_ok: 'Corretto! Parola e immagine abbinate.',
-    alfabe_match_err: 'Sbagliato! Riprova.',
-    alfabe_add_photo_title: 'Carica immagine dal computer',
-    alfabe_photo_btn: 'Immagine',
     ferheng_search_placeholder: 'Scrivi una parola in curdo, turco o inglese...',
     ferheng_search_btn: 'Cerca',
     ferheng_empty_text: 'Nessuna parola trovata.',
@@ -2600,7 +1363,7 @@ const UI_TRANSLATIONS = {
     guide_download_btn: 'تنزيل دليل المعلم PDF',
     learn_title: 'تعلّم اللغة والألعاب',
     learn_subtitle:
-      'تعلّم الحروف والكلمات الكردية من خلال ألعاب المطابقة والحرف الأول والذاكرة والحرف الناقص.',
+      'تعلّم الكردية خطوة بخطوة مع بارين وچياگر: الأبجدية أولاً، ثم التحية.',
     learn_xp_label: 'XP',
     learn_streak_suffix: 'أيام متتالية',
     learn_done_badge: 'وحدات مكتملة',
@@ -2629,18 +1392,6 @@ const UI_TRANSLATIONS = {
     memory_desc: 'اقلب بطاقتين؛ الحرف وكلمته يكوّنان زوجًا.',
     missing_letter_title: 'لعبة الحرف الناقص: اختر الحرف الناقص وأكمل الكلمة',
     missing_letter_desc: 'املأ الفراغ (_) في الكلمة بالحرف الصحيح.',
-    alfabe_game_title: 'لعبة مطابقة الكلمة والصورة (ALFABE)',
-    alfabe_game_desc: 'اختر كلمة ثم انقر على الصورة المطابقة لها.',
-    alfabe_letters_suffix: 'حرف/كلمة',
-    alfabe_prev_btn: 'السابق',
-    alfabe_round_prefix: 'الجولة',
-    alfabe_next_btn: 'التالي',
-    alfabe_words_col: 'الكلمات',
-    alfabe_images_col: 'الصور',
-    alfabe_match_ok: 'صحيح! تطابقت الكلمة والصورة.',
-    alfabe_match_err: 'خطأ! حاول مرة أخرى.',
-    alfabe_add_photo_title: 'رفع صورة من الحاسوب',
-    alfabe_photo_btn: 'صورة',
     ferheng_search_placeholder: 'اكتب كلمة بالكردية أو التركية أو الإنجليزية...',
     ferheng_search_btn: 'بحث',
     ferheng_empty_text: 'لم يتم العثور على كلمة.',
@@ -2703,7 +1454,7 @@ const UI_TRANSLATIONS = {
     guide_download_btn: 'دانلود راهنمای معلم PDF',
     learn_title: 'یادگیری زبان و بازی‌ها',
     learn_subtitle:
-      'حروف و واژه‌های کردی را با بازی‌های جفت‌کردن، حرف اول، حافظه و حرف جاافتاده یاد بگیرید.',
+      'کردی را قدم به قدم با بارین و چیاگر یاد بگیرید: اول الفبا، بعد سلام و احوال‌پرسی.',
     learn_xp_label: 'XP',
     learn_streak_suffix: 'روز پیاپی',
     learn_done_badge: 'واحدهای تمام‌شده',
@@ -2732,18 +1483,6 @@ const UI_TRANSLATIONS = {
     memory_desc: 'دو کارت را برگردان؛ حرف و واژه‌اش یک جفت می‌سازند.',
     missing_letter_title: 'بازی حرف جاافتاده: حرف جاافتاده را انتخاب کن و واژه را کامل کن',
     missing_letter_desc: 'جای خالی (_) را با حرف درست پر کن.',
-    alfabe_game_title: 'بازی جفت‌کردن واژه و تصویر (ALFABE)',
-    alfabe_game_desc: 'یک واژه را انتخاب کن و سپس روی تصویر مربوط به آن کلیک کن.',
-    alfabe_letters_suffix: 'حرف/واژه',
-    alfabe_prev_btn: 'قبلی',
-    alfabe_round_prefix: 'دور',
-    alfabe_next_btn: 'بعدی',
-    alfabe_words_col: 'واژه‌ها',
-    alfabe_images_col: 'تصویرها',
-    alfabe_match_ok: 'درست است! واژه و تصویر جفت شدند.',
-    alfabe_match_err: 'اشتباه است! دوباره امتحان کن.',
-    alfabe_add_photo_title: 'بارگذاری تصویر از رایانه',
-    alfabe_photo_btn: 'تصویر',
     ferheng_search_placeholder: 'یک واژه به کردی، ترکی یا انگلیسی بنویسید...',
     ferheng_search_btn: 'جستجو',
     ferheng_empty_text: 'واژه‌ای پیدا نشد.',
@@ -5376,45 +4115,6 @@ export default function App() {
   const [exSaving, setExSaving] = useState(false);
   const [exMsg, setExMsg] = useState('');
 
-  const [alfabeWords, setAlfabeWords] = useState(() => {
-    try {
-      const savedVer = localStorage.getItem('kurdiklass_alfabe_ver');
-      const saved = localStorage.getItem('kurdiklass_alfabe_words');
-      if (savedVer === ALFABE_STORAGE_VERSION && saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      }
-      // Guhertoya kevn: bankeya nû ya posterê bi kar bîne, lê wêneyên ku
-      // rêveber bi xwe bar kirine ji bo heman peyvan biparêze.
-      if (saved) {
-        const old = JSON.parse(saved);
-        if (Array.isArray(old)) {
-          const uploaded = new Map();
-          old.forEach((w) => {
-            const url = String(w?.image_url || '').trim();
-            if (w?.word && /^https?:\/\//i.test(url)) {
-              uploaded.set(String(w.word).trim().toLowerCase(), url);
-            }
-          });
-          return ALFABE_DEFAULT_WORDS.map((w) => {
-            const url = uploaded.get(w.word.toLowerCase());
-            return url ? { ...w, image_url: url } : w;
-          });
-        }
-      }
-    } catch {}
-    return ALFABE_DEFAULT_WORDS;
-  });
-
-  const [newWordLetter, setNewWordLetter] = useState('A');
-  const [newWordText, setNewWordText] = useState('');
-  const [newWordImageUrl, setNewWordImageUrl] = useState('');
-  const [alfabeMsg, setAlfabeMsg] = useState('');
-
-  const inlinePhotoInputRef = useRef(null);
-  const [pendingPhotoContext, setPendingPhotoContext] = useState(null);
-  const [inlinePhotoSaving, setInlinePhotoSaving] = useState(false);
-
   const [selectedUnit, setSelectedUnit] = useState(null);
   const [questionIdx, setQuestionIdx] = useState(0);
   const [selectedOption, setSelectedOption] = useState('');
@@ -5552,16 +4252,6 @@ export default function App() {
       localStorage.setItem('kurdiklass_fav_words', JSON.stringify(favoriteWords));
     } catch {}
   }, [favoriteWords]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('kurdiklass_alfabe_ver', ALFABE_STORAGE_VERSION);
-      localStorage.setItem(
-        'kurdiklass_alfabe_words',
-        JSON.stringify(alfabeWords)
-      );
-    } catch {}
-  }, [alfabeWords]);
 
   const getCategoryDisplayName = useCallback(
     (catObj) => {
@@ -5894,38 +4584,6 @@ export default function App() {
     }
   };
 
-  const handleAddAlfabeWord = (e) => {
-    e.preventDefault();
-    const cleanWord = newWordText.trim();
-    if (!cleanWord) return;
-    const cleanLetter =
-      String(newWordLetter || '').trim().charAt(0).toUpperCase() ||
-      inferFirstLetter({ word: cleanWord });
-    const entry = {
-      id: `alf-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-      letter: cleanLetter,
-      word: cleanWord,
-      image_url: newWordImageUrl.trim()
-    };
-    setAlfabeWords((prev) => [...prev, entry]);
-    setNewWordText('');
-    setNewWordImageUrl('');
-    setAlfabeMsg(`Peyva "${cleanWord}" (${cleanLetter}) li bankeya ALFABE hate zêdekirin.`);
-  };
-
-  const handleDeleteAlfabeWord = (id) => {
-    setAlfabeWords((prev) => {
-      const next = prev.filter((w) => w.id !== id);
-      return next.length > 0 ? next : ALFABE_DEFAULT_WORDS;
-    });
-    setAlfabeMsg('Peyv hate jêbirin.');
-  };
-
-  const handleResetAlfabeWords = () => {
-    setAlfabeWords(ALFABE_DEFAULT_WORDS);
-    setAlfabeMsg('Bankeya peyvên ALFABE vegeriya rewşa destpêkê.');
-  };
-
   const filteredMaterials = useMemo(() => {
     return materials.filter((m) => {
       const matchesCat =
@@ -6240,22 +4898,12 @@ export default function App() {
   );
 
   // ---- Rêveber: guherandina hemû nivîsan ----
-  const alfabeWordsShown = useMemo(
-    () =>
-      alfabeWords.map((w) => {
-        const v = w && w.id ? getOverrideAll(`alfabe.${w.id}.word`) : undefined;
-        return v ? { ...w, word: v } : w;
-      }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [alfabeWords, textVersion]
-  );
   const textCatalog = useMemo(
     () =>
       buildTextCatalog({
         langs: LANGUAGE_OPTIONS.map((l) => l.code),
         ui: { base: UI_TRANSLATIONS, extra: EXTRA_UI_TEXT, labels: UI_FIELD_LABELS },
-        ferheng: { keys: Object.keys(FERHENG_TEXT.KU || {}), get: getFerhengText },
-        alfabeWords: ALFABE_DEFAULT_WORDS
+        ferheng: { keys: Object.keys(FERHENG_TEXT.KU || {}), get: getFerhengText }
       }),
     []
   );
@@ -6737,53 +5385,6 @@ export default function App() {
     }
   };
 
-  const handleTriggerInlinePhotoUpload = (e, context) => {
-    e.stopPropagation();
-    setPendingPhotoContext(context);
-    if (inlinePhotoInputRef.current) {
-      inlinePhotoInputRef.current.click();
-    }
-  };
-
-  const handleInlinePhotoFileSelected = async (e) => {
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file || !pendingPhotoContext) return;
-
-    setInlinePhotoSaving(true);
-    try {
-      const uploadedUrl = await uploadFileToStorage(file, 'alfabe-inline');
-      if (uploadedUrl) {
-        if (pendingPhotoContext.exerciseId) {
-          await supabase
-            .from('kurmanci_exercises')
-            .update({ image_url: uploadedUrl })
-            .eq('id', pendingPhotoContext.exerciseId);
-          await fetchExercises();
-        } else if (pendingPhotoContext.wordItem?.word) {
-          const targetWordLower = pendingPhotoContext.wordItem.word
-            .trim()
-            .toLowerCase();
-          setAlfabeWords((prev) =>
-            prev.map((w) =>
-              w.word.trim().toLowerCase() === targetWordLower
-                ? { ...w, image_url: uploadedUrl }
-                : w
-            )
-          );
-        }
-        setExMsg('Wêneyê lîstikê hate nûkirin.');
-      }
-    } catch (err) {
-      setExMsg(
-        formatStorageErrorMessage(err, 'Wêne nehat barkirin')
-      );
-    } finally {
-      setInlinePhotoSaving(false);
-      setPendingPhotoContext(null);
-    }
-  };
-
   const unitsList = useMemo(() => {
     if (gamesReset || !Array.isArray(exercises)) return [];
     const set = new Set();
@@ -7081,14 +5682,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-cream text-ink flex flex-col">
-      <input
-        ref={inlinePhotoInputRef}
-        type="file"
-        accept="image/*"
-        onChange={handleInlinePhotoFileSelected}
-        className="hidden"
-      />
-
       <a
         href="#naverok"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-white focus:text-ink focus:shadow"
@@ -7537,29 +6130,6 @@ export default function App() {
               onAwardXp={handleAwardXp}
               onDailyActivity={handleDailyActivity}
             />
-
-            <div id="alfabe" className="scroll-mt-24">
-            <ALFABE
-              exercises={exercises}
-              gamesReset={gamesReset}
-              isAdmin={isAdmin}
-              xpPoints={xp}
-              streakDays={streak}
-              completedUnits={completedUnits}
-              wordBank={alfabeWordsShown}
-              dictionaryItems={allDictionaryWords}
-              selectedLang={selectedLang}
-              onAwardXp={handleAwardXp}
-              onDeductHeartOrReset={handleDeductHeart}
-              onCompleteUnit={handleCompleteUnit}
-              onEditGameInAdmin={(exObj) => setEditingGameExercise(exObj)}
-              onOpenAdminPanel={() => navigateTo('admin')}
-              onTriggerPhotoUpload={handleTriggerInlinePhotoUpload}
-              inlinePhotoSaving={inlinePhotoSaving}
-              exMsg={exMsg}
-              ui={ui}
-            />
-            </div>
 
             {unitsList.length > 0 && (
               <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
@@ -8826,102 +7396,6 @@ export default function App() {
                             <Trash2 className="w-4 h-4" />
                           </button>
                         </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <h2 className="text-lg font-black text-slate-900">
-                      Bankeya Peyvên ALFABE ({alfabeWords.length})
-                    </h2>
-                    <button
-                      type="button"
-                      onClick={handleResetAlfabeWords}
-                      className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700"
-                    >
-                      Vegerîne Destpêkê
-                    </button>
-                  </div>
-
-                  {alfabeMsg && (
-                    <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
-                      {alfabeMsg}
-                    </div>
-                  )}
-
-                  <form
-                    onSubmit={handleAddAlfabeWord}
-                    className="grid grid-cols-1 sm:grid-cols-4 gap-3"
-                  >
-                    <select
-                      value={newWordLetter}
-                      onChange={(e) => setNewWordLetter(e.target.value)}
-                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold"
-                    >
-                      {KURDISH_LETTERS_POOL.map((l) => (
-                        <option key={l} value={l}>
-                          Tîp: {l}
-                        </option>
-                      ))}
-                    </select>
-                    <input
-                      type="text"
-                      required
-                      value={newWordText}
-                      onChange={(e) => setNewWordText(e.target.value)}
-                      placeholder="Peyva nû..."
-                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                    />
-                    <input
-                      type="text"
-                      value={newWordImageUrl}
-                      onChange={(e) => setNewWordImageUrl(e.target.value)}
-                      placeholder="URL-ya wêneyî (opsiyonel)"
-                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                    />
-                    <button
-                      type="submit"
-                      className="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-extrabold"
-                    >
-                      + Peyv Zêde Bike
-                    </button>
-                  </form>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-1">
-                    {alfabeWords.map((w) => (
-                      <div
-                        key={w.id}
-                        className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200"
-                      >
-                        <div className="w-14 h-14 shrink-0 rounded-lg bg-white border border-slate-200 overflow-hidden flex items-center justify-center">
-                          {w.image_url ? (
-                            <img src={w.image_url} alt={w.word} className="w-full h-full object-cover" />
-                          ) : (
-                            <span className="text-xl font-black text-slate-300">{inferFirstLetter(w)}</span>
-                          )}
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="text-xs font-black text-brand-700">{inferFirstLetter(w)}</div>
-                          <div className="text-sm font-bold text-slate-800 truncate">{w.word}</div>
-                          <button
-                            type="button"
-                            onClick={(e) => handleTriggerInlinePhotoUpload(e, { wordItem: w })}
-                            disabled={inlinePhotoSaving}
-                            className="mt-1 text-[11px] font-extrabold text-blue-700 hover:text-blue-900 disabled:opacity-50"
-                          >
-                            {w.image_url ? 'Görseli değiştir' : '＋ Görsel yükle'}
-                          </button>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => handleDeleteAlfabeWord(w.id)}
-                          aria-label={w.word + ' kelimesini sil'}
-                          className="shrink-0 p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
                       </div>
                     ))}
                   </div>

@@ -10,7 +10,7 @@
 //   unit.<id>.* nivîsên yekîneyê (subtitle, description, meanings.<w>, notes.<w>,
 //               lessons.<lesson>, captions.<c>)
 // Ziman 'ALL': nivîsên ku ne girêdayî ziman in (sernavê yekîneyê û dersan,
-// rêzên axaftinê yên Kurmancî, peyvên ALFABE).
+// rêzên axaftinê yên Kurmancî).
 
 export const ALL_LANG = 'ALL';
 

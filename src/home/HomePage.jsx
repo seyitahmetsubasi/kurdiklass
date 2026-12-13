@@ -54,7 +54,7 @@ function Arrow() {
 const AUDIENCE_STYLES = [
   { key: 'student', icon: 'A', box: 'bg-brand-50 text-brand-700', view: 'learn' },
   { key: 'teacher', icon: 'M', box: 'bg-sun-100 text-sun-700', view: 'teacher' },
-  { key: 'family', icon: 'Z', box: 'bg-[#FBE3E6] text-[#A30D25]', view: 'learn', anchor: 'alfabe' }
+  { key: 'family', icon: 'Z', box: 'bg-[#FBE3E6] text-[#A30D25]', view: 'learn' }
 ];
 
 const LEVELS = [
@@ -247,7 +247,7 @@ export default function HomePage({
         </div>
       </section>
 
-      {/* Hîn Bibe / Lîstik + Peyva rojê + Alfabe */}
+      {/* Hîn Bibe / Lîstik + Peyva rojê + tîpên alfabeyê */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-wrap gap-5">
         <div className="flex-[999_1_520px] min-w-0 bg-white border border-sand rounded-3xl p-5 sm:p-7 flex flex-col gap-4">
           <div className="flex flex-wrap justify-between items-baseline gap-2">
@@ -321,13 +321,6 @@ export default function HomePage({
               className="flex-[1_1_auto] inline-flex items-center justify-center min-h-[48px] px-6 rounded-[14px] bg-brand-700 hover:bg-brand-800 text-white font-display font-extrabold text-[17px]"
             >
               {continueLabel}
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('learn', 'alfabe')}
-              className="flex-[1_1_auto] inline-flex items-center justify-center min-h-[48px] px-5 rounded-[14px] border-2 border-brand-700 text-brand-700 hover:bg-brand-50 font-display font-extrabold text-[17px]"
-            >
-              {t.abc_game}
             </button>
           </div>
         </div>

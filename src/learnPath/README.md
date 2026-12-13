@@ -52,4 +52,4 @@ Peyv `letter` û `image` jî hene. Ji bo I, O, U, Û, V, Y tîp di nava peyvê d
 | `match` | `show: 'image'`, `words` — peyv ↔ wêne |
 | `dialogue` | bê `scene`: wêneya peyvê tê nîşandan |
 
-Lîstika ALFABE ya kevn (4 moda, bankeya peyvan a rêveber) wek "lîstika azad" li jêr rêyê dimîne.
+Lîstika ALFABE ya kevn (4 moda, bankeya peyvan a rêveber) hate rakirin; ev yekîne cihê wê digire.

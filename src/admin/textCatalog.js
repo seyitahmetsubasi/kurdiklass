@@ -29,8 +29,7 @@ function unitLabel(unit) {
 // langs: lîsteya kodên zimanan (KU, ZZA...).
 // ui: { base: UI_TRANSLATIONS, extra: EXTRA_UI_TEXT, labels: UI_FIELD_LABELS }
 // ferheng: { keys: [...], get: (lang) => objekt }
-// alfabeWords: peyvên ALFABE yên bingehîn
-export function buildTextCatalog({ langs, ui, ferheng, alfabeWords = [] }) {
+export function buildTextCatalog({ langs, ui, ferheng }) {
   const out = [];
   const add = (section, lang, key, def, label) => {
     if (typeof def !== 'string') def = def == null ? '' : String(def);
@@ -99,10 +98,6 @@ export function buildTextCatalog({ langs, ui, ferheng, alfabeWords = [] }) {
         });
       });
     });
-  });
-  alfabeWords.forEach((w) => {
-    if (!w || !w.id) return;
-    add('game', ALL_LANG, `alfabe.${w.id}.word`, w.word, `ALFABE · tîpa ${w.letter}`);
   });
 
   return out;
