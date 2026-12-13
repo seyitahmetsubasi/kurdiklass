@@ -98,7 +98,8 @@ function normalizeDictionaryEntry(entry = {}) {
   return {
     ...entry,
     word: String(entry.word || '').trim(),
-    part_of_speech: String(entry.part_of_speech || 'navdêr').trim(),
+    part_of_speech:
+      entry.part_of_speech == null ? 'navdêr' : String(entry.part_of_speech).trim(),
     meaning_ku: meanings.KU || entry.meaning_ku || '',
     meaning_tr: meanings.TR || entry.meaning_tr || '',
     meaning_en: meanings.EN || entry.meaning_en || '',
@@ -3566,7 +3567,8 @@ const FERHENG_POS_LABELS = {
   daçek: { TR: 'edat', EN: 'preposition' },
   girêdek: { TR: 'bağlaç', EN: 'conjunction' },
   baneşan: { TR: 'ünlem', EN: 'interjection' },
-  bêje: { TR: 'söz öbeği', EN: 'phrase' }
+  bêje: { TR: 'söz öbeği', EN: 'phrase' },
+  'gotina pêşiyan': { TR: 'atasözü', EN: 'proverb' }
 };
 
 const FERHENG_TEXT = {
@@ -3588,7 +3590,8 @@ const FERHENG_TEXT = {
     wordOfDay: 'Peyva rojê',
     tryThese: 'Van biceribîne',
     results: 'encam',
-    hintLine: 'Bi Kurmancî, Tirkî an Îngilîzî bigere'
+    hintLine: 'Bi Kurmancî, Tirkî an Îngilîzî bigere',
+    sourceCredit: 'Gelek peyv û gotinên pêşiyan ji Wîkîferhengê ne, bi lîsansa CC BY-SA 4.0.'
   },
   TR: {
     subtitle: 'Kelimeyi ara. Şapkalı harfleri yazmasan da bulunur.',
@@ -3608,7 +3611,8 @@ const FERHENG_TEXT = {
     wordOfDay: 'Günün kelimesi',
     tryThese: 'Şunları dene',
     results: 'sonuç',
-    hintLine: 'Kurmancî, Türkçe veya İngilizce ara'
+    hintLine: 'Kurmancî, Türkçe veya İngilizce ara',
+    sourceCredit: 'Kelime ve atasözlerinin birçoğu Wîkîferheng’den alınmıştır, CC BY-SA 4.0 lisansıyla.'
   },
   EN: {
     subtitle: 'Search for a word. You can type without special characters.',
@@ -3628,7 +3632,8 @@ const FERHENG_TEXT = {
     wordOfDay: 'Word of the day',
     tryThese: 'Try these',
     results: 'results',
-    hintLine: 'Search in Kurmanji, Turkish or English'
+    hintLine: 'Search in Kurmanji, Turkish or English',
+    sourceCredit: 'Many words and proverbs come from Wîkîferheng (Kurdish Wiktionary), under CC BY-SA 4.0.'
   },
   AR: {
     subtitle: 'ابحث عن كلمة. يمكنك الكتابة بدون الأحرف الخاصة.',
@@ -3648,7 +3653,8 @@ const FERHENG_TEXT = {
     wordOfDay: 'كلمة اليوم',
     tryThese: 'جرّب هذه',
     results: 'نتيجة',
-    hintLine: 'ابحث بالكرمانجية أو التركية أو الإنجليزية'
+    hintLine: 'ابحث بالكرمانجية أو التركية أو الإنجليزية',
+    sourceCredit: 'كثير من الكلمات والأمثال مأخوذ من Wîkîferheng (ويكاموس الكردي) بترخيص CC BY-SA 4.0.'
   },
   FA: {
     subtitle: 'یک واژه را جستجو کنید. می‌توانید بدون حروف ویژه بنویسید.',
@@ -3668,7 +3674,8 @@ const FERHENG_TEXT = {
     wordOfDay: 'واژه روز',
     tryThese: 'این‌ها را امتحان کنید',
     results: 'نتیجه',
-    hintLine: 'به کرمانجی، ترکی یا انگلیسی جستجو کنید'
+    hintLine: 'به کرمانجی، ترکی یا انگلیسی جستجو کنید',
+    sourceCredit: 'بسیاری از واژه‌ها و ضرب‌المثل‌ها از Wîkîferheng (ویکی‌واژه کردی) با مجوز CC BY-SA 4.0 گرفته شده‌اند.'
   }
 };
 
@@ -6870,6 +6877,26 @@ export default function App() {
                     </div>
                   </div>
                 )}
+                <p className="mt-6 text-xs font-semibold text-slate-500">
+                  {ft.sourceCredit}{' '}
+                  <a
+                    href="https://ku.wiktionary.org"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-brand-700"
+                  >
+                    Wîkîferheng
+                  </a>
+                  {' · '}
+                  <a
+                    href="https://creativecommons.org/licenses/by-sa/4.0/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-brand-700"
+                  >
+                    CC BY-SA 4.0
+                  </a>
+                </p>
               </section>
             );
           })()}
