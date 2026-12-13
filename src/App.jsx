@@ -4505,7 +4505,15 @@ const FERHENG_TEXT = {
     loading: 'Ferheng tê barkirin...',
     example: 'Mînak',
     close: 'Bigire',
-    loadError: 'Hin peyv nehatin barkirin. Rûpelê nû bike.'
+    loadError: 'Hin peyv nehatin barkirin. Rûpelê nû bike.',
+    sectionWords: 'Peyvên Kurmancî',
+    sectionMeanings: 'Di wateyê de derbas dibin',
+    browse: 'A–Z bigere',
+    back: 'Vegere',
+    wordOfDay: 'Peyva rojê',
+    tryThese: 'Van biceribîne',
+    results: 'encam',
+    hintLine: 'Bi Kurmancî, Tirkî an Îngilîzî bigere'
   },
   TR: {
     subtitle: 'Kelimeyi ara. Şapkalı harfleri yazmasan da bulunur.',
@@ -4517,7 +4525,15 @@ const FERHENG_TEXT = {
     loading: 'Sözlük yükleniyor...',
     example: 'Örnek',
     close: 'Kapat',
-    loadError: 'Bazı kelimeler yüklenemedi. Sayfayı yenile.'
+    loadError: 'Bazı kelimeler yüklenemedi. Sayfayı yenile.',
+    sectionWords: 'Kurmancî kelimeler',
+    sectionMeanings: 'Anlamında geçenler',
+    browse: 'A–Z göz at',
+    back: 'Geri dön',
+    wordOfDay: 'Günün kelimesi',
+    tryThese: 'Şunları dene',
+    results: 'sonuç',
+    hintLine: 'Kurmancî, Türkçe veya İngilizce ara'
   },
   EN: {
     subtitle: 'Search for a word. You can type without special characters.',
@@ -4529,7 +4545,15 @@ const FERHENG_TEXT = {
     loading: 'Loading dictionary...',
     example: 'Example',
     close: 'Close',
-    loadError: 'Some words could not be loaded. Please refresh.'
+    loadError: 'Some words could not be loaded. Please refresh.',
+    sectionWords: 'Kurmanji words',
+    sectionMeanings: 'Found in meanings',
+    browse: 'Browse A–Z',
+    back: 'Back',
+    wordOfDay: 'Word of the day',
+    tryThese: 'Try these',
+    results: 'results',
+    hintLine: 'Search in Kurmanji, Turkish or English'
   }
 };
 
@@ -4563,15 +4587,223 @@ function getFerhengLetter(word) {
   return FERHENG_ALPHABET.includes(up) ? up : '#';
 }
 
+function normalizeForSearch(text) {
+  return foldKurdish(text).replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+// Wikisözlük'ten gelen bozuk işaretlemeyi (<br>, [[ ]], {{ }}) görüntüde temizler.
+function cleanFerhengText(text) {
+  return String(text || '')
+    .replace(/<br\s*\/?>/gi, '; ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\[\[([^|\]]+\|)?([^\]]+)\]\]/g, '$2')
+    .replace(/\{\{[^}]*\}\}/g, '')
+    .replace(/&[a-z]+;/gi, ' ')
+    .replace(/([,;])\s*[,;]+/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/^[;,\s]+|[;,\s]+$/g, '')
+    .trim();
+}
+
+function makeFerhengSense(entry) {
+  return {
+    pos: String(entry.part_of_speech || '').trim().toLowerCase(),
+    meaning_tr: cleanFerhengText(entry.meaning_tr),
+    meaning_en: cleanFerhengText(entry.meaning_en),
+    meaning_ku: cleanFerhengText(entry.meaning_ku),
+    example_sentence: cleanFerhengText(
+      entry.example_sentence || entry.examples_i18n?.KU
+    )
+  };
+}
+
+// Aynı yazılışlı kayıtları tek kelimede birleştirir; farklı anlam/türler "senses" listesine girer.
+function mergeFerhengEntries(builtinRows, customRows) {
+  const map = new Map();
+  const add = (entry, isCustom) => {
+    const word = String(entry.word || '').trim();
+    if (!word) return;
+    const key = word.toLowerCase();
+    const sense = makeFerhengSense(entry);
+    const hasContent = sense.meaning_tr || sense.meaning_en || sense.meaning_ku;
+    let target = map.get(key);
+    if (!target) {
+      target = { ...entry, word, senses: [], _custom: isCustom };
+      map.set(key, target);
+    } else if (isCustom && !target._custom) {
+      const keepSenses = target.senses;
+      target = { ...entry, word, senses: keepSenses, _custom: true };
+      map.set(key, target);
+    }
+    if (!hasContent) return;
+    const senseKey = `${sense.pos}|${normalizeForSearch(sense.meaning_tr || sense.meaning_ku)}`;
+    const existing = target.senses.find(
+      (s) => `${s.pos}|${normalizeForSearch(s.meaning_tr || s.meaning_ku)}` === senseKey
+    );
+    if (existing) {
+      ['meaning_tr', 'meaning_en', 'meaning_ku', 'example_sentence'].forEach((f) => {
+        if (!existing[f] && sense[f]) existing[f] = sense[f];
+      });
+    } else {
+      target.senses.push(sense);
+    }
+  };
+  builtinRows.forEach((e) => add(e, false));
+  customRows.forEach((e) => add(e, true));
+  return Array.from(map.values());
+}
+
+function getFerhengSenseMeaning(sense, lang) {
+  if (lang === 'TR') return sense.meaning_tr || sense.meaning_ku || sense.meaning_en || '';
+  if (lang === 'EN') return sense.meaning_en || sense.meaning_tr || sense.meaning_ku || '';
+  if (lang === 'KU' || lang === 'ZZA' || lang === 'CKB') {
+    return sense.meaning_tr || sense.meaning_en || sense.meaning_ku || '';
+  }
+  return sense.meaning_en || sense.meaning_tr || sense.meaning_ku || '';
+}
+
 function getFerhengMeaning(item, lang) {
   if (!item) return '';
-  const i18n = item.meanings_i18n || {};
-  if (lang === 'TR') return item.meaning_tr || item.meaning_ku || item.meaning_en || '';
-  if (lang === 'EN') return item.meaning_en || item.meaning_tr || item.meaning_ku || '';
-  if (lang === 'KU' || lang === 'ZZA' || lang === 'CKB') {
-    return item.meaning_ku || item.meaning_tr || item.meaning_en || '';
+  const senses = item.senses && item.senses.length ? item.senses : [makeFerhengSense(item)];
+  const seen = new Set();
+  const parts = [];
+  senses.forEach((s) => {
+    const m = getFerhengSenseMeaning(s, lang);
+    const k = normalizeForSearch(m);
+    if (m && !seen.has(k)) {
+      seen.add(k);
+      parts.push(m);
+    }
+  });
+  return parts.join('; ');
+}
+
+function getFerhengPosList(item, lang) {
+  const senses = item.senses && item.senses.length ? item.senses : [makeFerhengSense(item)];
+  const labels = [];
+  senses.forEach((s) => {
+    const l = getFerhengPosLabel(s.pos, lang);
+    if (l && !labels.includes(l)) labels.push(l);
+  });
+  return labels.join(' · ');
+}
+
+function buildFerhengIndex(entries) {
+  return entries.map((item) => {
+    const senses = item.senses || [];
+    const trs = senses.map((s) => s.meaning_tr).filter(Boolean);
+    const ens = senses.map((s) => s.meaning_en).filter(Boolean);
+    const glosses = new Set();
+    [...trs, ...ens].forEach((t) => {
+      String(t)
+        .split(/[,;]/)
+        .forEach((g) => {
+          const n = normalizeForSearch(g);
+          if (n) glosses.add(n);
+        });
+    });
+    const glossesRaw = [];
+    [...trs, ...ens].forEach((t) => {
+      String(t)
+        .split(/[,;]/)
+        .forEach((g) => {
+          const n = g.trim().toLowerCase();
+          if (n) glossesRaw.push(n);
+        });
+    });
+    return {
+      item,
+      wordRaw: String(item.word).toLowerCase(),
+      glossesRaw,
+      letter: getFerhengLetter(item.word),
+      poss: Array.from(new Set(senses.map((s) => s.pos).filter(Boolean))),
+      wordNorm: normalizeForSearch(item.word),
+      glosses: Array.from(glosses),
+      meaningFold: ` ${normalizeForSearch(`${trs.join(' ')} ${ens.join(' ')}`)} `
+    };
+  });
+}
+
+// Sıralama: 0 tam kelime · 1 kelime bu harflerle başlıyor · 2 çok kelimeli ifadede bir parça
+// · 3 anlamı tam bu kelime · 4 anlamında tam kelime olarak geçiyor · 5 anlamında bu harflerle başlayan.
+// x.5: şapkasız eşleşme (ör. "su" yazınca "şu"), aynı sıranın hemen altında yer alır.
+// Kelimenin ya da anlamın ortasında rastgele geçen harfler sonuçlara girmez.
+function runFerhengSearch(index, { qn, qraw = '', favSet, pos, letter }) {
+  const posCounts = new Map();
+  const letterCounts = new Map();
+  const bumpPos = (r) => r.poss.forEach((p) => posCounts.set(p, (posCounts.get(p) || 0) + 1));
+  const posOk = (r) => pos === 'all' || r.poss.includes(pos);
+
+  if (!qn) {
+    const list = [];
+    index.forEach((r) => {
+      if (favSet && !favSet.has(r.item.word)) return;
+      if (letter === 'all' || r.letter === letter) bumpPos(r);
+      if (posOk(r)) {
+        letterCounts.set(r.letter, (letterCounts.get(r.letter) || 0) + 1);
+        if (letter === 'all' || r.letter === letter) list.push(r.item);
+      }
+    });
+    return { qn, heads: [], meanings: [], list, posCounts, letterCounts, total: list.length };
   }
-  return i18n[lang] || item.meaning_en || item.meaning_tr || item.meaning_ku || '';
+
+  const needle = ` ${qn}`;
+  const heads = [];
+  const meanings = [];
+  index.forEach((r) => {
+    if (favSet && !favSet.has(r.item.word)) return;
+    let tier = -1;
+    if (r.wordNorm === qn) tier = r.wordRaw === qraw ? 0 : 0.5;
+    else if (r.wordNorm.startsWith(qn)) tier = r.wordRaw.startsWith(qraw) ? 1 : 1.5;
+    else if (` ${r.wordNorm}`.includes(needle)) tier = 2;
+    else if (r.glosses.includes(qn)) tier = r.glossesRaw.includes(qraw) ? 3 : 3.5;
+    else if (r.meaningFold.includes(`${needle} `)) tier = 4;
+    else if (qn.length >= 3 && r.meaningFold.includes(needle)) tier = 5;
+    if (tier < 0) return;
+    bumpPos(r);
+    if (!posOk(r)) return;
+    (tier <= 2 ? heads : meanings).push({ r, tier });
+  });
+  const byRank = (a, b) => a.tier - b.tier || a.r.wordNorm.length - b.r.wordNorm.length;
+  heads.sort(byRank);
+  meanings.sort(byRank);
+  return {
+    qn,
+    heads: heads.map((x) => x.r.item),
+    meanings: meanings.map((x) => x.r.item),
+    list: [],
+    posCounts,
+    letterCounts,
+    total: heads.length + meanings.length
+  };
+}
+
+// Aranan harfleri (şapkasız eşleşmeyle) kalın gösterir.
+function renderFerhengHighlight(text, qn) {
+  const str = String(text || '');
+  if (!qn || !str) return str;
+  let folded = '';
+  const map = [];
+  for (let i = 0; i < str.length; i++) {
+    const f = foldKurdish(str[i]);
+    for (let k = 0; k < f.length; k++) {
+      folded += f[k];
+      map.push(i);
+    }
+  }
+  const re = new RegExp(`(^|[^a-z0-9])(${qn.replace(/[^a-z0-9 ]/g, '')})`);
+  const m = re.exec(folded);
+  if (!m) return str;
+  const startFolded = m.index + m[1].length;
+  const start = map[startFolded];
+  const end = map[startFolded + m[2].length - 1] + 1;
+  return (
+    <>
+      {str.slice(0, start)}
+      <mark className="bg-red-100 text-red-800 rounded px-0.5">{str.slice(start, end)}</mark>
+      {str.slice(end)}
+    </>
+  );
 }
 
 let ferhengCollator;
@@ -4699,7 +4931,10 @@ export default function App() {
   const [unitFinished, setUnitFinished] = useState(false);
 
   const [dictQuery, setDictQuery] = useState('');
-  const [dictVisibleCount, setDictVisibleCount] = useState(100);
+  const [dictPages, setDictPages] = useState(1);
+  const [dictBrowse, setDictBrowse] = useState(false);
+  const [dictSuggestOpen, setDictSuggestOpen] = useState(false);
+  const [dictSuggestIdx, setDictSuggestIdx] = useState(-1);
   const [dictPos, setDictPos] = useState('all');
   const [dictLetter, setDictLetter] = useState('all');
   const [dictLoading, setDictLoading] = useState(false);
@@ -5230,23 +5465,13 @@ export default function App() {
   }, [materials, selectedCategory, selectedLevel, selectedMedia, searchQuery]);
 
   const allDictionaryWords = useMemo(() => {
-    const map = new Map();
-    BUILTIN_DICTIONARY.forEach((entry) => {
-      const normalized = normalizeDictionaryEntry(entry);
-      if (normalized.word) {
-        map.set(normalized.word.toLowerCase(), normalized);
-      }
-    });
-    customDictEntries.forEach((entry) => {
-      const normalized = normalizeDictionaryEntry(entry);
-      if (normalized.word) {
-        map.set(normalized.word.toLowerCase(), normalized);
-      }
-    });
-    const rows = Array.from(map.values()).map((item) => {
-      const letter = getFerhengLetter(item.word);
-      const letterIdx = FERHENG_ALPHABET.indexOf(letter);
-      return { item, letter, letterIdx: letterIdx === -1 ? 999 : letterIdx };
+    const merged = mergeFerhengEntries(
+      BUILTIN_DICTIONARY.map(normalizeDictionaryEntry),
+      customDictEntries
+    );
+    const rows = merged.map((item) => {
+      const idx = FERHENG_ALPHABET.indexOf(getFerhengLetter(item.word));
+      return { item, letterIdx: idx === -1 ? 999 : idx };
     });
     rows.sort(
       (a, b) =>
@@ -5256,85 +5481,60 @@ export default function App() {
     return rows.map((r) => r.item);
   }, [customDictEntries]);
 
-  // Arama için bir kez hesaplanan, şapkasız (sadeleştirilmiş) kayıtlar.
   const dictIndex = useMemo(
-    () =>
-      allDictionaryWords.map((item) => ({
-        item,
-        letter: getFerhengLetter(item.word),
-        pos: String(item.part_of_speech || '').trim().toLowerCase(),
-        wordFold: foldKurdish(item.word),
-        key: foldKurdish(
-          `${item.word} ${item.meaning_tr || ''} ${item.meaning_en || ''} ${
-            item.meaning_ku || ''
-          }`
-        )
-      })),
+    () => buildFerhengIndex(allDictionaryWords),
     [allDictionaryWords]
   );
 
   const deferredDictQuery = useDeferredValue(dictQuery);
 
-  // Arama ve favori filtresi (tür ve harf filtresinden önce): sayaçlar bunun üzerinden hesaplanır.
-  const dictBaseRows = useMemo(() => {
-    const q = foldKurdish(deferredDictQuery.trim());
-    let rows = dictIndex;
-    if (dictOnlyFavorites) {
-      const favSet = new Set(favoriteWords);
-      rows = rows.filter((r) => favSet.has(r.item.word));
-    }
-    if (q) {
-      rows = rows.filter((r) => r.key.includes(q));
-    }
-    return { rows, q };
-  }, [dictIndex, deferredDictQuery, dictOnlyFavorites, favoriteWords]);
+  const dictSearch = useMemo(
+    () =>
+      runFerhengSearch(dictIndex, {
+        qn: normalizeForSearch(deferredDictQuery),
+        qraw: String(deferredDictQuery).trim().toLowerCase(),
+        favSet: dictOnlyFavorites ? new Set(favoriteWords) : null,
+        pos: dictPos,
+        letter: dictLetter
+      }),
+    [dictIndex, deferredDictQuery, dictOnlyFavorites, favoriteWords, dictPos, dictLetter]
+  );
 
-  const dictCounts = useMemo(() => {
-    const posCounts = new Map();
-    const letterCounts = new Map();
-    let total = 0;
-    dictBaseRows.rows.forEach((r) => {
-      if (dictLetter === 'all' || r.letter === dictLetter) {
-        posCounts.set(r.pos, (posCounts.get(r.pos) || 0) + 1);
-      }
-      if (dictPos === 'all' || r.pos === dictPos) {
-        letterCounts.set(r.letter, (letterCounts.get(r.letter) || 0) + 1);
-        if (dictLetter === 'all' || r.letter === dictLetter) total += 1;
-      }
-    });
-    return { posCounts, letterCounts, total };
-  }, [dictBaseRows, dictPos, dictLetter]);
+  const dictSuggestions = useMemo(
+    () =>
+      dictSearch.qn
+        ? [...dictSearch.heads.slice(0, 6), ...dictSearch.meanings.slice(0, 6)].slice(0, 8)
+        : [],
+    [dictSearch]
+  );
 
-  const filteredDictionaryWords = useMemo(() => {
-    const { rows, q } = dictBaseRows;
-    let result = rows.filter(
-      (r) =>
-        (dictPos === 'all' || r.pos === dictPos) &&
-        (dictLetter === 'all' || r.letter === dictLetter)
+  const wordOfTheDay = useMemo(() => {
+    const pool = allDictionaryWords.filter(
+      (w) =>
+        w.word.length <= 12 &&
+        w.senses &&
+        w.senses.some((s) => s.example_sentence && s.meaning_tr)
     );
-    if (q) {
-      // Aranan kelimeyle tam eşleşen önce, sonra başlayanlar, sonra kelime içinde geçenler, en son anlamda geçenler.
-      const score = (r) =>
-        r.wordFold === q ? 0 : r.wordFold.startsWith(q) ? 1 : r.wordFold.includes(q) ? 2 : 3;
-      result = result
-        .map((r) => ({ r, sc: score(r) }))
-        .sort((a, b) => a.sc - b.sc)
-        .map((x) => x.r);
-    }
-    return result.map((r) => r.item);
-  }, [dictBaseRows, dictPos, dictLetter]);
+    if (pool.length === 0) return null;
+    const day = Math.floor(Date.now() / 86400000);
+    return pool[(day * 7919) % pool.length];
+  }, [allDictionaryWords]);
 
   useEffect(() => {
-    setDictVisibleCount(100);
+    setDictPages(1);
   }, [dictQuery, dictOnlyFavorites, dictPos, dictLetter]);
 
+  useEffect(() => {
+    setDictSuggestIdx(-1);
+  }, [dictQuery]);
+
   const adminDictRows = useMemo(() => {
-    const q = foldKurdish(adminDictQuery.trim());
+    const q = normalizeForSearch(adminDictQuery);
     if (!q) return allDictionaryWords.slice(0, 200);
     const out = [];
     for (const item of allDictionaryWords) {
       if (
-        foldKurdish(
+        normalizeForSearch(
           `${item.word} ${item.meaning_tr || ''} ${item.meaning_ku || ''}`
         ).includes(q)
       ) {
@@ -6631,65 +6831,73 @@ export default function App() {
         {activeView === 'ferheng' &&
           (() => {
             const ft = getFerhengText(selectedLang);
-            const isSearching = dictQuery.trim().length > 0;
-            const visibleWords = filteredDictionaryWords.slice(0, dictVisibleCount);
-            const remainingCount = Math.max(
-              0,
-              filteredDictionaryWords.length - visibleWords.length
-            );
-            const hasFilters =
-              dictPos !== 'all' ||
-              dictLetter !== 'all' ||
+            const qn = dictSearch.qn;
+            const isSearching = qn.length > 0;
+            const showList =
+              isSearching ||
+              dictBrowse ||
               dictOnlyFavorites ||
-              isSearching;
+              dictPos !== 'all' ||
+              dictLetter !== 'all';
+            const hasFilters =
+              isSearching ||
+              dictBrowse ||
+              dictOnlyFavorites ||
+              dictPos !== 'all' ||
+              dictLetter !== 'all';
 
-            const posChips = Array.from(dictCounts.posCounts.entries())
+            const headsShown = dictSearch.heads.slice(0, 30 * dictPages);
+            const meaningsShown = dictSearch.meanings.slice(0, 15 * dictPages);
+            const listShown = dictSearch.list.slice(0, 100 * dictPages);
+            const remainingCount = isSearching
+              ? dictSearch.heads.length -
+                headsShown.length +
+                (dictSearch.meanings.length - meaningsShown.length)
+              : dictSearch.list.length - listShown.length;
+
+            const posChips = Array.from(dictSearch.posCounts.entries())
               .filter(([pos]) => pos)
               .sort((a, b) => b[1] - a[1]);
-
-            const groups = [];
-            if (isSearching) {
-              groups.push({ letter: null, items: visibleWords });
-            } else {
-              visibleWords.forEach((item) => {
-                const l = getFerhengLetter(item.word);
-                const last = groups[groups.length - 1];
-                if (last && last.letter === l) last.items.push(item);
-                else groups.push({ letter: l, items: [item] });
-              });
-            }
 
             const clearAllFilters = () => {
               setDictQuery('');
               setDictPos('all');
               setDictLetter('all');
               setDictOnlyFavorites(false);
+              setDictBrowse(false);
             };
 
-            const renderRow = (item) => {
+            const openEntry = (item) => {
+              setSelectedDictWord(item);
+              setDictSuggestOpen(false);
+            };
+
+            const renderRow = (item, highlight) => {
               const isFav = favoriteWords.includes(item.word);
               const meaning = getFerhengMeaning(item, selectedLang);
+              const short =
+                meaning.length > 120 ? `${meaning.slice(0, 117).trimEnd()}…` : meaning;
               return (
                 <div
-                  key={`${item.id ?? item.word}-${item.word}`}
+                  key={`${item.id ?? ''}-${item.word}`}
                   className="flex items-center gap-2 px-4 py-3 hover:bg-red-50/40 transition"
                 >
                   <button
                     type="button"
-                    onClick={() => setSelectedDictWord(item)}
+                    onClick={() => openEntry(item)}
                     className="flex-1 min-w-0 text-left"
                   >
                     <span className="text-base font-black text-slate-900">
-                      {item.word}
+                      {highlight ? renderFerhengHighlight(item.word, qn) : item.word}
                     </span>
-                    {meaning && (
+                    {short && (
                       <span className="ml-2 text-sm font-medium text-slate-600">
-                        {meaning}
+                        {highlight ? renderFerhengHighlight(short, qn) : short}
                       </span>
                     )}
                   </button>
                   <span className="hidden sm:inline shrink-0 px-2 py-0.5 rounded-md bg-slate-100 text-[11px] font-extrabold text-slate-600">
-                    {getFerhengPosLabel(item.part_of_speech, selectedLang)}
+                    {getFerhengPosList(item, selectedLang)}
                   </span>
                   <button
                     type="button"
@@ -6707,6 +6915,41 @@ export default function App() {
               );
             };
 
+            const groups = [];
+            if (!isSearching) {
+              listShown.forEach((item) => {
+                const l = getFerhengLetter(item.word);
+                const last = groups[groups.length - 1];
+                if (last && last.letter === l) last.items.push(item);
+                else groups.push({ letter: l, items: [item] });
+              });
+            }
+
+            const handleSearchKeyDown = (e) => {
+              if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                setDictSuggestOpen(true);
+                setDictSuggestIdx((i) => Math.min(i + 1, dictSuggestions.length - 1));
+              } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                setDictSuggestIdx((i) => Math.max(i - 1, -1));
+              } else if (e.key === 'Enter') {
+                if (dictSuggestIdx >= 0 && dictSuggestions[dictSuggestIdx]) {
+                  e.preventDefault();
+                  openEntry(dictSuggestions[dictSuggestIdx]);
+                } else {
+                  setDictSuggestOpen(false);
+                }
+              } else if (e.key === 'Escape') {
+                setDictSuggestOpen(false);
+              }
+            };
+
+            const quickWords = [
+              'av', 'roj', 'heval', 'mal', 'pirtûk', 'xwendin', 'çiya', 'dar',
+              'nan', 'şîr', 'baş', 'xweş', 'jiyan', 'stêrk', 'mamoste', 'zarok'
+            ];
+
             return (
               <section className="space-y-5">
                 <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
@@ -6718,9 +6961,7 @@ export default function App() {
                           {ui.nav_ferheng}
                         </h1>
                       </div>
-                      <p className="text-xs sm:text-sm text-slate-600">
-                        {ft.subtitle}
-                      </p>
+                      <p className="text-xs sm:text-sm text-slate-600">{ft.subtitle}</p>
                     </div>
 
                     <button
@@ -6740,95 +6981,64 @@ export default function App() {
                   </div>
 
                   <div className="relative">
-                    <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       value={dictQuery}
-                      onChange={(e) => setDictQuery(e.target.value)}
+                      autoComplete="off"
+                      onChange={(e) => {
+                        setDictQuery(e.target.value);
+                        setDictSuggestOpen(true);
+                      }}
+                      onFocus={() => setDictSuggestOpen(true)}
+                      onBlur={() => setDictSuggestOpen(false)}
+                      onKeyDown={handleSearchKeyDown}
                       placeholder={ui.ferheng_search_placeholder}
-                      className="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-red-500"
+                      className="w-full pl-12 pr-11 py-4 rounded-2xl border-2 border-slate-200 text-base font-semibold focus:outline-none focus:border-red-500"
                     />
                     {dictQuery && (
                       <button
                         type="button"
                         aria-label={ft.clear}
+                        onMouseDown={(e) => e.preventDefault()}
                         onClick={() => setDictQuery('')}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
                       >
                         <X className="w-4 h-4" />
                       </button>
                     )}
+
+                    {dictSuggestOpen && isSearching && dictSuggestions.length > 0 && (
+                      <div className="absolute z-30 left-0 right-0 mt-1.5 bg-white border border-slate-200 rounded-2xl shadow-lg overflow-hidden">
+                        {dictSuggestions.map((item, i) => {
+                          const m = getFerhengMeaning(item, selectedLang);
+                          return (
+                            <button
+                              key={`sg-${item.word}-${i}`}
+                              type="button"
+                              onMouseDown={(e) => {
+                                e.preventDefault();
+                                openEntry(item);
+                              }}
+                              className={`w-full text-left px-4 py-2.5 flex items-baseline gap-2 ${
+                                i === dictSuggestIdx ? 'bg-red-50' : 'hover:bg-slate-50'
+                              }`}
+                            >
+                              <span className="text-sm font-black text-slate-900">
+                                {renderFerhengHighlight(item.word, qn)}
+                              </span>
+                              <span className="text-xs font-medium text-slate-500 truncate">
+                                {m.length > 60 ? `${m.slice(0, 57)}…` : m}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setDictPos('all')}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${
-                        dictPos === 'all'
-                          ? 'bg-red-700 text-white border-red-700'
-                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                      }`}
-                    >
-                      {ft.all} · {dictCounts.total}
-                    </button>
-                    {posChips.map(([pos, count]) => (
-                      <button
-                        key={pos}
-                        type="button"
-                        onClick={() => setDictPos(dictPos === pos ? 'all' : pos)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${
-                          dictPos === pos
-                            ? 'bg-red-700 text-white border-red-700'
-                            : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                        }`}
-                      >
-                        {getFerhengPosLabel(pos, selectedLang)} · {count}
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-wrap gap-1.5">
-                    {FERHENG_ALPHABET.map((letter) => {
-                      const count = dictCounts.letterCounts.get(letter) || 0;
-                      const active = dictLetter === letter;
-                      return (
-                        <button
-                          key={letter}
-                          type="button"
-                          disabled={count === 0 && !active}
-                          title={`${letter}: ${count}`}
-                          onClick={() => setDictLetter(active ? 'all' : letter)}
-                          className={`min-w-[2.25rem] h-9 px-2 rounded-lg text-sm font-black border transition ${
-                            active
-                              ? 'bg-slate-900 text-white border-slate-900'
-                              : count === 0
-                              ? 'bg-white text-slate-300 border-slate-100 cursor-not-allowed'
-                              : 'bg-white text-slate-800 border-slate-200 hover:border-red-500 hover:text-red-700'
-                          }`}
-                        >
-                          {letter}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-                  <h2 className="text-sm font-black text-slate-800">
-                    {ft.allWords}
-                    <span className="ml-2 text-xs font-extrabold text-slate-500">
-                      {dictCounts.total} {ft.words}
-                    </span>
-                  </h2>
-                  {hasFilters && (
-                    <button
-                      type="button"
-                      onClick={clearAllFilters}
-                      className="text-xs font-extrabold text-red-700 hover:underline"
-                    >
-                      {ft.clear}
-                    </button>
+                  {!showList && (
+                    <p className="text-xs font-semibold text-slate-500">{ft.hintLine}</p>
                   )}
                 </div>
 
@@ -6844,36 +7054,198 @@ export default function App() {
                   </div>
                 )}
 
-                {filteredDictionaryWords.length === 0 ? (
-                  <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm font-bold text-slate-500">
-                    {ui.ferheng_empty_text}
-                  </div>
-                ) : (
+                {!showList && (
                   <div className="space-y-5">
-                    {groups.map((group, gIdx) => (
-                      <div key={`${group.letter || 'res'}-${gIdx}`} className="space-y-2">
-                        {group.letter && (
-                          <h3 className="px-1 text-2xl font-black text-red-700">
-                            {group.letter}
-                          </h3>
-                        )}
-                        <div className="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-100 overflow-hidden">
-                          {group.items.map(renderRow)}
+                    {wordOfTheDay && (
+                      <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-red-950 text-white rounded-2xl p-5 sm:p-6 space-y-2">
+                        <div className="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
+                          {ft.wordOfDay}
                         </div>
+                        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                          <button
+                            type="button"
+                            onClick={() => openEntry(wordOfTheDay)}
+                            className="text-3xl font-black hover:underline"
+                          >
+                            {wordOfTheDay.word}
+                          </button>
+                          <span className="text-sm font-bold text-slate-200">
+                            {getFerhengMeaning(wordOfTheDay, selectedLang)}
+                          </span>
+                          <span className="px-2 py-0.5 rounded-md bg-white/10 text-[11px] font-extrabold">
+                            {getFerhengPosList(wordOfTheDay, selectedLang)}
+                          </span>
+                        </div>
+                        {wordOfTheDay.senses?.[0]?.example_sentence && (
+                          <p className="text-sm italic text-slate-300">
+                            {wordOfTheDay.senses[0].example_sentence}
+                          </p>
+                        )}
                       </div>
-                    ))}
+                    )}
+
+                    <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-3">
+                      <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                        {ft.tryThese}
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {quickWords.map((w) => (
+                          <button
+                            key={w}
+                            type="button"
+                            onClick={() => setDictQuery(w)}
+                            className="px-3.5 py-1.5 rounded-full bg-slate-50 hover:bg-red-50 border border-slate-200 hover:border-red-300 text-sm font-bold text-slate-800 transition"
+                          >
+                            {w}
+                          </button>
+                        ))}
+                      </div>
+                      <div className="pt-2 flex flex-wrap items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setDictBrowse(true)}
+                          className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold"
+                        >
+                          {ft.browse}
+                        </button>
+                        <span className="text-xs font-bold text-slate-500">
+                          {allDictionaryWords.length} {ft.words}
+                        </span>
+                      </div>
+                    </div>
                   </div>
                 )}
 
-                {remainingCount > 0 && (
-                  <div className="flex justify-center pt-1">
-                    <button
-                      type="button"
-                      onClick={() => setDictVisibleCount((c) => c + 200)}
-                      className="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold"
-                    >
-                      {ft.more} ({remainingCount})
-                    </button>
+                {showList && (
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+                      <h2 className="text-sm font-black text-slate-800">
+                        {isSearching ? ft.results : ft.allWords}
+                        <span className="ml-2 text-xs font-extrabold text-slate-500">
+                          {dictSearch.total} {isSearching ? '' : ft.words}
+                        </span>
+                      </h2>
+                      {hasFilters && (
+                        <button
+                          type="button"
+                          onClick={clearAllFilters}
+                          className="text-xs font-extrabold text-red-700 hover:underline"
+                        >
+                          {isSearching ? ft.clear : ft.back}
+                        </button>
+                      )}
+                    </div>
+
+                    {posChips.length > 1 && (
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setDictPos('all')}
+                          className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${
+                            dictPos === 'all'
+                              ? 'bg-red-700 text-white border-red-700'
+                              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                          }`}
+                        >
+                          {ft.all}
+                        </button>
+                        {posChips.map(([pos, count]) => (
+                          <button
+                            key={pos}
+                            type="button"
+                            onClick={() => setDictPos(dictPos === pos ? 'all' : pos)}
+                            className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${
+                              dictPos === pos
+                                ? 'bg-red-700 text-white border-red-700'
+                                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                            }`}
+                          >
+                            {getFerhengPosLabel(pos, selectedLang)} · {count}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+
+                    {!isSearching && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {FERHENG_ALPHABET.map((letter) => {
+                          const count = dictSearch.letterCounts.get(letter) || 0;
+                          const active = dictLetter === letter;
+                          return (
+                            <button
+                              key={letter}
+                              type="button"
+                              disabled={count === 0 && !active}
+                              title={`${letter}: ${count}`}
+                              onClick={() => setDictLetter(active ? 'all' : letter)}
+                              className={`min-w-[2.25rem] h-9 px-2 rounded-lg text-sm font-black border transition ${
+                                active
+                                  ? 'bg-slate-900 text-white border-slate-900'
+                                  : count === 0
+                                  ? 'bg-white text-slate-300 border-slate-100 cursor-not-allowed'
+                                  : 'bg-white text-slate-800 border-slate-200 hover:border-red-500 hover:text-red-700'
+                              }`}
+                            >
+                              {letter}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {dictSearch.total === 0 ? (
+                      <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm font-bold text-slate-500">
+                        {ui.ferheng_empty_text}
+                      </div>
+                    ) : isSearching ? (
+                      <div className="space-y-5">
+                        {headsShown.length > 0 && (
+                          <div className="space-y-2">
+                            <h3 className="px-1 text-xs font-extrabold uppercase tracking-wider text-red-700">
+                              {ft.sectionWords}
+                            </h3>
+                            <div className="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-100 overflow-hidden">
+                              {headsShown.map((item) => renderRow(item, true))}
+                            </div>
+                          </div>
+                        )}
+                        {meaningsShown.length > 0 && (
+                          <div className="space-y-2">
+                            <h3 className="px-1 text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                              {ft.sectionMeanings}
+                            </h3>
+                            <div className="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-100 overflow-hidden">
+                              {meaningsShown.map((item) => renderRow(item, true))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="space-y-5">
+                        {groups.map((group, gIdx) => (
+                          <div key={`${group.letter}-${gIdx}`} className="space-y-2">
+                            <h3 className="px-1 text-2xl font-black text-red-700">
+                              {group.letter}
+                            </h3>
+                            <div className="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-100 overflow-hidden">
+                              {group.items.map((item) => renderRow(item, false))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {remainingCount > 0 && (
+                      <div className="flex justify-center pt-1">
+                        <button
+                          type="button"
+                          onClick={() => setDictPages((p) => p + 1)}
+                          className="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold"
+                        >
+                          {ft.more} ({remainingCount})
+                        </button>
+                      </div>
+                    )}
                   </div>
                 )}
 
@@ -6886,19 +7258,10 @@ export default function App() {
                       className="bg-white w-full sm:max-w-2xl max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4 shadow-xl"
                       onClick={(e) => e.stopPropagation()}
                     >
-                      <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
-                            {selectedDictWord.word}
-                          </h2>
-                          <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-red-50 text-red-700">
-                            {getFerhengPosLabel(
-                              selectedDictWord.part_of_speech,
-                              selectedLang
-                            )}
-                          </span>
-                        </div>
-
+                      <div className="flex items-start justify-between gap-3">
+                        <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
+                          {selectedDictWord.word}
+                        </h2>
                         <button
                           type="button"
                           aria-label={ft.close}
@@ -6936,45 +7299,70 @@ export default function App() {
                         </button>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
-                        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                          <div className="text-[11px] font-extrabold text-slate-400 uppercase mb-1">
-                            Türkçe
+                      <div className="space-y-3">
+                        {(selectedDictWord.senses && selectedDictWord.senses.length > 0
+                          ? selectedDictWord.senses
+                          : [makeFerhengSense(selectedDictWord)]
+                        ).map((sense, sIdx, all) => (
+                          <div
+                            key={`sense-${sIdx}`}
+                            className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-sm"
+                          >
+                            <div className="flex items-center gap-2">
+                              {all.length > 1 && (
+                                <span className="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-black flex items-center justify-center">
+                                  {sIdx + 1}
+                                </span>
+                              )}
+                              {sense.pos && (
+                                <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-red-50 text-red-700">
+                                  {getFerhengPosLabel(sense.pos, selectedLang)}
+                                </span>
+                              )}
+                            </div>
+                            {sense.meaning_tr && (
+                              <div>
+                                <span className="text-[11px] font-extrabold text-slate-400 uppercase mr-2">
+                                  Türkçe
+                                </span>
+                                <span className="font-bold text-slate-900">
+                                  {sense.meaning_tr}
+                                </span>
+                              </div>
+                            )}
+                            {sense.meaning_en && (
+                              <div>
+                                <span className="text-[11px] font-extrabold text-slate-400 uppercase mr-2">
+                                  English
+                                </span>
+                                <span className="font-bold text-slate-900">
+                                  {sense.meaning_en}
+                                </span>
+                              </div>
+                            )}
+                            {sense.meaning_ku && (
+                              <div>
+                                <span className="text-[11px] font-extrabold text-slate-400 uppercase mr-2">
+                                  Kurmancî
+                                </span>
+                                <span className="font-semibold text-slate-800">
+                                  {sense.meaning_ku}
+                                </span>
+                              </div>
+                            )}
+                            {sense.example_sentence && (
+                              <div className="pt-1 text-sm">
+                                <span className="text-xs font-extrabold text-red-700 mr-2">
+                                  {ft.example}:
+                                </span>
+                                <span className="font-semibold text-slate-800 italic">
+                                  {sense.example_sentence}
+                                </span>
+                              </div>
+                            )}
                           </div>
-                          <div className="font-bold text-slate-900">
-                            {selectedDictWord.meaning_tr || '-'}
-                          </div>
-                        </div>
-                        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                          <div className="text-[11px] font-extrabold text-slate-400 uppercase mb-1">
-                            English
-                          </div>
-                          <div className="font-bold text-slate-900">
-                            {selectedDictWord.meaning_en || '-'}
-                          </div>
-                        </div>
-                        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                          <div className="text-[11px] font-extrabold text-slate-400 uppercase mb-1">
-                            Kurmancî
-                          </div>
-                          <div className="font-bold text-slate-900">
-                            {selectedDictWord.meaning_ku || '-'}
-                          </div>
-                        </div>
+                        ))}
                       </div>
-
-                      {(selectedDictWord.example_sentence ||
-                        selectedDictWord.examples_i18n?.KU) && (
-                        <div className="p-3.5 rounded-xl bg-red-50/50 border border-red-100 text-sm">
-                          <span className="text-xs font-extrabold text-red-700 mr-2">
-                            {ft.example}:
-                          </span>
-                          <span className="font-semibold text-slate-800 italic">
-                            {selectedDictWord.example_sentence ||
-                              selectedDictWord.examples_i18n?.KU}
-                          </span>
-                        </div>
-                      )}
                     </div>
                   </div>
                 )}
