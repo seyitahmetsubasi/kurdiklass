@@ -297,10 +297,10 @@ function ChoiceExercise({ ex, value, setValue, locked, t }) {
             {ex.masked[0]}
             <span
               className={`inline-block min-w-[1.4em] mx-0.5 px-1 rounded-lg border-b-4 ${
-                value ? 'text-red-600 border-red-300 bg-red-50' : 'text-slate-300 border-slate-300'
+                value ? 'text-red-600 border-red-300 bg-red-50' : 'text-slate-400 border-slate-400 bg-slate-100'
               }`}
             >
-              {value ? (ex.masked[0] ? value.toLowerCase() : value) : '_'}
+              {value ? (ex.masked[0] ? value.toLowerCase() : value) : '?'}
             </span>
             {ex.masked[1]}
           </div>
