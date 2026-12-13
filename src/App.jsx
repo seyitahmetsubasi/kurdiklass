@@ -1508,7 +1508,14 @@ const DEFAULT_CATEGORIES = [
   { slug: 'wejeya-kurdi', name: 'WÊJEYA KURDÎ' },
   { slug: 'huner', name: 'HUNER' },
   { slug: 'zanist', name: 'ZANIST' },
-  { slug: 'teknoloji', name: 'TEKNOLOJÎ' }
+  { slug: 'teknoloji', name: 'TEKNOLOJÎ' },
+  { slug: 'werzis', name: 'WERZIŞ' }
+];
+
+// Ders / Vîdeo: ev beş her tim di lîsteyê de ne, heke di databasê de tune bin jî.
+const REQUIRED_CATEGORIES = [
+  { slug: 'zanist', name: 'ZANIST' },
+  { slug: 'werzis', name: 'WERZIŞ' }
 ];
 
 const CATEGORY_I18N = {
@@ -1547,7 +1554,8 @@ const CATEGORY_I18N = {
     FR: 'SCIENCE',
     IT: 'SCIENZA', AR: 'العلوم', FA: 'علم'
   },
-  teknoloji: { KU: 'TEKNOLOJÎ', ZZA: 'TEKNOLOJÎ', CKB: 'تەکنۆلۆژیا', TR: 'TEKNOLOJİ', EN: 'TECHNOLOGY', DE: 'TECHNOLOGIE', FR: 'TECHNOLOGIE', IT: 'TECNOLOGIA', AR: 'التكنولوجيا', FA: 'فناوری' }
+  teknoloji: { KU: 'TEKNOLOJÎ', ZZA: 'TEKNOLOJÎ', CKB: 'تەکنۆلۆژیا', TR: 'TEKNOLOJİ', EN: 'TECHNOLOGY', DE: 'TECHNOLOGIE', FR: 'TECHNOLOGIE', IT: 'TECNOLOGIA', AR: 'التكنولوجيا', FA: 'فناوری' },
+  werzis: { KU: 'WERZIŞ', ZZA: 'SPOR', CKB: 'وەرزش', TR: 'SPOR', EN: 'SPORTS', DE: 'SPORT', FR: 'SPORT', IT: 'SPORT', AR: 'الرياضة', FA: 'ورزش' }
 };
 
 const CATEGORY_NAME_TO_KEY = {
@@ -1560,8 +1568,29 @@ const CATEGORY_NAME_TO_KEY = {
   pirtûk: 'pirtuk',
   ziman: 'ziman',
   bîrkarî: 'birkari',
-  teknolojî: 'teknoloji'
+  teknolojî: 'teknoloji',
+  werziş: 'werzis',
+  werzis: 'werzis'
 };
+
+// Rêza databasê dibe ku navê wê bi beşek din re li hev neke (mînak slug "zanist", nav "ZIMAN").
+// Wê demê slug li gorî navê tê rastkirin, beşên REQUIRED_CATEGORIES lê tên zêdekirin û dubare tên rakirin.
+function normalizeCategoryList(list) {
+  const seen = new Set();
+  const out = [];
+  const push = (cat) => {
+    const key = String(cat.slug || cat.name || '').toLowerCase().trim();
+    if (!key || seen.has(key)) return;
+    seen.add(key);
+    out.push(cat);
+  };
+  list.forEach((cat) => {
+    const nameKey = CATEGORY_NAME_TO_KEY[String(cat.name || '').toLowerCase().trim()];
+    push(nameKey && nameKey !== cat.slug ? { ...cat, slug: nameKey } : cat);
+  });
+  REQUIRED_CATEGORIES.forEach(push);
+  return out;
+}
 
 const DEFAULT_MEDIA_TYPES = [
   { id: 'video', label: 'Vîdyo', icon: Video },
@@ -5282,7 +5311,7 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [dbError, setDbError] = useState('');
 
-  const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
+  const [categories, setCategories] = useState(() => normalizeCategoryList(DEFAULT_CATEGORIES));
   const [customTranslations, setCustomTranslations] = useState({});
   const [allTextSearch, setAllTextSearch] = useState('');
   const [allTextLang, setAllTextLang] = useState('KU');
@@ -5589,7 +5618,7 @@ export default function App() {
         const filteredCats = catData.filter(
           (c) => !hiddenSlugs.has(String(c.slug || '').toLowerCase().trim())
         );
-        setCategories(filteredCats.length > 0 ? filteredCats : DEFAULT_CATEGORIES);
+        setCategories(normalizeCategoryList(filteredCats.length > 0 ? filteredCats : DEFAULT_CATEGORIES));
       }
 
       const { data: trData, error: trErr } = await supabase

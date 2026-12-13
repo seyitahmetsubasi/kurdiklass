@@ -70,7 +70,8 @@ const TOPICS = [
   { slug: 'zarok', color: '#F2B630' },
   { slug: 'huner', color: '#7A4FA0' },
   { slug: 'zanist', color: '#2F6DB5' },
-  { slug: 'teknoloji', color: '#5E554D' }
+  { slug: 'teknoloji', color: '#5E554D' },
+  { slug: 'werzis', color: '#D9822B' }
 ];
 
 export const BOOK_SHELVES = [
