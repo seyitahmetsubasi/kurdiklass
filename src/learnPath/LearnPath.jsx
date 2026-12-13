@@ -807,13 +807,13 @@ function UnitPoster({ poster, t, canStart, onStart }) {
           >
             <X className="w-4 h-4" /> {t.poster_close}
           </button>
-          <div className="min-h-full flex items-start justify-center p-3 pt-16">
+          <div className="min-h-full p-3 pt-16">
             <img
               src={poster.full}
               alt="Alfabeya Kurdî"
               lang="ku"
               onClick={(e) => e.stopPropagation()}
-              className="block w-[180vw] max-w-[1792px] sm:w-auto sm:max-w-full h-auto rounded-xl"
+              className="block mx-auto w-[180vw] max-w-[1792px] sm:w-auto sm:max-w-full h-auto rounded-xl"
             />
           </div>
         </div>
