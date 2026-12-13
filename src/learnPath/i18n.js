@@ -20,6 +20,7 @@ const UI = {
     practice: 'Dîsa bilîze',
     locked: 'Girtî',
     new_word: 'Peyva nû',
+    new_letter: 'Tîpa nû',
     done_title: 'Pîroz be!',
     done_sub: 'Te ders qedand.',
     mistakes: 'Şaşî',
@@ -53,6 +54,7 @@ const UI = {
     practice: 'Reyna kay bike',
     locked: 'Kilitkerde',
     new_word: 'Vateyo newe',
+    new_letter: 'Herfa newîye',
     done_title: 'Bimbarek bo!',
     done_sub: 'To ders temam kerd.',
     mistakes: 'Xeletî',
@@ -86,6 +88,7 @@ const UI = {
     practice: 'دووبارەی بکەرەوە',
     locked: 'داخراو',
     new_word: 'وشەی نوێ',
+    new_letter: 'پیتی نوێ',
     done_title: 'پیرۆزە!',
     done_sub: 'وانەکەت تەواو کرد.',
     mistakes: 'هەڵە',
@@ -119,6 +122,7 @@ const UI = {
     practice: 'Tekrar et',
     locked: 'Kilitli',
     new_word: 'Yeni kelime',
+    new_letter: 'Yeni harf',
     done_title: 'Tebrikler!',
     done_sub: 'Dersi bitirdin.',
     mistakes: 'Hata',
@@ -152,6 +156,7 @@ const UI = {
     practice: 'Practice',
     locked: 'Locked',
     new_word: 'New word',
+    new_letter: 'New letter',
     done_title: 'Well done!',
     done_sub: 'You finished the lesson.',
     mistakes: 'Mistakes',
@@ -184,6 +189,7 @@ const UI = {
     practice: 'Üben',
     locked: 'Gesperrt',
     new_word: 'Neues Wort',
+    new_letter: 'Neuer Buchstabe',
     done_title: 'Super!',
     done_sub: 'Du hast die Lektion geschafft.',
     mistakes: 'Fehler',
@@ -217,6 +223,7 @@ const UI = {
     practice: 'Réviser',
     locked: 'Verrouillé',
     new_word: 'Nouveau mot',
+    new_letter: 'Nouvelle lettre',
     done_title: 'Bravo !',
     done_sub: 'Tu as terminé la leçon.',
     mistakes: 'Erreurs',
@@ -250,6 +257,7 @@ const UI = {
     practice: 'Ripassa',
     locked: 'Bloccata',
     new_word: 'Parola nuova',
+    new_letter: 'Nuova lettera',
     done_title: 'Bravo!',
     done_sub: 'Hai finito la lezione.',
     mistakes: 'Errori',
@@ -283,6 +291,7 @@ const UI = {
     practice: 'مراجعة',
     locked: 'مقفل',
     new_word: 'كلمة جديدة',
+    new_letter: 'حرف جديد',
     done_title: 'أحسنت!',
     done_sub: 'أنهيت الدرس.',
     mistakes: 'الأخطاء',
@@ -315,6 +324,7 @@ const UI = {
     practice: 'مرور',
     locked: 'قفل',
     new_word: 'واژه نو',
+    new_letter: 'حرف جدید',
     done_title: 'آفرین!',
     done_sub: 'درس را تمام کردی.',
     mistakes: 'اشتباه‌ها',
@@ -348,6 +358,10 @@ const PROMPTS = {
     q_picture: 'Di vê demê de tu çi dibêjî?',
     q_build: '“{m}” ji perçeyan ava bike.',
     q_match: 'Cotan bibîne.',
+    q_image: 'Ev çi ye?',
+    q_letter: 'Kîjan tîp kêm e?',
+    q_build_image: 'Navê vê wêneyê ava bike.',
+    q_match_image: 'Peyvan û wêneyan li hev bîne.',
     d_reply: '{name} çi bersiv dide?',
     d_first: '{name} pêşî çi dibêje?',
     d_bedtime: '{name} berî razanê çi dibêje?'
@@ -358,6 +372,10 @@ const PROMPTS = {
     q_picture: 'Na saete de to çi vana?',
     q_build: '“{m}” parçeyan ra virazî.',
     q_match: 'Cutan bivîne.',
+    q_image: 'No çi yo?',
+    q_letter: 'Kamcîn herf kêm a?',
+    q_build_image: 'Nameyê na resimî virazî.',
+    q_match_image: 'Çekuyan û resiman pêser bîyare.',
     d_reply: '{name} çi cewab dano?',
     d_first: '{name} verê çi vano?',
     d_bedtime: '{name} verê rakewtişî çi vano?'
@@ -368,6 +386,10 @@ const PROMPTS = {
     q_picture: 'لەم کاتەدا چی دەڵێیت؟',
     q_build: '«{m}» لە پارچەکان دروست بکە.',
     q_match: 'جووتەکان بدۆزەرەوە.',
+    q_image: 'ئەمە چییە؟',
+    q_letter: 'کام پیت کەمە؟',
+    q_build_image: 'ناوی ئەم وێنەیە دروست بکە.',
+    q_match_image: 'وشەکان بە وێنەکان ببەستەوە.',
     d_reply: '{name} چی وەڵام دەداتەوە؟',
     d_first: '{name} یەکەمجار چی دەڵێت؟',
     d_bedtime: '{name} پێش خەوتن چی دەڵێت؟'
@@ -378,6 +400,10 @@ const PROMPTS = {
     q_picture: 'Bu saatte ne dersin?',
     q_build: '“{m}” kelimesini parçalardan kur.',
     q_match: 'Eşleri bul.',
+    q_image: 'Bu ne?',
+    q_letter: 'Hangi harf eksik?',
+    q_build_image: 'Resmin adını parçalardan kur.',
+    q_match_image: 'Kelimeleri resimlerle eşleştir.',
     d_reply: '{name} ne cevap verir?',
     d_first: '{name} ilk ne der?',
     d_bedtime: '{name} yatmadan önce ne der?'
@@ -388,6 +414,10 @@ const PROMPTS = {
     q_picture: 'What do you say at this time?',
     q_build: 'Build “{m}” from the pieces.',
     q_match: 'Find the pairs.',
+    q_image: 'What is this?',
+    q_letter: 'Which letter is missing?',
+    q_build_image: 'Build the name of this picture.',
+    q_match_image: 'Match the words to the pictures.',
     d_reply: 'What does {name} answer?',
     d_first: 'What does {name} say first?',
     d_bedtime: 'What does {name} say before bed?'
@@ -398,6 +428,10 @@ const PROMPTS = {
     q_picture: 'Was sagst du um diese Uhrzeit?',
     q_build: 'Bilde „{m}“ aus den Teilen.',
     q_match: 'Finde die Paare.',
+    q_image: 'Was ist das?',
+    q_letter: 'Welcher Buchstabe fehlt?',
+    q_build_image: 'Bilde den Namen dieses Bildes.',
+    q_match_image: 'Ordne die Wörter den Bildern zu.',
     d_reply: 'Was antwortet {name}?',
     d_first: 'Was sagt {name} zuerst?',
     d_bedtime: 'Was sagt {name} vor dem Schlafengehen?'
@@ -408,6 +442,10 @@ const PROMPTS = {
     q_picture: 'Que dis-tu à cette heure-ci ?',
     q_build: 'Forme « {m} » avec les morceaux.',
     q_match: 'Trouve les paires.',
+    q_image: 'Qu’est-ce que c’est ?',
+    q_letter: 'Quelle lettre manque ?',
+    q_build_image: 'Forme le nom de cette image.',
+    q_match_image: 'Associe les mots aux images.',
     d_reply: 'Que répond {name} ?',
     d_first: 'Que dit {name} en premier ?',
     d_bedtime: 'Que dit {name} avant d’aller dormir ?'
@@ -418,6 +456,10 @@ const PROMPTS = {
     q_picture: 'Che cosa dici a quest’ora?',
     q_build: 'Componi «{m}» con i pezzi.',
     q_match: 'Trova le coppie.',
+    q_image: 'Che cos’è?',
+    q_letter: 'Quale lettera manca?',
+    q_build_image: 'Componi il nome di questa immagine.',
+    q_match_image: 'Abbina le parole alle immagini.',
     d_reply: 'Che cosa risponde {name}?',
     d_first: 'Che cosa dice {name} per primo?',
     d_bedtime: 'Che cosa dice {name} prima di dormire?'
@@ -428,6 +470,10 @@ const PROMPTS = {
     q_picture: 'ماذا تقول في هذا الوقت؟',
     q_build: 'كوّن «{m}» من القطع.',
     q_match: 'اعثر على الأزواج.',
+    q_image: 'ما هذا؟',
+    q_letter: 'أي حرف ناقص؟',
+    q_build_image: 'كوّن اسم هذه الصورة.',
+    q_match_image: 'طابق الكلمات مع الصور.',
     d_reply: 'ما ردّ {name}؟',
     d_first: 'ما أول تحية من {name}؟',
     d_bedtime: 'ما تحية {name} قبل النوم؟'
@@ -438,6 +484,10 @@ const PROMPTS = {
     q_picture: 'در این ساعت چه می‌گویی؟',
     q_build: '«{m}» را با تکه‌ها بساز.',
     q_match: 'جفت‌ها را پیدا کن.',
+    q_image: 'این چیست؟',
+    q_letter: 'کدام حرف جا افتاده است؟',
+    q_build_image: 'نام این تصویر را بساز.',
+    q_match_image: 'واژه‌ها را با تصویرها جفت کن.',
     d_reply: '{name} چه جواب می‌دهد؟',
     d_first: '{name} اول چه می‌گوید؟',
     d_bedtime: '{name} پیش از خواب چه می‌گوید؟'
@@ -485,8 +535,15 @@ function unitText(unit, lang) {
   const en = (unit.text && unit.text.EN) || {};
   const cur = (unit.text && unit.text[lang]) || {};
   const pre = `unit.${unit.id}.`;
+  const noMeaning = (unit.noMeaningLangs || []).includes(lang);
   const merge = (key) =>
-    withOverrides({ ...(en[key] || {}), ...(cur[key] || {}) }, lang, `${pre}${key}.`);
+    withOverrides(
+      key === 'meanings' && noMeaning
+        ? { ...(cur[key] || {}) }
+        : { ...(en[key] || {}), ...(cur[key] || {}) },
+      lang,
+      `${pre}${key}.`
+    );
   return {
     subtitle: getOverride(lang, `${pre}subtitle`) || cur.subtitle || en.subtitle || '',
     description: getOverride(lang, `${pre}description`) || cur.description || en.description || '',
@@ -512,6 +569,18 @@ export function localizeUnit(unit, lang) {
   const byId = new Map(unit.words.map((w) => [w.id, w]));
   const ku = (id) => byId.get(id).ku;
   const meaning = (id) => T.meanings[id] || ku(id);
+  // Wateya ji bo nîşandanê (vala be, nayê nîşandan).
+  const shownMeaning = (id) => {
+    const m = T.meanings[id];
+    return m && m !== ku(id) ? m : '';
+  };
+  // Agahiyên tîpê (yekîneya Alfabe): tîp, wêne, cihê tîpê di peyvê de.
+  const letterInfo = (id) => {
+    const w = byId.get(id);
+    if (!w || !w.letter) return {};
+    const idx = w.ku.toLowerCase().indexOf(w.letter.toLowerCase());
+    return { letter: w.letter, letterIndex: idx, image: w.image };
+  };
   const name = (who) => characterName(who, lang);
   const scene = (s) => (s ? { ...s, caption: T.captions[s.caption] || '' } : s);
 
@@ -520,8 +589,9 @@ export function localizeUnit(unit, lang) {
       case 'intro':
         return {
           type: 'intro',
+          ...letterInfo(ex.word),
           word: ku(ex.word),
-          meaning: meaning(ex.word),
+          meaning: byId.get(ex.word).letter ? shownMeaning(ex.word) : meaning(ex.word),
           note: T.notes[ex.word] || '',
           scene: scene(ex.scene),
           lines: lines(lessonId, exIdx, ex.lines)
@@ -546,6 +616,15 @@ export function localizeUnit(unit, lang) {
           options: ex.options.map(ku)
         };
       case 'picture':
+        if (!ex.scene && byId.get(ex.word).image) {
+          return {
+            type: 'picture',
+            prompt: P.q_image,
+            image: byId.get(ex.word).image,
+            answer: ku(ex.word),
+            options: ex.options.map(ku)
+          };
+        }
         return {
           type: 'picture',
           prompt: P.q_picture,
@@ -553,7 +632,29 @@ export function localizeUnit(unit, lang) {
           answer: ku(ex.word),
           options: ex.options.map(ku)
         };
+      case 'letter': {
+        const info = letterInfo(ex.word);
+        const w = ku(ex.word);
+        const i = Math.max(0, info.letterIndex);
+        return {
+          type: 'letter',
+          prompt: P.q_letter,
+          image: info.image,
+          masked: [w.slice(0, i), w.slice(i + 1)],
+          answer: info.letter,
+          options: ex.options
+        };
+      }
       case 'build':
+        if (byId.get(ex.word).image) {
+          return {
+            type: 'build',
+            prompt: P.q_build_image,
+            image: byId.get(ex.word).image,
+            answer: byId.get(ex.word).parts,
+            tiles: ex.tiles
+          };
+        }
         return {
           type: 'build',
           prompt: fill(P.q_build, { m: meaning(ex.word) }),
@@ -561,6 +662,14 @@ export function localizeUnit(unit, lang) {
           tiles: ex.tiles
         };
       case 'match':
+        if (ex.show === 'image') {
+          return {
+            type: 'match',
+            prompt: P.q_match_image,
+            images: true,
+            pairs: ex.words.map((id) => [ku(id), byId.get(id).image])
+          };
+        }
         return {
           type: 'match',
           prompt: P.q_match,
@@ -572,6 +681,7 @@ export function localizeUnit(unit, lang) {
           type: 'dialogue',
           prompt: fill(P[`d_${ex.ask || 'reply'}`] || P.d_reply, { name: name(blank?.who) }),
           scene: scene(ex.scene),
+          image: ex.scene ? undefined : byId.get(ex.word).image,
           lines: lines(lessonId, exIdx, ex.lines),
           answer: ku(ex.word),
           options: ex.options.map(ku)
@@ -591,7 +701,8 @@ export function localizeUnit(unit, lang) {
       id: w.id,
       ku: w.ku,
       icon: w.icon,
-      meaning: meaning(w.id),
+      ...letterInfo(w.id),
+      meaning: w.letter ? shownMeaning(w.id) : meaning(w.id),
       note: T.notes[w.id] || ''
     })),
     lessons: unit.lessons.map((l) => ({
@@ -615,7 +726,11 @@ export function baseCharacterName(who, lang) {
 export function baseUnitText(unit, lang) {
   const en = (unit.text && unit.text.EN) || {};
   const cur = (unit.text && unit.text[lang]) || {};
-  const merge = (key) => ({ ...(en[key] || {}), ...(cur[key] || {}) });
+  const noMeaning = (unit.noMeaningLangs || []).includes(lang);
+  const merge = (key) =>
+    key === 'meanings' && noMeaning
+      ? { ...(cur[key] || {}) }
+      : { ...(en[key] || {}), ...(cur[key] || {}) };
   return {
     subtitle: cur.subtitle || en.subtitle || '',
     description: cur.description || en.description || '',

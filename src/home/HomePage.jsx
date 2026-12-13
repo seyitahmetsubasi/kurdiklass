@@ -113,6 +113,7 @@ export default function HomePage({
   t,
   letters,
   unit,
+  unitNumber = 1,
   lessonsDone,
   wordOfDay,
   categoryLabel,
@@ -253,7 +254,10 @@ export default function HomePage({
             <h2 className="font-display font-black text-2xl sm:text-[26px]">{t.learn_title}</h2>
             {unit && (
               <span className="text-sm font-semibold text-muted">
-                {t.unit_label} · <span lang="ku">{unit.title}</span>
+                {String(t.unit_label || '')
+                  .replace('1', String(unitNumber))
+                  .replace('۱', String(unitNumber).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]))}{' '}
+                · <span lang="ku">{unit.title}</span>
               </span>
             )}
           </div>

@@ -6334,14 +6334,24 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [pendingAnchor, activeView]);
 
-  const homeUnit = useMemo(
-    () => (LEARN_PATH_UNITS[0] ? localizeUnit(LEARN_PATH_UNITS[0], selectedLang) : null),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [selectedLang, textVersion]
-  );
   const homeLessonsDone = useMemo(
     () => (activeView === 'home' ? loadProgress().done || {} : {}),
     [activeView]
+  );
+  // Li Destpêkê yekîneya ku xwendekar niha tê de ye (ya yekem a neqedandî).
+  const homeUnitIndex = useMemo(() => {
+    const idx = LEARN_PATH_UNITS.findIndex((u) =>
+      u.lessons.some((l) => !homeLessonsDone[l.id])
+    );
+    return idx === -1 ? 0 : idx;
+  }, [homeLessonsDone]);
+  const homeUnit = useMemo(
+    () =>
+      LEARN_PATH_UNITS[homeUnitIndex]
+        ? localizeUnit(LEARN_PATH_UNITS[homeUnitIndex], selectedLang)
+        : null,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [selectedLang, textVersion, homeUnitIndex]
   );
 
   const homeWordOfDay = useMemo(() => {
@@ -7112,6 +7122,7 @@ export default function App() {
             t={siteText}
             letters={FERHENG_ALPHABET}
             unit={homeUnit}
+            unitNumber={homeUnitIndex + 1}
             lessonsDone={homeLessonsDone}
             wordOfDay={homeWordOfDay}
             categoryLabel={categoryLabelBySlug}

@@ -129,6 +129,35 @@ function SceneCard({ scene, big = false }) {
   );
 }
 
+// Wêneya peyvê (yekîneya Alfabe).
+function PictureCard({ src, big = false }) {
+  if (!src) return null;
+  return (
+    <div className="flex justify-center">
+      <div
+        className={`${
+          big ? 'w-40 h-40 sm:w-48 sm:h-48' : 'w-28 h-28 sm:w-32 sm:h-32'
+        } rounded-3xl bg-emerald-50 border-2 border-emerald-100 overflow-hidden flex items-center justify-center`}
+      >
+        <img src={src} alt="" className="w-full h-full object-contain" draggable="false" />
+      </div>
+    </div>
+  );
+}
+
+// Tîpa ku ne di destpêka peyvê de ye bi sor nîşan dide (Tivir, Roj, Guh...).
+function LetterWord({ word, index }) {
+  const w = String(word || '');
+  if (!(index > 0) || index >= w.length) return <>{w}</>;
+  return (
+    <>
+      {w.slice(0, index)}
+      <span className="text-red-600">{w.charAt(index)}</span>
+      {w.slice(index + 1)}
+    </>
+  );
+}
+
 function Bubbles({ lines, blankValue, lang }) {
   return (
     <div className="space-y-3">
@@ -164,9 +193,11 @@ function Bubbles({ lines, blankValue, lang }) {
 }
 
 // ---------- Cureyên rahênanê ----------
-function OptionButtons({ options, value, setValue, locked, answer }) {
+function OptionButtons({ options, value, setValue, locked, answer, letters = false }) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+    <div
+      className={letters ? 'grid grid-cols-3 gap-2.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-2.5'}
+    >
       {options.map((opt) => {
         const active = value === opt;
         const showRight = locked && opt === answer;
@@ -177,7 +208,9 @@ function OptionButtons({ options, value, setValue, locked, answer }) {
             type="button"
             disabled={locked}
             onClick={() => setValue(opt)}
-            className={`p-3.5 rounded-xl border-2 border-b-4 text-start text-base font-extrabold transition ${
+            className={`p-3.5 rounded-xl border-2 border-b-4 font-extrabold transition ${
+              letters ? 'text-center text-2xl' : 'text-start text-base'
+            } ${
               showRight
                 ? 'bg-emerald-50 border-emerald-500 text-emerald-800'
                 : showWrong
@@ -196,6 +229,41 @@ function OptionButtons({ options, value, setValue, locked, answer }) {
 }
 
 function IntroExercise({ ex, t }) {
+  if (ex.letter) {
+    return (
+      <div className="space-y-4">
+        <div className="text-[11px] font-extrabold uppercase tracking-wider text-brand-700">
+          {t.new_letter}
+        </div>
+        <div className="flex items-center gap-4">
+          <div
+            dir="ltr"
+            className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-3xl bg-brand-700 text-white flex items-center justify-center gap-1 border-b-[6px] border-brand-900"
+          >
+            <span className="text-5xl sm:text-6xl font-black leading-none">{ex.letter}</span>
+            <span className="text-3xl sm:text-4xl font-black leading-none opacity-80">
+              {ex.letter.toLowerCase()}
+            </span>
+          </div>
+          <PictureCard src={ex.image} />
+        </div>
+        <div className="flex flex-wrap items-baseline gap-3">
+          <div className="text-3xl sm:text-4xl font-black text-slate-900">
+            <bdi>
+              <LetterWord word={ex.word} index={ex.letterIndex} />
+            </bdi>
+          </div>
+          {ex.meaning && (
+            <div className="text-lg font-bold text-slate-500">
+              = <bdi>{ex.meaning}</bdi>
+            </div>
+          )}
+        </div>
+        {ex.letterIndex > 0 && ex.note && <p className="text-sm text-slate-600">{ex.note}</p>}
+        <Bubbles lines={ex.lines || []} lang={t.lang} />
+      </div>
+    );
+  }
   return (
     <div className="space-y-4">
       <div className="text-[11px] font-extrabold uppercase tracking-wider text-brand-700">
@@ -221,7 +289,23 @@ function ChoiceExercise({ ex, value, setValue, locked, t }) {
   return (
     <div className="space-y-4">
       <h3 className="text-lg sm:text-xl font-black text-slate-900">{ex.prompt}</h3>
-      {ex.type === 'picture' && <SceneCard scene={ex.scene} big />}
+      {ex.type === 'picture' && (ex.image ? <PictureCard src={ex.image} big /> : <SceneCard scene={ex.scene} big />)}
+      {ex.type === 'letter' && (
+        <div className="space-y-3">
+          <PictureCard src={ex.image} big />
+          <div dir="ltr" className="text-center text-3xl sm:text-4xl font-black text-slate-900 tracking-wide">
+            {ex.masked[0]}
+            <span
+              className={`inline-block min-w-[1.4em] mx-0.5 px-1 rounded-lg border-b-4 ${
+                value ? 'text-red-600 border-red-300 bg-red-50' : 'text-slate-300 border-slate-300'
+              }`}
+            >
+              {value ? (ex.masked[0] ? value.toLowerCase() : value) : '_'}
+            </span>
+            {ex.masked[1]}
+          </div>
+        </div>
+      )}
       {ex.type === 'translate' && (
         <div className="flex items-center gap-3">
           <Avatar who={ex.dir === 'x-ku' ? 'ciyager' : 'barin'} size={52} />
@@ -232,7 +316,7 @@ function ChoiceExercise({ ex, value, setValue, locked, t }) {
       )}
       {ex.type === 'dialogue' && (
         <>
-          <SceneCard scene={ex.scene} />
+          {ex.image ? <PictureCard src={ex.image} /> : <SceneCard scene={ex.scene} />}
           <Bubbles lines={ex.lines} blankValue={value} lang={t.lang} />
         </>
       )}
@@ -242,6 +326,7 @@ function ChoiceExercise({ ex, value, setValue, locked, t }) {
         setValue={setValue}
         locked={locked}
         answer={ex.answer}
+        letters={ex.type === 'letter'}
       />
     </div>
   );
@@ -253,6 +338,7 @@ function BuildExercise({ ex, value, setValue, locked, t }) {
   return (
     <div className="space-y-4">
       <h3 className="text-lg sm:text-xl font-black text-slate-900">{ex.prompt}</h3>
+      {ex.image && <PictureCard src={ex.image} />}
       <p className="text-xs font-bold text-slate-500">{t.build_hint}</p>
       <div
         dir="ltr"
@@ -359,9 +445,15 @@ function MatchExercise({ ex, setValue, locked, onMistake, t }) {
               type="button"
               disabled={locked || matchedRight.includes(w)}
               onClick={() => setSelRight(w)}
-              className={cls(matchedRight.includes(w), selRight === w, wrongFlash?.[1] === w)}
+              className={`${cls(matchedRight.includes(w), selRight === w, wrongFlash?.[1] === w)} ${
+                ex.images ? 'h-[52px] !p-1 flex items-center justify-center' : ''
+              }`}
             >
-              <bdi>{w}</bdi>
+              {ex.images ? (
+                <img src={w} alt="" className="h-full w-auto object-contain" draggable="false" />
+              ) : (
+                <bdi>{w}</bdi>
+              )}
             </button>
           ))}
         </div>
@@ -596,6 +688,38 @@ function LessonPlayer({ unit, lesson, practice, hearts, t, onLoseHeart, onExit, 
 const NODE_OFFSETS = [0, 56, 84, 56, 0, -56, -84, -56];
 
 function UnitWords({ unit }) {
+  if (unit.words.some((w) => w.letter)) {
+    return (
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+        {unit.words.map((w) => (
+          <div key={w.id} className="p-2.5 rounded-xl bg-white border border-slate-200 flex gap-2.5 items-center">
+            <div
+              dir="ltr"
+              className="w-10 h-10 shrink-0 rounded-xl bg-brand-700 text-white flex items-center justify-center text-lg font-black"
+            >
+              {w.letter}
+              <span className="text-sm opacity-80">{w.letter.toLowerCase()}</span>
+            </div>
+            {w.image && (
+              <img src={w.image} alt="" className="w-10 h-10 object-contain shrink-0" loading="lazy" />
+            )}
+            <div className="min-w-0">
+              <div className="text-sm font-black text-slate-900 truncate">
+                <bdi>
+                  <LetterWord word={w.ku} index={w.letterIndex} />
+                </bdi>
+              </div>
+              {w.meaning && (
+                <div className="text-xs font-bold text-slate-500 truncate">
+                  <bdi>{w.meaning}</bdi>
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  }
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
       {unit.words.map((w) => (
@@ -674,14 +798,24 @@ export default function LearnPath({
     () => units.flatMap((u) => u.lessons.map((l) => ({ unit: u, lesson: l }))),
     [units]
   );
-  const currentLessonId = useMemo(() => {
+  // Dersa vekirî: dersa yekem a neqedandî li ser hemû rêyê, û her wiha
+  // di yekîneyeke ku berê dest pê kiribû de dersa wê ya din (wek Silavdan,
+  // dema yekîneyek nû berî wê hat zêdekirin).
+  const currentLessonIds = useMemo(() => {
+    const open = new Set();
     const next = flatLessons.find(({ lesson }) => !progress.done[lesson.id]);
-    return next ? next.lesson.id : null;
-  }, [flatLessons, progress.done]);
+    if (next) open.add(next.lesson.id);
+    units.forEach((u) => {
+      if (!u.lessons.some((l) => progress.done[l.id])) return;
+      const n = u.lessons.find((l) => !progress.done[l.id]);
+      if (n) open.add(n.id);
+    });
+    return open;
+  }, [flatLessons, units, progress.done]);
 
   const lessonState = (lessonId) => {
     if (progress.done[lessonId]) return 'done';
-    if (lessonId === currentLessonId) return 'current';
+    if (currentLessonIds.has(lessonId)) return 'current';
     return 'locked';
   };
 

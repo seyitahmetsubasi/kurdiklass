@@ -36,3 +36,20 @@ Soru cümleleri `i18n.js` içindeki şablonlardan otomatik oluşur.
 
 `scene`: `{ icon, tone: 'morning' | 'day' | 'evening' | 'night', time: '07:30', caption: 'c1' }`.
 `lines`: `{ who: 'barin' | 'ciyager' | 'ogretmen' | 'nine', text }` (`text` Kurmancî).
+
+## Yekîneya Alfabe (`units/alfabe.js`)
+
+Yekîneya yekem a rêyê: 31 tîp, her yek bi peyv û wêneyekê ji posterê "Alfabeya Kurdî" (`public/alfabe/`).
+Peyv `letter` û `image` jî hene. Ji bo I, O, U, Û, V, Y tîp di nava peyvê de ye (Tivir, Roj, Guh, Gûz, Nivîn, Heyv) û bi sor tê nîşandan.
+`noMeaningLangs: ['KU', 'ZZA']` — di van zimanan de wate nayê nîşandan (wêne têra xwe dike) û EN wek cîgir nayê bikaranîn.
+
+| type | Alanlar |
+| --- | --- |
+| `intro` | `word`, `lines` — kartê tîpa nû (tîp, wêne, peyv) |
+| `picture` | `word`, `options` — bê `scene`: wêne tê nîşandan, "Ev çi ye?" |
+| `letter` | `word`, `options` (tîp) — tîpa kêm a peyvê (T_vir → I) |
+| `build` | `word`, `tiles` — navê wêneyê ji tîpan/kîteyan |
+| `match` | `show: 'image'`, `words` — peyv ↔ wêne |
+| `dialogue` | bê `scene`: wêneya peyvê tê nîşandan |
+
+Lîstika ALFABE ya kevn (4 moda, bankeya peyvan a rêveber) wek "lîstika azad" li jêr rêyê dimîne.
