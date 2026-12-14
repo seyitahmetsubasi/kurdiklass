@@ -77,6 +77,10 @@ html.kk-spacing body {
   letter-spacing: 0.06em;
   word-spacing: 0.16em;
 }
+/* Tîpên erebî bi hev ve girêdayî ne: navbera tîpan wan diqetîne, lewma li RTL tenê navbera peyvan. */
+html.kk-spacing[dir='rtl'] body {
+  letter-spacing: normal;
+}
 html.kk-spacing p,
 html.kk-spacing li,
 html.kk-spacing dd {
@@ -125,4 +129,13 @@ body.kk-edit-mode :not([data-kk-editor]):not([data-kk-editor] *):hover:not(:has(
   outline: 2px dashed #f2b630;
   outline-offset: 2px;
   cursor: text;
+}
+
+/* Navê tabên jêrîn: dema nivîs mezin e, li şûna birînê bila du rêz bin */
+html:is(.kk-size-1, .kk-size-2, .kk-spacing, .kk-font-readable) .kk-tabname {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  text-align: center;
+  line-height: 1.1;
 }

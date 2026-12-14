@@ -4112,19 +4112,19 @@ function FerhengWordPage({
                 </div>
                 {sense.meaning_tr && (
                   <div>
-                    <span className="text-xs font-extrabold text-slate-600 uppercase me-2">Türkçe</span>
+                    <span className="text-xs font-extrabold text-slate-600 uppercase me-2 inline-block">Türkçe</span>
                     <span className="font-bold text-slate-900">{sense.meaning_tr}</span>
                   </div>
                 )}
                 {sense.meaning_en && (
                   <div>
-                    <span className="text-xs font-extrabold text-slate-600 uppercase me-2">English</span>
+                    <span className="text-xs font-extrabold text-slate-600 uppercase me-2 inline-block">English</span>
                     <span className="font-bold text-slate-900">{sense.meaning_en}</span>
                   </div>
                 )}
                 {sense.meaning_ku && (
                   <div>
-                    <span className="text-xs font-extrabold text-slate-600 uppercase me-2">Kurmancî</span>
+                    <span className="text-xs font-extrabold text-slate-600 uppercase me-2 inline-block">Kurmancî</span>
                     <span className="font-semibold text-slate-800">{sense.meaning_ku}</span>
                   </div>
                 )}

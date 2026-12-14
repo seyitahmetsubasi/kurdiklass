@@ -197,7 +197,7 @@ export function BottomBar({ t, activeView, onNavigate, paths }) {
                 }`}
               >
                 <Icon aria-hidden="true" className="w-6 h-6" />
-                <span className="max-w-full px-0.5 truncate">{t[s.tab]}</span>
+                <span className="kk-tabname max-w-full px-0.5 truncate">{t[s.tab]}</span>
               </a>
             </li>
           );
