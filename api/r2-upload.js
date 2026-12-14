@@ -11,8 +11,48 @@ import {
   safeFileName
 } from './_r2.js';
 
-export function GET() {
+// ?check=1 also tests the setup without changing anything: whether the keys are
+// accepted, whether the bucket allows uploads from a browser (CORS), and whether
+// the public address answers. Only yes/no and status numbers come back.
+async function checkSetup(cfg, origin) {
+  const out = {};
+  try {
+    const res = await fetch(r2ObjectUrl(cfg, 'HEAD', '__kurdiklass_check__', 60), {
+      method: 'HEAD'
+    });
+    out.keys = res.status === 404 || res.ok ? 'ok' : `HTTP ${res.status}`;
+  } catch {
+    out.keys = 'unreachable';
+  }
+  try {
+    const res = await fetch(r2ObjectUrl(cfg, 'PUT', '__kurdiklass_check__', 60), {
+      method: 'OPTIONS',
+      headers: {
+        Origin: origin,
+        'Access-Control-Request-Method': 'PUT',
+        'Access-Control-Request-Headers': 'content-type'
+      }
+    });
+    out.cors = res.ok && res.headers.get('access-control-allow-origin') ? 'ok' : `HTTP ${res.status}`;
+  } catch {
+    out.cors = 'unreachable';
+  }
+  try {
+    const res = await fetch(`${cfg.publicUrl}/__kurdiklass_check__`, { method: 'HEAD' });
+    out.publicUrl = res.status === 404 || res.ok ? 'ok' : `HTTP ${res.status}`;
+  } catch {
+    out.publicUrl = 'unreachable';
+  }
+  return out;
+}
+
+export async function GET(request) {
   const cfg = r2Config();
+  const url = new URL(request.url);
+  if (cfg.enabled && url.searchParams.get('check') === '1') {
+    const origin = `https://${request.headers.get('x-forwarded-host') || url.host}`;
+    return json({ r2: true, check: await checkSetup(cfg, origin) });
+  }
   return json({
     r2: cfg.enabled,
     // Only the names of settings that are missing, never their values.
