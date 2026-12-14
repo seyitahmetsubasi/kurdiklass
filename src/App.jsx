@@ -7,6 +7,7 @@ import React, {
 } from 'react';
 import {
   AlertCircle,
+  ArrowLeft,
   BookA,
   BookOpen,
   Check,
@@ -22,12 +23,14 @@ import {
   FolderEdit,
   Headphones,
   History,
+  Link2,
   LayoutDashboard,
   Lock,
   LogOut,
   Plus,
   Search,
   Settings,
+  Share2,
   Sparkles,
   Star,
   Trash2,
@@ -37,6 +40,7 @@ import {
   X
 } from 'lucide-react';
 import { supabase } from './supabaseClient';
+import { ferhengWordFromPath, ferhengWordPath } from './ferhengUrl';
 import LearnPath from './learnPath/LearnPath';
 import { localDay, previousDay, loadProgress } from './learnPath/progress';
 import LEARN_PATH_UNITS from './learnPath/units';
@@ -62,6 +66,7 @@ const VIEW_PATHS = {
 
 function viewFromPath(pathname) {
   const clean = String(pathname || '/').replace(/\/+$/, '') || '/';
+  if (clean.startsWith('/ferheng/')) return 'ferheng';
   const found = Object.entries(VIEW_PATHS).find(([, path]) => path === clean);
   return found ? found[0] : 'home';
 }
@@ -3592,7 +3597,16 @@ const FERHENG_TEXT = {
     results: 'encam',
     hintLine: 'Bi Kurmancî, Tirkî an Îngilîzî bigere',
     sourceCredit: 'Gelek peyv û gotinên pêşiyan ji Wîkîferhengê ne, bi lîsansa CC BY-SA 4.0.',
-    formOf: '«{form}» formeke peyva {base} e.'
+    formOf: '«{form}» formeke peyva {base} e.',
+    backToDictionary: 'Vegere Ferhengê',
+    share: 'Parve bike',
+    copyLink: 'Lînkê kopî bike',
+    linkCopied: 'Lînk hat kopîkirin',
+    formsTitle: 'Formên peyvê',
+    showAllForms: 'Hemû forman nîşan bide',
+    notFound: 'Ev peyv di ferhengê de nehat dîtin.',
+    searchFor: 'Li «{word}» bigere',
+    wordLoading: 'Peyv tê barkirin...'
   },
   TR: {
     subtitle: 'Kelimeyi ara. Şapkalı harfleri yazmasan da bulunur.',
@@ -3614,7 +3628,16 @@ const FERHENG_TEXT = {
     results: 'sonuç',
     hintLine: 'Kurmancî, Türkçe veya İngilizce ara',
     sourceCredit: 'Kelime ve atasözlerinin birçoğu Wîkîferheng’den alınmıştır, CC BY-SA 4.0 lisansıyla.',
-    formOf: '«{form}», {base} kelimesinin çekimli bir biçimidir.'
+    formOf: '«{form}», {base} kelimesinin çekimli bir biçimidir.',
+    backToDictionary: 'Sözlüğe dön',
+    share: 'Paylaş',
+    copyLink: 'Bağlantıyı kopyala',
+    linkCopied: 'Bağlantı kopyalandı',
+    formsTitle: 'Kelimenin biçimleri',
+    showAllForms: 'Bütün biçimleri göster',
+    notFound: 'Bu kelime sözlükte bulunamadı.',
+    searchFor: '«{word}» için ara',
+    wordLoading: 'Kelime yükleniyor...'
   },
   EN: {
     subtitle: 'Search for a word. You can type without special characters.',
@@ -3636,7 +3659,16 @@ const FERHENG_TEXT = {
     results: 'results',
     hintLine: 'Search in Kurmanji, Turkish or English',
     sourceCredit: 'Many words and proverbs come from Wîkîferheng (Kurdish Wiktionary), under CC BY-SA 4.0.',
-    formOf: '“{form}” is an inflected form of {base}.'
+    formOf: '“{form}” is an inflected form of {base}.',
+    backToDictionary: 'Back to the dictionary',
+    share: 'Share',
+    copyLink: 'Copy link',
+    linkCopied: 'Link copied',
+    formsTitle: 'Forms of this word',
+    showAllForms: 'Show all forms',
+    notFound: 'This word was not found in the dictionary.',
+    searchFor: 'Search for “{word}”',
+    wordLoading: 'Loading the word...'
   },
   AR: {
     subtitle: 'ابحث عن كلمة. يمكنك الكتابة بدون الأحرف الخاصة.',
@@ -3658,7 +3690,16 @@ const FERHENG_TEXT = {
     results: 'نتيجة',
     hintLine: 'ابحث بالكرمانجية أو التركية أو الإنجليزية',
     sourceCredit: 'كثير من الكلمات والأمثال مأخوذ من Wîkîferheng (ويكاموس الكردي) بترخيص CC BY-SA 4.0.',
-    formOf: '«{form}» صيغة مُصرَّفة من الكلمة {base}.'
+    formOf: '«{form}» صيغة مُصرَّفة من الكلمة {base}.',
+    backToDictionary: 'العودة إلى القاموس',
+    share: 'مشاركة',
+    copyLink: 'نسخ الرابط',
+    linkCopied: 'تم نسخ الرابط',
+    formsTitle: 'صيغ الكلمة',
+    showAllForms: 'عرض كل الصيغ',
+    notFound: 'لم يتم العثور على هذه الكلمة في القاموس.',
+    searchFor: 'ابحث عن «{word}»',
+    wordLoading: 'جارٍ تحميل الكلمة...'
   },
   FA: {
     subtitle: 'یک واژه را جستجو کنید. می‌توانید بدون حروف ویژه بنویسید.',
@@ -3680,7 +3721,16 @@ const FERHENG_TEXT = {
     results: 'نتیجه',
     hintLine: 'به کرمانجی، ترکی یا انگلیسی جستجو کنید',
     sourceCredit: 'بسیاری از واژه‌ها و ضرب‌المثل‌ها از Wîkîferheng (ویکی‌واژه کردی) با مجوز CC BY-SA 4.0 گرفته شده‌اند.',
-    formOf: '«{form}» شکل صرف‌شده‌ای از واژهٔ {base} است.'
+    formOf: '«{form}» شکل صرف‌شده‌ای از واژهٔ {base} است.',
+    backToDictionary: 'بازگشت به فرهنگ لغت',
+    share: 'اشتراک‌گذاری',
+    copyLink: 'کپی پیوند',
+    linkCopied: 'پیوند کپی شد',
+    formsTitle: 'شکل‌های واژه',
+    showAllForms: 'نمایش همه شکل‌ها',
+    notFound: 'این واژه در فرهنگ لغت پیدا نشد.',
+    searchFor: 'جستجوی «{word}»',
+    wordLoading: 'در حال بارگذاری واژه...'
   }
 };
 
@@ -4041,6 +4091,326 @@ function renderFerhengHighlight(text, qn) {
   );
 }
 
+// ---- Rûpela peyvê: /ferheng/<peyv> ----
+// Her peyv rûpela xwe heye: wate, mînak, formên peyvê, guhdarî, favorî û parvekirin.
+// Sunucu (api/ferheng-word.js) aynı adres için başlık ve açıklamayı Google'a hazır verir.
+function FerhengWordPage({
+  word,
+  seed,
+  lang,
+  ft,
+  ui,
+  isFavorite,
+  onToggleFavorite,
+  onSpeak,
+  onBack,
+  onOpenWord,
+  onSearch
+}) {
+  const [state, setState] = useState(() => ({
+    key: '',
+    loading: true,
+    item: null,
+    forms: [],
+    baseOf: [],
+    error: false
+  }));
+  const [showAllForms, setShowAllForms] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const key = String(word || '').toLowerCase();
+
+  useEffect(() => {
+    let alive = true;
+    setShowAllForms(false);
+    setCopied(false);
+    const seedOk = seed && String(seed.word || '').toLowerCase() === key;
+    setState({ key, loading: true, item: seedOk ? seed : null, forms: [], baseOf: [], error: false });
+    (async () => {
+      try {
+        const [byWords, formsRes] = await Promise.all([
+          supabase.rpc('ferheng_by_words', { words: [word] }),
+          supabase.rpc('ferheng_word_forms', { w: word }).then(
+            (res) => res,
+            () => ({ data: [] })
+          )
+        ]);
+        if (!alive) return;
+        if (byWords.error) throw byWords.error;
+        const serverRows = (Array.isArray(byWords.data) ? byWords.data : []).map(normalizeDictionaryEntry);
+        const builtin = BUILTIN_ROWS_BY_KEY.get(key) || [];
+        const merged = mergeFerhengEntries(builtin, serverRows);
+        const item = merged[0] || null;
+        let baseOf = [];
+        if (!item) {
+          const res = await supabase.rpc('ferheng_forms', { q: word });
+          if (!alive) return;
+          baseOf = Array.isArray(res.data) ? res.data : [];
+        }
+        setState({
+          key,
+          loading: false,
+          item,
+          forms: Array.isArray(formsRes?.data) ? formsRes.data : [],
+          baseOf,
+          error: false
+        });
+      } catch {
+        if (alive) {
+          setState((prev) => ({ ...prev, key, loading: false, error: true }));
+        }
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [key]);
+
+  const item = state.key === key ? state.item : null;
+  const shownWord = item ? item.word : word;
+  const pageUrl =
+    typeof window !== 'undefined' ? `${window.location.origin}${ferhengWordPath(shownWord)}` : '';
+  const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+
+  useEffect(() => {
+    if (!copied) return undefined;
+    const t = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(t);
+  }, [copied]);
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(pageUrl);
+      setCopied(true);
+    } catch {
+      window.prompt(ft.copyLink, pageUrl);
+    }
+  };
+
+  const share = async () => {
+    const meaning = item ? getFerhengMeaning(item, lang) : '';
+    try {
+      await navigator.share({
+        title: `${shownWord} · KurdiKlass`,
+        text: meaning ? `${shownWord}: ${meaning}` : shownWord,
+        url: pageUrl
+      });
+    } catch {
+      // vazgeçildi
+    }
+  };
+
+  const senses = item
+    ? item.senses && item.senses.length > 0
+      ? item.senses
+      : [makeFerhengSense(item)].filter((s) => s.meaning_tr || s.meaning_en || s.meaning_ku)
+    : [];
+  const forms = state.key === key ? state.forms : [];
+  const formsShown = showAllForms ? forms : forms.slice(0, 12);
+
+  const wordLink = (w, className) => (
+    <a
+      href={ferhengWordPath(w)}
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        onOpenWord(w);
+      }}
+      className={className}
+    >
+      {w}
+    </a>
+  );
+
+  return (
+    <div className="space-y-4">
+      <button
+        type="button"
+        onClick={onBack}
+        className="inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-700 hover:underline"
+      >
+        <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
+        <span>{ft.backToDictionary}</span>
+      </button>
+
+      <article className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
+        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 break-words" dir="ltr">
+          {shownWord}
+        </h1>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => onSpeak(shownWord)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-800"
+          >
+            <Volume2 className="w-4 h-4" />
+            <span>{ui.pronounce_label}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onToggleFavorite(shownWord)}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold border ${
+              isFavorite(shownWord)
+                ? 'bg-amber-100 border-amber-300 text-amber-900'
+                : 'bg-white border-slate-200 text-slate-700'
+            }`}
+          >
+            <Star className="w-4 h-4" />
+            <span>{isFavorite(shownWord) ? ui.in_favorite_label : ui.add_favorite_label}</span>
+          </button>
+          {canShare && (
+            <button
+              type="button"
+              onClick={share}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-extrabold"
+            >
+              <Share2 className="w-4 h-4" />
+              <span>{ft.share}</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={copyLink}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold border ${
+              copied
+                ? 'bg-brand-50 border-brand-300 text-brand-800'
+                : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+            }`}
+          >
+            {copied ? <Check className="w-4 h-4" /> : <Link2 className="w-4 h-4" />}
+            <span>{copied ? ft.linkCopied : ft.copyLink}</span>
+          </button>
+        </div>
+
+        {state.loading && senses.length === 0 && (
+          <div className="p-4 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold text-center">
+            {ft.wordLoading}
+          </div>
+        )}
+
+        {state.error && senses.length === 0 && (
+          <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">
+            {ft.loadError}
+          </div>
+        )}
+
+        {senses.length > 0 && (
+          <div className="space-y-3">
+            {senses.map((sense, sIdx, all) => (
+              <div
+                key={`sense-${sIdx}`}
+                className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-sm"
+              >
+                <div className="flex items-center gap-2">
+                  {all.length > 1 && (
+                    <span className="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-black flex items-center justify-center">
+                      {sIdx + 1}
+                    </span>
+                  )}
+                  {sense.pos && (
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-brand-50 text-brand-700">
+                      {getFerhengPosLabel(sense.pos, lang)}
+                    </span>
+                  )}
+                </div>
+                {sense.meaning_tr && (
+                  <div>
+                    <span className="text-[11px] font-extrabold text-slate-400 uppercase me-2">Türkçe</span>
+                    <span className="font-bold text-slate-900">{sense.meaning_tr}</span>
+                  </div>
+                )}
+                {sense.meaning_en && (
+                  <div>
+                    <span className="text-[11px] font-extrabold text-slate-400 uppercase me-2">English</span>
+                    <span className="font-bold text-slate-900">{sense.meaning_en}</span>
+                  </div>
+                )}
+                {sense.meaning_ku && (
+                  <div>
+                    <span className="text-[11px] font-extrabold text-slate-400 uppercase me-2">Kurmancî</span>
+                    <span className="font-semibold text-slate-800">{sense.meaning_ku}</span>
+                  </div>
+                )}
+                {sense.example_sentence && (
+                  <div className="pt-1 text-sm">
+                    <span className="text-xs font-extrabold text-brand-700 me-2">{ft.example}:</span>
+                    <span className="font-semibold text-slate-800 italic">{sense.example_sentence}</span>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+
+        {!state.loading && !item && state.baseOf.length > 0 && (
+          <div className="bg-brand-50 border border-brand-100 rounded-2xl p-4 space-y-2">
+            {state.baseOf.map((f, i) => {
+              const parts = String(ft.formOf || '').replace('{form}', f.form).split('{base}');
+              return (
+                <div key={`${f.form}-${f.base}-${i}`} className="text-sm font-semibold text-slate-700">
+                  <span>{parts[0]}</span>
+                  {wordLink(
+                    f.base,
+                    'font-black text-brand-700 underline underline-offset-2 hover:text-brand-800'
+                  )}
+                  <span>{parts.slice(1).join(f.base)}</span>
+                  {f.label && (
+                    <span className="block text-xs font-medium text-slate-500" dir="ltr">
+                      {f.label}
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {!state.loading && !state.error && !item && state.baseOf.length === 0 && (
+          <div className="space-y-3">
+            <p className="text-sm font-bold text-slate-600">{ft.notFound}</p>
+            <button
+              type="button"
+              onClick={() => onSearch(word)}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold"
+            >
+              <Search className="w-4 h-4" />
+              <span>{String(ft.searchFor || '').replace('{word}', word)}</span>
+            </button>
+          </div>
+        )}
+      </article>
+
+      {forms.length > 0 && (
+        <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-3">
+          <h2 className="text-sm font-black text-slate-800">
+            {ft.formsTitle}
+            <span className="ms-2 text-xs font-extrabold text-slate-500">{forms.length}</span>
+          </h2>
+          <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2" dir="ltr">
+            {formsShown.map((f, i) => (
+              <li key={`${f.form}-${i}`} className="text-sm">
+                <span className="font-black text-slate-900">{f.form}</span>
+                {f.label && (
+                  <span className="block text-xs font-medium text-slate-500">{f.label}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+          {forms.length > formsShown.length && (
+            <button
+              type="button"
+              onClick={() => setShowAllForms(true)}
+              className="text-xs font-extrabold text-brand-700 hover:underline"
+            >
+              {ft.showAllForms} ({forms.length})
+            </button>
+          )}
+        </section>
+      )}
+    </div>
+  );
+}
+
 let ferhengCollator;
 try {
   ferhengCollator = new Intl.Collator('ku', { sensitivity: 'base' });
@@ -4165,6 +4535,13 @@ export default function App() {
   const [dictLetterCounts, setDictLetterCounts] = useState(() => new Map());
   const [dictRefreshKey, setDictRefreshKey] = useState(0);
   const [dictForms, setDictForms] = useState({ q: '', rows: [] });
+  // Rûpela peyvê (/ferheng/<peyv>): peyva vekirî, an null.
+  const [dictWord, setDictWord] = useState(() =>
+    typeof window === 'undefined' ? null : ferhengWordFromPath(window.location.pathname) || null
+  );
+  const [dictWordSeed, setDictWordSeed] = useState(null);
+  const dictWordFromListRef = useRef(false);
+  const [copiedWord, setCopiedWord] = useState('');
   const [dictServer, setDictServer] = useState({ mode: 'idle', heads: [], meanings: [], list: [], total: 0, hasMore: false, moreCount: null });
   const [favDictRows, setFavDictRows] = useState([]);
   const [adminDictRows, setAdminDictRows] = useState([]);
@@ -4178,7 +4555,6 @@ export default function App() {
       return [];
     }
   });
-  const [selectedDictWord, setSelectedDictWord] = useState(null);
   const [newDictWord, setNewDictWord] = useState('');
   const [newDictPos, setNewDictPos] = useState('navdêr');
   const [newDictMeaningKu, setNewDictMeaningKu] = useState('');
@@ -4987,6 +5363,7 @@ export default function App() {
 
   const navigateTo = useCallback((view, anchor = null) => {
     setActiveView(view);
+    setDictWord(null);
     setActiveMaterial(null);
     setMenuOpen(false);
     setPendingAnchor(anchor);
@@ -4995,17 +5372,27 @@ export default function App() {
 
   // Navnîşana rûpelê bi beşê re li hev tîne.
   useEffect(() => {
-    const path = VIEW_PATHS[activeView] || '/';
-    if (window.location.pathname !== path) {
+    const wordPage = activeView === 'ferheng' && dictWord;
+    const path = wordPage ? ferhengWordPath(dictWord) : VIEW_PATHS[activeView] || '/';
+    const samePlace = wordPage
+      ? ferhengWordFromPath(window.location.pathname) === dictWord
+      : window.location.pathname === path;
+    if (!samePlace) {
       window.history.pushState({ view: activeView }, '', path);
     }
     const label = siteText[`nav_${activeView}`] || (activeView === 'admin' ? siteText.admin : '');
-    document.title = activeView === 'home' || !label ? 'KurdiKlass | Kurdî hîn bibe' : `${label} · KurdiKlass`;
-  }, [activeView, siteText]);
+    document.title = wordPage
+      ? `${dictWord} · ${label || 'Ferheng'} · KurdiKlass`
+      : activeView === 'home' || !label
+      ? 'KurdiKlass | Kurdî hîn bibe'
+      : `${label} · KurdiKlass`;
+  }, [activeView, siteText, dictWord]);
 
   useEffect(() => {
     const onPop = () => {
       setActiveView(viewFromPath(window.location.pathname));
+      setDictWord(ferhengWordFromPath(window.location.pathname) || null);
+      dictWordFromListRef.current = false;
       setActiveMaterial(null);
       setMenuOpen(false);
     };
@@ -5133,6 +5520,22 @@ export default function App() {
       utter.lang = selectedLang === 'TR' ? 'tr-TR' : 'ku';
       window.speechSynthesis.speak(utter);
     } catch {}
+  };
+
+  useEffect(() => {
+    if (!copiedWord) return undefined;
+    const t = setTimeout(() => setCopiedWord(''), 1800);
+    return () => clearTimeout(t);
+  }, [copiedWord]);
+
+  const copyWordLink = async (wordStr) => {
+    const url = `${window.location.origin}${ferhengWordPath(wordStr)}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedWord(wordStr);
+    } catch {
+      window.prompt('Link', url);
+    }
   };
 
   const toggleFavoriteWord = (wordStr) => {
@@ -6384,8 +6787,25 @@ export default function App() {
             };
 
             const openEntry = (item) => {
-              setSelectedDictWord(item);
+              setDictWordSeed(item);
+              setDictWord(item.word);
+              dictWordFromListRef.current = true;
               setDictSuggestOpen(false);
+              window.scrollTo(0, 0);
+            };
+
+            const openWordByName = (w) => {
+              setDictWordSeed(null);
+              setDictWord(w);
+              dictWordFromListRef.current = true;
+              window.scrollTo(0, 0);
+            };
+
+            // Lînk: klîka asayî rûpelê di malperê de vedike; Ctrl/Cmd+klîk tabeke nû.
+            const followWordLink = (e, open) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              open();
             };
 
             const renderRow = (item, highlight) => {
@@ -6398,9 +6818,9 @@ export default function App() {
                   key={`${item.id ?? ''}-${item.word}`}
                   className="flex items-center gap-2 px-4 py-3 hover:bg-brand-50/60 transition"
                 >
-                  <button
-                    type="button"
-                    onClick={() => openEntry(item)}
+                  <a
+                    href={ferhengWordPath(item.word)}
+                    onClick={(e) => followWordLink(e, () => openEntry(item))}
                     className="flex-1 min-w-0 text-left"
                   >
                     <span className="text-base font-black text-slate-900">
@@ -6411,10 +6831,23 @@ export default function App() {
                         {highlight ? renderFerhengHighlight(short, qn) : short}
                       </span>
                     )}
-                  </button>
+                  </a>
                   <span className="hidden sm:inline shrink-0 px-2 py-0.5 rounded-md bg-slate-100 text-[11px] font-extrabold text-slate-600">
                     {getFerhengPosList(item, selectedLang)}
                   </span>
+                  <button
+                    type="button"
+                    aria-label={ft.copyLink}
+                    title={copiedWord === item.word ? ft.linkCopied : ft.copyLink}
+                    onClick={() => copyWordLink(item.word)}
+                    className={`p-1.5 rounded-lg shrink-0 transition ${
+                      copiedWord === item.word
+                        ? 'text-brand-700 bg-brand-50'
+                        : 'text-slate-300 hover:text-slate-500 hover:bg-slate-100'
+                    }`}
+                  >
+                    {copiedWord === item.word ? <Check className="w-4 h-4" /> : <Link2 className="w-4 h-4" />}
+                  </button>
                   <button
                     type="button"
                     aria-label={ui.favorite_label}
@@ -6465,6 +6898,60 @@ export default function App() {
               'av', 'roj', 'heval', 'mal', 'pirtûk', 'xwendin', 'çiya', 'dar',
               'nan', 'şîr', 'baş', 'xweş', 'jiyan', 'stêrk', 'mamoste', 'zarok'
             ];
+
+            const creditLine = (
+            <p className="mt-6 text-xs font-semibold text-slate-500">
+              {ft.sourceCredit}{' '}
+              <a
+                href="https://ku.wiktionary.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-brand-700"
+              >
+                Wîkîferheng
+              </a>
+              {' · '}
+              <a
+                href="https://creativecommons.org/licenses/by-sa/4.0/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-brand-700"
+              >
+                CC BY-SA 4.0
+              </a>
+            </p>
+            );
+
+            if (dictWord) {
+              return (
+                <section className="space-y-5">
+                  <FerhengWordPage
+                    word={dictWord}
+                    seed={dictWordSeed}
+                    lang={selectedLang}
+                    ft={ft}
+                    ui={ui}
+                    isFavorite={(w) => favoriteWords.includes(w)}
+                    onToggleFavorite={toggleFavoriteWord}
+                    onSpeak={speakWord}
+                    onOpenWord={openWordByName}
+                    onBack={() => {
+                      if (dictWordFromListRef.current) {
+                        window.history.back();
+                      } else {
+                        setDictWord(null);
+                        window.scrollTo(0, 0);
+                      }
+                    }}
+                    onSearch={(w) => {
+                      setDictWord(null);
+                      setDictQuery(w);
+                    }}
+                  />
+                  {creditLine}
+                </section>
+              );
+            }
 
             return (
               <section className="space-y-5">
@@ -6578,13 +7065,13 @@ export default function App() {
                           {ft.wordOfDay}
                         </div>
                         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                          <button
-                            type="button"
-                            onClick={() => openEntry(wordOfTheDay)}
+                          <a
+                            href={ferhengWordPath(wordOfTheDay.word)}
+                            onClick={(e) => followWordLink(e, () => openEntry(wordOfTheDay))}
                             className="text-3xl font-black hover:underline"
                           >
                             {wordOfTheDay.word}
-                          </button>
+                          </a>
                           <span className="text-sm font-bold text-slate-200">
                             {getFerhengMeaning(wordOfTheDay, selectedLang)}
                           </span>
@@ -6722,13 +7209,13 @@ export default function App() {
                           return (
                             <div key={`${f.form}-${f.base}-${i}`} className="text-sm font-semibold text-slate-700">
                               <span>{parts[0]}</span>
-                              <button
-                                type="button"
-                                onClick={() => setDictQuery(f.base)}
+                              <a
+                                href={ferhengWordPath(f.base)}
+                                onClick={(e) => followWordLink(e, () => openWordByName(f.base))}
                                 className="font-black text-brand-700 underline underline-offset-2 hover:text-brand-800"
                               >
                                 {f.base}
-                              </button>
+                              </a>
                               <span>{parts.slice(1).join(f.base)}</span>
                               {f.label && (
                                 <span className="block text-xs font-medium text-slate-500" dir="ltr">{f.label}</span>
@@ -6798,143 +7285,7 @@ export default function App() {
                   </div>
                 )}
 
-                {selectedDictWord && (
-                  <div
-                    className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
-                    onClick={() => setSelectedDictWord(null)}
-                  >
-                    <div
-                      className="bg-white w-full sm:max-w-2xl max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4 shadow-xl"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
-                          {selectedDictWord.word}
-                        </h2>
-                        <button
-                          type="button"
-                          aria-label={ft.close}
-                          onClick={() => setSelectedDictWord(null)}
-                          className="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700"
-                        >
-                          <X className="w-4 h-4" />
-                        </button>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => speakWord(selectedDictWord.word)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-800"
-                        >
-                          <Volume2 className="w-4 h-4" />
-                          <span>{ui.pronounce_label}</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => toggleFavoriteWord(selectedDictWord.word)}
-                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold border ${
-                            favoriteWords.includes(selectedDictWord.word)
-                              ? 'bg-amber-100 border-amber-300 text-amber-900'
-                              : 'bg-white border-slate-200 text-slate-700'
-                          }`}
-                        >
-                          <Star className="w-4 h-4" />
-                          <span>
-                            {favoriteWords.includes(selectedDictWord.word)
-                              ? ui.in_favorite_label
-                              : ui.add_favorite_label}
-                          </span>
-                        </button>
-                      </div>
-
-                      <div className="space-y-3">
-                        {(selectedDictWord.senses && selectedDictWord.senses.length > 0
-                          ? selectedDictWord.senses
-                          : [makeFerhengSense(selectedDictWord)]
-                        ).map((sense, sIdx, all) => (
-                          <div
-                            key={`sense-${sIdx}`}
-                            className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-sm"
-                          >
-                            <div className="flex items-center gap-2">
-                              {all.length > 1 && (
-                                <span className="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-black flex items-center justify-center">
-                                  {sIdx + 1}
-                                </span>
-                              )}
-                              {sense.pos && (
-                                <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-brand-50 text-brand-700">
-                                  {getFerhengPosLabel(sense.pos, selectedLang)}
-                                </span>
-                              )}
-                            </div>
-                            {sense.meaning_tr && (
-                              <div>
-                                <span className="text-[11px] font-extrabold text-slate-400 uppercase mr-2">
-                                  Türkçe
-                                </span>
-                                <span className="font-bold text-slate-900">
-                                  {sense.meaning_tr}
-                                </span>
-                              </div>
-                            )}
-                            {sense.meaning_en && (
-                              <div>
-                                <span className="text-[11px] font-extrabold text-slate-400 uppercase mr-2">
-                                  English
-                                </span>
-                                <span className="font-bold text-slate-900">
-                                  {sense.meaning_en}
-                                </span>
-                              </div>
-                            )}
-                            {sense.meaning_ku && (
-                              <div>
-                                <span className="text-[11px] font-extrabold text-slate-400 uppercase mr-2">
-                                  Kurmancî
-                                </span>
-                                <span className="font-semibold text-slate-800">
-                                  {sense.meaning_ku}
-                                </span>
-                              </div>
-                            )}
-                            {sense.example_sentence && (
-                              <div className="pt-1 text-sm">
-                                <span className="text-xs font-extrabold text-brand-700 mr-2">
-                                  {ft.example}:
-                                </span>
-                                <span className="font-semibold text-slate-800 italic">
-                                  {sense.example_sentence}
-                                </span>
-                              </div>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                )}
-                <p className="mt-6 text-xs font-semibold text-slate-500">
-                  {ft.sourceCredit}{' '}
-                  <a
-                    href="https://ku.wiktionary.org"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline hover:text-brand-700"
-                  >
-                    Wîkîferheng
-                  </a>
-                  {' · '}
-                  <a
-                    href="https://creativecommons.org/licenses/by-sa/4.0/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline hover:text-brand-700"
-                  >
-                    CC BY-SA 4.0
-                  </a>
-                </p>
+                {creditLine}
               </section>
             );
           })()}

@@ -1,3 +1,13 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "functions": {
+    "api/ferheng-word.js": { "includeFiles": "dist/index.html" }
+  },
+  "rewrites": [
+    { "source": "/ferheng/:word+", "destination": "/api/ferheng-word?w=:word+" },
+    { "source": "/robots.txt", "destination": "/api/sitemap?type=robots" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap?type=index" },
+    { "source": "/sitemaps/pages.xml", "destination": "/api/sitemap?type=pages" },
+    { "source": "/sitemaps/ferheng-:n.xml", "destination": "/api/sitemap?type=words&n=:n" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
 }
