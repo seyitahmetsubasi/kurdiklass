@@ -207,7 +207,7 @@ export default function ChatWidget({ t, lang, isAdmin, adminUnread = 0, activeVi
           onClick={() => setOpen(true)}
           style={bottomStyle}
           aria-label={unread ? `${t.chat_open} (${unread} ${t.chat_unread})` : t.chat_open}
-          className="fixed z-[45] right-4 nav:!bottom-5 inline-flex items-center gap-2 min-h-[52px] px-4 rounded-full bg-brand-700 text-white font-extrabold shadow-lg hover:bg-brand-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-sun-400"
+          className="fixed z-[45] right-4 nav:!bottom-5 inline-flex items-center gap-2 min-h-[52px] px-4 rounded-full bg-kilim text-white font-extrabold shadow-lg hover:bg-[#A30D25] focus:outline-none focus-visible:ring-4 focus-visible:ring-sun-400"
         >
           <MessageCircle aria-hidden="true" className="w-6 h-6" />
           <span className="hidden sm:inline">{t.chat_open}</span>
