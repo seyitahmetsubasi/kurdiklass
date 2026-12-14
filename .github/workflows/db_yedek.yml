@@ -11,6 +11,10 @@ on:
   schedule:
     - cron: '0 0 * * 0'
   workflow_dispatch:
+  # GEÇİCİ: ana dala eklemeden önce bir deneme için. Birleştirmeden önce silinecek.
+  push:
+    branches: [db-backup]
+    paths: ['.github/workflows/db_yedek.yml']
 
 permissions:
   contents: read
