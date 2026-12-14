@@ -15,14 +15,14 @@ import {
 // accepted, whether the bucket allows uploads from a browser (CORS), and whether
 // the public address answers. Only yes/no and status numbers come back.
 async function checkSetup(cfg, origin) {
-  const out = {};
+  const out = { accountIdLooksRight: cfg.accountIdLooksRight };
   try {
     const res = await fetch(r2ObjectUrl(cfg, 'HEAD', '__kurdiklass_check__', 60), {
       method: 'HEAD'
     });
     out.keys = res.status === 404 || res.ok ? 'ok' : `HTTP ${res.status}`;
-  } catch {
-    out.keys = 'unreachable';
+  } catch (err) {
+    out.keys = `unreachable ${err?.cause?.code || ''}`.trim();
   }
   try {
     const res = await fetch(r2ObjectUrl(cfg, 'PUT', '__kurdiklass_check__', 60), {
@@ -34,8 +34,8 @@ async function checkSetup(cfg, origin) {
       }
     });
     out.cors = res.ok && res.headers.get('access-control-allow-origin') ? 'ok' : `HTTP ${res.status}`;
-  } catch {
-    out.cors = 'unreachable';
+  } catch (err) {
+    out.cors = `unreachable ${err?.cause?.code || ''}`.trim();
   }
   try {
     const res = await fetch(`${cfg.publicUrl}/__kurdiklass_check__`, { method: 'HEAD' });

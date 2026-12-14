@@ -12,7 +12,9 @@ export const R2_MAX_UPLOAD_BYTES = 5 * 1000 * 1000 * 1000;
 export const SUPABASE_MAX_UPLOAD_BYTES = 50 * 1024 * 1024;
 
 export function r2Config() {
-  const accountId = (process.env.R2_ACCOUNT_ID || '').trim();
+  // Accept the bare ID, or a pasted endpoint/dashboard address that contains it.
+  const rawAccountId = (process.env.R2_ACCOUNT_ID || '').trim();
+  const accountId = (rawAccountId.match(/[0-9a-f]{32}/i) || [rawAccountId])[0].toLowerCase();
   const accessKeyId = (process.env.R2_ACCESS_KEY_ID || '').trim();
   const secretAccessKey = (process.env.R2_SECRET_ACCESS_KEY || '').trim();
   const bucket = (process.env.R2_BUCKET || '').trim();
@@ -28,6 +30,7 @@ export function r2Config() {
     .map(([k]) => k);
   return {
     enabled: missing.length === 0,
+    accountIdLooksRight: /^[0-9a-f]{32}$/.test(accountId),
     missing,
     accountId,
     accessKeyId,
