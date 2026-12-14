@@ -168,7 +168,7 @@ export default function AdminPanel(props) {
 
           {isPasswordRecovery ? (
             <form onSubmit={handleAdminPasswordUpdate} className="space-y-3">
-              <input aria-label="Yeni şifre (en az 8 karakter)"
+              <input
                 type="password"
                 autoComplete="new-password"
                 value={newAdminPassword}
@@ -178,7 +178,7 @@ export default function AdminPanel(props) {
                 required
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
               />
-              <input aria-label="Yeni şifreyi tekrar yazın"
+              <input
                 type="password"
                 autoComplete="new-password"
                 value={confirmAdminPassword}
@@ -199,7 +199,7 @@ export default function AdminPanel(props) {
           ) : (
             <>
               <form onSubmit={handleAdminLogin} className="space-y-3">
-                <input aria-label="E-posta adresi"
+                <input
                   type="email"
                   autoComplete="username"
                   value={adminEmail}
@@ -208,7 +208,7 @@ export default function AdminPanel(props) {
                   required
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
                 />
-                <input aria-label="Şifre"
+                <input
                   type="password"
                   autoComplete="current-password"
                   value={adminPassword}
@@ -339,10 +339,10 @@ export default function AdminPanel(props) {
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
             >
               <div className="sm:col-span-2">
-                <label htmlFor="kk-adminpanel-1" className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 mb-1">
                   {ui.admin_field_title}
                 </label>
-                <input id="kk-adminpanel-1"
+                <input
                   type="text"
                   required
                   value={title}
@@ -352,10 +352,10 @@ export default function AdminPanel(props) {
               </div>
 
               <div>
-                <label htmlFor="kk-adminpanel-2" className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 mb-1">
                   {ui.admin_field_category}
                 </label>
-                <select id="kk-adminpanel-2"
+                <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
@@ -369,10 +369,10 @@ export default function AdminPanel(props) {
               </div>
 
               <div>
-                <label htmlFor="kk-adminpanel-3" className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 mb-1">
                   {ui.admin_field_media_type}
                 </label>
-                <select id="kk-adminpanel-3"
+                <select
                   value={mediaType}
                   onChange={(e) => setMediaType(e.target.value)}
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
@@ -386,10 +386,10 @@ export default function AdminPanel(props) {
               </div>
 
               <div>
-                <label htmlFor="kk-adminpanel-4" className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 mb-1">
                   {ui.admin_field_level}
                 </label>
-                <select id="kk-adminpanel-4"
+                <select
                   value={level}
                   onChange={(e) => setLevel(e.target.value)}
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
@@ -403,10 +403,10 @@ export default function AdminPanel(props) {
               </div>
 
               <div>
-                <label htmlFor="kk-adminpanel-5" className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 mb-1">
                   {ui.admin_field_grade}
                 </label>
-                <select id="kk-adminpanel-5"
+                <select
                   value={grade}
                   onChange={(e) => setGrade(e.target.value)}
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
@@ -420,10 +420,10 @@ export default function AdminPanel(props) {
               </div>
 
               <div className="sm:col-span-2 lg:col-span-3">
-                <label htmlFor="kk-adminpanel-6" className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 mb-1">
                   {ui.admin_field_description}
                 </label>
-                <textarea id="kk-adminpanel-6"
+                <textarea
                   rows={2}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
@@ -432,7 +432,7 @@ export default function AdminPanel(props) {
               </div>
 
               <div className="sm:col-span-2 flex gap-2">
-                <input aria-label="URL-ya naverokê (Vîdyo, PDF, Slayt...)"
+                <input
                   type="text"
                   value={contentUrl}
                   onChange={(e) => setContentUrl(e.target.value)}
@@ -456,7 +456,7 @@ export default function AdminPanel(props) {
               </div>
 
               <div className="sm:col-span-2 lg:col-span-3 -mt-2 space-y-2">
-                <p className="text-xs text-slate-500">
+                <p className="text-[11px] text-slate-500">
                   {String(ui.upload_limit_hint || '').replace('{limit}', uploadLimitText)}
                 </p>
                 {uploadSizeMsg && (
@@ -470,7 +470,7 @@ export default function AdminPanel(props) {
               </div>
 
               <div className="flex gap-2">
-                <input aria-label="URL-ya wêneyê bergê"
+                <input
                   type="text"
                   value={thumbnailUrl}
                   onChange={(e) => setThumbnailUrl(e.target.value)}
@@ -492,10 +492,10 @@ export default function AdminPanel(props) {
               </div>
 
               <div className="sm:col-span-2">
-                <label htmlFor="kk-adminpanel-7" className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 mb-1">
                   {ui.guide_heading}
                 </label>
-                <textarea id="kk-adminpanel-7"
+                <textarea
                   rows={2}
                   value={teacherGuide}
                   onChange={(e) => setTeacherGuide(e.target.value)}
@@ -600,10 +600,10 @@ export default function AdminPanel(props) {
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
             >
               <div>
-                <label htmlFor="kk-adminpanel-8" className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 mb-1">
                   Navê Yekîneyê / Lîstikê
                 </label>
-                <input id="kk-adminpanel-8"
+                <input
                   type="text"
                   value={exUnitTitle}
                   onChange={(e) => setExUnitTitle(e.target.value)}
@@ -612,10 +612,10 @@ export default function AdminPanel(props) {
               </div>
 
               <div>
-                <label htmlFor="kk-adminpanel-9" className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 mb-1">
                   Cureyê Rahênan / Lîstikê
                 </label>
-                <select id="kk-adminpanel-9"
+                <select
                   value={exType}
                   onChange={(e) => setExType(e.target.value)}
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
@@ -631,10 +631,10 @@ export default function AdminPanel(props) {
               </div>
 
               <div>
-                <label htmlFor="kk-adminpanel-10" className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 mb-1">
                   Bersiva Rast
                 </label>
-                <input id="kk-adminpanel-10"
+                <input
                   type="text"
                   required
                   value={exCorrectAnswer}
@@ -644,10 +644,10 @@ export default function AdminPanel(props) {
               </div>
 
               <div className="sm:col-span-2 lg:col-span-3">
-                <label htmlFor="kk-adminpanel-11" className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 mb-1">
                   Pirs / Sernav
                 </label>
-                <input id="kk-adminpanel-11"
+                <input
                   type="text"
                   required
                   value={exQuestion}
@@ -657,10 +657,10 @@ export default function AdminPanel(props) {
               </div>
 
               <div className="sm:col-span-2">
-                <label htmlFor="kk-adminpanel-12" className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 mb-1">
                   Vebijêrk (Her rêzek yek)
                 </label>
-                <textarea id="kk-adminpanel-12"
+                <textarea
                   rows={3}
                   value={exOptionsRaw}
                   onChange={(e) => setExOptionsRaw(e.target.value)}
@@ -670,10 +670,10 @@ export default function AdminPanel(props) {
 
               <div className="space-y-3">
                 <div>
-                  <label htmlFor="kk-adminpanel-13" className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
                     Peyva Armanc / Ravekirin
                   </label>
-                  <input id="kk-adminpanel-13"
+                  <input
                     type="text"
                     value={exExplanation}
                     onChange={(e) => setExExplanation(e.target.value)}
@@ -681,10 +681,10 @@ export default function AdminPanel(props) {
                   />
                 </div>
                 <div>
-                  <label htmlFor="kk-adminpanel-14" className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
                     URL-ya Wêneyî
                   </label>
-                  <input id="kk-adminpanel-14"
+                  <input
                     type="text"
                     value={exImageUrl}
                     onChange={(e) => setExImageUrl(e.target.value)}
@@ -757,7 +757,7 @@ export default function AdminPanel(props) {
               onSubmit={handleAddDictionaryEntry}
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
             >
-              <input aria-label="Peyv (Kurmancî)"
+              <input
                 type="text"
                 required
                 value={newDictWord}
@@ -765,35 +765,35 @@ export default function AdminPanel(props) {
                 placeholder="Peyv (Kurmancî)"
                 className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
               />
-              <input aria-label="Cure (navdêr, lêker...)"
+              <input
                 type="text"
                 value={newDictPos}
                 onChange={(e) => setNewDictPos(e.target.value)}
                 placeholder="Cure (navdêr, lêker...)"
                 className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
               />
-              <input aria-label="Wate (Kurmancî)"
+              <input
                 type="text"
                 value={newDictMeaningKu}
                 onChange={(e) => setNewDictMeaningKu(e.target.value)}
                 placeholder="Wate (Kurmancî)"
                 className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
               />
-              <input aria-label="Karşılığı (Türkçe)"
+              <input
                 type="text"
                 value={newDictMeaningTr}
                 onChange={(e) => setNewDictMeaningTr(e.target.value)}
                 placeholder="Karşılığı (Türkçe)"
                 className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
               />
-              <input aria-label="Meaning (English)"
+              <input
                 type="text"
                 value={newDictMeaningEn}
                 onChange={(e) => setNewDictMeaningEn(e.target.value)}
                 placeholder="Meaning (English)"
                 className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
               />
-              <input aria-label="Hevoka mînak"
+              <input
                 type="text"
                 value={newDictExample}
                 onChange={(e) => setNewDictExample(e.target.value)}
@@ -822,7 +822,7 @@ export default function AdminPanel(props) {
                   onSubmit={handleSaveEditedDictEntry}
                   className="p-4 rounded-2xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
                 >
-                  <input aria-label="Peyv"
+                  <input
                     type="text"
                     required
                     value={editingDictWord}
@@ -830,35 +830,35 @@ export default function AdminPanel(props) {
                     placeholder="Peyv"
                     className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
                   />
-                  <input aria-label="Cure"
+                  <input
                     type="text"
                     value={editingDictPos}
                     onChange={(e) => setEditingDictPos(e.target.value)}
                     placeholder="Cure"
                     className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
                   />
-                  <input aria-label="Wate (KU)"
+                  <input
                     type="text"
                     value={editingDictKu}
                     onChange={(e) => setEditingDictKu(e.target.value)}
                     placeholder="Wate (KU)"
                     className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
                   />
-                  <input aria-label="Wate (TR)"
+                  <input
                     type="text"
                     value={editingDictTr}
                     onChange={(e) => setEditingDictTr(e.target.value)}
                     placeholder="Wate (TR)"
                     className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
                   />
-                  <input aria-label="Wate (EN)"
+                  <input
                     type="text"
                     value={editingDictEn}
                     onChange={(e) => setEditingDictEn(e.target.value)}
                     placeholder="Wate (EN)"
                     className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
                   />
-                  <input aria-label="Hevoka mînak"
+                  <input
                     type="text"
                     value={editingDictExample}
                     onChange={(e) =>
@@ -888,14 +888,14 @@ export default function AdminPanel(props) {
                 </form>
               )}
 
-              <input aria-label="Peyvê bigere (şapkasız jî dibe)..."
+              <input
                 type="text"
                 value={adminDictQuery}
                 onChange={(e) => setAdminDictQuery(e.target.value)}
                 placeholder="Peyvê bigere (şapkasız jî dibe)..."
                 className="w-full max-w-md px-3 py-2 rounded-xl border border-slate-300 text-sm"
               />
-              <p className="text-xs font-semibold text-slate-500">
+              <p className="text-[11px] font-semibold text-slate-500">
                 {adminDictRows.length >= 200
                   ? 'Yekem 200 encam tên nîşandan. Ji bo peyvên din lêgerînê bikar bîne.'
                   : `${adminDictRows.length} encam`}

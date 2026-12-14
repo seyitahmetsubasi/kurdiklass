@@ -4112,19 +4112,19 @@ function FerhengWordPage({
                 </div>
                 {sense.meaning_tr && (
                   <div>
-                    <span className="text-xs font-extrabold text-slate-600 uppercase me-2 inline-block">Türkçe</span>
+                    <span className="text-[11px] font-extrabold text-slate-400 uppercase me-2">Türkçe</span>
                     <span className="font-bold text-slate-900">{sense.meaning_tr}</span>
                   </div>
                 )}
                 {sense.meaning_en && (
                   <div>
-                    <span className="text-xs font-extrabold text-slate-600 uppercase me-2 inline-block">English</span>
+                    <span className="text-[11px] font-extrabold text-slate-400 uppercase me-2">English</span>
                     <span className="font-bold text-slate-900">{sense.meaning_en}</span>
                   </div>
                 )}
                 {sense.meaning_ku && (
                   <div>
-                    <span className="text-xs font-extrabold text-slate-600 uppercase me-2 inline-block">Kurmancî</span>
+                    <span className="text-[11px] font-extrabold text-slate-400 uppercase me-2">Kurmancî</span>
                     <span className="font-semibold text-slate-800">{sense.meaning_ku}</span>
                   </div>
                 )}
@@ -6101,7 +6101,6 @@ export default function App() {
 
       <main
         id="naverok"
-        tabIndex={-1}
         className={
           activeView === 'home'
             ? 'flex-1 w-full'
@@ -6303,7 +6302,7 @@ export default function App() {
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder={ui.search_placeholder}
-                      className="w-full ps-12 pe-4 h-[52px] rounded-2xl bg-white text-ink placeholder:text-muted text-base font-medium focus:outline-none focus:ring-4 focus:ring-sun-400"
+                      className="w-full ps-12 pe-4 h-[52px] rounded-2xl bg-white text-ink placeholder:text-muted/70 text-base font-medium focus:outline-none focus:ring-4 focus:ring-sun-400"
                     />
                   </div>
 
@@ -6449,20 +6448,20 @@ export default function App() {
                                   className="w-full h-full object-cover"
                                 />
                               ) : (
-                                <BookOpen className="w-10 h-10 text-slate-500" aria-hidden="true" />
+                                <BookOpen className="w-10 h-10 text-slate-400" />
                               )}
-                              <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-900/80 text-white text-xs font-extrabold">
+                              <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-900/80 text-white text-[11px] font-extrabold">
                                 {getMediaTypeLabel(item.media_type)}
                               </span>
                               {(item.teacher_guide || item.guide_pdf_url) && (
-                                <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-brand-700 text-white text-xs font-extrabold">
+                                <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-brand-700 text-white text-[11px] font-extrabold">
                                   {ui.card_guide_badge}
                                 </span>
                               )}
                             </div>
 
                             <div className="p-4 space-y-2">
-                              <div className="text-xs font-extrabold uppercase text-brand-700">
+                              <div className="text-[11px] font-extrabold uppercase text-brand-700">
                                 {item.category}
                               </div>
                               <h3 className="text-base font-extrabold text-slate-900 line-clamp-2">
@@ -6477,7 +6476,7 @@ export default function App() {
                           </div>
 
                           <div className="px-4 pb-4 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-                            <div className="text-xs font-bold text-slate-500">
+                            <div className="text-[11px] font-bold text-slate-500">
                               {item.level || ''}
                             </div>
                             <button
@@ -6566,7 +6565,7 @@ export default function App() {
                           className="p-4 rounded-2xl border border-slate-200 hover:border-brand-600 bg-slate-50 hover:bg-brand-50/60 text-left flex items-center justify-between gap-3 transition"
                         >
                           <div>
-                            <div className="text-xs font-extrabold text-brand-700 uppercase">
+                            <div className="text-[11px] font-extrabold text-brand-700 uppercase">
                               {ui.learn_stage_prefix} {idx + 1}
                             </div>
                             <div className="text-sm font-extrabold text-slate-900">
@@ -6616,7 +6615,7 @@ export default function App() {
                     </div>
 
                     {currentQuestion.exercise_type === 'fill' ? (
-                      <input aria-label="Bersiva xwe binivîse..."
+                      <input
                         type="text"
                         value={fillInput}
                         onChange={(e) => setFillInput(e.target.value)}
@@ -6793,7 +6792,7 @@ export default function App() {
                       </span>
                     )}
                   </a>
-                  <span className="hidden sm:inline shrink-0 px-2 py-0.5 rounded-md bg-slate-100 text-xs font-extrabold text-slate-600">
+                  <span className="hidden sm:inline shrink-0 px-2 py-0.5 rounded-md bg-slate-100 text-[11px] font-extrabold text-slate-600">
                     {getFerhengPosList(item, selectedLang)}
                   </span>
                   <button
@@ -6804,7 +6803,7 @@ export default function App() {
                     className={`p-1.5 rounded-lg shrink-0 transition ${
                       copiedWord === item.word
                         ? 'text-brand-700 bg-brand-50'
-                        : 'text-slate-500 hover:text-slate-700 hover:bg-slate-100'
+                        : 'text-slate-300 hover:text-slate-500 hover:bg-slate-100'
                     }`}
                   >
                     {copiedWord === item.word ? <Check className="w-4 h-4" /> : <Link2 className="w-4 h-4" />}
@@ -6815,8 +6814,8 @@ export default function App() {
                     onClick={() => toggleFavoriteWord(item.word)}
                     className={`p-1.5 rounded-lg shrink-0 transition ${
                       isFav
-                        ? 'text-amber-600 bg-amber-50'
-                        : 'text-slate-500 hover:text-slate-700 hover:bg-slate-100'
+                        ? 'text-amber-500 bg-amber-50'
+                        : 'text-slate-300 hover:text-slate-500 hover:bg-slate-100'
                     }`}
                   >
                     <Star className="w-4 h-4" />
@@ -6945,8 +6944,8 @@ export default function App() {
                   </div>
 
                   <div className="relative">
-                    <Search aria-hidden="true" className="w-5 h-5 text-slate-500 absolute left-4 top-1/2 -translate-y-1/2" />
-                    <input aria-label={ui.ferheng_search_placeholder}
+                    <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+                    <input
                       type="text"
                       value={dictQuery}
                       autoComplete="off"
@@ -6966,7 +6965,7 @@ export default function App() {
                         aria-label={ft.clear}
                         onMouseDown={(e) => e.preventDefault()}
                         onClick={() => setDictQuery('')}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
                       >
                         <X className="w-4 h-4" />
                       </button>
@@ -7022,7 +7021,7 @@ export default function App() {
                   <div className="space-y-5">
                     {wordOfTheDay && (
                       <div className="bg-gradient-to-br from-brand-800 via-brand-700 to-brand-600 text-white rounded-2xl p-5 sm:p-6 space-y-2">
-                        <div className="text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                        <div className="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
                           {ft.wordOfDay}
                         </div>
                         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -7036,7 +7035,7 @@ export default function App() {
                           <span className="text-sm font-bold text-slate-200">
                             {getFerhengMeaning(wordOfTheDay, selectedLang)}
                           </span>
-                          <span className="px-2 py-0.5 rounded-md bg-white/10 text-xs font-extrabold">
+                          <span className="px-2 py-0.5 rounded-md bg-white/10 text-[11px] font-extrabold">
                             {getFerhengPosList(wordOfTheDay, selectedLang)}
                           </span>
                         </div>

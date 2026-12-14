@@ -116,7 +116,7 @@ export function TextEditDialog({
               <div>
                 <span className="font-bold">Cih:</span> {sectionLabel(picked.section)} · {picked.label}
               </div>
-              <div className="text-slate-600 break-all">{picked.key}</div>
+              <div className="text-slate-400 break-all">{picked.key}</div>
             </div>
 
             {picked.lang !== ALL_LANG ? (
@@ -146,11 +146,11 @@ export function TextEditDialog({
               className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
             />
             {/\{\w+\}/.test(picked.def) && (
-              <p className="text-xs text-slate-500">
+              <p className="text-[11px] text-slate-500">
                 Nîşanên wek {'{n}'} an {'{name}'} bihêle; malper li şûna wan hejmar an nav dide.
               </p>
             )}
-            <div className="text-xs text-slate-500">
+            <div className="text-[11px] text-slate-500">
               <span className="font-bold">Nivîsa bingehîn:</span>{' '}
               <span dir="auto">{picked.def || '—'}</span>
             </div>
@@ -349,8 +349,8 @@ export function TextEditorPanel({ catalog, catalogIndex, overrides, langOptions,
       </div>
 
       <div className="relative max-w-md">
-        <Search className="w-4 h-4 absolute left-3 top-2.5 text-slate-500" />
-        <input aria-label="Li nivîsê bigere (mînak: Destpêk)"
+        <Search className="w-4 h-4 absolute left-3 top-2.5 text-slate-400" />
+        <input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -373,14 +373,14 @@ export function TextEditorPanel({ catalog, catalogIndex, overrides, langOptions,
                 changed ? 'bg-amber-50 border-amber-300' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'
               }`}
             >
-              <span className="text-xs font-bold text-slate-500 sm:w-56 shrink-0 break-all">
+              <span className="text-[11px] font-bold text-slate-500 sm:w-56 shrink-0 break-all">
                 {e.label}
                 {e.lang === ALL_LANG && ' · hemû ziman'}
               </span>
               <span className="text-sm text-slate-900 flex-1 break-words" dir={RTL.includes(e.lang) ? 'rtl' : 'auto'}>
                 {effectiveText(e, overrides) || '—'}
               </span>
-              <span className="text-xs font-bold text-brand-700 shrink-0">{changed ? 'Guhertî · ' : ''}Biguherîne</span>
+              <span className="text-[11px] font-bold text-brand-700 shrink-0">{changed ? 'Guhertî · ' : ''}Biguherîne</span>
             </button>
           );
         })}
@@ -403,7 +403,7 @@ export function TextEditorPanel({ catalog, catalogIndex, overrides, langOptions,
           onClose={() => setEditing(null)}
         />
       )}
-      <p className="text-xs text-slate-500">Ziman: {langName(lang, langOptions)}</p>
+      <p className="text-[11px] text-slate-500">Ziman: {langName(lang, langOptions)}</p>
     </div>
   );
 }

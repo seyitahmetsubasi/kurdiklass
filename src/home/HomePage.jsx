@@ -189,7 +189,7 @@ export default function HomePage({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t.placeholder}
-                className="flex-[1_1_220px] min-w-0 h-[52px] border-0 px-3.5 text-[17px] text-ink bg-transparent placeholder:text-muted focus:outline-none"
+                className="flex-[1_1_220px] min-w-0 h-[52px] border-0 px-3.5 text-[17px] text-ink bg-transparent placeholder:text-muted/70 focus:outline-none"
               />
               <button
                 type="submit"

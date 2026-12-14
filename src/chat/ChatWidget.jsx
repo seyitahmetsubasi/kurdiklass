@@ -249,7 +249,7 @@ export default function ChatWidget({ t, lang, isAdmin, adminUnread = 0, activeVi
                       mine ? 'bg-brand-700 text-white' : 'bg-white text-ink border border-sand'
                     }`}
                   >
-                    <p className="text-xs font-bold opacity-75 mb-0.5">
+                    <p className="text-[11px] font-bold opacity-75 mb-0.5">
                       {mine ? t.chat_you : t.chat_team} · {formatChatTime(m.created_at, lang)}
                     </p>
                     {m.body}
@@ -321,7 +321,7 @@ export default function ChatWidget({ t, lang, isAdmin, adminUnread = 0, activeVi
               </button>
             </div>
             {error && <p className="text-sm font-bold text-kilim">{error}</p>}
-            <p className="text-xs text-muted">{t.chat_privacy}</p>
+            <p className="text-[11px] text-muted">{t.chat_privacy}</p>
           </form>
         </section>
       )}

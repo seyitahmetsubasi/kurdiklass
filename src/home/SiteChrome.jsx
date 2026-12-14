@@ -11,7 +11,6 @@ import {
   X
 } from 'lucide-react';
 import { KilimBand } from './HomePage';
-import A11yMenu from './A11yMenu';
 
 // Rêza beşan: di menuya sereke, menuya telefonê û binê rûpelê de wek hev e.
 export const SITE_SECTIONS = [
@@ -122,7 +121,6 @@ export function SiteHeader({
               {t.admin}
             </a>
           )}
-          <A11yMenu t={t} />
           <LanguageSelect
             t={t}
             value={lang}
@@ -197,7 +195,7 @@ export function BottomBar({ t, activeView, onNavigate, paths }) {
                 }`}
               >
                 <Icon aria-hidden="true" className="w-6 h-6" />
-                <span className="kk-tabname max-w-full px-0.5 truncate">{t[s.tab]}</span>
+                <span className="max-w-full px-0.5 truncate">{t[s.tab]}</span>
               </a>
             </li>
           );
