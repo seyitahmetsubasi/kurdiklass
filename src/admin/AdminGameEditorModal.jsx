@@ -124,10 +124,10 @@ export default function AdminGameEditorModal({ exercise, onClose, onSaved, onUpl
           className="grid grid-cols-1 sm:grid-cols-2 gap-4"
         >
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
+            <label htmlFor="kk-admingameeditormodal-1" className="block text-xs font-bold text-slate-700 mb-1">
               Navê Lîstikê / Qonaxê
             </label>
-            <input
+            <input id="kk-admingameeditormodal-1"
               type="text"
               required
               value={unitTitle}
@@ -137,10 +137,10 @@ export default function AdminGameEditorModal({ exercise, onClose, onSaved, onUpl
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
+            <label htmlFor="kk-admingameeditormodal-2" className="block text-xs font-bold text-slate-700 mb-1">
               Cureyê Lîstikê
             </label>
-            <select
+            <select id="kk-admingameeditormodal-2"
               value={exerciseType}
               onChange={(e) => setExerciseType(e.target.value)}
               className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
@@ -157,10 +157,10 @@ export default function AdminGameEditorModal({ exercise, onClose, onSaved, onUpl
           </div>
 
           <div className="sm:col-span-2">
-            <label className="block text-xs font-bold text-slate-700 mb-1">
+            <label htmlFor="kk-admingameeditormodal-3" className="block text-xs font-bold text-slate-700 mb-1">
               Sernav / Pirs
             </label>
-            <input
+            <input id="kk-admingameeditormodal-3"
               type="text"
               required
               value={questionText}
@@ -170,10 +170,10 @@ export default function AdminGameEditorModal({ exercise, onClose, onSaved, onUpl
           </div>
 
           <div className="sm:col-span-2">
-            <label className="block text-xs font-bold text-slate-700 mb-1">
+            <label htmlFor="kk-admingameeditormodal-4" className="block text-xs font-bold text-slate-700 mb-1">
               Vebijêrk / Peyv=Wêne / Tîp=Peyv / Îndeks (Her rêzek yek)
             </label>
-            <textarea
+            <textarea id="kk-admingameeditormodal-4"
               rows={4}
               value={optionsRaw}
               onChange={(e) => setOptionsRaw(e.target.value)}
@@ -182,10 +182,10 @@ export default function AdminGameEditorModal({ exercise, onClose, onSaved, onUpl
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
+            <label htmlFor="kk-admingameeditormodal-5" className="block text-xs font-bold text-slate-700 mb-1">
               Bersiva Rast
             </label>
-            <input
+            <input id="kk-admingameeditormodal-5"
               type="text"
               required
               value={correctAnswer}
@@ -195,11 +195,12 @@ export default function AdminGameEditorModal({ exercise, onClose, onSaved, onUpl
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
+            <label htmlFor="kk-game-image" className="block text-xs font-bold text-slate-700 mb-1">
               Wêne (Ji Komputerê)
             </label>
             <div className="flex gap-2">
               <input
+                id="kk-game-image"
                 type="text"
                 value={imageUrl}
                 onChange={(e) => setImageUrl(e.target.value)}
@@ -219,10 +220,10 @@ export default function AdminGameEditorModal({ exercise, onClose, onSaved, onUpl
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
+            <label htmlFor="kk-admingameeditormodal-6" className="block text-xs font-bold text-slate-700 mb-1">
               Deng (Audio URL)
             </label>
-            <input
+            <input id="kk-admingameeditormodal-6"
               type="text"
               value={audioUrl}
               onChange={(e) => setAudioUrl(e.target.value)}
@@ -231,10 +232,10 @@ export default function AdminGameEditorModal({ exercise, onClose, onSaved, onUpl
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
+            <label htmlFor="kk-admingameeditormodal-7" className="block text-xs font-bold text-slate-700 mb-1">
               Peyva Armanc / Ravekirin
             </label>
-            <input
+            <input id="kk-admingameeditormodal-7"
               type="text"
               value={explanation}
               onChange={(e) => setExplanation(e.target.value)}

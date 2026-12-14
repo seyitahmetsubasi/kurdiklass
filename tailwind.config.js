@@ -1,3 +1,5 @@
+import defaultColors from 'tailwindcss/colors'
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -11,6 +13,9 @@ export default {
         nav: '900px'
       },
       colors: {
+        // Gewra navîn hinekî tarîtir e, da ku nivîs li ser zemînên ronî
+        // (krem, slate-100) bi kêmî 4.5:1 were xwendin (WCAG AA).
+        slate: { ...defaultColors.slate, 500: '#5f6b7e' },
         brand: {
           50: '#E6F0EB',
           100: '#D3E6DC',

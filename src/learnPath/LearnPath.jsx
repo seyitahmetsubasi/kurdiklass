@@ -170,7 +170,7 @@ function Bubbles({ lines, blankValue, lang }) {
           >
             <Avatar who={line.who} size={48} />
             <div className={`space-y-0.5 ${right ? 'items-end' : ''}`}>
-              <div className="text-[11px] font-extrabold text-slate-500">
+              <div className="text-xs font-extrabold text-slate-500">
                 {characterName(line.who, lang)}
               </div>
               <div
@@ -178,7 +178,7 @@ function Bubbles({ lines, blankValue, lang }) {
                   line.blank
                     ? blankValue
                       ? 'bg-brand-50 border-brand-300 text-brand-800'
-                      : 'bg-white border-dashed border-slate-300 text-slate-400'
+                      : 'bg-white border-dashed border-slate-300 text-slate-500'
                     : 'bg-white border-slate-200 text-slate-900'
                 } ${right ? 'rounded-br-md' : 'rounded-bl-md'}`}
               >
@@ -232,7 +232,7 @@ function IntroExercise({ ex, t }) {
   if (ex.letter) {
     return (
       <div className="space-y-4">
-        <div className="text-[11px] font-extrabold uppercase tracking-wider text-brand-700">
+        <div className="text-xs font-extrabold uppercase tracking-wider text-brand-700">
           {t.new_letter}
         </div>
         <div className="flex items-center gap-4">
@@ -266,7 +266,7 @@ function IntroExercise({ ex, t }) {
   }
   return (
     <div className="space-y-4">
-      <div className="text-[11px] font-extrabold uppercase tracking-wider text-brand-700">
+      <div className="text-xs font-extrabold uppercase tracking-wider text-brand-700">
         {t.new_word}
       </div>
       <div className="flex flex-wrap items-baseline gap-3">
@@ -297,7 +297,7 @@ function ChoiceExercise({ ex, value, setValue, locked, t }) {
             {ex.masked[0]}
             <span
               className={`inline-block min-w-[1.4em] mx-0.5 px-1 rounded-lg border-b-4 ${
-                value ? 'text-red-600 border-red-300 bg-red-50' : 'text-slate-400 border-slate-400 bg-slate-100'
+                value ? 'text-red-600 border-red-300 bg-red-50' : 'text-slate-600 border-slate-400 bg-slate-100'
               }`}
             >
               {value ? (ex.masked[0] ? value.toLowerCase() : value) : '?'}
@@ -413,7 +413,7 @@ function MatchExercise({ ex, setValue, locked, onMistake, t }) {
   const cls = (isMatched, isSel, isWrong) =>
     `w-full p-3 rounded-xl border-2 border-b-4 text-base font-extrabold transition ${
       isMatched
-        ? 'bg-emerald-50 border-emerald-300 text-emerald-700 opacity-70'
+        ? 'bg-emerald-50 border-emerald-300 text-emerald-800 opacity-80'
         : isWrong
         ? 'bg-rose-50 border-rose-400 text-rose-700'
         : isSel
@@ -616,7 +616,7 @@ function LessonPlayer({ unit, lesson, practice, hearts, t, onLoseHeart, onExit, 
         )}
       </div>
 
-      <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+      <div className="text-xs font-extrabold uppercase tracking-wider text-slate-600">
         <bdi>{unit.title} · {lesson.title}</bdi>
       </div>
 
@@ -746,6 +746,15 @@ function UnitWords({ unit }) {
 // Bi tikandinê mezin dibe (li ser telefonê dikare were kişandin û mezinkirin).
 function UnitPoster({ poster, t, canStart, onStart }) {
   const [open, setOpen] = useState(false);
+  // Bi bişkoka Escape jî tê girtin.
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (e) => {
@@ -951,7 +960,7 @@ export default function LearnPath({
             <Heart className="w-4 h-4 fill-rose-500 text-rose-500" />
             {progress.hearts} / {MAX_HEARTS}
             {progress.hearts < MAX_HEARTS && (
-              <span className="font-bold text-rose-500 tabular-nums">
+              <span className="font-bold text-rose-700 tabular-nums">
                 · {t.next_heart} {formatMs(nextHeartIn)}
               </span>
             )}
@@ -985,7 +994,7 @@ export default function LearnPath({
               <div key={unit.id} className="space-y-6">
                 <div className="rounded-2xl bg-brand-700 text-white p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-brand-100">
+                    <div className="text-xs font-extrabold uppercase tracking-wider text-brand-100">
                       {t.unit} {unitIdx + 1} · {doneCount}/{unit.lessons.length} {t.lesson_count}
                       {unitDone && ` · ✓ ${t.unit_done}`}
                     </div>
@@ -1064,7 +1073,7 @@ export default function LearnPath({
                           }`}
                         >
                           {state === 'locked' ? (
-                            <Lock className="w-7 h-7 text-slate-400" />
+                            <Lock className="w-7 h-7 text-slate-500" aria-hidden="true" />
                           ) : (
                             <span aria-hidden>{lesson.icon}</span>
                           )}
@@ -1082,7 +1091,7 @@ export default function LearnPath({
                           <div className="text-xs font-black text-slate-800">
                             {t.lesson} {i + 1}: {lesson.title}
                           </div>
-                          <div className="text-[11px] font-bold text-slate-500">
+                          <div className="text-xs font-bold text-slate-500">
                             {state === 'locked'
                               ? t.locked
                               : state === 'done'
@@ -1097,7 +1106,7 @@ export default function LearnPath({
               </div>
             );
           })}
-          <p className="text-[11px] font-bold text-slate-400 text-center">{t.practice_note}</p>
+          <p className="text-xs font-bold text-slate-600 text-center">{t.practice_note}</p>
         </div>
       )}
     </div>

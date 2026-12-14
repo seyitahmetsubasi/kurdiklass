@@ -172,7 +172,7 @@ export default function AdminInbox({ t, lang, onUnreadChange }) {
                   <span className="min-w-0">
                     <span className={`block text-sm truncate ${c.admin_unread > 0 ? 'font-black text-slate-900' : 'font-bold text-slate-700'}`}>
                       {nameOf(c)}
-                      {c.blocked && <span className="ms-2 text-[11px] text-red-700">({t.chat_admin_blocked})</span>}
+                      {c.blocked && <span className="ms-2 text-xs text-red-700">({t.chat_admin_blocked})</span>}
                     </span>
                     <span className="block text-xs text-slate-500 truncate">
                       {[c.visitor_email, c.lang, formatChatTime(c.last_message_at, lang)].filter(Boolean).join(' · ')}
@@ -242,7 +242,7 @@ export default function AdminInbox({ t, lang, onUnreadChange }) {
                       mine ? 'bg-brand-700 text-white' : 'bg-white border border-slate-200 text-slate-900'
                     }`}
                   >
-                    <p className="text-[11px] font-bold opacity-75 mb-0.5">
+                    <p className="text-xs font-bold opacity-75 mb-0.5">
                       {mine ? t.chat_team : nameOf(selected)} · {formatChatTime(m.created_at, lang)}
                     </p>
                     {m.body}
@@ -272,7 +272,7 @@ export default function AdminInbox({ t, lang, onUnreadChange }) {
             </button>
           </form>
           {msg && <p className="text-xs font-bold text-red-700">{msg}</p>}
-          <p className="text-[11px] text-slate-500">{t.chat_admin_note}</p>
+          <p className="text-xs text-slate-500">{t.chat_admin_note}</p>
         </div>
       )}
     </div>

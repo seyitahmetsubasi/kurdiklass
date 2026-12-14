@@ -11,6 +11,7 @@ import {
   X
 } from 'lucide-react';
 import { KilimBand } from './HomePage';
+import A11yMenu from './A11yMenu';
 
 // Rêza beşan: di menuya sereke, menuya telefonê û binê rûpelê de wek hev e.
 export const SITE_SECTIONS = [
@@ -121,6 +122,7 @@ export function SiteHeader({
               {t.admin}
             </a>
           )}
+          <A11yMenu t={t} />
           <LanguageSelect
             t={t}
             value={lang}

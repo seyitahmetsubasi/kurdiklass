@@ -10,15 +10,105 @@
   html[dir='rtl'] p {
     line-height: 1.8;
   }
+  /* Odaka klavyeyê: xeleka zer û li hundir xeleka tarî, da ku li ser zemînê ronî
+     û tarî jî bi kêmî 3:1 xuya bibe (WCAG 2.4.7 / 1.4.11). */
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
   select:focus-visible,
-  textarea:focus-visible {
-    outline: 3px solid #f2b630;
+  textarea:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible,
+  [role='button']:focus-visible,
+  [role='switch']:focus-visible {
+    outline: 3px solid #f2b630 !important;
     outline-offset: 2px;
+    box-shadow: 0 0 0 2px #143d2f !important;
+  }
+  /* Rêya derbasbûnê ya "Here naverokê" dema hate hilbijartin xuya dibe. */
+  main:focus {
+    outline: none;
   }
 }
+
+/* --- Gihîştbarî ------------------------------------------------------- */
+
+/* Mezinahiya nivîsê (rem bi hemû malperê re mezin dibe). */
+html.kk-size-1 {
+  font-size: 112.5%;
+}
+html.kk-size-2 {
+  font-size: 125%;
+}
+
+/* Kêmkirina tevgerê: ji mîhenga cîhazê an jî ji panelê. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.kk-reduce-motion *,
+html.kk-reduce-motion *::before,
+html.kk-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Tîpa xwendina hêsan (OpenDyslexic, ji malperê bixwe tê barkirin). */
+html.kk-font-readable body,
+html.kk-font-readable .font-display,
+html.kk-font-readable .font-sans,
+html.kk-font-readable button,
+html.kk-font-readable input,
+html.kk-font-readable select,
+html.kk-font-readable textarea {
+  font-family: 'OpenDyslexic', 'Noto Sans', 'Noto Sans Arabic', system-ui, sans-serif !important;
+}
+
+/* Navbera fireh di nav rêz, tîp û peyvan de (WCAG 1.4.12). */
+html.kk-spacing body {
+  letter-spacing: 0.06em;
+  word-spacing: 0.16em;
+}
+html.kk-spacing p,
+html.kk-spacing li,
+html.kk-spacing dd {
+  line-height: 1.8 !important;
+}
+
+/* Kontrasta bilind: zemîna spî, nivîsa tarî, sînorên xurt, girêdanên binxêzkirî. */
+html.kk-contrast body,
+html.kk-contrast .bg-cream,
+html.kk-contrast .bg-slate-50,
+html.kk-contrast .bg-\[\#F4F0EA\] {
+  background-color: #ffffff !important;
+}
+html.kk-contrast :is(.text-muted, .text-slate-400, .text-slate-500, .text-slate-600, .text-slate-700, .text-slate-800, .text-ink) {
+  color: #111111 !important;
+}
+html.kk-contrast :is(.text-brand-600, .text-brand-700) {
+  color: #0e2c22 !important;
+}
+html.kk-contrast :is(.border-sand, .border-slate-100, .border-slate-200, .border-slate-300, .border-\[\#D9D0C3\]) {
+  border-color: #3f3a36 !important;
+}
+html.kk-contrast ::placeholder {
+  color: #3f3a36 !important;
+  opacity: 1;
+}
+html.kk-contrast main a:not([class*='bg-']),
+html.kk-contrast footer a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 
 .kk-kilim {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18'%3E%3Cpath d='M0 9 L9 0 L18 9 L9 18 Z' fill='%23F2B630'/%3E%3Cpath d='M18 9 L27 0 L36 9 L27 18 Z' fill='%23C8102E'/%3E%3Cpath d='M6 9 L9 6 L12 9 L9 12 Z' fill='%231F5A45'/%3E%3C/svg%3E");
