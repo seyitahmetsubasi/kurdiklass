@@ -55,6 +55,7 @@ import { setOverrideStore, withOverrides, getOverrideAll } from './textOverrides
 import { buildTextCatalog } from './admin/textCatalog';
 import ChatWidget, { useAdminChatUnread } from './chat/ChatWidget';
 import { ErrorBoundary } from './ErrorScreens';
+import { SectionErrorTest, pageErrorTest } from './hataTesti';
 import {
   SUPABASE_MAX_UPLOAD_BYTES,
   callMigration,
@@ -6067,6 +6068,7 @@ export default function App() {
     );
   };
 
+  pageErrorTest();
   return (
     <div className="min-h-screen bg-cream text-ink flex flex-col">
       <a
@@ -6113,6 +6115,7 @@ export default function App() {
           resetKey={activeView}
           onHome={() => navigateTo('home')}
         >
+          <SectionErrorTest />
         {activeView === 'home' && (
           <HomePage
             t={siteText}
