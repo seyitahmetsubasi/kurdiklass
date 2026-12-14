@@ -15,6 +15,8 @@ export function GET() {
   const cfg = r2Config();
   return json({
     r2: cfg.enabled,
+    // Only the names of settings that are missing, never their values.
+    missing: cfg.missing,
     maxBytes: cfg.enabled ? R2_MAX_UPLOAD_BYTES : SUPABASE_MAX_UPLOAD_BYTES
   });
 }
