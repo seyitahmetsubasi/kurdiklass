@@ -1,0 +1,93 @@
+name: Veritabanı yedeği (haftalık)
+
+# Her pazar 03:00 (İstanbul) Supabase veritabanının yedeğini alır.
+# Yedek şifrelenir (BACKUP_PASSPHRASE) ve bu çalışmanın "Artifacts" bölümünde 90 gün saklanır.
+# Depo herkese açık olduğu için şifresiz dosya hiçbir zaman yüklenmez.
+# Gerekli gizli bilgiler (Settings > Secrets and variables > Actions):
+#   SUPABASE_DB_URL    : Supabase "Session pooler" bağlantı adresi (şifre içinde)
+#   BACKUP_PASSPHRASE  : yedeği açmak için kendi belirlediğin parola
+
+on:
+  schedule:
+    - cron: '0 0 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-yedek
+  cancel-in-progress: false
+
+jobs:
+  yedek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Gizli bilgileri kontrol et
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then echo "::error::SUPABASE_DB_URL eksik"; exit 1; fi
+          if [ -z "$BACKUP_PASSPHRASE" ]; then echo "::error::BACKUP_PASSPHRASE eksik"; exit 1; fi
+          if [ "${#BACKUP_PASSPHRASE}" -lt 12 ]; then echo "::error::BACKUP_PASSPHRASE en az 12 karakter olmalı"; exit 1; fi
+          case "$SUPABASE_DB_URL" in
+            *YOUR-PASSWORD*) echo "::error::SUPABASE_DB_URL içinde [YOUR-PASSWORD] hâlâ duruyor, gerçek şifreyi yaz"; exit 1;;
+            *pooler.supabase.com*) ;;
+            *) echo "::warning::Adres 'pooler.supabase.com' içermiyor. GitHub sunucuları doğrudan bağlantıya ulaşamayabilir, 'Session pooler' adresini kullan.";;
+          esac
+
+      - name: Supabase CLI kur
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Yedeği al
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          mkdir -p yedek
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f yedek/roles.sql --role-only
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f yedek/schema.sql
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f yedek/data.sql --use-copy --data-only
+
+      - name: Yedeği kontrol et
+        run: |
+          set -euo pipefail
+          for f in roles schema data; do
+            test -s "yedek/$f.sql" || { echo "::error::$f.sql boş"; exit 1; }
+          done
+          grep -q 'COPY "public"."dictionary"\|COPY public.dictionary ' yedek/data.sql || { echo "::error::Sözlük tablosu yedekte yok"; exit 1; }
+          echo "Dosya boyutları:"; ls -la yedek
+          echo "Yedeklenen tablo sayısı: $(grep -c '^COPY ' yedek/data.sql)"
+
+      - name: Sıkıştır ve şifrele
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          ad="kurdiklass-db-$(date -u +%Y-%m-%d)"
+          echo "AD=$ad" >> "$GITHUB_ENV"
+          tar -czf "$ad.tar.gz" -C yedek .
+          printf '%s' "$BACKUP_PASSPHRASE" > .parola
+          gpg --batch --yes --pinentry-mode loopback --passphrase-file .parola \
+              --symmetric --cipher-algo AES256 -o "$ad.tar.gz.gpg" "$ad.tar.gz"
+          # Şifresiz dosyaları hemen sil
+          shred -u .parola "$ad.tar.gz" || rm -f .parola "$ad.tar.gz"
+          rm -rf yedek
+          # Şifreli dosyanın açılabildiğini dene
+          printf '%s' "$BACKUP_PASSPHRASE" > .parola
+          gpg --batch --pinentry-mode loopback --passphrase-file .parola -d "$ad.tar.gz.gpg" | tar -tzf - > /dev/null
+          shred -u .parola || rm -f .parola
+          ls -la "$ad.tar.gz.gpg"
+
+      - name: Şifreli yedeği sakla (90 gün)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.AD }}
+          path: ${{ env.AD }}.tar.gz.gpg
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
