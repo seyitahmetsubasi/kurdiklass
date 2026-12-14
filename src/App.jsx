@@ -1,4 +1,6 @@
 import React, {
+  Suspense,
+  lazy,
   useCallback,
   useEffect,
   useMemo,
@@ -41,7 +43,6 @@ import {
 } from 'lucide-react';
 import { supabase } from './supabaseClient';
 import { ferhengWordFromPath, ferhengWordPath } from './ferhengUrl';
-import LearnPath from './learnPath/LearnPath';
 import { localDay, previousDay, loadProgress } from './learnPath/progress';
 import LEARN_PATH_UNITS from './learnPath/units';
 import { localizeUnit } from './learnPath/i18n';
@@ -52,9 +53,7 @@ import { EbookPage, TeacherPage } from './home/SectionPages';
 import { getSiteText } from './home/siteText';
 import { setOverrideStore, withOverrides, getOverrideAll } from './textOverrides';
 import { buildTextCatalog } from './admin/textCatalog';
-import { InlineTextEditor, TextEditorPanel } from './admin/TextEditing';
 import ChatWidget, { useAdminChatUnread } from './chat/ChatWidget';
-import AdminInbox from './chat/AdminInbox';
 import {
   SUPABASE_MAX_UPLOAD_BYTES,
   callMigration,
@@ -73,6 +72,23 @@ const VIEW_PATHS = {
   teacher: '/mamoste',
   admin: '/reveber'
 };
+
+
+// Beşên giran an tenê-rêveber cuda tên barkirin, da ku rûpela pêşîn zûtir vebe.
+const LearnPath = lazy(() => import('./learnPath/LearnPath'));
+const AdminPanel = lazy(() => import('./admin/AdminPanel'));
+const AdminGameEditorModal = lazy(() => import('./admin/AdminGameEditorModal'));
+const InlineTextEditor = lazy(() =>
+  import('./admin/TextEditing').then((m) => ({ default: m.InlineTextEditor }))
+);
+
+function LazyFallback() {
+  return (
+    <div className="py-16 flex justify-center" role="status" aria-busy="true">
+      <span className="h-8 w-8 rounded-full border-4 border-brand-100 border-t-brand-700 animate-spin" />
+    </div>
+  );
+}
 
 function viewFromPath(pathname) {
   const clean = String(pathname || '/').replace(/\/+$/, '') || '/';
@@ -124,268 +140,8 @@ function normalizeDictionaryEntry(entry = {}) {
   };
 }
 
-function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
-  const [unitTitle, setUnitTitle] = useState(exercise?.unit_title || '');
-  const [exerciseType, setExerciseType] = useState(
-    exercise?.exercise_type || 'match'
-  );
-  const [questionText, setQuestionText] = useState(
-    exercise?.question_text || ''
-  );
-  const [optionsRaw, setOptionsRaw] = useState(
-    Array.isArray(exercise?.options) ? exercise.options.join('\n') : ''
-  );
-  const [correctAnswer, setCorrectAnswer] = useState(
-    exercise?.correct_answer || ''
-  );
-  const [explanation, setExplanation] = useState(exercise?.explanation || '');
-  const [imageUrl, setImageUrl] = useState(exercise?.image_url || '');
-  const [audioUrl, setAudioUrl] = useState(exercise?.audio_url || '');
-  const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState(false);
-  const [errorMsg, setErrorMsg] = useState('');
 
-  useEffect(() => {
-    setUnitTitle(exercise?.unit_title || '');
-    setExerciseType(exercise?.exercise_type || 'match');
-    setQuestionText(exercise?.question_text || '');
-    setOptionsRaw(
-      Array.isArray(exercise?.options) ? exercise.options.join('\n') : ''
-    );
-    setCorrectAnswer(exercise?.correct_answer || '');
-    setExplanation(exercise?.explanation || '');
-    setImageUrl(exercise?.image_url || '');
-    setAudioUrl(exercise?.audio_url || '');
-    setErrorMsg('');
-  }, [exercise]);
-
-  if (!exercise) return null;
-
-  const handleImagePick = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file || typeof onUploadImage !== 'function') return;
-    setUploading(true);
-    setErrorMsg('');
-    try {
-      const url = await onUploadImage(file, 'exercises');
-      if (url) setImageUrl(url);
-    } catch (err) {
-      setErrorMsg('Wêne nehat barkirin: ' + (err?.message || 'Xeletiya nediyar'));
-    } finally {
-      setUploading(false);
-    }
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setSaving(true);
-    setErrorMsg('');
-    try {
-      const parsedOptions = optionsRaw
-        .split('\n')
-        .map((line) => line.trim())
-        .filter(Boolean);
-
-      const payload = {
-        unit_title: unitTitle.trim(),
-        exercise_type: exerciseType,
-        question_text: questionText.trim(),
-        options: parsedOptions,
-        correct_answer: correctAnswer.trim(),
-        explanation: explanation.trim(),
-        image_url: imageUrl.trim(),
-        audio_url: audioUrl.trim()
-      };
-
-      const { error } = await supabase
-        .from('kurmanci_exercises')
-        .update(payload)
-        .eq('id', exercise.id);
-
-      if (error) throw error;
-      if (typeof onSaved === 'function') await onSaved();
-      onClose();
-    } catch (err) {
-      setErrorMsg('Tomarkirin bi ser neket: ' + (err?.message || 'Xeletiya nediyar'));
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  return (
-    <div
-      className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4"
-      onClick={onClose}
-    >
-      <div
-        className="bg-white border border-slate-200 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-          <h3 className="text-lg font-extrabold text-slate-900">
-            Lîstikê Biguherîne (Admin Formu — #{exercise.id})
-          </h3>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-
-        {errorMsg && (
-          <div className="p-3 rounded-xl bg-red-50 text-red-700 border border-red-200 text-xs font-bold">
-            {errorMsg}
-          </div>
-        )}
-
-        <form
-          onSubmit={handleSubmit}
-          className="grid grid-cols-1 sm:grid-cols-2 gap-4"
-        >
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              Navê Lîstikê / Qonaxê
-            </label>
-            <input
-              type="text"
-              required
-              value={unitTitle}
-              onChange={(e) => setUnitTitle(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              Cureyê Lîstikê
-            </label>
-            <select
-              value={exerciseType}
-              onChange={(e) => setExerciseType(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-            >
-              <option value="match">Hevberkirin (Match)</option>
-              <option value="first_letter">Tîpa Pêşîn Bibîne (First Letter)</option>
-              <option value="memory">Lîstika Bîrê (Memory Cards)</option>
-              <option value="missing_letter">Tîpa Kêm Dagire (Missing Letter)</option>
-              <option value="choice">Hilbijartin (Choice)</option>
-              <option value="sentence">Hevok (Sentence)</option>
-              <option value="fill">Valahî Dagirtin (Fill)</option>
-              <option value="image">Wêne (Image)</option>
-            </select>
-          </div>
-
-          <div className="sm:col-span-2">
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              Sernav / Pirs
-            </label>
-            <input
-              type="text"
-              required
-              value={questionText}
-              onChange={(e) => setQuestionText(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-            />
-          </div>
-
-          <div className="sm:col-span-2">
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              Vebijêrk / Peyv=Wêne / Tîp=Peyv / Îndeks (Her rêzek yek)
-            </label>
-            <textarea
-              rows={4}
-              value={optionsRaw}
-              onChange={(e) => setOptionsRaw(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              Bersiva Rast
-            </label>
-            <input
-              type="text"
-              required
-              value={correctAnswer}
-              onChange={(e) => setCorrectAnswer(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              Wêne (Ji Komputerê)
-            </label>
-            <div className="flex gap-2">
-              <input
-                type="text"
-                value={imageUrl}
-                onChange={(e) => setImageUrl(e.target.value)}
-                className="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm"
-              />
-              <label className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold cursor-pointer flex items-center gap-1">
-                <Upload className="w-3.5 h-3.5" />
-                <span>{uploading ? '...' : 'Wêne'}</span>
-                <input
-                  type="file"
-                  accept="image/*"
-                  onChange={handleImagePick}
-                  className="hidden"
-                />
-              </label>
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              Deng (Audio URL)
-            </label>
-            <input
-              type="text"
-              value={audioUrl}
-              onChange={(e) => setAudioUrl(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              Peyva Armanc / Ravekirin
-            </label>
-            <input
-              type="text"
-              value={explanation}
-              onChange={(e) => setExplanation(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-            />
-          </div>
-
-          <div className="sm:col-span-2 flex justify-end gap-2 pt-2">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold"
-            >
-              Betal Bike
-            </button>
-            <button
-              type="submit"
-              disabled={saving}
-              className="px-5 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold"
-            >
-              {saving ? 'Tê tomarkirin...' : 'Guherandinê Tomar Bike'}
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  );
-}
-
-const ACCEPTED_CONTENT_TYPES =
+export const ACCEPTED_CONTENT_TYPES =
   'video/*,audio/*,application/pdf,.ppt,.pptx,.odp,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.oasis.opendocument.presentation,image/*';
 
 // Mezinahiya herî zêde ji /api/r2-upload tê: bi Cloudflare R2 5 GB, bê R2 (Supabase) 50 MB.
@@ -483,7 +239,7 @@ function normalizeCategoryList(list) {
   return out;
 }
 
-const DEFAULT_MEDIA_TYPES = [
+export const DEFAULT_MEDIA_TYPES = [
   { id: 'video', label: 'Vîdyo', icon: Video },
   { id: 'audio', label: 'Deng', icon: Headphones },
   { id: 'pdf', label: 'PDF / Belge', icon: FileText },
@@ -497,14 +253,14 @@ const MEDIA_LABELS_I18N = {
   image: { KU: 'Wêne / Infografîk', ZZA: 'Dîmen / Înfografîk', CKB: 'وێنە / ئینفۆگرافیک', TR: 'Görsel / İnfografik', EN: 'Image / Infographic', DE: 'Bild / Infografik', FR: 'Image / Infographie', IT: 'Immagine / Infografica', AR: 'صورة / إنفوجرافيك', FA: 'تصویر / اینفوگرافیک' }
 };
 
-const DEFAULT_LEVELS = [
+export const DEFAULT_LEVELS = [
   'Destpêk (A1-A2)',
   'Navîn (B1-B2)',
   'Pêşketî (C1-C2)',
   'Zarok'
 ];
 
-const DEFAULT_GRADES = [
+export const DEFAULT_GRADES = [
   'Pola 1-4',
   'Pola 5-8',
   'Lîse / Zanîngeh',
@@ -556,7 +312,7 @@ function detectBrowserLang() {
   return 'KU';
 }
 
-const LANGUAGE_OPTIONS = [
+export const LANGUAGE_OPTIONS = [
   { code: 'KU', nativeName: 'Kurmancî' },
   { code: 'ZZA', nativeName: 'Kirmanckî (Zazakî)' },
   { code: 'CKB', nativeName: 'Soranî' },
@@ -5402,12 +5158,14 @@ export default function App() {
   // ---- Rêveber: guherandina hemû nivîsan ----
   const textCatalog = useMemo(
     () =>
-      buildTextCatalog({
-        langs: LANGUAGE_OPTIONS.map((l) => l.code),
-        ui: { base: UI_TRANSLATIONS, extra: EXTRA_UI_TEXT, labels: UI_FIELD_LABELS },
-        ferheng: { keys: Object.keys(FERHENG_TEXT.KU || {}), get: getFerhengText }
-      }),
-    []
+      !isAdmin
+        ? []
+        : buildTextCatalog({
+            langs: LANGUAGE_OPTIONS.map((l) => l.code),
+            ui: { base: UI_TRANSLATIONS, extra: EXTRA_UI_TEXT, labels: UI_FIELD_LABELS },
+            ferheng: { keys: Object.keys(FERHENG_TEXT.KU || {}), get: getFerhengText }
+          }),
+    [isAdmin]
   );
   const textCatalogIndex = useMemo(() => new Map(textCatalog.map((e) => [e.id, e])), [textCatalog]);
   const [textEditMode, setTextEditMode] = useState(false);
@@ -6760,14 +6518,16 @@ export default function App() {
               </div>
             </div>
 
-            <LearnPath
-              selectedLang={selectedLang}
-              textVersion={textVersion}
-              ui={ui}
-              streak={streak}
-              onAwardXp={handleAwardXp}
-              onDailyActivity={handleDailyActivity}
-            />
+            <Suspense fallback={<LazyFallback />}>
+              <LearnPath
+                selectedLang={selectedLang}
+                textVersion={textVersion}
+                ui={ui}
+                streak={streak}
+                onAwardXp={handleAwardXp}
+                onDailyActivity={handleDailyActivity}
+              />
+            </Suspense>
 
             {unitsList.length > 0 && (
               <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
@@ -7484,803 +7244,135 @@ export default function App() {
           })()}
 
         {activeView === 'admin' && (
-          <section className="space-y-6">
-            {!isAdmin ? (
-              <div className="max-w-md mx-auto bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-xs">
-                <div className="flex items-center gap-2 text-lg font-black text-slate-900">
-                  <Lock className="w-5 h-5 text-brand-700" />
-                  <span>{isPasswordRecovery ? 'Yeni yönetici şifresi belirle' : ui.admin_login_title}</span>
-                </div>
-                <p className="text-xs text-slate-500">
-                  {isPasswordRecovery
-                    ? 'E-postanıza gelen güvenli bağlantıyı doğruladınız. Yeni şifrenizi belirleyin.'
-                    : 'Yönetici hesabınızın e-posta adresi ve şifresiyle giriş yapın.'}
-                </p>
-
-                {passcodeError && (
-                  <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold">
-                    {passcodeError}
-                  </div>
-                )}
-                {recoveryEmailSent && !isPasswordRecovery && (
-                  <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
-                    Şifre yenileme bağlantısı e-posta adresinize gönderildi. Gelen kutunuzu ve spam klasörünü kontrol edin.
-                  </div>
-                )}
-
-                {isPasswordRecovery ? (
-                  <form onSubmit={handleAdminPasswordUpdate} className="space-y-3">
-                    <input
-                      type="password"
-                      autoComplete="new-password"
-                      value={newAdminPassword}
-                      onChange={(e) => setNewAdminPassword(e.target.value)}
-                      placeholder="Yeni şifre (en az 8 karakter)"
-                      minLength={8}
-                      required
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-                    />
-                    <input
-                      type="password"
-                      autoComplete="new-password"
-                      value={confirmAdminPassword}
-                      onChange={(e) => setConfirmAdminPassword(e.target.value)}
-                      placeholder="Yeni şifreyi tekrar yazın"
-                      minLength={8}
-                      required
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-                    />
-                    <button
-                      type="submit"
-                      disabled={authLoading}
-                      className="w-full py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 disabled:opacity-60 text-white text-sm font-extrabold"
-                    >
-                      {authLoading ? 'Şifre güncelleniyor…' : 'Yeni şifreyi kaydet'}
-                    </button>
-                  </form>
-                ) : (
-                  <>
-                    <form onSubmit={handleAdminLogin} className="space-y-3">
-                      <input
-                        type="email"
-                        autoComplete="username"
-                        value={adminEmail}
-                        onChange={(e) => setAdminEmail(e.target.value)}
-                        placeholder="E-posta adresi"
-                        required
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-                      />
-                      <input
-                        type="password"
-                        autoComplete="current-password"
-                        value={adminPassword}
-                        onChange={(e) => setAdminPassword(e.target.value)}
-                        placeholder="Şifre"
-                        required
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-                      />
-                      <button
-                        type="submit"
-                        disabled={authLoading}
-                        className="w-full py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 disabled:opacity-60 text-white text-sm font-extrabold"
-                      >
-                        {authLoading ? 'Giriş yapılıyor…' : ui.admin_login_btn}
-                      </button>
-                    </form>
-                    <button
-                      type="button"
-                      onClick={handleForgotPassword}
-                      disabled={authLoading}
-                      className="w-full text-center text-sm font-bold text-brand-700 hover:underline disabled:opacity-60"
-                    >
-                      {authLoading ? 'E-posta gönderiliyor…' : 'Şifremi unuttum'}
-                    </button>
-                  </>
-                )}
-              </div>
-            ) : (
-              <>
-                <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2">
-                    <LayoutDashboard className="w-5 h-5 text-brand-700" />
-                    <h1 className="text-lg sm:text-xl font-black text-slate-900">
-                      Panela Rêveberiyê (KurdiKlass)
-                    </h1>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={handleAdminLogout}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-800"
-                  >
-                    <LogOut className="w-3.5 h-3.5" />
-                    <span>{ui.admin_logout_btn}</span>
-                  </button>
-                </div>
-
-                {formMessage && (
-                  <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
-                    {formMessage}
-                  </div>
-                )}
-
-                <AdminInbox t={siteText} lang={selectedLang} onUnreadChange={refreshChatUnread} />
-
-                <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
-                  <h2 className="text-sm font-black text-slate-900">Depoya dosyayan</h2>
-                  <p className="text-xs text-slate-700">
-                    {uploadConfig.r2
-                      ? `Dosyayên nû diçin Cloudflare R2. Herî zêde ${uploadLimitText}.`
-                      : `Dosyayên nû hîn diçin Supabase. Herî zêde ${uploadLimitText}.`}
-                  </p>
-                  {migrationInfo && !migrationInfo.error && (
-                    <p className="text-xs text-slate-700">
-                      {`Li Supabase: ${Object.values(migrationInfo.buckets || {}).reduce((n, b) => n + (b.count || 0), 0)} dosya (${Math.round(Object.values(migrationInfo.buckets || {}).reduce((n, b) => n + (b.bytes || 0), 0) / 1048576)} MB). Malper ${migrationInfo.filesToMove} ji wan bi kar tîne.`}
-                    </p>
-                  )}
-                  {migrationMsg && (
-                    <p className="text-xs font-bold text-slate-800">{migrationMsg}</p>
-                  )}
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      disabled={migrationBusy}
-                      onClick={loadMigrationInfo}
-                      className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-800 disabled:opacity-50"
-                    >
-                      {migrationBusy ? '...' : 'Dosyayên kevn bijmêre'}
-                    </button>
-                    {uploadConfig.r2 && migrationInfo?.filesToMove > 0 && (
-                      <button
-                        type="button"
-                        disabled={migrationBusy}
-                        onClick={runMigration}
-                        className="px-3 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-xs font-extrabold text-white disabled:opacity-50"
-                      >
-                        {`${migrationInfo.filesToMove} dosyayan veguhezîne R2`}
-                      </button>
-                    )}
-                  </div>
-                </div>
-
-                {uploadPercent > 0 && (
-                  <div className="bg-white border border-slate-200 rounded-2xl p-3 space-y-1">
-                    <div className="flex justify-between text-xs font-bold text-slate-700">
-                      <span>Dosya tê barkirin...</span>
-                      <span>{uploadPercent}%</span>
-                    </div>
-                    <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-brand-700 transition-all"
-                        style={{ width: `${uploadPercent}%` }}
-                      />
-                    </div>
-                  </div>
-                )}
-
-                <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
-                  <div className="flex items-center justify-between">
-                    <h2 className="text-lg font-black text-slate-900">
-                      {editingMaterialId
-                        ? ui.admin_edit_material_title
-                        : ui.admin_add_material_title}
-                    </h2>
-                    {editingMaterialId && (
-                      <button
-                        type="button"
-                        onClick={resetMaterialForm}
-                        className="px-3 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-700"
-                      >
-                        Betal Bike
-                      </button>
-                    )}
-                  </div>
-
-                  <form
-                    onSubmit={handleSaveMaterial}
-                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
-                  >
-                    <div className="sm:col-span-2">
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        {ui.admin_field_title}
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={title}
-                        onChange={(e) => setTitle(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        {ui.admin_field_category}
-                      </label>
-                      <select
-                        value={category}
-                        onChange={(e) => setCategory(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      >
-                        {categories.map((c) => (
-                          <option key={c.slug || c.name} value={c.slug || c.name}>
-                            {c.name}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        {ui.admin_field_media_type}
-                      </label>
-                      <select
-                        value={mediaType}
-                        onChange={(e) => setMediaType(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      >
-                        {DEFAULT_MEDIA_TYPES.map((m) => (
-                          <option key={m.id} value={m.id}>
-                            {m.label}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        {ui.admin_field_level}
-                      </label>
-                      <select
-                        value={level}
-                        onChange={(e) => setLevel(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      >
-                        {DEFAULT_LEVELS.map((l) => (
-                          <option key={l} value={l}>
-                            {l}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        {ui.admin_field_grade}
-                      </label>
-                      <select
-                        value={grade}
-                        onChange={(e) => setGrade(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      >
-                        {DEFAULT_GRADES.map((g) => (
-                          <option key={g} value={g}>
-                            {g}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="sm:col-span-2 lg:col-span-3">
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        {ui.admin_field_description}
-                      </label>
-                      <textarea
-                        rows={2}
-                        value={description}
-                        onChange={(e) => setDescription(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-
-                    <div className="sm:col-span-2 flex gap-2">
-                      <input
-                        type="text"
-                        value={contentUrl}
-                        onChange={(e) => setContentUrl(e.target.value)}
-                        placeholder="URL-ya naverokê (Vîdyo, PDF, Slayt...)"
-                        className="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
-                      <label className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold cursor-pointer flex items-center gap-1.5 shrink-0">
-                        <Upload className="w-3.5 h-3.5" />
-                        <span>
-                          {uploadingContent
-                            ? '...'
-                            : ui.admin_upload_content_btn}
-                        </span>
-                        <input
-                          type="file"
-                          accept={ACCEPTED_CONTENT_TYPES}
-                          onChange={handleContentFileUpload}
-                          className="hidden"
-                        />
-                      </label>
-                    </div>
-
-                    <div className="sm:col-span-2 lg:col-span-3 -mt-2 space-y-2">
-                      <p className="text-[11px] text-slate-500">
-                        {String(ui.upload_limit_hint || '').replace('{limit}', uploadLimitText)}
-                      </p>
-                      {uploadSizeMsg && (
-                        <div
-                          role="alert"
-                          className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold"
-                        >
-                          {uploadSizeMsg}
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="flex gap-2">
-                      <input
-                        type="text"
-                        value={thumbnailUrl}
-                        onChange={(e) => setThumbnailUrl(e.target.value)}
-                        placeholder="URL-ya wêneyê bergê"
-                        className="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
-                      <label className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold cursor-pointer flex items-center gap-1 shrink-0">
-                        <Upload className="w-3.5 h-3.5" />
-                        <span>
-                          {uploadingThumb ? '...' : ui.admin_upload_thumb_btn}
-                        </span>
-                        <input
-                          type="file"
-                          accept="image/*"
-                          onChange={handleThumbFileUpload}
-                          className="hidden"
-                        />
-                      </label>
-                    </div>
-
-                    <div className="sm:col-span-2">
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        {ui.guide_heading}
-                      </label>
-                      <textarea
-                        rows={2}
-                        value={teacherGuide}
-                        onChange={(e) => setTeacherGuide(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-
-                    <div className="flex flex-col justify-end gap-2">
-                      <label className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1.5">
-                        <Upload className="w-3.5 h-3.5" />
-                        <span>
-                          {uploadingGuidePdf
-                            ? '...'
-                            : ui.admin_upload_guide_pdf_btn}
-                        </span>
-                        <input
-                          type="file"
-                          accept="application/pdf"
-                          onChange={handleGuidePdfUpload}
-                          className="hidden"
-                        />
-                      </label>
-                    </div>
-
-                    <div className="sm:col-span-2 lg:col-span-3 flex justify-end">
-                      <button
-                        type="submit"
-                        disabled={saving}
-                        className="px-6 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-extrabold"
-                      >
-                        {saving
-                          ? 'Tê tomarkirin...'
-                          : editingMaterialId
-                          ? ui.admin_update_material_btn
-                          : ui.admin_save_material_btn}
-                      </button>
-                    </div>
-                  </form>
-                </div>
-
-                <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-3">
-                  <h2 className="text-base font-black text-slate-900">
-                    Materyalên Tomarkirî ({materials.length})
-                  </h2>
-                  <div className="divide-y divide-slate-100">
-                    {materials.map((m) => (
-                      <div
-                        key={m.id}
-                        className="py-3 flex flex-wrap items-center justify-between gap-2"
-                      >
-                        <div>
-                          <div className="text-sm font-extrabold text-slate-900">
-                            {m.title}
-                          </div>
-                          <div className="text-xs text-slate-500">
-                            {m.category} • {m.media_type} • {m.level}
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => handleEditMaterial(m)}
-                            className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700"
-                          >
-                            <Edit3 className="w-4 h-4" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteMaterial(m.id)}
-                            className="p-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-700"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-5">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <h2 className="text-lg font-black text-slate-900">
-                      Rêveberiya Lîstik û Rahênanan
-                    </h2>
-                    <button
-                      type="button"
-                      onClick={handleResetAllGamesInAdmin}
-                      className="px-3.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-extrabold"
-                    >
-                      Hemû Lîstikan Paqij Bike
-                    </button>
-                  </div>
-
-                  {exMsg && (
-                    <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
-                      {exMsg}
-                    </div>
-                  )}
-
-                  <form
-                    onSubmit={handleCreateExercise}
-                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
-                  >
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Navê Yekîneyê / Lîstikê
-                      </label>
-                      <input
-                        type="text"
-                        value={exUnitTitle}
-                        onChange={(e) => setExUnitTitle(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Cureyê Rahênan / Lîstikê
-                      </label>
-                      <select
-                        value={exType}
-                        onChange={(e) => setExType(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      >
-                        <option value="choice">Hilbijartin (Choice)</option>
-                        <option value="sentence">Hevok (Sentence)</option>
-                        <option value="match">Hevberkirin (Match: Peyv=Wêne)</option>
-                        <option value="first_letter">Tîpa Pêşîn (First Letter)</option>
-                        <option value="memory">Lîstika Bîrê (Memory: Tîp=Peyv)</option>
-                        <option value="missing_letter">Tîpa Kêm (Missing Letter)</option>
-                        <option value="fill">Valahî Dagirtin (Fill)</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Bersiva Rast
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={exCorrectAnswer}
-                        onChange={(e) => setExCorrectAnswer(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-
-                    <div className="sm:col-span-2 lg:col-span-3">
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Pirs / Sernav
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={exQuestion}
-                        onChange={(e) => setExQuestion(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-
-                    <div className="sm:col-span-2">
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Vebijêrk (Her rêzek yek)
-                      </label>
-                      <textarea
-                        rows={3}
-                        value={exOptionsRaw}
-                        onChange={(e) => setExOptionsRaw(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                      />
-                    </div>
-
-                    <div className="space-y-3">
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">
-                          Peyva Armanc / Ravekirin
-                        </label>
-                        <input
-                          type="text"
-                          value={exExplanation}
-                          onChange={(e) => setExExplanation(e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">
-                          URL-ya Wêneyî
-                        </label>
-                        <input
-                          type="text"
-                          value={exImageUrl}
-                          onChange={(e) => setExImageUrl(e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="sm:col-span-2 lg:col-span-3 flex justify-end">
-                      <button
-                        type="submit"
-                        disabled={exSaving}
-                        className="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-extrabold"
-                      >
-                        {exSaving ? '...' : '+ Lîstik / Rahênan Zêde Bike'}
-                      </button>
-                    </div>
-                  </form>
-
-                  <div className="divide-y divide-slate-100 pt-2">
-                    {exercises.map((ex) => (
-                      <div
-                        key={ex.id}
-                        className="py-2.5 flex flex-wrap items-center justify-between gap-2"
-                      >
-                        <div>
-                          <span className="text-xs font-extrabold text-brand-700 mr-2">
-                            [{ex.exercise_type}]
-                          </span>
-                          <span className="text-sm font-bold text-slate-900">
-                            {ex.question_text}
-                          </span>
-                          <span className="text-xs text-slate-500 ml-2">
-                            ({ex.unit_title})
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => setEditingGameExercise(ex)}
-                            className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700"
-                          >
-                            Biguherîne
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteExercise(ex.id)}
-                            className="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
-                  <h2 className="text-lg font-black text-slate-900">
-                    Rêveberiya Ferhengê (Peyva Nû Zêde Bike)
-                  </h2>
-
-                  {dictMsg && (
-                    <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
-                      {dictMsg}
-                    </div>
-                  )}
-
-                  <form
-                    onSubmit={handleAddDictionaryEntry}
-                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
-                  >
-                    <input
-                      type="text"
-                      required
-                      value={newDictWord}
-                      onChange={(e) => setNewDictWord(e.target.value)}
-                      placeholder="Peyv (Kurmancî)"
-                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                    />
-                    <input
-                      type="text"
-                      value={newDictPos}
-                      onChange={(e) => setNewDictPos(e.target.value)}
-                      placeholder="Cure (navdêr, lêker...)"
-                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                    />
-                    <input
-                      type="text"
-                      value={newDictMeaningKu}
-                      onChange={(e) => setNewDictMeaningKu(e.target.value)}
-                      placeholder="Wate (Kurmancî)"
-                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                    />
-                    <input
-                      type="text"
-                      value={newDictMeaningTr}
-                      onChange={(e) => setNewDictMeaningTr(e.target.value)}
-                      placeholder="Karşılığı (Türkçe)"
-                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                    />
-                    <input
-                      type="text"
-                      value={newDictMeaningEn}
-                      onChange={(e) => setNewDictMeaningEn(e.target.value)}
-                      placeholder="Meaning (English)"
-                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                    />
-                    <input
-                      type="text"
-                      value={newDictExample}
-                      onChange={(e) => setNewDictExample(e.target.value)}
-                      placeholder="Hevoka mînak"
-                      className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                    />
-                    <div className="sm:col-span-2 lg:col-span-3 flex justify-end">
-                      <button
-                        type="submit"
-                        className="px-5 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-extrabold"
-                      >
-                        + Li Ferhengê Tomar Bike
-                      </button>
-                    </div>
-                  </form>
-
-                  <div className="border-t border-slate-100 pt-4 space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="text-sm font-black text-slate-800">
-                        Hemû Peyvên Ferhengê ({dictTotalWords || allDictionaryWords.length}) — Biguherîne
-                      </h3>
-                    </div>
-
-                    {editingDictKey && (
-                      <form
-                        onSubmit={handleSaveEditedDictEntry}
-                        className="p-4 rounded-2xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
-                      >
-                        <input
-                          type="text"
-                          required
-                          value={editingDictWord}
-                          onChange={(e) => setEditingDictWord(e.target.value)}
-                          placeholder="Peyv"
-                          className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
-                        />
-                        <input
-                          type="text"
-                          value={editingDictPos}
-                          onChange={(e) => setEditingDictPos(e.target.value)}
-                          placeholder="Cure"
-                          className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
-                        />
-                        <input
-                          type="text"
-                          value={editingDictKu}
-                          onChange={(e) => setEditingDictKu(e.target.value)}
-                          placeholder="Wate (KU)"
-                          className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
-                        />
-                        <input
-                          type="text"
-                          value={editingDictTr}
-                          onChange={(e) => setEditingDictTr(e.target.value)}
-                          placeholder="Wate (TR)"
-                          className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
-                        />
-                        <input
-                          type="text"
-                          value={editingDictEn}
-                          onChange={(e) => setEditingDictEn(e.target.value)}
-                          placeholder="Wate (EN)"
-                          className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
-                        />
-                        <input
-                          type="text"
-                          value={editingDictExample}
-                          onChange={(e) =>
-                            setEditingDictExample(e.target.value)
-                          }
-                          placeholder="Hevoka mînak"
-                          className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"
-                        />
-                        <div className="sm:col-span-2 lg:col-span-3 flex justify-end gap-2">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setEditingDictKey('');
-                              setEditingDictId(null);
-                            }}
-                            className="px-4 py-2 rounded-xl bg-slate-200 text-xs font-extrabold text-slate-800"
-                          >
-                            Betal
-                          </button>
-                          <button
-                            type="submit"
-                            className="px-5 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-extrabold"
-                          >
-                            Peyvê Tomar Bike
-                          </button>
-                        </div>
-                      </form>
-                    )}
-
-                    <input
-                      type="text"
-                      value={adminDictQuery}
-                      onChange={(e) => setAdminDictQuery(e.target.value)}
-                      placeholder="Peyvê bigere (şapkasız jî dibe)..."
-                      className="w-full max-w-md px-3 py-2 rounded-xl border border-slate-300 text-sm"
-                    />
-                    <p className="text-[11px] font-semibold text-slate-500">
-                      {adminDictRows.length >= 200
-                        ? 'Yekem 200 encam tên nîşandan. Ji bo peyvên din lêgerînê bikar bîne.'
-                        : `${adminDictRows.length} encam`}
-                    </p>
-
-                    <div className="max-h-72 overflow-y-auto divide-y divide-slate-100 border border-slate-100 rounded-xl px-3">
-                      {adminDictRows.map((dItem, idx) => (
-                        <div
-                          key={`${dItem.word}-${idx}`}
-                          className="py-2 flex items-center justify-between gap-2 text-xs"
-                        >
-                          <div>
-                            <span className="font-extrabold text-slate-900 mr-2">
-                              {dItem.word}
-                            </span>
-                            <span className="text-slate-500">
-                              {dItem.meaning_tr || dItem.meaning_ku}
-                            </span>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => handleStartEditDictEntry(dItem)}
-                            className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700"
-                          >
-                            Biguherîne
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <TextEditorPanel
-                  catalog={textCatalog}
-                  catalogIndex={textCatalogIndex}
-                  overrides={customTranslations}
-                  langOptions={LANGUAGE_OPTIONS}
-                  onSave={handleSaveSiteText}
-                  onReset={handleResetSiteText}
-                />
-              </>
-            )}
-          </section>
+          <Suspense fallback={<LazyFallback />}>
+            <AdminPanel
+              adminDictQuery={adminDictQuery}
+              adminDictRows={adminDictRows}
+              adminEmail={adminEmail}
+              adminPassword={adminPassword}
+              allDictionaryWords={allDictionaryWords}
+              authLoading={authLoading}
+              categories={categories}
+              category={category}
+              confirmAdminPassword={confirmAdminPassword}
+              contentUrl={contentUrl}
+              customTranslations={customTranslations}
+              description={description}
+              dictMsg={dictMsg}
+              dictTotalWords={dictTotalWords}
+              editingDictEn={editingDictEn}
+              editingDictExample={editingDictExample}
+              editingDictKey={editingDictKey}
+              editingDictKu={editingDictKu}
+              editingDictPos={editingDictPos}
+              editingDictTr={editingDictTr}
+              editingDictWord={editingDictWord}
+              editingMaterialId={editingMaterialId}
+              exCorrectAnswer={exCorrectAnswer}
+              exExplanation={exExplanation}
+              exImageUrl={exImageUrl}
+              exMsg={exMsg}
+              exOptionsRaw={exOptionsRaw}
+              exQuestion={exQuestion}
+              exSaving={exSaving}
+              exType={exType}
+              exUnitTitle={exUnitTitle}
+              exercises={exercises}
+              formMessage={formMessage}
+              grade={grade}
+              handleAddDictionaryEntry={handleAddDictionaryEntry}
+              handleAdminLogin={handleAdminLogin}
+              handleAdminLogout={handleAdminLogout}
+              handleAdminPasswordUpdate={handleAdminPasswordUpdate}
+              handleContentFileUpload={handleContentFileUpload}
+              handleCreateExercise={handleCreateExercise}
+              handleDeleteExercise={handleDeleteExercise}
+              handleDeleteMaterial={handleDeleteMaterial}
+              handleEditMaterial={handleEditMaterial}
+              handleForgotPassword={handleForgotPassword}
+              handleGuidePdfUpload={handleGuidePdfUpload}
+              handleResetAllGamesInAdmin={handleResetAllGamesInAdmin}
+              handleResetSiteText={handleResetSiteText}
+              handleSaveEditedDictEntry={handleSaveEditedDictEntry}
+              handleSaveMaterial={handleSaveMaterial}
+              handleSaveSiteText={handleSaveSiteText}
+              handleStartEditDictEntry={handleStartEditDictEntry}
+              handleThumbFileUpload={handleThumbFileUpload}
+              isAdmin={isAdmin}
+              isPasswordRecovery={isPasswordRecovery}
+              level={level}
+              loadMigrationInfo={loadMigrationInfo}
+              materials={materials}
+              mediaType={mediaType}
+              migrationBusy={migrationBusy}
+              migrationInfo={migrationInfo}
+              migrationMsg={migrationMsg}
+              newAdminPassword={newAdminPassword}
+              newDictExample={newDictExample}
+              newDictMeaningEn={newDictMeaningEn}
+              newDictMeaningKu={newDictMeaningKu}
+              newDictMeaningTr={newDictMeaningTr}
+              newDictPos={newDictPos}
+              newDictWord={newDictWord}
+              passcodeError={passcodeError}
+              recoveryEmailSent={recoveryEmailSent}
+              refreshChatUnread={refreshChatUnread}
+              resetMaterialForm={resetMaterialForm}
+              runMigration={runMigration}
+              saving={saving}
+              selectedLang={selectedLang}
+              setAdminDictQuery={setAdminDictQuery}
+              setAdminEmail={setAdminEmail}
+              setAdminPassword={setAdminPassword}
+              setCategory={setCategory}
+              setConfirmAdminPassword={setConfirmAdminPassword}
+              setContentUrl={setContentUrl}
+              setDescription={setDescription}
+              setEditingDictEn={setEditingDictEn}
+              setEditingDictExample={setEditingDictExample}
+              setEditingDictId={setEditingDictId}
+              setEditingDictKey={setEditingDictKey}
+              setEditingDictKu={setEditingDictKu}
+              setEditingDictPos={setEditingDictPos}
+              setEditingDictTr={setEditingDictTr}
+              setEditingDictWord={setEditingDictWord}
+              setEditingGameExercise={setEditingGameExercise}
+              setExCorrectAnswer={setExCorrectAnswer}
+              setExExplanation={setExExplanation}
+              setExImageUrl={setExImageUrl}
+              setExOptionsRaw={setExOptionsRaw}
+              setExQuestion={setExQuestion}
+              setExType={setExType}
+              setExUnitTitle={setExUnitTitle}
+              setGrade={setGrade}
+              setLevel={setLevel}
+              setMediaType={setMediaType}
+              setNewAdminPassword={setNewAdminPassword}
+              setNewDictExample={setNewDictExample}
+              setNewDictMeaningEn={setNewDictMeaningEn}
+              setNewDictMeaningKu={setNewDictMeaningKu}
+              setNewDictMeaningTr={setNewDictMeaningTr}
+              setNewDictPos={setNewDictPos}
+              setNewDictWord={setNewDictWord}
+              setTeacherGuide={setTeacherGuide}
+              setThumbnailUrl={setThumbnailUrl}
+              setTitle={setTitle}
+              siteText={siteText}
+              teacherGuide={teacherGuide}
+              textCatalog={textCatalog}
+              textCatalogIndex={textCatalogIndex}
+              thumbnailUrl={thumbnailUrl}
+              title={title}
+              ui={ui}
+              uploadConfig={uploadConfig}
+              uploadLimitText={uploadLimitText}
+              uploadPercent={uploadPercent}
+              uploadSizeMsg={uploadSizeMsg}
+              uploadingContent={uploadingContent}
+              uploadingGuidePdf={uploadingGuidePdf}
+              uploadingThumb={uploadingThumb}
+            />
+          </Suspense>
         )}
       </main>
 
@@ -8306,29 +7398,33 @@ export default function App() {
       )}
 
       {isAdmin && !isPasswordRecovery && (
-        <InlineTextEditor
-          active={textEditMode}
-          onToggle={() => setTextEditMode((v) => !v)}
-          catalog={textCatalog}
-          catalogIndex={textCatalogIndex}
-          overrides={customTranslations}
-          lang={selectedLang}
-          langOptions={LANGUAGE_OPTIONS}
-          onSave={handleSaveSiteText}
-          onReset={handleResetSiteText}
-        />
+        <Suspense fallback={null}>
+          <InlineTextEditor
+            active={textEditMode}
+            onToggle={() => setTextEditMode((v) => !v)}
+            catalog={textCatalog}
+            catalogIndex={textCatalogIndex}
+            overrides={customTranslations}
+            lang={selectedLang}
+            langOptions={LANGUAGE_OPTIONS}
+            onSave={handleSaveSiteText}
+            onReset={handleResetSiteText}
+          />
+        </Suspense>
       )}
 
       {editingGameExercise && (
-        <AdminGameEditorModal
-          exercise={editingGameExercise}
-          onClose={() => setEditingGameExercise(null)}
-          onSaved={async () => {
-            await fetchExercises();
-            setExMsg('Lîstik hate nûkirin.');
-          }}
-          onUploadImage={(file, folder) => uploadFileToStorage(file, folder)}
-        />
+        <Suspense fallback={null}>
+          <AdminGameEditorModal
+            exercise={editingGameExercise}
+            onClose={() => setEditingGameExercise(null)}
+            onSaved={async () => {
+              await fetchExercises();
+              setExMsg('Lîstik hate nûkirin.');
+            }}
+            onUploadImage={(file, folder) => uploadFileToStorage(file, folder)}
+          />
+        </Suspense>
       )}
     </div>
   );
