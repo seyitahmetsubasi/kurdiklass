@@ -35,7 +35,7 @@ const putWithProgress = (url, file, onProgress) =>
         ? resolve()
         : reject(new Error(`R2: HTTP ${xhr.status}`));
     xhr.onerror = () =>
-      reject(new Error('R2: girêdan têk çû (CORS polîtîkaya kovayê kontrol bike)'));
+      reject(new Error('R2 dosya qebûl nekir (destûra nivîsandinê ya token-ê an CORS polîtîkaya kovayê kontrol bike)'));
     xhr.send(file);
   });
 
