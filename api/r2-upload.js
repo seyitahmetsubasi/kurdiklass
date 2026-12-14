@@ -5,6 +5,7 @@ import {
   SUPABASE_MAX_UPLOAD_BYTES,
   json,
   r2Config,
+  r2ListUrl,
   r2ObjectUrl,
   r2PublicUrl,
   requireAdmin,
@@ -23,6 +24,14 @@ async function checkSetup(cfg, origin) {
     out.keys = res.status === 404 || res.ok ? 'ok' : `HTTP ${res.status}`;
   } catch (err) {
     out.keys = `unreachable ${err?.cause?.code || ''}`.trim();
+  }
+  try {
+    const res = await fetch(r2ListUrl(cfg));
+    const text = await res.text();
+    const code = (text.match(/<Code>([^<]{1,60})<\/Code>/) || [])[1];
+    out.list = res.ok ? 'ok' : `HTTP ${res.status}${code ? ` ${code}` : ''}`;
+  } catch (err) {
+    out.list = `unreachable ${err?.cause?.code || ''}`.trim();
   }
   try {
     const res = await fetch(r2ObjectUrl(cfg, 'PUT', '__kurdiklass_check__', 60), {

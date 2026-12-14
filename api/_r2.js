@@ -117,7 +117,8 @@ export function presignUrl({
   region = 'auto',
   service = 's3',
   expiresSeconds = 3600,
-  now = new Date()
+  now = new Date(),
+  extraQuery = {}
 }) {
   const amzDate = now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const dateStamp = amzDate.slice(0, 8);
@@ -127,7 +128,8 @@ export function presignUrl({
     'X-Amz-Credential': `${accessKeyId}/${scope}`,
     'X-Amz-Date': amzDate,
     'X-Amz-Expires': String(expiresSeconds),
-    'X-Amz-SignedHeaders': 'host'
+    'X-Amz-SignedHeaders': 'host',
+    ...extraQuery
   };
   const query = Object.keys(params)
     .sort()
@@ -163,6 +165,19 @@ export function r2ObjectUrl(cfg, method, key, expiresSeconds = 3600) {
     accessKeyId: cfg.accessKeyId,
     secretAccessKey: cfg.secretAccessKey,
     expiresSeconds
+  });
+}
+
+// Lists at most one object: proves the keys, the bucket name and read access in one call.
+export function r2ListUrl(cfg) {
+  return presignUrl({
+    method: 'GET',
+    host: cfg.host,
+    path: `/${uriEncode(cfg.bucket)}`,
+    accessKeyId: cfg.accessKeyId,
+    secretAccessKey: cfg.secretAccessKey,
+    expiresSeconds: 60,
+    extraQuery: { 'list-type': '2', 'max-keys': '1' }
   });
 }
 
