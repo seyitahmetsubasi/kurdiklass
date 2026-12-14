@@ -52,6 +52,13 @@ import { getSiteText } from './home/siteText';
 import { setOverrideStore, withOverrides, getOverrideAll } from './textOverrides';
 import { buildTextCatalog } from './admin/textCatalog';
 import { InlineTextEditor, TextEditorPanel } from './admin/TextEditing';
+import {
+  SUPABASE_MAX_UPLOAD_BYTES,
+  callMigration,
+  fetchUploadConfig,
+  formatBytesLimit,
+  uploadToR2
+} from './r2Upload';
 
 // Her beş navnîşana xwe heye, da ku bê parvekirin û vekirin.
 const VIEW_PATHS = {
@@ -378,8 +385,7 @@ function AdminGameEditorModal({ exercise, onClose, onSaved, onUploadImage }) {
 const ACCEPTED_CONTENT_TYPES =
   'video/*,audio/*,application/pdf,.ppt,.pptx,.odp,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.oasis.opendocument.presentation,image/*';
 
-// Plana belaş a Supabase dosyayên ji 50 MB mezintir qebûl nake.
-const MAX_UPLOAD_BYTES = 50 * 1024 * 1024;
+// Mezinahiya herî zêde ji /api/r2-upload tê: bi Cloudflare R2 5 GB, bê R2 (Supabase) 50 MB.
 
 const DEFAULT_CATEGORIES = [
   { slug: 'zarok', name: 'ZAROK' },
@@ -504,16 +510,16 @@ const DEFAULT_GRADES = [
 
 // Fêrbûnê/malperê: çend nivîsên piçûk ku berê tenê bi Kurmancî bûn.
 const EXTRA_UI_TEXT = {
-  KU: { open_new_window: 'Di Pencereya Nû de Veke / Daxe', practice_units_title: 'Yekîneyên Rahênanê', clear_btn: 'Paqij Bike', upload_too_big: 'Ev dosya {size} MB e. Herî zêde 50 MB dikare were barkirin. Ji bo vîdyoyên dirêj, girêdana YouTube-ê têxe qada URL-ya naverokê.', upload_limit_hint: 'Herî zêde 50 MB. Ji bo vîdyoyên dirêj girêdana YouTube-ê bi kar bîne.' },
-  ZZA: { open_new_window: 'Pençereya Neweye de Ake / Bar Ke', practice_units_title: 'Yewîyê Hewldayîşî', clear_btn: 'Pak Ke', upload_too_big: 'Na dosya {size} MB a. Tewr zaf 50 MB bar bena. Seba vîdeoyanê dergan, girêdayîşê YouTube-î qada URL-ya naverokî de bike.', upload_limit_hint: 'Tewr zaf 50 MB. Seba vîdeoyanê dergan girêdayîşê YouTube-î bişuxulne.' },
-  CKB: { open_new_window: 'لە پەنجەرەی نوێ بیکەرەوە / دایبگرە', practice_units_title: 'یەکەکانی ڕاهێنان', clear_btn: 'پاککردنەوە', upload_too_big: 'ئەم فایلە {size} MB ـە. زۆرترین قەبارەی بارکردن 50 MB ـە. بۆ ڤیدیۆی درێژ، بەستەری یوتیوب لە خانەی ناونیشانی ناوەڕۆک دابنێ.', upload_limit_hint: 'زۆرترین 50 MB. بۆ ڤیدیۆی درێژ بەستەری یوتیوب بەکاربهێنە.' },
-  TR: { open_new_window: 'Yeni Pencerede Aç / İndir', practice_units_title: 'Alıştırma Üniteleri', clear_btn: 'Temizle', upload_too_big: 'Bu dosya {size} MB. En fazla 50 MB yüklenebilir. Uzun videolar için içerik adresi alanına YouTube linki yapıştırın.', upload_limit_hint: 'En fazla 50 MB. Uzun videolar için YouTube linki kullanın.' },
-  EN: { open_new_window: 'Open in New Window / Download', practice_units_title: 'Practice Units', clear_btn: 'Clear', upload_too_big: 'This file is {size} MB. The upload limit is 50 MB. For longer videos, paste a YouTube link into the content URL field.', upload_limit_hint: 'Up to 50 MB. Use a YouTube link for longer videos.' },
-  DE: { open_new_window: 'In neuem Fenster öffnen / Herunterladen', practice_units_title: 'Übungseinheiten', clear_btn: 'Leeren', upload_too_big: 'Diese Datei ist {size} MB groß. Es können höchstens 50 MB hochgeladen werden. Für längere Videos füge einen YouTube-Link in das Feld für die Inhalts-URL ein.', upload_limit_hint: 'Höchstens 50 MB. Für längere Videos einen YouTube-Link verwenden.' },
-  FR: { open_new_window: 'Ouvrir dans une nouvelle fenêtre / Télécharger', practice_units_title: "Unités d'exercice", clear_btn: 'Effacer', upload_too_big: 'Ce fichier fait {size} Mo. La limite est de 50 Mo. Pour les vidéos plus longues, collez un lien YouTube dans le champ URL du contenu.', upload_limit_hint: '50 Mo maximum. Utilisez un lien YouTube pour les vidéos longues.' },
-  IT: { open_new_window: 'Apri in una nuova finestra / Scarica', practice_units_title: 'Unità di esercizio', clear_btn: 'Cancella', upload_too_big: 'Questo file è di {size} MB. Il limite di caricamento è 50 MB. Per i video più lunghi, incolla un link YouTube nel campo URL del contenuto.', upload_limit_hint: 'Massimo 50 MB. Per i video lunghi usa un link YouTube.' },
-  AR: { open_new_window: 'افتح في نافذة جديدة / تنزيل', practice_units_title: 'وحدات التدريب', clear_btn: 'مسح', upload_too_big: 'حجم هذا الملف {size} ميغابايت. الحد الأقصى للرفع 50 ميغابايت. للفيديوهات الطويلة، الصق رابط يوتيوب في حقل رابط المحتوى.', upload_limit_hint: 'الحد الأقصى 50 ميغابايت. استخدم رابط يوتيوب للفيديوهات الطويلة.' },
-  FA: { open_new_window: 'باز کردن در پنجره جدید / دانلود', practice_units_title: 'واحدهای تمرین', clear_btn: 'پاک کردن', upload_too_big: 'حجم این فایل {size} مگابایت است. حداکثر حجم بارگذاری 50 مگابایت است. برای ویدیوهای طولانی، لینک یوتیوب را در فیلد نشانی محتوا بگذارید.', upload_limit_hint: 'حداکثر 50 مگابایت. برای ویدیوهای طولانی از لینک یوتیوب استفاده کنید.' }
+  KU: { open_new_window: 'Di Pencereya Nû de Veke / Daxe', practice_units_title: 'Yekîneyên Rahênanê', clear_btn: 'Paqij Bike', upload_too_big: 'Ev dosya {size} MB e. Herî zêde {limit} dikare were barkirin. Ji bo vîdyoyên dirêj, girêdana YouTube-ê têxe qada URL-ya naverokê.', upload_limit_hint: 'Herî zêde {limit}. Ji bo vîdyoyên dirêj girêdana YouTube-ê bi kar bîne.' },
+  ZZA: { open_new_window: 'Pençereya Neweye de Ake / Bar Ke', practice_units_title: 'Yewîyê Hewldayîşî', clear_btn: 'Pak Ke', upload_too_big: 'Na dosya {size} MB a. Tewr zaf {limit} bar bena. Seba vîdeoyanê dergan, girêdayîşê YouTube-î qada URL-ya naverokî de bike.', upload_limit_hint: 'Tewr zaf {limit}. Seba vîdeoyanê dergan girêdayîşê YouTube-î bişuxulne.' },
+  CKB: { open_new_window: 'لە پەنجەرەی نوێ بیکەرەوە / دایبگرە', practice_units_title: 'یەکەکانی ڕاهێنان', clear_btn: 'پاککردنەوە', upload_too_big: 'ئەم فایلە {size} MB ـە. زۆرترین قەبارەی بارکردن {limit} ـە. بۆ ڤیدیۆی درێژ، بەستەری یوتیوب لە خانەی ناونیشانی ناوەڕۆک دابنێ.', upload_limit_hint: 'زۆرترین {limit}. بۆ ڤیدیۆی درێژ بەستەری یوتیوب بەکاربهێنە.' },
+  TR: { open_new_window: 'Yeni Pencerede Aç / İndir', practice_units_title: 'Alıştırma Üniteleri', clear_btn: 'Temizle', upload_too_big: 'Bu dosya {size} MB. En fazla {limit} yüklenebilir. Uzun videolar için içerik adresi alanına YouTube linki yapıştırın.', upload_limit_hint: 'En fazla {limit}. Uzun videolar için YouTube linki kullanın.' },
+  EN: { open_new_window: 'Open in New Window / Download', practice_units_title: 'Practice Units', clear_btn: 'Clear', upload_too_big: 'This file is {size} MB. The upload limit is {limit}. For longer videos, paste a YouTube link into the content URL field.', upload_limit_hint: 'Up to {limit}. Use a YouTube link for longer videos.' },
+  DE: { open_new_window: 'In neuem Fenster öffnen / Herunterladen', practice_units_title: 'Übungseinheiten', clear_btn: 'Leeren', upload_too_big: 'Diese Datei ist {size} MB groß. Es können höchstens {limit} hochgeladen werden. Für längere Videos füge einen YouTube-Link in das Feld für die Inhalts-URL ein.', upload_limit_hint: 'Höchstens {limit}. Für längere Videos einen YouTube-Link verwenden.' },
+  FR: { open_new_window: 'Ouvrir dans une nouvelle fenêtre / Télécharger', practice_units_title: "Unités d'exercice", clear_btn: 'Effacer', upload_too_big: 'Ce fichier fait {size} Mo. La limite est de {limit}. Pour les vidéos plus longues, collez un lien YouTube dans le champ URL du contenu.', upload_limit_hint: '{limit} maximum. Utilisez un lien YouTube pour les vidéos longues.' },
+  IT: { open_new_window: 'Apri in una nuova finestra / Scarica', practice_units_title: 'Unità di esercizio', clear_btn: 'Cancella', upload_too_big: 'Questo file è di {size} MB. Il limite di caricamento è {limit}. Per i video più lunghi, incolla un link YouTube nel campo URL del contenuto.', upload_limit_hint: 'Massimo {limit}. Per i video lunghi usa un link YouTube.' },
+  AR: { open_new_window: 'افتح في نافذة جديدة / تنزيل', practice_units_title: 'وحدات التدريب', clear_btn: 'مسح', upload_too_big: 'حجم هذا الملف {size} ميغابايت. الحد الأقصى للرفع {limit}. للفيديوهات الطويلة، الصق رابط يوتيوب في حقل رابط المحتوى.', upload_limit_hint: 'الحد الأقصى {limit}. استخدم رابط يوتيوب للفيديوهات الطويلة.' },
+  FA: { open_new_window: 'باز کردن در پنجره جدید / دانلود', practice_units_title: 'واحدهای تمرین', clear_btn: 'پاک کردن', upload_too_big: 'حجم این فایل {size} مگابایت است. حداکثر حجم بارگذاری {limit} است. برای ویدیوهای طولانی، لینک یوتیوب را در فیلد نشانی محتوا بگذارید.', upload_limit_hint: 'حداکثر {limit}. برای ویدیوهای طولانی از لینک یوتیوب استفاده کنید.' }
 };
 
 const RTL_LANGS = ['CKB', 'AR', 'FA'];
@@ -4480,6 +4486,13 @@ export default function App() {
   const [uploadingThumb, setUploadingThumb] = useState(false);
   const [uploadingGuidePdf, setUploadingGuidePdf] = useState(false);
   const [uploadPercent, setUploadPercent] = useState(0);
+  const [uploadConfig, setUploadConfig] = useState({
+    r2: false,
+    maxBytes: SUPABASE_MAX_UPLOAD_BYTES
+  });
+  const [migrationInfo, setMigrationInfo] = useState(null);
+  const [migrationBusy, setMigrationBusy] = useState(false);
+  const [migrationMsg, setMigrationMsg] = useState('');
   const [saving, setSaving] = useState(false);
   const [formMessage, setFormMessage] = useState('');
 
@@ -4792,15 +4805,16 @@ export default function App() {
     return `${fallbackPrefix}: ${rawMsg}`;
   };
 
+  const uploadLimitText = formatBytesLimit(uploadConfig.maxBytes);
+
   const uploadTooBigMessage = (file) =>
-    String(ui.upload_too_big || '').replace(
-      '{size}',
-      String(Math.round((file.size / (1024 * 1024)) * 10) / 10)
-    );
+    String(ui.upload_too_big || '')
+      .replace('{size}', String(Math.round((file.size / (1024 * 1024)) * 10) / 10))
+      .replace('{limit}', uploadLimitText);
 
   // Dosya hîn nehatiye barkirin: mezinahiyê yekser kontrol dike.
   const rejectTooBig = (file) => {
-    if (!file || file.size <= MAX_UPLOAD_BYTES) {
+    if (!file || file.size <= uploadConfig.maxBytes) {
       setUploadSizeMsg('');
       return false;
     }
@@ -4810,9 +4824,28 @@ export default function App() {
 
   const uploadFileToStorage = async (file, folder = 'general') => {
     if (!file) return '';
-    if (file.size > MAX_UPLOAD_BYTES) {
+    if (file.size > uploadConfig.maxBytes) {
       throw new Error(uploadTooBigMessage(file));
     }
+
+    if (uploadConfig.r2) {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const token = sessionData?.session?.access_token;
+      if (!token) throw new Error('Ji bo barkirinê dîsa têkeve.');
+      setUploadPercent(1);
+      try {
+        const url = await uploadToR2(file, folder, token, (part) =>
+          setUploadPercent(Math.max(1, Math.min(99, Math.round(part * 100))))
+        );
+        setUploadPercent(100);
+        setTimeout(() => setUploadPercent(0), 600);
+        return url;
+      } catch (err) {
+        setUploadPercent(0);
+        throw err;
+      }
+    }
+
     const safeName = sanitizeStorageFileName(file.name);
     const filePath = `${folder}/${safeName}`;
 
@@ -5330,6 +5363,77 @@ export default function App() {
   useEffect(() => {
     if (!isAdmin) setTextEditMode(false);
   }, [isAdmin]);
+
+  // Rêveber: dosya diçin R2 an Supabase? Mezinahiya herî zêde jî ji vir tê.
+  useEffect(() => {
+    if (!isAdmin) return undefined;
+    let active = true;
+    fetchUploadConfig().then((cfg) => {
+      if (active) setUploadConfig(cfg);
+    });
+    return () => {
+      active = false;
+    };
+  }, [isAdmin]);
+
+  const adminAccessToken = async () => {
+    const { data } = await supabase.auth.getSession();
+    const token = data?.session?.access_token;
+    if (!token) throw new Error('Dîsa têkeve.');
+    return token;
+  };
+
+  const loadMigrationInfo = async () => {
+    setMigrationBusy(true);
+    setMigrationMsg('');
+    try {
+      setMigrationInfo(await callMigration(await adminAccessToken(), 'GET'));
+    } catch (err) {
+      setMigrationMsg(`Xeletî: ${err?.message || err}`);
+    } finally {
+      setMigrationBusy(false);
+    }
+  };
+
+  const runMigration = async () => {
+    const count = migrationInfo?.filesToMove || 0;
+    if (
+      !count ||
+      !window.confirm(
+        `${count} dosya dê li Cloudflare R2 bên kopîkirin û girêdanên wan dê bên guhertin. Dosyayên li Supabase nayên jêbirin. Bidomîne?`
+      )
+    ) {
+      return;
+    }
+    setMigrationBusy(true);
+    setMigrationMsg('');
+    let moved = 0;
+    let lastError = '';
+    try {
+      const token = await adminAccessToken();
+      for (let round = 0; round < 100; round += 1) {
+        const data = await callMigration(token, 'POST', { max: 3 });
+        moved += (data.done || []).length;
+        if (data.failed?.length) {
+          lastError = data.failed.map((f) => `${f.path}: ${f.error}`).join('; ');
+          break;
+        }
+        if (data.error) {
+          lastError = data.error;
+          break;
+        }
+        if (!data.remaining || !(data.done || []).length) break;
+      }
+    } catch (err) {
+      lastError = String(err?.message || err);
+    }
+    setMigrationMsg(
+      `${moved} dosya hatin veguhestin.${lastError ? ` Xeletî: ${lastError}` : ''}`
+    );
+    setMigrationBusy(false);
+    fetchMaterials();
+    loadMigrationInfo();
+  };
 
   const removeLocalText = (lang, key) =>
     setCustomTranslations((prev) => {
@@ -7411,6 +7515,43 @@ export default function App() {
                   </div>
                 )}
 
+                <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
+                  <h2 className="text-sm font-black text-slate-900">Depoya dosyayan</h2>
+                  <p className="text-xs text-slate-700">
+                    {uploadConfig.r2
+                      ? `Dosyayên nû diçin Cloudflare R2. Herî zêde ${uploadLimitText}.`
+                      : `Dosyayên nû hîn diçin Supabase. Herî zêde ${uploadLimitText}.`}
+                  </p>
+                  {migrationInfo && !migrationInfo.error && (
+                    <p className="text-xs text-slate-700">
+                      {`Li Supabase: ${Object.values(migrationInfo.buckets || {}).reduce((n, b) => n + (b.count || 0), 0)} dosya (${Math.round(Object.values(migrationInfo.buckets || {}).reduce((n, b) => n + (b.bytes || 0), 0) / 1048576)} MB). Malper ${migrationInfo.filesToMove} ji wan bi kar tîne.`}
+                    </p>
+                  )}
+                  {migrationMsg && (
+                    <p className="text-xs font-bold text-slate-800">{migrationMsg}</p>
+                  )}
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      disabled={migrationBusy}
+                      onClick={loadMigrationInfo}
+                      className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-800 disabled:opacity-50"
+                    >
+                      {migrationBusy ? '...' : 'Dosyayên kevn bijmêre'}
+                    </button>
+                    {uploadConfig.r2 && migrationInfo?.filesToMove > 0 && (
+                      <button
+                        type="button"
+                        disabled={migrationBusy}
+                        onClick={runMigration}
+                        className="px-3 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-xs font-extrabold text-white disabled:opacity-50"
+                      >
+                        {`${migrationInfo.filesToMove} dosyayan veguhezîne R2`}
+                      </button>
+                    )}
+                  </div>
+                </div>
+
                 {uploadPercent > 0 && (
                   <div className="bg-white border border-slate-200 rounded-2xl p-3 space-y-1">
                     <div className="flex justify-between text-xs font-bold text-slate-700">
@@ -7566,7 +7707,9 @@ export default function App() {
                     </div>
 
                     <div className="sm:col-span-2 lg:col-span-3 -mt-2 space-y-2">
-                      <p className="text-[11px] text-slate-500">{ui.upload_limit_hint}</p>
+                      <p className="text-[11px] text-slate-500">
+                        {String(ui.upload_limit_hint || '').replace('{limit}', uploadLimitText)}
+                      </p>
                       {uploadSizeMsg && (
                         <div
                           role="alert"
