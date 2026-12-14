@@ -37,6 +37,7 @@ jobs:
           if [ -z "$BACKUP_PASSPHRASE" ]; then echo "::error::BACKUP_PASSPHRASE eksik"; exit 1; fi
           if [ "${#BACKUP_PASSPHRASE}" -lt 12 ]; then echo "::error::BACKUP_PASSPHRASE en az 12 karakter olmalı"; exit 1; fi
           case "$SUPABASE_DB_URL" in
+            *\[*|*\]*) echo "::error::SUPABASE_DB_URL içinde köşeli parantez var. Şifrenin etrafındaki [ ] işaretlerini sil."; exit 1;;
             *YOUR-PASSWORD*) echo "::error::SUPABASE_DB_URL içinde [YOUR-PASSWORD] hâlâ duruyor, gerçek şifreyi yaz"; exit 1;;
             *pooler.supabase.com*) ;;
             *) echo "::warning::Adres 'pooler.supabase.com' içermiyor. GitHub sunucuları doğrudan bağlantıya ulaşamayabilir, 'Session pooler' adresini kullan.";;
@@ -45,17 +46,7 @@ jobs:
       - name: Bağlantıyı dene
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
-        run: |
-          python3 - <<'PY'
-          import os, re, urllib.parse as u
-          p = u.urlparse(os.environ["SUPABASE_DB_URL"].strip())
-          pw = u.unquote(p.password or "")
-          print("kullanıcı:", p.username, "| sunucu:", p.hostname, "| port:", p.port)
-          print("şifrede köşeli parantez:", "evet" if re.search(r"[\[\]]", pw) else "hayır",
-                "| şifrede harf/rakam dışı karakter:", "evet" if re.search(r"[^A-Za-z0-9]", pw) else "hayır",
-                "| baş/sonda boşluk:", "evet" if os.environ["SUPABASE_DB_URL"] != os.environ["SUPABASE_DB_URL"].strip() else "hayır")
-          PY
-          psql "$SUPABASE_DB_URL" -tAc "select 'bağlantı tamam: ' || current_user"
+        run: psql "$SUPABASE_DB_URL" -tAc "select 'bağlantı tamam'"
 
       - name: Supabase CLI kur
         uses: supabase/setup-cli@v1
