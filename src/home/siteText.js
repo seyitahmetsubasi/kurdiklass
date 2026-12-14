@@ -2,6 +2,8 @@
 // Kurmancî û Tirkî bi dest hatine kontrolkirin; ZZA, CKB, AR û FA hîn ji
 // aliyê axêverên zikmakî ve nehatine kontrolkirin.
 
+import CHAT_TEXT from '../chat/chatText';
+
 const SITE_TEXT = {
   KU: {
     nav_home: 'Destpêk', nav_learn: 'Hîn Bibe / Lîstik', nav_ferheng: 'Ferheng', nav_ders: 'Ders / Vîdeo', nav_ebook: 'E-Pirtûk', nav_teacher: 'Mamoste',
@@ -284,6 +286,11 @@ const SITE_TEXT = {
     tagline: 'سکوی آموزش کردی، رایگان و برای همه.', foot_sections: 'بخش‌ها'
   }
 };
+
+// Nivîsên peyamên malperê jî li vir in, da ku rêveber wan biguherîne (site.chat_*).
+Object.keys(SITE_TEXT).forEach((lang) => {
+  Object.assign(SITE_TEXT[lang], CHAT_TEXT[lang] || CHAT_TEXT.EN);
+});
 
 export function getSiteText(lang) {
   const base = SITE_TEXT.KU;

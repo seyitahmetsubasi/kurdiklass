@@ -52,6 +52,8 @@ import { getSiteText } from './home/siteText';
 import { setOverrideStore, withOverrides, getOverrideAll } from './textOverrides';
 import { buildTextCatalog } from './admin/textCatalog';
 import { InlineTextEditor, TextEditorPanel } from './admin/TextEditing';
+import ChatWidget, { useAdminChatUnread } from './chat/ChatWidget';
+import AdminInbox from './chat/AdminInbox';
 import {
   SUPABASE_MAX_UPLOAD_BYTES,
   callMigration,
@@ -5465,6 +5467,11 @@ export default function App() {
     setCustomTranslations((prev) => ({ ...prev, [lang]: { ...(prev[lang] || {}), [key]: next } }));
   };
 
+  // Peyamên malperê: hejmara axaftinên nexwendî ji bo rêveber.
+  const [chatUnreadKey, setChatUnreadKey] = useState(0);
+  const refreshChatUnread = useCallback(() => setChatUnreadKey((k) => k + 1), []);
+  const adminChatUnread = useAdminChatUnread(isAdmin && !isPasswordRecovery, chatUnreadKey);
+
   const navigateTo = useCallback((view, anchor = null) => {
     setActiveView(view);
     setDictWord(null);
@@ -7515,6 +7522,8 @@ export default function App() {
                   </div>
                 )}
 
+                <AdminInbox t={siteText} lang={selectedLang} onUnreadChange={refreshChatUnread} />
+
                 <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
                   <h2 className="text-sm font-black text-slate-900">Depoya dosyayan</h2>
                   <p className="text-xs text-slate-700">
@@ -8202,6 +8211,17 @@ export default function App() {
       />
 
       <BottomBar t={siteText} activeView={activeView} onNavigate={navigateTo} paths={VIEW_PATHS} />
+
+      {!isPasswordRecovery && (
+        <ChatWidget
+          t={siteText}
+          lang={selectedLang}
+          isAdmin={isAdmin}
+          adminUnread={adminChatUnread}
+          activeView={activeView}
+          onOpenAdmin={() => navigateTo('admin', 'peyam')}
+        />
+      )}
 
       {isAdmin && !isPasswordRecovery && (
         <InlineTextEditor
