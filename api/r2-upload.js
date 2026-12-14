@@ -51,26 +51,6 @@ async function checkSetup(cfg, origin) {
   } catch (err) {
     out.cors = `unreachable ${err?.cause?.code || ''}`.trim();
   }
-  // Temporary: write and remove one tiny test object, to see what a real upload gets back.
-  try {
-    const key = '__kurdiklass_check__.txt';
-    const put = await fetch(r2ObjectUrl(cfg, 'PUT', key, 60), {
-      method: 'PUT',
-      headers: { 'Content-Type': 'text/plain', Origin: origin },
-      body: 'ok'
-    });
-    const text = put.ok ? '' : await put.text();
-    const code = (text.match(/<Code>([^<]{1,60})<\/Code>/) || [])[1];
-    out.put = put.ok ? 'ok' : `HTTP ${put.status}${code ? ` ${code}` : ''}`;
-    out.putCorsOrigin = put.headers.get('access-control-allow-origin');
-    out.putMessage = (text.match(/<Message>([^<]{1,200})<\/Message>/) || [])[1] || null;
-    if (put.ok) {
-      const del = await fetch(r2ObjectUrl(cfg, 'DELETE', key, 60), { method: 'DELETE' });
-      out.cleanup = del.ok ? 'ok' : `HTTP ${del.status}`;
-    }
-  } catch (err) {
-    out.put = `unreachable ${err?.cause?.code || ''}`.trim();
-  }
   try {
     const res = await fetch(`${cfg.publicUrl}/__kurdiklass_check__`, { method: 'HEAD' });
     out.publicUrl = res.status === 404 || res.ok ? 'ok' : `HTTP ${res.status}`;
