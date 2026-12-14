@@ -3,6 +3,7 @@
 // aliyê axêverên zikmakî ve nehatine kontrolkirin.
 
 import CHAT_TEXT from '../chat/chatText';
+import ERROR_TEXT from '../errorText';
 
 const SITE_TEXT = {
   KU: {
@@ -300,6 +301,7 @@ const SITE_TEXT = {
 // Nivîsên peyamên malperê jî li vir in, da ku rêveber wan biguherîne (site.chat_*).
 Object.keys(SITE_TEXT).forEach((lang) => {
   Object.assign(SITE_TEXT[lang], CHAT_TEXT[lang] || CHAT_TEXT.EN);
+  Object.assign(SITE_TEXT[lang], ERROR_TEXT[lang] || ERROR_TEXT.EN);
 });
 
 export function getSiteText(lang) {

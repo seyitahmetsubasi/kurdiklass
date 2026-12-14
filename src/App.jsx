@@ -54,6 +54,7 @@ import { getSiteText } from './home/siteText';
 import { setOverrideStore, withOverrides, getOverrideAll } from './textOverrides';
 import { buildTextCatalog } from './admin/textCatalog';
 import ChatWidget, { useAdminChatUnread } from './chat/ChatWidget';
+import { ErrorBoundary } from './ErrorScreens';
 import {
   SUPABASE_MAX_UPLOAD_BYTES,
   callMigration,
@@ -6106,6 +6107,12 @@ export default function App() {
             : 'flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6'
         }
       >
+        <ErrorBoundary
+          variant="section"
+          t={siteText}
+          resetKey={activeView}
+          onHome={() => navigateTo('home')}
+        >
         {activeView === 'home' && (
           <HomePage
             t={siteText}
@@ -7374,6 +7381,7 @@ export default function App() {
             />
           </Suspense>
         )}
+        </ErrorBoundary>
       </main>
 
       <SiteFooter
@@ -7387,6 +7395,7 @@ export default function App() {
       <BottomBar t={siteText} activeView={activeView} onNavigate={navigateTo} paths={VIEW_PATHS} />
 
       {!isPasswordRecovery && (
+        <ErrorBoundary variant="silent">
         <ChatWidget
           t={siteText}
           lang={selectedLang}
@@ -7395,9 +7404,11 @@ export default function App() {
           activeView={activeView}
           onOpenAdmin={() => navigateTo('admin', 'peyam')}
         />
+        </ErrorBoundary>
       )}
 
       {isAdmin && !isPasswordRecovery && (
+        <ErrorBoundary variant="silent">
         <Suspense fallback={null}>
           <InlineTextEditor
             active={textEditMode}
@@ -7411,9 +7422,11 @@ export default function App() {
             onReset={handleResetSiteText}
           />
         </Suspense>
+        </ErrorBoundary>
       )}
 
       {editingGameExercise && (
+        <ErrorBoundary variant="silent">
         <Suspense fallback={null}>
           <AdminGameEditorModal
             exercise={editingGameExercise}
@@ -7425,6 +7438,7 @@ export default function App() {
             onUploadImage={(file, folder) => uploadFileToStorage(file, folder)}
           />
         </Suspense>
+        </ErrorBoundary>
       )}
     </div>
   );
