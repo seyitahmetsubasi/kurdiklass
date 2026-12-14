@@ -46,6 +46,7 @@ import { localDay, previousDay, loadProgress } from './learnPath/progress';
 import LEARN_PATH_UNITS from './learnPath/units';
 import { localizeUnit } from './learnPath/i18n';
 import HomePage from './home/HomePage';
+import LangWelcome from './home/LangWelcome';
 import { BottomBar, PageHeader, SiteFooter, SiteHeader } from './home/SiteChrome';
 import { EbookPage, TeacherPage } from './home/SectionPages';
 import { getSiteText } from './home/siteText';
@@ -525,6 +526,35 @@ const EXTRA_UI_TEXT = {
 };
 
 const RTL_LANGS = ['CKB', 'AR', 'FA'];
+const SITE_LANG_CODES = ['KU', 'ZZA', 'CKB', 'TR', 'EN', 'DE', 'FR', 'IT', 'AR', 'FA'];
+
+// ?lang=tr di navnîşanê de zimanê malperê diyar dike (ji bo girêdanên parvekirî).
+function langFromUrl() {
+  try {
+    const v = new URLSearchParams(window.location.search).get('lang');
+    const code = v ? v.toUpperCase() : '';
+    return SITE_LANG_CODES.includes(code) ? code : '';
+  } catch {
+    return '';
+  }
+}
+
+// Di serdana yekem de zimanê gerokê dixwîne; heke nayê nasîn, Kurmancî.
+function detectBrowserLang() {
+  try {
+    const list =
+      navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    const map = { tr: 'TR', en: 'EN', de: 'DE', fr: 'FR', it: 'IT', ar: 'AR', fa: 'FA' };
+    for (const raw of list) {
+      const l = String(raw || '').toLowerCase();
+      if (l.startsWith('ckb') || l.startsWith('ku-iq') || l.startsWith('ku-ir') || l.startsWith('ku-arab')) return 'CKB';
+      if (l.startsWith('kmr') || l.startsWith('ku')) return 'KU';
+      if (l.startsWith('diq') || l.startsWith('zza')) return 'ZZA';
+      if (map[l.slice(0, 2)]) return map[l.slice(0, 2)];
+    }
+  } catch {}
+  return 'KU';
+}
 
 const LANGUAGE_OPTIONS = [
   { code: 'KU', nativeName: 'Kurmancî' },
@@ -4246,14 +4276,16 @@ function FerhengWordPage({
         </h1>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => onSpeak(shownWord)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-800"
-          >
-            <Volume2 className="w-4 h-4" />
-            <span>{ui.pronounce_label}</span>
-          </button>
+          {onSpeak && (
+            <button
+              type="button"
+              onClick={() => onSpeak(shownWord)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-800"
+            >
+              <Volume2 aria-hidden="true" className="w-4 h-4" />
+              <span>{ui.pronounce_label}</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={() => onToggleFavorite(shownWord)}
@@ -4428,12 +4460,29 @@ try {
 
 export default function App() {
   const [selectedLang, setSelectedLang] = useState(() => {
+    const fromUrl = typeof window === 'undefined' ? '' : langFromUrl();
+    if (fromUrl) return fromUrl;
     try {
-      return localStorage.getItem('kurdiklass_lang') || 'KU';
+      const saved = localStorage.getItem('kurdiklass_lang');
+      if (saved && SITE_LANG_CODES.includes(saved)) return saved;
+    } catch {}
+    return typeof window === 'undefined' ? 'KU' : detectBrowserLang();
+  });
+  // Kartê bixêrhatinê tenê di serdana yekem de (berî ku ziman hatibe tomarkirin).
+  const [showLangWelcome, setShowLangWelcome] = useState(() => {
+    if (typeof window === 'undefined' || langFromUrl()) return false;
+    try {
+      return !localStorage.getItem('kurdiklass_lang') && !localStorage.getItem('kurdiklass_lang_welcome');
     } catch {
-      return 'KU';
+      return false;
     }
   });
+  const closeLangWelcome = () => {
+    setShowLangWelcome(false);
+    try {
+      localStorage.setItem('kurdiklass_lang_welcome', '1');
+    } catch {}
+  };
 
   const [activeView, setActiveView] = useState(() =>
     typeof window === 'undefined' ? 'home' : viewFromPath(window.location.pathname)
@@ -5621,14 +5670,37 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [activeView, adminDictQuery, dictRefreshKey, builtinIndex]);
 
+  // Dengê gerokê: dengekî Kurdî heke hebe, wekî din dengê Tirkî (tîpên latînî yên nêzîk).
+  // Heke tu deng tune be, bişkoka guhdarîkirinê nayê nîşandan.
+  const [speechVoice, setSpeechVoice] = useState(null);
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return undefined;
+    const synth = window.speechSynthesis;
+    const pick = () => {
+      try {
+        const voices = synth.getVoices() || [];
+        const ku = voices.find((v) => /^(ku|kmr)(-|_|$)/i.test(v.lang));
+        const tr = voices.find((v) => /^tr(-|_|$)/i.test(v.lang));
+        setSpeechVoice(ku || tr || null);
+      } catch {
+        setSpeechVoice(null);
+      }
+    };
+    pick();
+    synth.addEventListener?.('voiceschanged', pick);
+    return () => synth.removeEventListener?.('voiceschanged', pick);
+  }, []);
+
   const speakWord = (wordText) => {
-    if (!wordText || typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    if (!wordText || !speechVoice || typeof window === 'undefined' || !('speechSynthesis' in window)) {
       return;
     }
     try {
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(wordText);
-      utter.lang = selectedLang === 'TR' ? 'tr-TR' : 'ku';
+      utter.voice = speechVoice;
+      utter.lang = speechVoice.lang;
+      utter.rate = 0.9;
       window.speechSynthesis.speak(utter);
     } catch {}
   };
@@ -6257,6 +6329,16 @@ export default function App() {
         setMenuOpen={setMenuOpen}
         paths={VIEW_PATHS}
       />
+
+      {showLangWelcome && (
+        <LangWelcome
+          t={siteText}
+          lang={selectedLang}
+          languageOptions={LANGUAGE_OPTIONS}
+          onLang={setSelectedLang}
+          onClose={closeLangWelcome}
+        />
+      )}
 
       <main
         id="naverok"
@@ -7044,7 +7126,7 @@ export default function App() {
                     ui={ui}
                     isFavorite={(w) => favoriteWords.includes(w)}
                     onToggleFavorite={toggleFavoriteWord}
-                    onSpeak={speakWord}
+                    onSpeak={speechVoice ? speakWord : null}
                     onOpenWord={openWordByName}
                     onBack={() => {
                       if (dictWordFromListRef.current) {

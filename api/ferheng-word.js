@@ -78,7 +78,18 @@ function cut(text, max) {
   return t.length > max ? `${t.slice(0, max - 1).trimEnd()}…` : t;
 }
 
+// Wêneya parvekirinê ji heman navnîşanê tê (bo nimûne WhatsApp).
+function ogImage(canonical) {
+  try {
+    return `${new URL(canonical).origin}/og-image.png`;
+  } catch {
+    return '/og-image.png';
+  }
+}
+
 function setHead(html, { title, description, canonical, robots, jsonLd }) {
+  // Etîketên parvekirinê yên giştî yên index.html radike, da ku du caran nebin.
+  html = html.replace(/[ \t]*<!-- social:start -->[\s\S]*?<!-- social:end -->\n?/, '');
   const tags = [
     `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
     `<meta name="robots" content="${robots}" />`,
@@ -87,7 +98,10 @@ function setHead(html, { title, description, canonical, robots, jsonLd }) {
     `<meta property="og:title" content="${escapeHtml(title)}" />`,
     `<meta property="og:description" content="${escapeHtml(description)}" />`,
     `<meta property="og:url" content="${escapeHtml(canonical)}" />`,
-    `<meta name="twitter:card" content="summary" />`,
+    `<meta property="og:image" content="${escapeHtml(ogImage(canonical))}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
     jsonLd
       ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`
       : ''
