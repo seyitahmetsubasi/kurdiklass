@@ -142,7 +142,7 @@ function describe(entry) {
   if (first.en) parts.push(`Îngilîzî: ${first.en}`);
   if (first.ku) parts.push(`Kurmancî: ${first.ku}`);
   const head = first.pos ? `${entry.word} (${first.pos})` : entry.word;
-  return cut(`${head} · ${parts.join(' · ')} · KurdiKlass Ferheng`, 300);
+  return cut([head, ...parts, 'KurdiKlass Ferheng'].join(' · '), 300);
 }
 
 function titleFor(entry) {
