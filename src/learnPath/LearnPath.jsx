@@ -39,6 +39,10 @@ function shuffle(list) {
   return arr;
 }
 
+// TEST ONLY (branch word-review-test): ?srs_days=N moves the review clock N days ahead.
+const SRS_SHIFT_MS =
+  (Number(new URLSearchParams(window.location.search).get('srs_days')) || 0) * 86400000;
+
 const fillText = (tpl, vars) =>
   String(tpl || '').replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? vars[k] : ''));
 
@@ -926,7 +930,7 @@ export default function LearnPath({
   }, [flatLessons, units, progress.done]);
 
   // ---------- Dubarekirina peyvan ----------
-  const today = localDay(new Date(now));
+  const today = localDay(new Date(now + SRS_SHIFT_MS));
   const pool = useMemo(() => reviewPool(units), [units]);
   const lessonById = useMemo(
     () => new Map(flatLessons.map(({ lesson }) => [lesson.id, lesson])),
@@ -972,7 +976,7 @@ export default function LearnPath({
     if (!active) return;
     const exercises = (active.review ? reviewLesson : activeLesson)?.exercises || [];
     const results = lessonWordResults(exercises, new Set(missed));
-    const day = localDay();
+    const day = localDay(new Date(Date.now() + SRS_SHIFT_MS));
     setProgress((p) => {
       let next = active.review ? p : markLessonDone(p, active.lessonId, mistakes);
       if (active.practice) next = gainHeart(next);
