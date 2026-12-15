@@ -836,7 +836,7 @@ function UnitGuide({ unit, t }) {
                     <div className="min-w-0 self-center">
                       <div className="text-sm font-black text-slate-900">
                         <bdi dir="ltr" lang="ku">
-                          {ex.ku}
+                          <LetterWord word={ex.ku} index={ex.letterIndex} />
                         </bdi>
                         {ex.gloss && (
                           <span className="font-bold text-slate-600">

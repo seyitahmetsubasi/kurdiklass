@@ -149,3 +149,9 @@ describe('rêbera yekîneyan', () => {
     expect(found).toEqual([entry]);
   });
 });
+
+test('mînakên tîpên di nava peyvê de: tîp sor e, nota "bi sor" nayê dubarekirin', () => {
+  const alfabe = units.find((u) => u.id === 'alfabe');
+  const ex = localizeUnit(alfabe, 'TR').guide.find((t) => t.id === 'vowels').examples[2];
+  expect(ex).toMatchObject({ ku: 'Tivir', letter: 'I', letterIndex: 1, note: '' });
+});

@@ -848,8 +848,10 @@ export function localizeUnit(unit, lang) {
             ? {
                 ku: ku(ex.word),
                 letter: byId.get(ex.word).letter || '',
+                letterIndex: letterInfo(ex.word).letterIndex,
                 gloss: byId.get(ex.word).letter ? shownMeaning(ex.word) : meaning(ex.word),
-                note: T.notes[ex.word] || ''
+                // Nota tîpê ("bi sor") li vir nayê dubarekirin; tîp bi xwe sor e.
+                note: byId.get(ex.word).letter ? '' : T.notes[ex.word] || ''
               }
             : { ku: ex.ku, gloss: (ex.gloss && T.guide[`${tip.id}.${ex.gloss}`]) || '', note: '' }
         )
