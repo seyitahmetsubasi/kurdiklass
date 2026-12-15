@@ -35,8 +35,9 @@ test('serdana yekem: kartê bixêrhatinê zimanê gerokê nîşan dide', async (
   const context = await browser.newContext({ locale: 'tr-TR' });
   const page = await context.newPage();
   await page.goto('/');
-  await expect(page.getByText('Hoş geldin!')).toBeVisible();
-  await page.getByRole('button', { name: 'Kurmancî' }).click();
+  const card = page.getByRole('region', { name: 'Hoş geldin!' });
+  await expect(card).toBeVisible();
+  await card.getByRole('button', { name: 'Kurmancî' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Kurdî hîn bibe');
   await context.close();
 });
