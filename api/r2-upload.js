@@ -64,6 +64,9 @@ export async function GET(request) {
   const cfg = r2Config();
   const url = new URL(request.url);
   if (cfg.enabled && url.searchParams.get('check') === '1') {
+    // The setup test is for the admin only.
+    const admin = await requireAdmin(request);
+    if (admin.error) return admin.error;
     const origin = `https://${request.headers.get('x-forwarded-host') || url.host}`;
     return json({ r2: true, check: await checkSetup(cfg, origin) });
   }
