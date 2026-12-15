@@ -1,0 +1,48 @@
+// Rêya Hînbûnê: dersa yekem û dubarekirina peyvan.
+import { test, expect } from './fixtures';
+
+test('dersa 1ê ya Alfabeyê vedibe', async ({ page }) => {
+  await page.goto('/hin-bibe?lang=ku');
+  const lesson1 = page.getByRole('button', { name: 'Ders 1: A · B · C · Ç · D' });
+  await expect(lesson1).toBeEnabled();
+  // Ders 2 hîn girtî ye.
+  await expect(page.getByRole('button', { name: /^Ders 2: / }).first()).toBeDisabled();
+  await lesson1.click();
+  await expect(page.getByText('Tîpa nû')).toBeVisible();
+  await expect(page.getByText('Agir', { exact: true }).first()).toBeVisible();
+  await page.getByRole('button', { name: 'Derkeve' }).click();
+  await expect(lesson1).toBeVisible();
+});
+
+test('posterê Alfabeyê dersa 1ê dide destpêkirin', async ({ page }) => {
+  await page.goto('/hin-bibe?lang=ku');
+  await page.getByRole('button', { name: 'Dersa 1ê dest pê bike' }).click();
+  await expect(page.getByText('Tîpa nû')).toBeVisible();
+});
+
+test('kartê dubarekirinê peyvên îro dide dubarekirin', async ({ page }) => {
+  // Mêvanekî ku dersa 1ê qedandiye û du peyv li benda dubarekirinê ne.
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem('seeded')) return;
+    sessionStorage.setItem('seeded', '1');
+    localStorage.setItem(
+      'kurdiklass_path_v1',
+      JSON.stringify({
+        done: { 'alfabe-1': { times: 1, best: 0, at: '2026-01-01T10:00:00.000Z' } },
+        hearts: 5,
+        heartsAt: Date.now(),
+        srs: {
+          'alfabe:a': { box: 1, due: '2026-01-02', seen: '2026-01-01' },
+          'alfabe:b': { box: 2, due: '2026-01-04', seen: '2026-01-01' }
+        }
+      })
+    );
+  });
+  await page.goto('/hin-bibe?lang=ku');
+  await expect(page.getByText('Dubarekirina peyvan')).toBeVisible();
+  await expect(page.getByText(/Îro \d+ peyv li benda dubarekirinê ne/)).toBeVisible();
+  await page.getByRole('button', { name: 'Dubare bike' }).click();
+  await expect(page.getByRole('button', { name: 'Derkeve' })).toBeVisible();
+  // Dersa dubarekirinê dil naxwe: li şûna dil, navê wê tê nîşandan.
+  await expect(page.getByText('Dubarekirina peyvan').first()).toBeVisible();
+});
