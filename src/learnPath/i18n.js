@@ -6,6 +6,7 @@
 // û di yekîneyan de (unit.text) jî nivîsên wê binivîse. Kêmasî → EN.
 
 import { getOverride, getOverrideAll, withOverrides } from '../textOverrides';
+import { exerciseWordIds } from './review';
 
 export const LEARN_LANGS = ['KU', 'ZZA', 'CKB', 'TR', 'EN', 'DE', 'FR', 'IT', 'AR', 'FA'];
 
@@ -46,7 +47,14 @@ const UI = {
     correct: 'Bijî! Bersiva te rast e.',
     wrong_prefix: 'Bersiva rast:',
     streak: 'Roj Rêz',
-    lesson_count: 'ders'
+    lesson_count: 'ders',
+    review_title: 'Dubarekirin',
+    review_due: 'Îro {n} peyv li benda dubarekirinê ne',
+    review_start: 'Dubare bike',
+    review_none: 'Îro dubarekirin tune. Dubarekirina din: {date}',
+    review_learned: 'Peyvên ku te hîn bûne: {n}',
+    review_hint: 'Peyvên ku te şaş kirine roja din, yên ku tu dizanî çend roj şûnde dîsa tên pirsîn.',
+    review_done: 'Dubarekirin qediya! Peyvên te dê di dema xwe de dîsa werin.'
   },
   ZZA: {
     path_title: 'Rayîra Musayîşî',
@@ -84,7 +92,14 @@ const UI = {
     correct: 'Zaf weş! Cewabê to raşt o.',
     wrong_prefix: 'Cewabê raştî:',
     streak: 'Roje Rêze',
-    lesson_count: 'dersî'
+    lesson_count: 'dersî',
+    review_title: 'Dubarekerdiş',
+    review_due: 'Ewro {n} vateyî dubarekerdişî pawenê',
+    review_start: 'Dubare bike',
+    review_none: 'Ewro dubarekerdiş çin o. Dubarekerdişo bîn: {date}',
+    review_learned: 'Vateyê ke to musayî: {n}',
+    review_hint: 'Vateyê ke to xelet kerdî roja bîne, yê ke to zanenê çend rojî dime reyna persîyenê.',
+    review_done: 'Dubarekerdiş qedîya! Vateyê to wextê xo de reyna yenê.'
   },
   CKB: {
     path_title: 'ڕێگای فێربوون',
@@ -122,7 +137,14 @@ const UI = {
     correct: 'نایابە! وەڵامەکەت ڕاستە.',
     wrong_prefix: 'وەڵامی ڕاست:',
     streak: 'ڕۆژی بەردەوام',
-    lesson_count: 'وانە'
+    lesson_count: 'وانە',
+    review_title: 'دووبارەکردنەوە',
+    review_due: 'ئەمڕۆ {n} وشە چاوەڕێی دووبارەکردنەوەن',
+    review_start: 'دووبارە بکەرەوە',
+    review_none: 'ئەمڕۆ دووبارەکردنەوە نییە. دووبارەکردنەوەی داهاتوو: {date}',
+    review_learned: 'ئەو وشانەی فێربوویت: {n}',
+    review_hint: 'ئەو وشانەی هەڵەت تێدا کردوون ڕۆژی دواتر، ئەوانەی دەیانزانیت چەند ڕۆژێک دواتر دووبارە دەپرسرێنەوە.',
+    review_done: 'دووبارەکردنەوە تەواو بوو! وشەکانت لە کاتی خۆیدا دەگەڕێنەوە.'
   },
   TR: {
     path_title: 'Öğrenme Yolu',
@@ -160,7 +182,14 @@ const UI = {
     correct: 'Harika! Cevabın doğru.',
     wrong_prefix: 'Doğru cevap:',
     streak: 'gün seri',
-    lesson_count: 'ders'
+    lesson_count: 'ders',
+    review_title: 'Tekrar',
+    review_due: 'Bugün {n} kelimenin tekrar zamanı geldi',
+    review_start: 'Tekrar et',
+    review_none: 'Bugün tekrar yok. Sonraki tekrar: {date}',
+    review_learned: 'Öğrendiğin kelimeler: {n}',
+    review_hint: 'Yanlış yaptığın kelimeler ertesi gün, bildiklerin birkaç gün sonra yeniden sorulur.',
+    review_done: 'Tekrar bitti! Kelimeler zamanı gelince yeniden karşına çıkacak.'
   },
   EN: {
     path_title: 'Learning Path',
@@ -197,7 +226,14 @@ const UI = {
     correct: 'Great! Your answer is correct.',
     wrong_prefix: 'Correct answer:',
     streak: 'day streak',
-    lesson_count: 'lessons'
+    lesson_count: 'lessons',
+    review_title: 'Review',
+    review_due: '{n} words are ready for review today',
+    review_start: 'Review now',
+    review_none: 'No review today. Next review: {date}',
+    review_learned: 'Words learned: {n}',
+    review_hint: 'Words you missed come back the next day; words you know come back a few days later.',
+    review_done: 'Review done! Your words will come back when it is time.'
   },
   DE: {
     path_title: 'Lernpfad',
@@ -235,7 +271,14 @@ const UI = {
     correct: 'Super! Deine Antwort ist richtig.',
     wrong_prefix: 'Richtige Antwort:',
     streak: 'Tage in Folge',
-    lesson_count: 'Lektionen'
+    lesson_count: 'Lektionen',
+    review_title: 'Wiederholung',
+    review_due: 'Heute sind {n} Wörter zur Wiederholung fällig',
+    review_start: 'Jetzt wiederholen',
+    review_none: 'Heute keine Wiederholung. Nächste Wiederholung: {date}',
+    review_learned: 'Gelernte Wörter: {n}',
+    review_hint: 'Falsch beantwortete Wörter kommen am nächsten Tag wieder, bekannte Wörter nach ein paar Tagen.',
+    review_done: 'Wiederholung geschafft! Deine Wörter kommen wieder, wenn es Zeit ist.'
   },
   FR: {
     path_title: 'Parcours',
@@ -273,7 +316,14 @@ const UI = {
     correct: 'Bravo ! Ta réponse est correcte.',
     wrong_prefix: 'Bonne réponse :',
     streak: 'jours de suite',
-    lesson_count: 'leçons'
+    lesson_count: 'leçons',
+    review_title: 'Révision',
+    review_due: '{n} mots sont à réviser aujourd’hui',
+    review_start: 'Réviser',
+    review_none: 'Pas de révision aujourd’hui. Prochaine révision : {date}',
+    review_learned: 'Mots appris : {n}',
+    review_hint: 'Les mots ratés reviennent le lendemain, les mots connus quelques jours plus tard.',
+    review_done: 'Révision terminée ! Tes mots reviendront au bon moment.'
   },
   IT: {
     path_title: 'Percorso',
@@ -311,7 +361,14 @@ const UI = {
     correct: 'Ottimo! La tua risposta è giusta.',
     wrong_prefix: 'Risposta giusta:',
     streak: 'giorni di fila',
-    lesson_count: 'lezioni'
+    lesson_count: 'lezioni',
+    review_title: 'Ripasso',
+    review_due: 'Oggi ci sono {n} parole da ripassare',
+    review_start: 'Ripassa',
+    review_none: 'Nessun ripasso oggi. Prossimo ripasso: {date}',
+    review_learned: 'Parole imparate: {n}',
+    review_hint: 'Le parole sbagliate tornano il giorno dopo, quelle che sai dopo qualche giorno.',
+    review_done: 'Ripasso finito! Le tue parole torneranno al momento giusto.'
   },
   AR: {
     path_title: 'مسار التعلّم',
@@ -348,7 +405,14 @@ const UI = {
     correct: 'رائع! إجابتك صحيحة.',
     wrong_prefix: 'الإجابة الصحيحة:',
     streak: 'أيام متتالية',
-    lesson_count: 'دروس'
+    lesson_count: 'دروس',
+    review_title: 'المراجعة',
+    review_due: 'اليوم {n} كلمات جاهزة للمراجعة',
+    review_start: 'راجع الآن',
+    review_none: 'لا مراجعة اليوم. المراجعة القادمة: {date}',
+    review_learned: 'الكلمات التي تعلّمتها: {n}',
+    review_hint: 'الكلمات التي أخطأت فيها تعود في اليوم التالي، والكلمات التي تعرفها تعود بعد بضعة أيام.',
+    review_done: 'انتهت المراجعة! ستعود كلماتك في وقتها.'
   },
   FA: {
     path_title: 'مسیر یادگیری',
@@ -386,7 +450,14 @@ const UI = {
     correct: 'عالی! پاسخت درست است.',
     wrong_prefix: 'پاسخ درست:',
     streak: 'روز پیاپی',
-    lesson_count: 'درس'
+    lesson_count: 'درس',
+    review_title: 'مرور',
+    review_due: 'امروز {n} واژه آماده مرور است',
+    review_start: 'مرور کن',
+    review_none: 'امروز مروری نیست. مرور بعدی: {date}',
+    review_learned: 'واژه‌هایی که یاد گرفته‌ای: {n}',
+    review_hint: 'واژه‌هایی که اشتباه زدی روز بعد و واژه‌هایی که بلدی چند روز بعد دوباره پرسیده می‌شوند.',
+    review_done: 'مرور تمام شد! واژه‌هایت به‌موقع برمی‌گردند.'
   }
 };
 
@@ -751,7 +822,12 @@ export function localizeUnit(unit, lang) {
       title: getOverrideAll(`${pre}lesson_title.${l.id}`) || l.title,
       icon: l.icon,
       subtitle: T.lessons[l.id] || '',
-      exercises: l.exercises.map(localizeExercise(l.id))
+      // unitId û wordIds ji bo dubarekirina peyvan (bkz. ./review.js).
+      exercises: l.exercises.map((ex, i) => ({
+        ...localizeExercise(l.id)(ex, i),
+        unitId: unit.id,
+        wordIds: exerciseWordIds(ex)
+      }))
     }))
   };
 }

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Heart, Lock, Star, X } from 'lucide-react';
+import { Check, Heart, Lock, RotateCcw, Star, X } from 'lucide-react';
 import LEARN_PATH_UNITS from './units/index.js';
 import CHARACTERS from './characters';
 import { characterName, getLearnTexts, localizeUnit } from './i18n';
@@ -10,12 +10,24 @@ import {
   XP_PRACTICE,
   gainHeart,
   loadProgress,
+  localDay,
   loseHeart,
   markLessonDone,
   msUntilNextHeart,
   regenHearts,
   saveProgress
 } from './progress';
+import {
+  REVIEW_LESSON_ID,
+  applyWordResults,
+  buildReviewRefs,
+  dueWordKeys,
+  formatDay,
+  lessonWordResults,
+  nextDueDay,
+  reviewPool,
+  seedFromDone
+} from './review';
 
 // ---------- Alîkar ----------
 function shuffle(list) {
@@ -26,6 +38,9 @@ function shuffle(list) {
   }
   return arr;
 }
+
+const fillText = (tpl, vars) =>
+  String(tpl || '').replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? vars[k] : ''));
 
 function formatMs(ms) {
   const total = Math.ceil(ms / 1000);
@@ -474,13 +489,16 @@ function ExerciseView(props) {
 }
 
 // ---------- Lîstikvanê dersê ----------
-function LessonPlayer({ unit, lesson, practice, hearts, t, onLoseHeart, onExit, onFinish }) {
+function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLoseHeart, onExit, onFinish }) {
   const [queue, setQueue] = useState(() => lesson.exercises.map((_, i) => i));
   const [pos, setPos] = useState(0);
   const [value, setValue] = useState(null);
   const [status, setStatus] = useState('answering'); // answering | correct | wrong
   const [mistakes, setMistakes] = useState(0);
   const [requeued, setRequeued] = useState([]);
+  // Rahênanên ku bi kêmî carekê şaş hatin bersivandin (ji bo dubarekirina peyvan).
+  const [missed, setMissed] = useState([]);
+  const addMissed = (idx) => setMissed((list) => (list.includes(idx) ? list : [...list, idx]));
   const [result, setResult] = useState(null); // { failed } | { done, mistakes }
 
   const exIdx = queue[pos];
@@ -501,6 +519,7 @@ function LessonPlayer({ unit, lesson, practice, hearts, t, onLoseHeart, onExit, 
     }
     setStatus('wrong');
     setMistakes((m) => m + 1);
+    addMissed(exIdx);
     if (!requeued.includes(exIdx)) {
       setRequeued((r) => [...r, exIdx]);
       setQueue((q) => [...q, exIdx]);
@@ -555,9 +574,13 @@ function LessonPlayer({ unit, lesson, practice, hearts, t, onLoseHeart, onExit, 
           <Avatar who="ciyager" size={72} />
         </div>
         <div className="text-2xl font-black text-slate-900">{t.done_title}</div>
-        <p className="text-sm text-slate-600">
-          {t.done_sub} <span className="font-extrabold">{lesson.title}</span>
-        </p>
+        {review ? (
+          <p className="text-sm text-slate-600">{t.review_done}</p>
+        ) : (
+          <p className="text-sm text-slate-600">
+            {t.done_sub} <span className="font-extrabold">{lesson.title}</span>
+          </p>
+        )}
         <div className="flex flex-wrap justify-center gap-2 text-sm font-extrabold">
           <span className="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200">
             +{xp} XP
@@ -579,7 +602,7 @@ function LessonPlayer({ unit, lesson, practice, hearts, t, onLoseHeart, onExit, 
         </div>
         <button
           type="button"
-          onClick={() => onFinish({ mistakes, xp })}
+          onClick={() => onFinish({ mistakes, xp, missed })}
           className="px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-extrabold border-b-4 border-brand-900"
         >
           {t.continue}
@@ -607,7 +630,9 @@ function LessonPlayer({ unit, lesson, practice, hearts, t, onLoseHeart, onExit, 
           />
         </div>
         {practice ? (
-          <span className="text-xs font-extrabold text-slate-500">{t.practice}</span>
+          <span className="text-xs font-extrabold text-slate-500">
+            {review ? t.review_title : t.practice}
+          </span>
         ) : (
           <span className="flex items-center gap-1 text-sm font-black text-rose-600">
             <Heart className="w-5 h-5 fill-rose-500 text-rose-500" />
@@ -617,7 +642,7 @@ function LessonPlayer({ unit, lesson, practice, hearts, t, onLoseHeart, onExit, 
       </div>
 
       <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-        <bdi>{unit.title} · {lesson.title}</bdi>
+        <bdi>{review ? t.review_title : `${unit.title} · ${lesson.title}`}</bdi>
       </div>
 
       {ex && (
@@ -627,7 +652,10 @@ function LessonPlayer({ unit, lesson, practice, hearts, t, onLoseHeart, onExit, 
           value={value}
           setValue={setValue}
           locked={status !== 'answering'}
-          onMistake={() => setMistakes((m) => m + 1)}
+          onMistake={() => {
+            setMistakes((m) => m + 1);
+            addMissed(exIdx);
+          }}
           t={t}
         />
       )}
@@ -840,7 +868,11 @@ export default function LearnPath({
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [selectedLang, textVersion]
   );
-  const [progress, setProgress] = useState(() => regenHearts(loadProgress()));
+  const [progress, setProgress] = useState(() => {
+    const p = regenHearts(loadProgress());
+    // Kesên ku berî dubarekirinê ders qedandine: peyvên wan jî tên zêdekirin.
+    return { ...p, srs: seedFromDone(p.srs, LEARN_PATH_UNITS, p.done) };
+  });
   const [now, setNow] = useState(Date.now());
   const [active, setActive] = useState(null); // { unitId, lessonId, practice }
   const [openWords, setOpenWords] = useState(null);
@@ -893,6 +925,29 @@ export default function LearnPath({
     return open;
   }, [flatLessons, units, progress.done]);
 
+  // ---------- Dubarekirina peyvan ----------
+  const today = localDay(new Date(now));
+  const pool = useMemo(() => reviewPool(units), [units]);
+  const lessonById = useMemo(
+    () => new Map(flatLessons.map(({ lesson }) => [lesson.id, lesson])),
+    [flatLessons]
+  );
+  const dueKeys = useMemo(
+    () => dueWordKeys(progress.srs, pool, today),
+    [progress.srs, pool, today]
+  );
+  const nextDue = useMemo(
+    () => (dueKeys.length ? null : nextDueDay(progress.srs, pool, today)),
+    [dueKeys, progress.srs, pool, today]
+  );
+  const learnedCount = Object.keys(progress.srs || {}).filter((k) => pool.has(k)).length;
+
+  const startReview = () => {
+    const refs = buildReviewRefs(dueKeys, pool);
+    if (!refs.length) return;
+    setActive({ lessonId: REVIEW_LESSON_ID, practice: true, review: true, refs });
+  };
+
   const lessonState = (lessonId) => {
     if (progress.done[lessonId]) return 'done';
     if (currentLessonIds.has(lessonId)) return 'current';
@@ -913,20 +968,34 @@ export default function LearnPath({
     setActive({ unitId: unit.id, lessonId: lesson.id, practice });
   };
 
-  const handleFinish = ({ mistakes, xp }) => {
+  const handleFinish = ({ mistakes, xp, missed = [] }) => {
     if (!active) return;
+    const exercises = (active.review ? reviewLesson : activeLesson)?.exercises || [];
+    const results = lessonWordResults(exercises, new Set(missed));
+    const day = localDay();
     setProgress((p) => {
-      let next = markLessonDone(p, active.lessonId, mistakes);
+      let next = active.review ? p : markLessonDone(p, active.lessonId, mistakes);
       if (active.practice) next = gainHeart(next);
-      return next;
+      return {
+        ...next,
+        srs: applyWordResults(next.srs, results, day, { review: Boolean(active.review) })
+      };
     });
     if (typeof onAwardXp === 'function') onAwardXp(xp);
     if (typeof onDailyActivity === 'function') onDailyActivity();
     setActive(null);
   };
 
-  const activeUnit = active && units.find((u) => u.id === active.unitId);
+  const activeUnit = active && !active.review && units.find((u) => u.id === active.unitId);
   const activeLesson = activeUnit && activeUnit.lessons.find((l) => l.id === active.lessonId);
+  // Dersa dubarekirinê bi zimanê niha ji referansan tê avakirin.
+  const reviewLesson = useMemo(() => {
+    if (!active?.review) return null;
+    const exercises = active.refs
+      .map(({ lessonId, idx }) => lessonById.get(lessonId)?.exercises[idx])
+      .filter(Boolean);
+    return { id: REVIEW_LESSON_ID, title: t.review_title, icon: '🔁', exercises };
+  }, [active, lessonById, t.review_title]);
 
   const nextHeartIn = msUntilNextHeart(progress, now);
 
@@ -959,7 +1028,20 @@ export default function LearnPath({
         </div>
       </div>
 
-      {active && activeUnit && activeLesson ? (
+      {active?.review && reviewLesson && reviewLesson.exercises.length ? (
+        <LessonPlayer
+          key={`${REVIEW_LESSON_ID}-${selectedLang}`}
+          unit={{ id: REVIEW_LESSON_ID, title: t.review_title }}
+          lesson={reviewLesson}
+          practice
+          review
+          hearts={progress.hearts}
+          t={t}
+          onLoseHeart={handleLoseHeart}
+          onExit={() => setActive(null)}
+          onFinish={handleFinish}
+        />
+      ) : active && activeUnit && activeLesson ? (
         <LessonPlayer
           key={`${active.lessonId}-${active.practice}-${selectedLang}`}
           unit={activeUnit}
@@ -976,6 +1058,37 @@ export default function LearnPath({
           {progress.hearts <= 0 && (
             <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold">
               {t.no_hearts}
+            </div>
+          )}
+          {learnedCount > 0 && (
+            <div className="rounded-2xl border-2 border-sun-300 bg-sun-50 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-start gap-3 min-w-0 flex-1">
+                <div className="w-12 h-12 shrink-0 rounded-2xl bg-brand-700 text-white flex items-center justify-center">
+                  <RotateCcw className="w-6 h-6" aria-hidden />
+                </div>
+                <div className="space-y-1 min-w-0">
+                  <div className="text-lg font-black text-slate-900">{t.review_title}</div>
+                  <div className="text-sm font-extrabold text-slate-800">
+                    {dueKeys.length > 0
+                      ? fillText(t.review_due, { n: dueKeys.length })
+                      : nextDue
+                      ? fillText(t.review_none, { date: formatDay(nextDue, selectedLang) })
+                      : ''}
+                  </div>
+                  <div className="text-xs font-bold text-slate-600">
+                    {fillText(t.review_learned, { n: learnedCount })} · {t.review_hint}
+                  </div>
+                </div>
+              </div>
+              {dueKeys.length > 0 && (
+                <button
+                  type="button"
+                  onClick={startReview}
+                  className="px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-extrabold border-b-4 border-brand-900"
+                >
+                  {t.review_start}
+                </button>
+              )}
             </div>
           )}
           {units.map((unit, unitIdx) => {
