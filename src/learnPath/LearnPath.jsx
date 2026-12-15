@@ -770,6 +770,94 @@ function UnitWords({ unit }) {
   );
 }
 
+// Nivîsa rêberê: [ ] = Kurmancî (bi rengê kesk, ji çepê ber bi rastê).
+function GuideText({ text }) {
+  const parts = String(text || '').split(/\[([^\]]+)\]/);
+  return (
+    <>
+      {parts.map((part, i) =>
+        i % 2 === 1 ? (
+          <bdi key={i} dir="ltr" lang="ku" className="font-black text-brand-700">
+            {part}
+          </bdi>
+        ) : (
+          <span key={i}>{part}</span>
+        )
+      )}
+    </>
+  );
+}
+
+// Rêbera yekîneyê (wek "Guidebook"): notên kurt ên rêzimanê bi mînakan.
+function UnitGuide({ unit, t }) {
+  return (
+    <section
+      aria-label={t.guide_title}
+      className="rounded-2xl border-2 border-sun-300 bg-sun-50 p-3 sm:p-4 space-y-3"
+    >
+      <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
+        <span aria-hidden>💡</span> {t.guide_title}
+      </h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        {unit.guide.map((tip, i) => (
+          <article key={tip.id} className="rounded-xl bg-white border border-sand p-3 sm:p-4 space-y-2">
+            <h4 className="text-sm sm:text-base font-black text-slate-900 flex gap-2 items-start">
+              <span
+                className="shrink-0 w-6 h-6 rounded-full bg-brand-700 text-white text-xs font-black flex items-center justify-center"
+                aria-hidden
+              >
+                {i + 1}
+              </span>
+              <span>
+                <GuideText text={tip.title} />
+              </span>
+            </h4>
+            <div className="space-y-1.5 text-sm leading-relaxed text-slate-700">
+              {tip.body.split('\n').map((line, li) => (
+                <p key={li}>
+                  <GuideText text={line} />
+                </p>
+              ))}
+            </div>
+            {tip.examples.length > 0 && (
+              <ul className="space-y-1.5 pt-1">
+                {tip.examples.map((ex, ei) => (
+                  <li key={ei} className="flex gap-2.5 items-start rounded-lg bg-cream px-2.5 py-1.5">
+                    {ex.letter && (
+                      <span
+                        dir="ltr"
+                        className="w-8 h-8 shrink-0 rounded-lg bg-brand-700 text-white flex items-center justify-center text-sm font-black"
+                        aria-hidden
+                      >
+                        {ex.letter}
+                        {ex.letter.toLowerCase()}
+                      </span>
+                    )}
+                    <div className="min-w-0 self-center">
+                      <div className="text-sm font-black text-slate-900">
+                        <bdi dir="ltr" lang="ku">
+                          {ex.ku}
+                        </bdi>
+                        {ex.gloss && (
+                          <span className="font-bold text-slate-600">
+                            {' '}
+                            · <bdi>{ex.gloss}</bdi>
+                          </span>
+                        )}
+                      </div>
+                      {ex.note && <div className="text-xs text-slate-600">{ex.note}</div>}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 // Posterê alfabeyê: berî dersa yekem a yekîneyê tevahî tê nîşandan.
 // Bi tikandinê mezin dibe (li ser telefonê dikare were kişandin û mezinkirin).
 function UnitPoster({ poster, t, canStart, onStart }) {
@@ -876,6 +964,7 @@ export default function LearnPath({
   const [now, setNow] = useState(Date.now());
   const [active, setActive] = useState(null); // { unitId, lessonId, practice }
   const [openWords, setOpenWords] = useState(null);
+  const [openGuide, setOpenGuide] = useState(null);
   const boxRef = useRef(null);
   const firstRenderRef = useRef(true);
 
@@ -1108,15 +1197,29 @@ export default function LearnPath({
                       {unit.description ? ` — ${unit.description}` : ''}
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setOpenWords(openWords === unit.id ? null : unit.id)}
-                    className="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-xs font-extrabold"
-                  >
-                    📘 {t.words_btn}
-                  </button>
+                  <div className="flex flex-wrap gap-2">
+                    {unit.guide.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setOpenGuide(openGuide === unit.id ? null : unit.id)}
+                        aria-expanded={openGuide === unit.id}
+                        className="px-3 py-2 rounded-xl bg-sun-400 hover:bg-sun-300 text-ink border border-sun-500 text-xs font-extrabold"
+                      >
+                        💡 {t.guide_btn}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setOpenWords(openWords === unit.id ? null : unit.id)}
+                      aria-expanded={openWords === unit.id}
+                      className="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-xs font-extrabold"
+                    >
+                      📘 {t.words_btn}
+                    </button>
+                  </div>
                 </div>
 
+                {openGuide === unit.id && <UnitGuide unit={unit} t={t} />}
                 {openWords === unit.id && <UnitWords unit={unit} />}
 
                 {unit.poster && (

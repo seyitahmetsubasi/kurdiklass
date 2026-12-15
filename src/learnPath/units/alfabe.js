@@ -13,6 +13,7 @@
 //   dialogue – "Ev çi ye?" li ser wêneyê
 
 import text from './alfabe.text';
+import guide from './alfabe.guide';
 
 const W = (id, letter, ku, file, parts) => ({
   id,
@@ -84,6 +85,8 @@ const alfabe = {
   id: 'alfabe',
   title: 'Alfabe',
   text,
+  // Rêber: notên kurt ên rêzimanê û dengan (bkz. ./alfabe.guide.js).
+  guide,
   // Di van zimanan de wate nayên nîşandan (wêne têra xwe dike),
   // û wateya Îngilîzî wek cîgir nayê bikaranîn.
   noMeaningLangs: ['KU', 'ZZA'],

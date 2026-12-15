@@ -15,6 +15,7 @@
 //   dialogue  – di axaftina karakteran de valahiyê dagire (ask: reply|first|bedtime)
 
 import text from './silavdan.text';
+import guide from './silavdan.guide';
 
 const ALL = ['morning', 'day', 'evening', 'night'];
 
@@ -31,6 +32,8 @@ const silavdan = {
   id: 'silavdan',
   title: 'Silavdan',
   text,
+  // Rêber: notên kurt ên rêzimanê (bkz. ./silavdan.guide.js).
+  guide,
   words: [
     { id: 'morning', ku: 'Beyanîbaş', parts: ['Beyanî', 'baş'], icon: '🌅' },
     { id: 'day', ku: 'Rojbaş', parts: ['Roj', 'baş'], icon: '☀️' },

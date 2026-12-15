@@ -36,6 +36,8 @@ const UI = {
     hearts: 'Dil',
     next_heart: 'Dilê din',
     words_btn: 'Peyv',
+    guide_btn: 'Rêber',
+    guide_title: 'Rêbera yekîneyê: çawa dixebite?',
     exit: 'Derkeve',
     match_done: 'Hemû cot hatin dîtin!',
     build_hint: 'Li perçeyan bitikîne û ava bike. Ji bo vegerandinê li perçeya jorîn bitikîne.',
@@ -81,6 +83,8 @@ const UI = {
     hearts: 'Can',
     next_heart: 'Canê bînî',
     words_btn: 'Vateyî',
+    guide_btn: 'Rayber',
+    guide_title: 'Rayberê yewîye: senî xebitîyeno?',
     exit: 'Vecî',
     match_done: 'Pêro cutî dîyayî!',
     build_hint: 'Parçeyan bitikne û virazî. Qey peyser girewtişî parçeyê corênî bitikne.',
@@ -126,6 +130,8 @@ const UI = {
     hearts: 'دڵ',
     next_heart: 'دڵی داهاتوو',
     words_btn: 'وشەکان',
+    guide_btn: 'ڕێبەر',
+    guide_title: 'ڕێبەری یەکە: چۆن کار دەکات؟',
     exit: 'دەرچوون',
     match_done: 'هەموو جووتەکان دۆزرانەوە!',
     build_hint: 'دەست لە پارچەکان بدە بۆ دروستکردن. بۆ گەڕاندنەوە دەست لە پارچەی سەرەوە بدە.',
@@ -171,6 +177,8 @@ const UI = {
     hearts: 'Kalp',
     next_heart: 'Sonraki kalp',
     words_btn: 'Kelimeler',
+    guide_btn: 'Rehber',
+    guide_title: 'Ünite rehberi: nasıl çalışır?',
     exit: 'Çık',
     match_done: 'Tüm eşler bulundu!',
     build_hint: 'Parçalara dokunarak kur. Geri almak için üstteki parçaya dokun.',
@@ -215,6 +223,8 @@ const UI = {
     hearts: 'Hearts',
     next_heart: 'Next heart',
     words_btn: 'Words',
+    guide_btn: 'Guide',
+    guide_title: 'Unit guide: how it works',
     exit: 'Exit',
     match_done: 'All pairs found!',
     build_hint: 'Tap the pieces to build it. Tap a piece above to take it back.',
@@ -260,6 +270,8 @@ const UI = {
     hearts: 'Herzen',
     next_heart: 'Nächstes Herz',
     words_btn: 'Wörter',
+    guide_btn: 'Leitfaden',
+    guide_title: 'Leitfaden der Einheit: so funktioniert es',
     exit: 'Beenden',
     match_done: 'Alle Paare gefunden!',
     build_hint: 'Tippe auf die Teile, um das Wort zu bilden. Tippe oben auf ein Teil, um es zurückzunehmen.',
@@ -305,6 +317,8 @@ const UI = {
     hearts: 'Cœurs',
     next_heart: 'Prochain cœur',
     words_btn: 'Mots',
+    guide_btn: 'Guide',
+    guide_title: 'Guide de l’unité : comment ça marche',
     exit: 'Quitter',
     match_done: 'Toutes les paires sont trouvées !',
     build_hint: 'Touche les morceaux pour former le mot. Touche un morceau en haut pour le retirer.',
@@ -350,6 +364,8 @@ const UI = {
     hearts: 'Cuori',
     next_heart: 'Prossimo cuore',
     words_btn: 'Parole',
+    guide_btn: 'Guida',
+    guide_title: 'Guida dell’unità: come funziona',
     exit: 'Esci',
     match_done: 'Tutte le coppie trovate!',
     build_hint: 'Tocca i pezzi per comporre la parola. Tocca un pezzo in alto per toglierlo.',
@@ -394,6 +410,8 @@ const UI = {
     hearts: 'القلوب',
     next_heart: 'القلب التالي',
     words_btn: 'الكلمات',
+    guide_btn: 'الدليل',
+    guide_title: 'دليل الوحدة: كيف يعمل؟',
     exit: 'خروج',
     match_done: 'وجدت كل الأزواج!',
     build_hint: 'اضغط على القطع لتكوين الكلمة. اضغط على قطعة في الأعلى لإرجاعها.',
@@ -439,6 +457,8 @@ const UI = {
     hearts: 'قلب',
     next_heart: 'قلب بعدی',
     words_btn: 'واژه‌ها',
+    guide_btn: 'راهنما',
+    guide_title: 'راهنمای واحد: چطور کار می‌کند؟',
     exit: 'خروج',
     match_done: 'همه جفت‌ها پیدا شد!',
     build_hint: 'روی تکه‌ها بزن تا واژه را بسازی. برای برگرداندن، روی تکه بالا بزن.',
@@ -661,8 +681,16 @@ function unitText(unit, lang) {
     meanings: merge('meanings'),
     notes: merge('notes'),
     lessons: merge('lessons'),
-    captions: merge('captions')
+    captions: merge('captions'),
+    guide: withOverrides(baseGuideText(unit, lang), lang, `${pre}guide.`)
   };
+}
+
+// Nivîsên rêbera yekîneyê (unit.guide.text), bê guhertinên rêveber.
+// Mifte: '<tip>.title', '<tip>.body', '<tip>.<gloss>'. Kêmasî → EN.
+function baseGuideText(unit, lang) {
+  const g = (unit.guide && unit.guide.text) || {};
+  return { ...(g.EN || {}), ...(g[lang] || {}) };
 }
 
 // Yekîneya bê ziman (bi id) dike yekîneyeke amade ji bo zimanê hilbijartî.
@@ -809,6 +837,24 @@ export function localizeUnit(unit, lang) {
     subtitle: T.subtitle,
     description: T.description,
     poster: unit.poster || null,
+    // Rêber: notên kurt ên rêzimanê (wek "Guidebook"). Tenê notên bi sernav.
+    guide: ((unit.guide && unit.guide.tips) || [])
+      .map((tip) => ({
+        id: tip.id,
+        title: T.guide[`${tip.id}.title`] || '',
+        body: T.guide[`${tip.id}.body`] || '',
+        examples: (tip.examples || []).map((ex) =>
+          ex.word
+            ? {
+                ku: ku(ex.word),
+                letter: byId.get(ex.word).letter || '',
+                gloss: byId.get(ex.word).letter ? shownMeaning(ex.word) : meaning(ex.word),
+                note: T.notes[ex.word] || ''
+              }
+            : { ku: ex.ku, gloss: (ex.gloss && T.guide[`${tip.id}.${ex.gloss}`]) || '', note: '' }
+        )
+      }))
+      .filter((tip) => tip.title && tip.body),
     words: unit.words.map((w) => ({
       id: w.id,
       ku: w.ku,
@@ -854,6 +900,7 @@ export function baseUnitText(unit, lang) {
     meanings: merge('meanings'),
     notes: merge('notes'),
     lessons: merge('lessons'),
-    captions: merge('captions')
+    captions: merge('captions'),
+    guide: baseGuideText(unit, lang)
   };
 }

@@ -8,7 +8,7 @@
 //   learn.*     Rêya Hînbûnê: bişkok û rêber (learn.<key>), şablonên pirsan
 //               (learn.prompt.<key>), navên karakteran (learn.name.<who>)
 //   unit.<id>.* nivîsên yekîneyê (subtitle, description, meanings.<w>, notes.<w>,
-//               lessons.<lesson>, captions.<c>)
+//               lessons.<lesson>, captions.<c>, guide.<tip>.title|body|<gloss>)
 // Ziman 'ALL': nivîsên ku ne girêdayî ziman in (sernavê yekîneyê û dersan,
 // rêzên axaftinê yên Kurmancî).
 

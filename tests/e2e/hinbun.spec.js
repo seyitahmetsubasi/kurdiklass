@@ -46,3 +46,24 @@ test('kartê dubarekirinê peyvên îro dide dubarekirin', async ({ page }) => {
   // Dersa dubarekirinê dil naxwe: li şûna dil, navê wê tê nîşandan.
   await expect(page.getByText('Dubarekirina peyvan').first()).toBeVisible();
 });
+
+test('rêbera yekîneyê bi Tirkî notên rêzimanê vedike', async ({ page }) => {
+  await page.goto('/hin-bibe?lang=tr');
+  const guideBtn = page.getByRole('button', { name: /Rehber/ }).first();
+  await expect(guideBtn).toHaveAttribute('aria-expanded', 'false');
+  await guideBtn.click();
+  const guide = page.getByRole('region', { name: 'Ünite rehberi: nasıl çalışır?' });
+  await expect(guide.getByRole('heading', { name: /Kısa ve uzun ünlüler/ })).toBeVisible();
+  await expect(guide.getByText('Bu balık. (masî ünlüyle biter → ye)')).toBeVisible();
+  await guideBtn.click();
+  await expect(guide).toHaveCount(0);
+});
+
+test('rêbera Silavdan bi Erebî ji rastê ber bi çepê ye', async ({ page }) => {
+  await page.goto('/hin-bibe?lang=ar');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await page.getByRole('button', { name: /الدليل/ }).nth(1).click();
+  const guide = page.getByRole('region', { name: 'دليل الوحدة: كيف يعمل؟' });
+  await expect(guide.getByRole('heading', { name: /ردّ بالتحية نفسها/ })).toBeVisible();
+  await expect(guide.getByText('Beyanîbaş! — Beyanîbaş!')).toBeVisible();
+});

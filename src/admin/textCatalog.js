@@ -16,7 +16,7 @@ export const TEXT_SECTIONS = [
   { id: 'ui', label: 'Nivîsên giştî yên malperê (bişkok, parzûn, rêveberî)' },
   { id: 'ferheng', label: 'Ferheng' },
   { id: 'learn', label: 'Rêya Hînbûnê: bişkok, rêber û pirs' },
-  { id: 'unit', label: 'Rêya Hînbûnê: wate, not, sahne û binnavên dersan' },
+  { id: 'unit', label: 'Rêya Hînbûnê: wate, not, sahne, binnavên dersan û rêber' },
   { id: 'game', label: 'Lîstik: nivîsên Kurmancî (ji bo hemû zimanan)' }
 ];
 
@@ -70,7 +70,7 @@ export function buildTextCatalog({ langs, ui, ferheng }) {
       const ul = unitLabel(unit);
       add('unit', lang, `${pre}subtitle`, T.subtitle, `${ul} · binnav`);
       add('unit', lang, `${pre}description`, T.description, `${ul} · şirove`);
-      ['meanings', 'notes', 'lessons', 'captions'].forEach((group) => {
+      ['meanings', 'notes', 'lessons', 'captions', 'guide'].forEach((group) => {
         Object.keys(T[group] || {}).forEach((id) =>
           add('unit', lang, `${pre}${group}.${id}`, T[group][id], `${ul} · ${group} · ${id}`)
         );
@@ -113,8 +113,10 @@ export function isOverridden(entry, overrides) {
   return typeof v === 'string' && v !== '' && v !== entry.def;
 }
 
+// [ ] di nivîsên rêberê de nîşana Kurmancî ye û li ser malperê nayê nîşandan.
 const norm = (s) =>
   String(s || '')
+    .replace(/[[\]]/g, '')
     .replace(/\s+/g, ' ')
     .trim()
     .toLocaleLowerCase();
