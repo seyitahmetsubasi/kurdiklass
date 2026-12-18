@@ -15,7 +15,7 @@ test('barika jêrîn diçe Ferheng û Hîn Bibe', async ({ page }) => {
 test('rêbera yekîneyê li ser telefonê tê xwendin', async ({ page }) => {
   await page.goto('/hin-bibe?lang=ku');
   await page.getByRole('button', { name: /Rêber/ }).first().click();
-  const guide = page.getByRole('region', { name: 'Rêbera yekîneyê: çawa dixebite?' });
+  const guide = page.getByRole('region', { name: 'Rêbera unîteyê: çawa dixebite?' });
   await expect(guide.getByRole('heading', { name: /Dengdêrên kurt û dirêj/ })).toBeVisible();
   // Not ji ekranê derdikeve nayê: tu pelika horizontal tune ye.
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
