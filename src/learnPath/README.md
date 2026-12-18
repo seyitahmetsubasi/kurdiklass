@@ -56,7 +56,7 @@ Lîstika ALFABE ya kevn (4 moda, bankeya peyvan a rêveber) hate rakirin; ev yek
 
 ## UNÎTE Hevnasîn (`units/hevnasin.js`)
 
-Silavdan'dan sonra gelen ünite. İçerik Seyit Ahmet'in tablosundan ("malper seyit ehmed", "UNÎTE 1 – HEVNASÎN"): 9 kelime (nav, heval, bajar, baş, spas, kêfxweş, mamoste, pirtûk, pênûs), her kelime için boşluklu cümle (`words[].sentence`), resim (`words[].icon`, sahne yazısı `captions`) ve Berfin–Aram diyaloğu. Karakterler `berfin`, `aram`.
+Silavdan'dan sonra gelen ünite. İçerik Seyit Ahmet'in tablosundan ("malper seyit ehmed", "UNÎTE 1 – HEVNASÎN"): 9 kelime (nav, heval, bajar, baş, spas, kêfxweş, mamoste, pirtûk, pênûs), her kelime için boşluklu cümle (`words[].sentence`), resim (`words[].icon`, sahne yazısı `captions`) ve diyalog. Diyalogdaki isimler (tabloda Berfin ve Aram) Seyit Ahmet'in isteğiyle Barîn ve Çiyager oldu.
 
 | type | Alanlar |
 | --- | --- |

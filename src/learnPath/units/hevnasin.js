@@ -4,7 +4,9 @@
 //   Peyv: nav, heval, bajar · baş, spas, kêfxweş · mamoste, pirtûk, pênûs
 //   Hîndarî - Hevoksazî: ji bo her peyvê hevokek bi valahî (words[].sentence)
 //   Wêneyên ku bên bikaranîn: ji bo her peyvê wêneyek (words[].icon, sahne)
-//   Ji bo anîmasyonê diyalogek: Berfin û Aram (rahênana 'story')
+//   Ji bo anîmasyonê diyalogek (rahênana 'story')
+// Navên tabloyê li ser daxwaza Seyit Ahmet bûn Barîn û Çiyager (2026-12-18);
+// "Lê navê te?" jî wek guhertina wî ya rêveberiyê bû "Navê te çi ye?".
 // Nivîsên Kurmancî wek di tabloyê de ne.
 //
 // Cureyên nû yên vê unîteyê (bkz. ../README.md):
@@ -24,23 +26,21 @@ const scene = (word, icon) => ({ icon, picture: pic(word), tone: 'day', caption:
 
 // Rêzên diyaloga tabloyê (bi rêz).
 const STORY = [
-  { who: 'berfin', text: 'Silav! Navê te çi ye?', t: 'd1' },
-  { who: 'aram', text: 'Navê min Aram e. Lê navê te?', t: 'd2' },
-  { who: 'berfin', text: 'Navê min Berfin e.', t: 'd3' },
-  { who: 'aram', text: 'Tu ji ku derê yî?', t: 'd4' },
-  { who: 'berfin', text: 'Ez ji Amedê me. Tu çawa yî?', t: 'd5' },
-  { who: 'aram', text: 'Ez baş im, spas.', t: 'd6' },
-  { who: 'berfin', text: 'Ev kî ye?', t: 'd7' },
-  { who: 'aram', text: 'Ew mamosteya me ye.', t: 'd8' },
-  { who: 'berfin', text: 'Ev çi ye?', t: 'd9' },
-  { who: 'aram', text: 'Ev pirtûka me ye.', t: 'd10' }
+  { who: 'barin', text: 'Silav! Navê te çi ye?', t: 'd1' },
+  { who: 'ciyager', text: 'Navê min Çiyager e. Navê te çi ye?', t: 'd2' },
+  { who: 'barin', text: 'Navê min Barîn e.', t: 'd3' },
+  { who: 'ciyager', text: 'Tu ji ku derê yî?', t: 'd4' },
+  { who: 'barin', text: 'Ez ji Amedê me. Tu çawa yî?', t: 'd5' },
+  { who: 'ciyager', text: 'Ez baş im, spas.', t: 'd6' },
+  { who: 'barin', text: 'Ev kî ye?', t: 'd7' },
+  { who: 'ciyager', text: 'Ew mamosteya me ye.', t: 'd8' },
+  { who: 'barin', text: 'Ev çi ye?', t: 'd9' },
+  { who: 'ciyager', text: 'Ev pirtûka me ye.', t: 'd10' }
 ];
 
 const hevnasin = {
   id: 'hevnasin',
   title: 'Hevnasîn',
-  // Karakterên li kêleka rêya vê unîteyê (ji diyaloga tabloyê).
-  cast: ['berfin', 'aram'],
   text,
   // Rêber: notên kurt ên rêzimanê (bkz. ./hevnasin.guide.js).
   guide,
@@ -66,9 +66,9 @@ const hevnasin = {
           word: 'nav',
           scene: scene('nav', '🪪'),
           lines: [
-            { who: 'aram', text: 'Navê min Aram e. Lê navê te?', t: 'd2' },
-            { who: 'berfin', text: 'Navê min Berfin e.', t: 'd3' },
-            { who: 'aram', text: 'Ev nav pir xweş e.', s: 'nav' }
+            { who: 'ciyager', text: 'Navê min Çiyager e. Navê te çi ye?', t: 'd2' },
+            { who: 'barin', text: 'Navê min Barîn e.', t: 'd3' },
+            { who: 'ciyager', text: 'Ev nav pir xweş e.', s: 'nav' }
           ]
         },
         { type: 'translate', dir: 'ku-x', word: 'nav', options: ['bajar', 'nav', 'heval'] },
@@ -76,7 +76,7 @@ const hevnasin = {
           type: 'intro',
           word: 'heval',
           scene: scene('heval', '🧑‍🤝‍🧑'),
-          lines: [{ who: 'berfin', text: 'Em heval in.', s: 'heval' }]
+          lines: [{ who: 'barin', text: 'Em heval in.', s: 'heval' }]
         },
         { type: 'picture', word: 'heval', options: ['nav', 'heval', 'bajar'] },
         {
@@ -84,9 +84,9 @@ const hevnasin = {
           word: 'bajar',
           scene: scene('bajar', '🏙️'),
           lines: [
-            { who: 'aram', text: 'Tu ji ku derê yî?', t: 'd4' },
-            { who: 'berfin', text: 'Ez ji Amedê me.', t: 'amed' },
-            { who: 'aram', text: 'Ev bajar mezin e.', s: 'bajar' }
+            { who: 'ciyager', text: 'Tu ji ku derê yî?', t: 'd4' },
+            { who: 'barin', text: 'Ez ji Amedê me.', t: 'amed' },
+            { who: 'ciyager', text: 'Ev bajar mezin e.', s: 'bajar' }
           ]
         },
         { type: 'fill', word: 'nav', options: ['nav', 'bajar', 'heval'] },
@@ -106,8 +106,8 @@ const hevnasin = {
           word: 'bas',
           scene: scene('bas', '🙂'),
           lines: [
-            { who: 'berfin', text: 'Tu çawa yî?', t: 'cawa' },
-            { who: 'aram', text: 'Ez baş im, spas.', t: 'd6' }
+            { who: 'barin', text: 'Tu çawa yî?', t: 'cawa' },
+            { who: 'ciyager', text: 'Ez baş im, spas.', t: 'd6' }
           ]
         },
         { type: 'translate', dir: 'ku-x', word: 'bas', options: ['kefxwes', 'bas', 'spas'] },
@@ -115,14 +115,14 @@ const hevnasin = {
           type: 'intro',
           word: 'spas',
           scene: scene('spas', '🙏'),
-          lines: [{ who: 'aram', text: 'Zor spas!', s: 'spas' }]
+          lines: [{ who: 'ciyager', text: 'Zor spas!', s: 'spas' }]
         },
         {
           type: 'dialogue',
           ask: 'reply',
           lines: [
-            { who: 'berfin', text: 'Tu çawa yî?', t: 'cawa' },
-            { who: 'aram', blank: true, text: 'Ez ___ im, spas.' }
+            { who: 'barin', text: 'Tu çawa yî?', t: 'cawa' },
+            { who: 'ciyager', blank: true, text: 'Ez ___ im, spas.' }
           ],
           word: 'bas',
           options: ['bas', 'nav', 'spas']
@@ -131,7 +131,7 @@ const hevnasin = {
           type: 'intro',
           word: 'kefxwes',
           scene: scene('kefxwes', '😄'),
-          lines: [{ who: 'berfin', text: 'Ez îro kêfxweş im.', s: 'kefxwes' }]
+          lines: [{ who: 'barin', text: 'Ez îro kêfxweş im.', s: 'kefxwes' }]
         },
         { type: 'picture', word: 'spas', options: ['spas', 'kefxwes', 'bas'] },
         { type: 'fill', word: 'bas', options: ['bas', 'bajar', 'spas'] },
@@ -141,8 +141,8 @@ const hevnasin = {
           type: 'dialogue',
           ask: 'reply',
           lines: [
-            { who: 'berfin', text: 'Tu çawa yî?', t: 'cawa' },
-            { who: 'aram', blank: true, text: 'Ez baş im, ___.' }
+            { who: 'barin', text: 'Tu çawa yî?', t: 'cawa' },
+            { who: 'ciyager', blank: true, text: 'Ez baş im, ___.' }
           ],
           word: 'spas',
           options: ['heval', 'spas', 'nav']
@@ -160,8 +160,8 @@ const hevnasin = {
           word: 'mamoste',
           scene: scene('mamoste', '🧑‍🏫'),
           lines: [
-            { who: 'berfin', text: 'Ev kî ye?', t: 'd7' },
-            { who: 'aram', text: 'Ew mamoste ye.', s: 'mamoste' }
+            { who: 'barin', text: 'Ev kî ye?', t: 'd7' },
+            { who: 'ciyager', text: 'Ew mamoste ye.', s: 'mamoste' }
           ]
         },
         { type: 'translate', dir: 'ku-x', word: 'mamoste', options: ['heval', 'mamoste', 'nav'] },
@@ -170,8 +170,8 @@ const hevnasin = {
           word: 'pirtuk',
           scene: scene('pirtuk', '📖'),
           lines: [
-            { who: 'berfin', text: 'Ev çi ye?', t: 'd9' },
-            { who: 'aram', text: 'Ev pirtûk nû ye.', s: 'pirtuk' }
+            { who: 'barin', text: 'Ev çi ye?', t: 'd9' },
+            { who: 'ciyager', text: 'Ev pirtûk nû ye.', s: 'pirtuk' }
           ]
         },
         { type: 'picture', word: 'pirtuk', options: ['pirtuk', 'penus', 'mamoste'] },
@@ -179,7 +179,7 @@ const hevnasin = {
           type: 'intro',
           word: 'penus',
           scene: scene('penus', '🖊️'),
-          lines: [{ who: 'aram', text: 'Ev pênûs şîn e.', s: 'penus' }]
+          lines: [{ who: 'ciyager', text: 'Ev pênûs şîn e.', s: 'penus' }]
         },
         { type: 'fill', word: 'mamoste', options: ['penus', 'mamoste', 'bajar'] },
         { type: 'fill', word: 'pirtuk', options: ['pirtuk', 'penus', 'bajar'] },
@@ -189,8 +189,8 @@ const hevnasin = {
           ask: 'reply',
           scene: { icon: '🧑‍🏫', picture: pic('mamoste'), tone: 'day' },
           lines: [
-            { who: 'berfin', text: 'Ev kî ye?', t: 'd7' },
-            { who: 'aram', blank: true, text: 'Ew ___ ye.' }
+            { who: 'barin', text: 'Ev kî ye?', t: 'd7' },
+            { who: 'ciyager', blank: true, text: 'Ew ___ ye.' }
           ],
           word: 'mamoste',
           options: ['mamoste', 'pirtuk', 'spas']
@@ -200,8 +200,8 @@ const hevnasin = {
           ask: 'reply',
           scene: { icon: '📖', picture: pic('pirtuk'), tone: 'day' },
           lines: [
-            { who: 'berfin', text: 'Ev çi ye?', t: 'd9' },
-            { who: 'aram', blank: true, text: 'Ev ___ nû ye.' }
+            { who: 'barin', text: 'Ev çi ye?', t: 'd9' },
+            { who: 'ciyager', blank: true, text: 'Ev ___ nû ye.' }
           ],
           word: 'pirtuk',
           options: ['penus', 'pirtuk', 'heval']
@@ -212,7 +212,7 @@ const hevnasin = {
     },
     {
       id: 'hevnasin-4',
-      title: 'Berfin û Aram',
+      title: 'Barîn û Çiyager',
       icon: '🎬',
       exercises: [
         // Diyaloga ji bo anîmasyonê: rêz yek bi yek tên.
@@ -221,8 +221,8 @@ const hevnasin = {
           type: 'dialogue',
           ask: 'first',
           lines: [
-            { who: 'berfin', blank: true },
-            { who: 'aram', text: 'Navê min Aram e. Lê navê te?', t: 'd2' }
+            { who: 'barin', blank: true },
+            { who: 'ciyager', text: 'Navê min Çiyager e. Navê te çi ye?', t: 'd2' }
           ],
           answer: 'Silav! Navê te çi ye?',
           choices: ['Ev çi ye?', 'Silav! Navê te çi ye?', 'Ez baş im, spas.']
@@ -231,39 +231,39 @@ const hevnasin = {
           type: 'dialogue',
           ask: 'reply',
           lines: [
-            { who: 'berfin', text: 'Silav! Navê te çi ye?', t: 'd1' },
-            { who: 'aram', blank: true }
+            { who: 'barin', text: 'Silav! Navê te çi ye?', t: 'd1' },
+            { who: 'ciyager', blank: true }
           ],
-          answer: 'Navê min Aram e. Lê navê te?',
-          choices: ['Navê min Aram e. Lê navê te?', 'Ez ji Amedê me. Tu çawa yî?', 'Ev pirtûka me ye.']
+          answer: 'Navê min Çiyager e. Navê te çi ye?',
+          choices: ['Navê min Çiyager e. Navê te çi ye?', 'Ez ji Amedê me. Tu çawa yî?', 'Ev pirtûka me ye.']
         },
         {
           type: 'dialogue',
           ask: 'reply',
           lines: [
-            { who: 'aram', text: 'Tu ji ku derê yî?', t: 'd4' },
-            { who: 'berfin', blank: true }
+            { who: 'ciyager', text: 'Tu ji ku derê yî?', t: 'd4' },
+            { who: 'barin', blank: true }
           ],
           answer: 'Ez ji Amedê me. Tu çawa yî?',
-          choices: ['Navê min Berfin e.', 'Ez ji Amedê me. Tu çawa yî?', 'Ew mamosteya me ye.']
+          choices: ['Navê min Barîn e.', 'Ez ji Amedê me. Tu çawa yî?', 'Ew mamosteya me ye.']
         },
         {
           type: 'dialogue',
           ask: 'reply',
           lines: [
-            { who: 'berfin', text: 'Ez ji Amedê me. Tu çawa yî?', t: 'd5' },
-            { who: 'aram', blank: true }
+            { who: 'barin', text: 'Ez ji Amedê me. Tu çawa yî?', t: 'd5' },
+            { who: 'ciyager', blank: true }
           ],
           answer: 'Ez baş im, spas.',
-          choices: ['Navê min Aram e. Lê navê te?', 'Ev pirtûka me ye.', 'Ez baş im, spas.']
+          choices: ['Navê min Çiyager e. Navê te çi ye?', 'Ev pirtûka me ye.', 'Ez baş im, spas.']
         },
         {
           type: 'dialogue',
           ask: 'reply',
           scene: { icon: '🧑‍🏫', picture: pic('mamoste'), tone: 'day' },
           lines: [
-            { who: 'berfin', text: 'Ev kî ye?', t: 'd7' },
-            { who: 'aram', blank: true }
+            { who: 'barin', text: 'Ev kî ye?', t: 'd7' },
+            { who: 'ciyager', blank: true }
           ],
           answer: 'Ew mamosteya me ye.',
           choices: ['Ew mamosteya me ye.', 'Ev pirtûka me ye.', 'Ez baş im, spas.']
@@ -273,11 +273,11 @@ const hevnasin = {
           ask: 'reply',
           scene: { icon: '📖', picture: pic('pirtuk'), tone: 'day' },
           lines: [
-            { who: 'berfin', text: 'Ev çi ye?', t: 'd9' },
-            { who: 'aram', blank: true }
+            { who: 'barin', text: 'Ev çi ye?', t: 'd9' },
+            { who: 'ciyager', blank: true }
           ],
           answer: 'Ev pirtûka me ye.',
-          choices: ['Ew mamosteya me ye.', 'Navê min Berfin e.', 'Ev pirtûka me ye.']
+          choices: ['Ew mamosteya me ye.', 'Navê min Barîn e.', 'Ev pirtûka me ye.']
         }
       ]
     },
@@ -295,11 +295,11 @@ const hevnasin = {
           type: 'dialogue',
           ask: 'reply',
           lines: [
-            { who: 'aram', text: 'Navê min Aram e. Lê navê te?', t: 'd2' },
-            { who: 'berfin', blank: true }
+            { who: 'ciyager', text: 'Navê min Çiyager e. Navê te çi ye?', t: 'd2' },
+            { who: 'barin', blank: true }
           ],
-          answer: 'Navê min Berfin e.',
-          choices: ['Ez baş im, spas.', 'Navê min Berfin e.', 'Ev pirtûka me ye.']
+          answer: 'Navê min Barîn e.',
+          choices: ['Ez baş im, spas.', 'Navê min Barîn e.', 'Ev pirtûka me ye.']
         },
         { type: 'match', words: ['spas', 'kefxwes', 'pirtuk', 'bajar', 'penus'] },
         { type: 'build', word: 'pirtuk', tiles: ['tûk', 'nûs', 'pir'] },

@@ -21,7 +21,7 @@ describe('Rêya Hînbûnê: rêveber', () => {
   test('rêveber: hemû ders vekirî ne', () => {
     const html = renderToString(React.createElement(LearnPath, { selectedLang: "KU", isAdmin: true }));
     expect(lessonButton(html, 'Ders 1: Nav · Heval · Bajar')).not.toMatch(/disabled/);
-    expect(lessonButton(html, 'Ders 4: Berfin û Aram')).not.toMatch(/disabled/);
+    expect(lessonButton(html, 'Ders 4: Barîn û Çiyager')).not.toMatch(/disabled/);
     expect(lessonButton(html, 'Ders 7: Dubarekirin')).not.toMatch(/disabled/);
     expect(html).toContain('hemû unîte û ders ji te re vekirî ne');
   });

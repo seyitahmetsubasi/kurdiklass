@@ -30,14 +30,14 @@ test('Hevnasîn UNÎTE 3 e û dersa 1ê piştî Silavdan vedibe', async ({ page 
   await lesson1.click();
   await expect(page.getByText('Peyva nû')).toBeVisible();
   await expect(page.getByText('Ev nav pir xweş e.')).toBeVisible();
-  await expect(page.getByText('Berfin', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('Barîn', { exact: true }).first()).toBeVisible();
 });
 
-test('diyaloga Berfin û Aram bi Tirkî werger nîşan dide', async ({ page }) => {
+test('diyaloga Barîn û Çiyager bi Tirkî werger nîşan dide', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await seed(page, ['hevnasin-1', 'hevnasin-2', 'hevnasin-3']);
   await page.goto('/hin-bibe?lang=tr');
-  await page.getByRole('button', { name: /: Berfin û Aram$/ }).click();
+  await page.getByRole('button', { name: /: Barîn û Çiyager$/ }).click();
   await expect(page.getByRole('heading', { name: 'Diyaloğu oku' })).toBeVisible();
   await expect(page.getByText('Silav! Navê te çi ye?')).toBeVisible();
   await expect(page.getByText('Selam! Adın ne?')).toBeVisible();
@@ -47,9 +47,9 @@ test('diyaloga Berfin û Aram bi Tirkî werger nîşan dide', async ({ page }) =
 test('diyalog rêz bi rêz tê', async ({ page }) => {
   await seed(page, ['hevnasin-1', 'hevnasin-2', 'hevnasin-3']);
   await page.goto('/hin-bibe?lang=ku');
-  await page.getByRole('button', { name: 'Ders 4: Berfin û Aram' }).click();
+  await page.getByRole('button', { name: 'Ders 4: Barîn û Çiyager' }).click();
   await expect(page.getByText('Silav! Navê te çi ye?')).toBeVisible();
   await expect(page.getByText('Ev pirtûka me ye.')).toHaveCount(0);
   // Rêz di panela rêveber de dikare were guhertin; tenê destpêka wê tê kontrolkirin.
-  await expect(page.getByText(/^Navê min Aram e\./).first()).toBeVisible();
+  await expect(page.getByText(/^Navê min \S+ e\./).first()).toBeVisible();
 });

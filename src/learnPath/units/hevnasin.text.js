@@ -10,9 +10,9 @@ const text = {
   KU: {
     subtitle: 'Hevnasîn û lihevpirsîn',
     description:
-      'Bi Berfin û Aram re hîn bibe ka mirov çawa xwe dide nasîn, hal û hewalan dipirse û kes û tiştan nas dike.',
+      'Bi Barîn û Çiyager re hîn bibe ka mirov çawa xwe dide nasîn, hal û hewalan dipirse û kes û tiştan nas dike.',
     meanings: {
-      nav: 'Navê kesekî: Aram, Berfin…',
+      nav: 'Navê kesekî: Barîn, Çiyager…',
       heval: 'Kesê nêzîkî te, dost',
       bajar: 'Cihê mezin ê ku gelek mirov lê dijîn',
       bas: 'Rind, ne xerab',
@@ -45,7 +45,7 @@ const text = {
   ZZA: {
     subtitle: 'Nasnayîş',
     description:
-      'Bi Berfin û Aramî reyde bimuse ke merdim senî xo dano naskerdiş, halê yewî perseno û merdiman û çîyan nas keno.',
+      'Bi Barîn û Çiyagerî reyde bimuse ke merdim senî xo dano naskerdiş, halê yewî perseno û merdiman û çîyan nas keno.',
     meanings: {
       nav: 'name',
       heval: 'embaz',
@@ -89,8 +89,8 @@ const text = {
     },
     lines: {
       d1: 'Silam! Nameyê to çi yo?',
-      d2: 'Nameyê mi Aram o. Ya nameyê to?',
-      d3: 'Nameyê mi Berfin o.',
+      d2: 'Nameyê mi Çiyager o. Nameyê to çi yo?',
+      d3: 'Nameyê mi Barîn o.',
       d4: 'Ti kotî ra yê?',
       d5: 'Ez Amed ra ya. Ti senî yê?',
       d6: 'Ez weş a, sipas.',
@@ -105,7 +105,7 @@ const text = {
   CKB: {
     subtitle: 'ناسین',
     description:
-      'لەگەڵ بەرفین و ئارام فێربە چۆن خۆت بناسێنیت، هەواڵ بپرسیت و کەس و شتەکان بناسیت.',
+      'لەگەڵ بارین و چیاگەر فێربە چۆن خۆت بناسێنیت، هەواڵ بپرسیت و کەس و شتەکان بناسیت.',
     meanings: {
       nav: 'ناو',
       heval: 'هاوڕێ',
@@ -149,8 +149,8 @@ const text = {
     },
     lines: {
       d1: 'سڵاو! ناوت چییە؟',
-      d2: 'ناوی من ئارامە. ئەی ناوی تۆ؟',
-      d3: 'ناوی من بەرفینە.',
+      d2: 'ناوی من چیاگەرە. ناوی تۆ چییە؟',
+      d3: 'ناوی من بارینە.',
       d4: 'خەڵکی کوێیت؟',
       d5: 'من خەڵکی ئامەدم. چۆنی؟',
       d6: 'باشم، سوپاس.',
@@ -164,7 +164,7 @@ const text = {
   },
   TR: {
     subtitle: 'Tanışma',
-    description: 'Berfin ve Aram ile tanışmayı, hal hatır sormayı, kişileri ve nesneleri tanımayı öğren.',
+    description: 'Barîn ve Çiyager ile tanışmayı, hal hatır sormayı, kişileri ve nesneleri tanımayı öğren.',
     meanings: {
       nav: 'isim, ad',
       heval: 'arkadaş',
@@ -208,8 +208,8 @@ const text = {
     },
     lines: {
       d1: 'Selam! Adın ne?',
-      d2: 'Benim adım Aram. Peki senin adın?',
-      d3: 'Benim adım Berfin.',
+      d2: 'Benim adım Çiyager. Senin adın ne?',
+      d3: 'Benim adım Barîn.',
       d4: 'Nerelisin?',
       d5: 'Amed’denim. Nasılsın?',
       d6: 'İyiyim, teşekkürler.',
@@ -224,7 +224,7 @@ const text = {
   EN: {
     subtitle: 'Meeting people',
     description:
-      'Learn with Berfin and Aram how to introduce yourself, ask how someone is, and name people and things.',
+      'Learn with Barîn and Çiyager how to introduce yourself, ask how someone is, and name people and things.',
     meanings: {
       nav: 'name',
       heval: 'friend',
@@ -268,8 +268,8 @@ const text = {
     },
     lines: {
       d1: 'Hi! What’s your name?',
-      d2: 'My name is Aram. And yours?',
-      d3: 'My name is Berfin.',
+      d2: 'My name is Çiyager. What’s your name?',
+      d3: 'My name is Barîn.',
       d4: 'Where are you from?',
       d5: 'I’m from Amed. How are you?',
       d6: 'I’m fine, thanks.',
@@ -284,7 +284,7 @@ const text = {
   DE: {
     subtitle: 'Kennenlernen',
     description:
-      'Lerne mit Berfin und Aram, dich vorzustellen, nach dem Befinden zu fragen und Personen und Dinge zu benennen.',
+      'Lerne mit Barîn und Çiyager, dich vorzustellen, nach dem Befinden zu fragen und Personen und Dinge zu benennen.',
     meanings: {
       nav: 'Name',
       heval: 'Freund, Freundin',
@@ -328,8 +328,8 @@ const text = {
     },
     lines: {
       d1: 'Hallo! Wie heißt du?',
-      d2: 'Ich heiße Aram. Und du?',
-      d3: 'Ich heiße Berfin.',
+      d2: 'Ich heiße Çiyager. Wie heißt du?',
+      d3: 'Ich heiße Barîn.',
       d4: 'Woher kommst du?',
       d5: 'Ich komme aus Amed. Wie geht es dir?',
       d6: 'Mir geht es gut, danke.',
@@ -344,7 +344,7 @@ const text = {
   FR: {
     subtitle: 'Faire connaissance',
     description:
-      'Apprends avec Berfin et Aram à te présenter, à demander des nouvelles et à nommer les personnes et les objets.',
+      'Apprends avec Barîn et Çiyager à te présenter, à demander des nouvelles et à nommer les personnes et les objets.',
     meanings: {
       nav: 'nom',
       heval: 'ami, amie',
@@ -388,8 +388,8 @@ const text = {
     },
     lines: {
       d1: 'Salut ! Comment tu t’appelles ?',
-      d2: 'Je m’appelle Aram. Et toi ?',
-      d3: 'Je m’appelle Berfin.',
+      d2: 'Je m’appelle Çiyager. Comment tu t’appelles ?',
+      d3: 'Je m’appelle Barîn.',
       d4: 'Tu viens d’où ?',
       d5: 'Je viens d’Amed. Comment vas-tu ?',
       d6: 'Je vais bien, merci.',
@@ -404,7 +404,7 @@ const text = {
   IT: {
     subtitle: 'Conoscersi',
     description:
-      'Impara con Berfin e Aram a presentarti, a chiedere come sta qualcuno e a nominare persone e oggetti.',
+      'Impara con Barîn e Çiyager a presentarti, a chiedere come sta qualcuno e a nominare persone e oggetti.',
     meanings: {
       nav: 'nome',
       heval: 'amico, amica',
@@ -448,8 +448,8 @@ const text = {
     },
     lines: {
       d1: 'Ciao! Come ti chiami?',
-      d2: 'Mi chiamo Aram. E tu?',
-      d3: 'Mi chiamo Berfin.',
+      d2: 'Mi chiamo Çiyager. Come ti chiami?',
+      d3: 'Mi chiamo Barîn.',
       d4: 'Di dove sei?',
       d5: 'Sono di Amed. Come stai?',
       d6: 'Sto bene, grazie.',
@@ -463,7 +463,7 @@ const text = {
   },
   AR: {
     subtitle: 'التعارف',
-    description: 'تعلّم مع برفين وآرام كيف تعرّف بنفسك، وتسأل عن الحال، وتسمّي الأشخاص والأشياء.',
+    description: 'تعلّم مع بارين وچياگر كيف تعرّف بنفسك، وتسأل عن الحال، وتسمّي الأشخاص والأشياء.',
     meanings: {
       nav: 'اسم',
       heval: 'صديق',
@@ -507,8 +507,8 @@ const text = {
     },
     lines: {
       d1: 'مرحبًا! ما اسمك؟',
-      d2: 'اسمي آرام. وأنتِ، ما اسمك؟',
-      d3: 'اسمي برفين.',
+      d2: 'اسمي چياگر. ما اسمكِ؟',
+      d3: 'اسمي بارين.',
       d4: 'من أين أنت؟',
       d5: 'أنا من آمد. كيف حالك؟',
       d6: 'أنا بخير، شكرًا.',
@@ -522,7 +522,7 @@ const text = {
   },
   FA: {
     subtitle: 'آشنایی',
-    description: 'با برفین و آرام یاد بگیر خودت را معرفی کنی، حال کسی را بپرسی و آدم‌ها و چیزها را نام ببری.',
+    description: 'با بارین و چیاگر یاد بگیر خودت را معرفی کنی، حال کسی را بپرسی و آدم‌ها و چیزها را نام ببری.',
     meanings: {
       nav: 'نام',
       heval: 'دوست',
@@ -566,8 +566,8 @@ const text = {
     },
     lines: {
       d1: 'سلام! اسمت چیست؟',
-      d2: 'اسم من آرام است. اسم تو چیست؟',
-      d3: 'اسم من برفین است.',
+      d2: 'اسم من چیاگر است. اسم تو چیست؟',
+      d3: 'اسم من بارین است.',
       d4: 'اهل کجایی؟',
       d5: 'من اهل آمد هستم. حالت چطور است؟',
       d6: 'خوبم، ممنون.',

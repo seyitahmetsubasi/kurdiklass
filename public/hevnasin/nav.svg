@@ -7,10 +7,10 @@
 <rect x="44" y="60" width="112" height="26" rx="12" fill="#1F5A45"/>
 <rect x="44" y="76" width="112" height="10" fill="#1F5A45"/>
 <rect x="86" y="66" width="28" height="8" rx="4" fill="#FAF7F2"/>
-<circle cx="78" cy="118" r="18" fill="#ccfbf1"/>
-<circle cx="78" cy="116" r="12" fill="#dcae84"/><path d="M66 114.8 Q66 102.8 78 103.03999999999999 Q90 102.8 90 114.8 Q85.2 107.6 78 108.56 Q70.8 107.6 66 114.8Z" fill="#2b2118"/><circle cx="73.44" cy="116.6" r="2.6" fill="#1f2937"/><circle cx="82.56" cy="116.6" r="2.6" fill="#1f2937"/><path d="M73.8 121.04 Q78 124.64 82.2 121.04" stroke="#7c2d12" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="70.56" cy="120.2" r="1.56" fill="#f59e9e" opacity="0.6"/><circle cx="85.44" cy="120.2" r="1.56" fill="#f59e9e" opacity="0.6"/>
-<text x="102" y="114" font-family="Nunito, Arial, sans-serif" font-size="17" font-weight="900" fill="#1f2937">Aram</text>
-<rect x="104" y="124" width="40" height="6" rx="3" fill="#cbd5e1"/>
+<circle cx="70" cy="118" r="16" fill="#dcfce7"/>
+<circle cx="70" cy="116" r="11" fill="#e8b98d"/><path d="M59 114.9 Q59 103.9 70 104.12 Q81 103.9 81 114.9 Q76.6 108.3 70 109.18 Q63.4 108.3 59 114.9Z" fill="#1f1a17"/><circle cx="65.82" cy="116.55" r="2.6" fill="#1f2937"/><circle cx="74.18" cy="116.55" r="2.6" fill="#1f2937"/><path d="M66.15 120.62 Q70 123.92 73.85 120.62" stroke="#7c2d12" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="63.18" cy="119.85" r="1.4300000000000002" fill="#f59e9e" opacity="0.6"/><circle cx="76.82" cy="119.85" r="1.4300000000000002" fill="#f59e9e" opacity="0.6"/>
+<text x="91" y="114" font-family="Nunito, Arial, sans-serif" font-size="16" font-weight="900" fill="#1f2937">Çiyager</text>
+<rect x="92" y="124" width="40" height="6" rx="3" fill="#cbd5e1"/>
 <rect x="60" y="148" width="80" height="8" rx="4" fill="#F2B630"/>
 
 </svg>

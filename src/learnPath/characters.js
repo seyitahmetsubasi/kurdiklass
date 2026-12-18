@@ -27,19 +27,6 @@ const CHARACTERS = {
     side: 'left',
     bg: '#f3e8ff',
     look: { skin: '#efc6a3', hair: '#d4d4d8', shirt: '#9333ea', longHair: false, scarf: true }
-  },
-  // UNÎTE Hevnasîn: du xwendekar di roja yekem a kursê de (ji tabloya Seyit Ahmet).
-  berfin: {
-    name: 'Berfin',
-    side: 'left',
-    bg: '#fef3c7',
-    look: { skin: '#f0c49b', hair: '#7c4a21', shirt: '#d97706', longHair: true }
-  },
-  aram: {
-    name: 'Aram',
-    side: 'right',
-    bg: '#ccfbf1',
-    look: { skin: '#dcae84', hair: '#2b2118', shirt: '#0d9488', longHair: false }
   }
 };
 
