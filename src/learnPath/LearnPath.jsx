@@ -132,9 +132,20 @@ function SceneCard({ scene, big = false }) {
     <div
       className={`rounded-2xl p-4 flex items-center gap-4 ${SCENE_TONES[scene.tone] || SCENE_TONES.day}`}
     >
-      <div className={`${big ? 'text-6xl' : 'text-4xl'} leading-none select-none`} aria-hidden>
-        {scene.icon}
-      </div>
+      {scene.picture ? (
+        <div
+          className={`${
+            big ? 'w-28 h-28 text-6xl' : 'w-20 h-20 text-4xl'
+          } shrink-0 rounded-2xl overflow-hidden flex items-center justify-center leading-none select-none`}
+          aria-hidden
+        >
+          <Pic src={scene.picture} icon={scene.icon} />
+        </div>
+      ) : (
+        <div className={`${big ? 'text-6xl' : 'text-4xl'} leading-none select-none`} aria-hidden>
+          {scene.icon}
+        </div>
+      )}
       <div className="space-y-1 min-w-0">
         {scene.time && (
           <span className="inline-block px-2 py-0.5 rounded-lg bg-white/70 text-slate-900 text-xs font-black tabular-nums">
@@ -163,18 +174,35 @@ function PictureCard({ src, big = false }) {
   );
 }
 
-// Wêneya peyvê bi îkonê (unîteya Hevnasîn).
-function IconCard({ icon, big = false }) {
-  if (!icon) return null;
+// Wêneya SVG; heke bar nebe, îkon (emoji) tê nîşandan.
+function Pic({ src, icon }) {
+  const [failed, setFailed] = useState(false);
+  if (src && !failed) {
+    return (
+      <img
+        src={src}
+        alt=""
+        className="w-full h-full object-contain"
+        draggable="false"
+        onError={() => setFailed(true)}
+      />
+    );
+  }
+  return <>{icon}</>;
+}
+
+// Wêneya peyvê (unîteya Hevnasîn): SVG an îkon.
+function IconCard({ icon, src, big = false }) {
+  if (!icon && !src) return null;
   return (
     <div className="flex justify-center">
       <div
         className={`${
-          big ? 'w-36 h-36 sm:w-44 sm:h-44 text-7xl sm:text-8xl' : 'w-24 h-24 sm:w-28 sm:h-28 text-5xl sm:text-6xl'
-        } rounded-3xl bg-emerald-50 border-2 border-emerald-100 flex items-center justify-center leading-none select-none`}
+          big ? 'w-40 h-40 sm:w-48 sm:h-48 text-7xl sm:text-8xl' : 'w-28 h-28 sm:w-32 sm:h-32 text-5xl sm:text-6xl'
+        } rounded-3xl bg-emerald-50 border-2 border-emerald-100 overflow-hidden flex items-center justify-center leading-none select-none`}
         aria-hidden
       >
-        {icon}
+        <Pic src={src} icon={icon} />
       </div>
     </div>
   );
@@ -360,13 +388,13 @@ function ChoiceExercise({ ex, value, setValue, locked, t }) {
         (ex.image ? (
           <PictureCard src={ex.image} big />
         ) : ex.icon ? (
-          <IconCard icon={ex.icon} big />
+          <IconCard icon={ex.icon} src={ex.picture} big />
         ) : (
           <SceneCard scene={ex.scene} big />
         ))}
       {ex.type === 'fill' && (
         <div className="space-y-3">
-          <IconCard icon={ex.icon} />
+          <IconCard icon={ex.icon} src={ex.picture} />
           <div className="text-center text-2xl sm:text-3xl font-black text-slate-900 leading-relaxed">
             <bdi>
               <BlankText text={ex.sentence} value={value} />
@@ -876,8 +904,11 @@ function UnitWords({ unit }) {
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
       {unit.words.map((w) => (
         <div key={w.id} className="p-3 rounded-xl bg-white border border-slate-200 flex gap-3 items-start">
-          <div className="text-2xl leading-none" aria-hidden>
-            {w.icon}
+          <div
+            className={`${w.picture ? 'w-10 h-10 shrink-0 rounded-xl overflow-hidden flex items-center justify-center' : ''} text-2xl leading-none`}
+            aria-hidden
+          >
+            <Pic src={w.picture} icon={w.icon} />
           </div>
           <div>
             <div className="text-base font-black text-slate-900">
@@ -1068,7 +1099,9 @@ export default function LearnPath({
   streak = 0,
   onAwardXp,
   onDailyActivity,
-  textVersion = 0
+  textVersion = 0,
+  // Rêveber dikare her unîte û dersê rasterast veke (mêvan rêza asayî dibînin).
+  isAdmin = false
 }) {
   const t = useMemo(
     () => ({ ...getLearnTexts(selectedLang, ui), lang: selectedLang }),
@@ -1175,8 +1208,9 @@ export default function LearnPath({
 
   const startLesson = (unit, lesson) => {
     const state = lessonState(lesson.id);
-    if (state === 'locked') return;
-    const practice = state === 'done';
+    if (state === 'locked' && !isAdmin) return;
+    // Rêveber: dersa girtî wek dubarekirinê vedibe (dil naxwe).
+    const practice = state === 'done' || state === 'locked' || (isAdmin && progress.hearts <= 0);
     if (!practice && progress.hearts <= 0) return;
     setActive({ unitId: unit.id, lessonId: lesson.id, practice });
   };
@@ -1304,6 +1338,11 @@ export default function LearnPath({
               )}
             </div>
           )}
+          {isAdmin && (
+            <p className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs font-bold text-amber-900">
+              🔓 {t.admin_note}
+            </p>
+          )}
           {units.map((unit, unitIdx) => {
             const doneCount = unit.lessons.filter((l) => progress.done[l.id]).length;
             const unitDone = doneCount === unit.lessons.length;
@@ -1377,7 +1416,8 @@ export default function LearnPath({
                     const state = lessonState(lesson.id);
                     const offset = NODE_OFFSETS[i % NODE_OFFSETS.length];
                     const record = progress.done[lesson.id];
-                    const blockedByHearts = state === 'current' && progress.hearts <= 0;
+                    const blockedByHearts = state === 'current' && progress.hearts <= 0 && !isAdmin;
+                    const adminOpen = isAdmin && state === 'locked';
                     return (
                       <div
                         key={lesson.id}
@@ -1392,7 +1432,7 @@ export default function LearnPath({
                         <button
                           type="button"
                           onClick={() => startLesson(unit, lesson)}
-                          disabled={state === 'locked' || blockedByHearts}
+                          disabled={(state === 'locked' && !isAdmin) || blockedByHearts}
                           title={`${t.lesson} ${i + 1}: ${lesson.title}`}
                           aria-label={`${t.lesson} ${i + 1}: ${lesson.title}`}
                           className={`relative w-20 h-20 rounded-full flex items-center justify-center text-3xl border-b-[6px] transition ${
@@ -1400,10 +1440,12 @@ export default function LearnPath({
                               ? 'bg-emerald-500 border-emerald-700 hover:bg-emerald-600'
                               : state === 'current'
                               ? 'bg-brand-600 border-brand-800 hover:bg-brand-700 ring-4 ring-brand-200 disabled:opacity-60'
+                              : adminOpen
+                              ? 'bg-amber-100 border-amber-300 hover:bg-amber-200'
                               : 'bg-slate-200 border-slate-300 cursor-not-allowed'
                           }`}
                         >
-                          {state === 'locked' ? (
+                          {state === 'locked' && !adminOpen ? (
                             <Lock className="w-7 h-7 text-slate-400" />
                           ) : (
                             <span aria-hidden>{lesson.icon}</span>
@@ -1423,7 +1465,9 @@ export default function LearnPath({
                             {t.lesson} {i + 1}: {lesson.title}
                           </div>
                           <div className="text-[11px] font-bold text-slate-500">
-                            {state === 'locked'
+                            {adminOpen
+                              ? `🔓 ${t.admin_open}`
+                              : state === 'locked'
                               ? t.locked
                               : state === 'done'
                               ? `↻ ${t.practice}`

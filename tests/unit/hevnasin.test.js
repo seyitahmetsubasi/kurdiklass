@@ -95,3 +95,17 @@ describe('UNÎTE li şûna Yekîne', () => {
     Object.values(t).forEach((v) => expect(String(v)).not.toMatch(/yekîne/i));
   });
 });
+
+describe('wêneyên Hevnasîn', () => {
+  test('her peyv wêneyeke SVG di public/hevnasin de heye', async () => {
+    const { existsSync } = await import('node:fs');
+    const { fileURLToPath } = await import('node:url');
+    const file = (p) => fileURLToPath(new URL(`../../public${p}`, import.meta.url));
+    unit.words.forEach((w) => {
+      expect(w.picture, w.ku).toMatch(/^\/hevnasin\/\w+\.svg$/);
+      expect(existsSync(file(w.picture)), w.picture).toBe(true);
+    });
+    const story = unit.lessons.flatMap((l) => l.exercises).find((e) => e.type === 'story');
+    expect(existsSync(file(story.scene.picture))).toBe(true);
+  });
+});

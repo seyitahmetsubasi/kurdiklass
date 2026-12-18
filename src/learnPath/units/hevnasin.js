@@ -17,7 +17,10 @@
 import text from './hevnasin.text';
 import guide from './hevnasin.guide';
 
-const scene = (word, icon) => ({ icon, tone: 'day', caption: word });
+// Wêne: public/hevnasin/<id>.svg (bi destan hatine xêzkirin, li gorî stûna
+// "Wêneyên ku bên bikaranîn"). Heke wêne bar nebe, îkon (emoji) tê nîşandan.
+const pic = (id) => `/hevnasin/${id}.svg`;
+const scene = (word, icon) => ({ icon, picture: pic(word), tone: 'day', caption: word });
 
 // Rêzên diyaloga tabloyê (bi rêz).
 const STORY = [
@@ -42,15 +45,15 @@ const hevnasin = {
   // Rêber: notên kurt ên rêzimanê (bkz. ./hevnasin.guide.js).
   guide,
   words: [
-    { id: 'nav', ku: 'nav', parts: ['nav'], icon: '🪪', sentence: 'Ev ___ pir xweş e.' },
-    { id: 'heval', ku: 'heval', parts: ['he', 'val'], icon: '🧑‍🤝‍🧑', sentence: 'Em ___ in.' },
-    { id: 'bajar', ku: 'bajar', parts: ['ba', 'jar'], icon: '🏙️', sentence: 'Ev ___ mezin e.' },
-    { id: 'bas', ku: 'baş', parts: ['baş'], icon: '🙂', sentence: 'Ez ___ im.' },
-    { id: 'spas', ku: 'spas', parts: ['spas'], icon: '🙏', sentence: 'Zor ___!' },
-    { id: 'kefxwes', ku: 'kêfxweş', parts: ['kêf', 'xweş'], icon: '😄', sentence: 'Ez îro ___ im.' },
-    { id: 'mamoste', ku: 'mamoste', parts: ['ma', 'mos', 'te'], icon: '🧑‍🏫', sentence: 'Ew ___ ye.' },
-    { id: 'pirtuk', ku: 'pirtûk', parts: ['pir', 'tûk'], icon: '📖', sentence: 'Ev ___ nû ye.' },
-    { id: 'penus', ku: 'pênûs', parts: ['pê', 'nûs'], icon: '🖊️', sentence: 'Ev ___ şîn e.' }
+    { id: 'nav', picture: pic('nav'), ku: 'nav', parts: ['nav'], icon: '🪪', sentence: 'Ev ___ pir xweş e.' },
+    { id: 'heval', picture: pic('heval'), ku: 'heval', parts: ['he', 'val'], icon: '🧑‍🤝‍🧑', sentence: 'Em ___ in.' },
+    { id: 'bajar', picture: pic('bajar'), ku: 'bajar', parts: ['ba', 'jar'], icon: '🏙️', sentence: 'Ev ___ mezin e.' },
+    { id: 'bas', picture: pic('bas'), ku: 'baş', parts: ['baş'], icon: '🙂', sentence: 'Ez ___ im.' },
+    { id: 'spas', picture: pic('spas'), ku: 'spas', parts: ['spas'], icon: '🙏', sentence: 'Zor ___!' },
+    { id: 'kefxwes', picture: pic('kefxwes'), ku: 'kêfxweş', parts: ['kêf', 'xweş'], icon: '😄', sentence: 'Ez îro ___ im.' },
+    { id: 'mamoste', picture: pic('mamoste'), ku: 'mamoste', parts: ['ma', 'mos', 'te'], icon: '🧑‍🏫', sentence: 'Ew ___ ye.' },
+    { id: 'pirtuk', picture: pic('pirtuk'), ku: 'pirtûk', parts: ['pir', 'tûk'], icon: '📖', sentence: 'Ev ___ nû ye.' },
+    { id: 'penus', picture: pic('penus'), ku: 'pênûs', parts: ['pê', 'nûs'], icon: '🖊️', sentence: 'Ev ___ şîn e.' }
   ],
   lessons: [
     {
@@ -184,7 +187,7 @@ const hevnasin = {
         {
           type: 'dialogue',
           ask: 'reply',
-          scene: { icon: '🧑‍🏫', tone: 'day' },
+          scene: { icon: '🧑‍🏫', picture: pic('mamoste'), tone: 'day' },
           lines: [
             { who: 'berfin', text: 'Ev kî ye?', t: 'd7' },
             { who: 'aram', blank: true, text: 'Ew ___ ye.' }
@@ -195,7 +198,7 @@ const hevnasin = {
         {
           type: 'dialogue',
           ask: 'reply',
-          scene: { icon: '📖', tone: 'day' },
+          scene: { icon: '📖', picture: pic('pirtuk'), tone: 'day' },
           lines: [
             { who: 'berfin', text: 'Ev çi ye?', t: 'd9' },
             { who: 'aram', blank: true, text: 'Ev ___ nû ye.' }
@@ -213,7 +216,7 @@ const hevnasin = {
       icon: '🎬',
       exercises: [
         // Diyaloga ji bo anîmasyonê: rêz yek bi yek tên.
-        { type: 'story', scene: { icon: '🏫', tone: 'day', caption: 'story' }, lines: STORY },
+        { type: 'story', scene: { icon: '🏫', picture: pic('kurs'), tone: 'day', caption: 'story' }, lines: STORY },
         {
           type: 'dialogue',
           ask: 'first',
@@ -257,7 +260,7 @@ const hevnasin = {
         {
           type: 'dialogue',
           ask: 'reply',
-          scene: { icon: '🧑‍🏫', tone: 'day' },
+          scene: { icon: '🧑‍🏫', picture: pic('mamoste'), tone: 'day' },
           lines: [
             { who: 'berfin', text: 'Ev kî ye?', t: 'd7' },
             { who: 'aram', blank: true }
@@ -268,7 +271,7 @@ const hevnasin = {
         {
           type: 'dialogue',
           ask: 'reply',
-          scene: { icon: '📖', tone: 'day' },
+          scene: { icon: '📖', picture: pic('pirtuk'), tone: 'day' },
           lines: [
             { who: 'berfin', text: 'Ev çi ye?', t: 'd9' },
             { who: 'aram', blank: true }

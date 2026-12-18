@@ -67,3 +67,9 @@ Silavdan'dan sonra gelen ünite. İçerik Seyit Ahmet'in tablosundan ("malper se
 | `picture` (ikon) | `scene` yoksa ve kelimede `icon` varsa: "Ev çi ye?" |
 
 Satırlarda `t` (çeviri `text.lines`) ya da `s` (çeviri `text.sentences`) varsa satırın altında seçili dilde çeviri görünür (Kurmancîde görünmez).
+
+Resimler `public/hevnasin/*.svg` (elle çizilmiş SVG, tablodaki "Wêneyên ku bên bikaranîn" tariflerine göre; kelimede `picture`). Resim yüklenmezse `icon` (emoji) görünür.
+
+## Yönetici
+
+Yönetici (`app_metadata.role = 'admin'`) olarak girilince `LearnPath`'e `isAdmin` gelir: kilitli dersler sarı ve açık görünür, kalp harcamadan (tekrar gibi) açılır. Ziyaretçiler normal sırayı görür.

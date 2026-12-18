@@ -6541,6 +6541,7 @@ export default function App() {
                 streak={streak}
                 onAwardXp={handleAwardXp}
                 onDailyActivity={handleDailyActivity}
+                isAdmin={isAdmin}
               />
             </Suspense>
 

@@ -58,7 +58,9 @@ const UI = {
     review_hint: 'Peyvên ku te şaş kirine roja din, yên ku tu dizanî çend roj şûnde dîsa tên pirsîn.',
     review_done: 'Dubarekirin qediya! Peyvên te dê di dema xwe de dîsa werin.',
     story_label: 'Diyalogê bixwîne',
-    story_replay: 'Dîsa nîşan bide'
+    story_replay: 'Dîsa nîşan bide',
+    admin_note: 'Tu wek rêveber têketî yî: hemû unîte û ders ji te re vekirî ne. Mêvan rêza asayî dibînin.',
+    admin_open: 'Ji rêveber re vekirî'
   },
   ZZA: {
     path_title: 'Rayîra Musayîşî',
@@ -107,7 +109,9 @@ const UI = {
     review_hint: 'Vateyê ke to xelet kerdî roja bîne, yê ke to zanenê çend rojî dime reyna persîyenê.',
     review_done: 'Dubarekerdiş qedîya! Vateyê to wextê xo de reyna yenê.',
     story_label: 'Diyalogî biwane',
-    story_replay: 'Reyna bimocne'
+    story_replay: 'Reyna bimocne',
+    admin_note: 'Ti sey rayber kewtî yê: hemû yewîyî û dersî to rê akerdeyî yê. Mêmanî rêzê normalî vînenê.',
+    admin_open: 'Rayber rê akerde'
   },
   CKB: {
     path_title: 'ڕێگای فێربوون',
@@ -156,7 +160,9 @@ const UI = {
     review_hint: 'ئەو وشانەی هەڵەت تێدا کردوون ڕۆژی دواتر، ئەوانەی دەیانزانیت چەند ڕۆژێک دواتر دووبارە دەپرسرێنەوە.',
     review_done: 'دووبارەکردنەوە تەواو بوو! وشەکانت لە کاتی خۆیدا دەگەڕێنەوە.',
     story_label: 'گفتوگۆکە بخوێنەوە',
-    story_replay: 'دووبارە نیشانی بدە'
+    story_replay: 'دووبارە نیشانی بدە',
+    admin_note: 'تۆ وەک بەڕێوەبەر چوویتە ژوورەوە: هەموو یەکە و وانەکان بۆت کراوەن. میوانەکان ڕیزبەندی ئاسایی دەبینن.',
+    admin_open: 'بۆ بەڕێوەبەر کراوەیە'
   },
   TR: {
     path_title: 'Öğrenme Yolu',
@@ -205,7 +211,9 @@ const UI = {
     review_hint: 'Yanlış yaptığın kelimeler ertesi gün, bildiklerin birkaç gün sonra yeniden sorulur.',
     review_done: 'Tekrar bitti! Kelimeler zamanı gelince yeniden karşına çıkacak.',
     story_label: 'Diyaloğu oku',
-    story_replay: 'Yeniden oynat'
+    story_replay: 'Yeniden oynat',
+    admin_note: 'Yönetici olarak girdin: tüm üniteler ve dersler sana açık. Ziyaretçiler normal sırayı görür.',
+    admin_open: 'Yöneticiye açık'
   },
   EN: {
     path_title: 'Learning Path',
@@ -253,7 +261,9 @@ const UI = {
     review_hint: 'Words you missed come back the next day; words you know come back a few days later.',
     review_done: 'Review done! Your words will come back when it is time.',
     story_label: 'Read the dialogue',
-    story_replay: 'Play again'
+    story_replay: 'Play again',
+    admin_note: 'You are signed in as admin: every unit and lesson is open to you. Visitors see the normal order.',
+    admin_open: 'Open for admin'
   },
   DE: {
     path_title: 'Lernpfad',
@@ -302,7 +312,9 @@ const UI = {
     review_hint: 'Falsch beantwortete Wörter kommen am nächsten Tag wieder, bekannte Wörter nach ein paar Tagen.',
     review_done: 'Wiederholung geschafft! Deine Wörter kommen wieder, wenn es Zeit ist.',
     story_label: 'Lies den Dialog',
-    story_replay: 'Noch einmal abspielen'
+    story_replay: 'Noch einmal abspielen',
+    admin_note: 'Du bist als Admin angemeldet: Alle Einheiten und Lektionen sind für dich offen. Besucher sehen die normale Reihenfolge.',
+    admin_open: 'Für Admin offen'
   },
   FR: {
     path_title: 'Parcours',
@@ -351,7 +363,9 @@ const UI = {
     review_hint: 'Les mots ratés reviennent le lendemain, les mots connus quelques jours plus tard.',
     review_done: 'Révision terminée ! Tes mots reviendront au bon moment.',
     story_label: 'Lis le dialogue',
-    story_replay: 'Rejouer'
+    story_replay: 'Rejouer',
+    admin_note: 'Tu es connecté en tant qu’admin : toutes les unités et leçons te sont ouvertes. Les visiteurs voient l’ordre normal.',
+    admin_open: 'Ouvert pour l’admin'
   },
   IT: {
     path_title: 'Percorso',
@@ -400,7 +414,9 @@ const UI = {
     review_hint: 'Le parole sbagliate tornano il giorno dopo, quelle che sai dopo qualche giorno.',
     review_done: 'Ripasso finito! Le tue parole torneranno al momento giusto.',
     story_label: 'Leggi il dialogo',
-    story_replay: 'Riproduci di nuovo'
+    story_replay: 'Riproduci di nuovo',
+    admin_note: 'Hai effettuato l’accesso come amministratore: tutte le unità e le lezioni sono aperte per te. I visitatori vedono l’ordine normale.',
+    admin_open: 'Aperto per l’admin'
   },
   AR: {
     path_title: 'مسار التعلّم',
@@ -448,7 +464,9 @@ const UI = {
     review_hint: 'الكلمات التي أخطأت فيها تعود في اليوم التالي، والكلمات التي تعرفها تعود بعد بضعة أيام.',
     review_done: 'انتهت المراجعة! ستعود كلماتك في وقتها.',
     story_label: 'اقرأ الحوار',
-    story_replay: 'أعد العرض'
+    story_replay: 'أعد العرض',
+    admin_note: 'دخلت بصفتك مشرفًا: كل الوحدات والدروس مفتوحة لك. يرى الزوار الترتيب العادي.',
+    admin_open: 'مفتوح للمشرف'
   },
   FA: {
     path_title: 'مسیر یادگیری',
@@ -497,7 +515,9 @@ const UI = {
     review_hint: 'واژه‌هایی که اشتباه زدی روز بعد و واژه‌هایی که بلدی چند روز بعد دوباره پرسیده می‌شوند.',
     review_done: 'مرور تمام شد! واژه‌هایت به‌موقع برمی‌گردند.',
     story_label: 'گفت‌وگو را بخوان',
-    story_replay: 'دوباره پخش کن'
+    story_replay: 'دوباره پخش کن',
+    admin_note: 'به‌عنوان مدیر وارد شده‌ای: همهٔ واحدها و درس‌ها برایت باز است. بازدیدکنندگان ترتیب عادی را می‌بینند.',
+    admin_open: 'برای مدیر باز است'
   }
 };
 
@@ -808,6 +828,7 @@ export function localizeUnit(unit, lang) {
             type: 'picture',
             prompt: P.q_image,
             icon: byId.get(ex.word).icon,
+            picture: byId.get(ex.word).picture,
             answer: ku(ex.word),
             options: ex.options.map(ku)
           };
@@ -883,6 +904,7 @@ export function localizeUnit(unit, lang) {
           type: 'fill',
           prompt: P.q_fill,
           icon: w.icon,
+          picture: w.picture,
           sentence: getOverrideAll(`${pre}sentence.${ex.word}`) || w.sentence,
           translation: showTr ? T.sentences[ex.word] || '' : '',
           answer: ku(ex.word),
@@ -933,6 +955,7 @@ export function localizeUnit(unit, lang) {
       id: w.id,
       ku: w.ku,
       icon: w.icon,
+      picture: w.picture,
       ...letterInfo(w.id),
       meaning: w.letter ? shownMeaning(w.id) : meaning(w.id),
       note: T.notes[w.id] || ''
