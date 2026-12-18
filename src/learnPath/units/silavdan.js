@@ -30,6 +30,9 @@ const scene = (part, time, caption) => ({ ...SCENES[part], time, caption });
 
 const silavdan = {
   id: 'silavdan',
+  // Ne UNÎTE ye: li ser rêyê bi navê xwe tê nîşandan; jimartina UNÎTE bi Hevnasîn dest pê dike
+  // (daxwaza Seyit Ahmet, 2026-12-18).
+  numbered: false,
   title: 'Silavdan',
   text,
   // Rêber: notên kurt ên rêzimanê (bkz. ./silavdan.guide.js).

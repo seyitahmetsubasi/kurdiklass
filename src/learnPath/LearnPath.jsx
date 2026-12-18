@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Check, Heart, Lock, RotateCcw, Star, X } from 'lucide-react';
-import LEARN_PATH_UNITS from './units/index.js';
+import LEARN_PATH_UNITS, { unitLabel, unitNumber } from './units/index.js';
 import CHARACTERS from './characters';
 import {
   canGoBack,
@@ -1391,8 +1391,8 @@ export default function LearnPath({
                 <div className="rounded-2xl bg-brand-700 text-white p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="text-[11px] font-extrabold uppercase tracking-wider text-brand-100">
-                      {t.unit} {unitIdx + 1} · {doneCount}/{unit.lessons.length} {t.lesson_count}
-                      {unitDone && ` · ✓ ${t.unit_done}`}
+                      {unitLabel(unit.id, unit.title, t.unit)} · {doneCount}/{unit.lessons.length} {t.lesson_count}
+                      {unitDone && (unitNumber(unit.id) == null ? ' · ✓' : ` · ✓ ${t.unit_done}`)}
                     </div>
                     <div className="text-2xl font-black">{unit.title}</div>
                     <div className="text-sm font-bold text-brand-100">

@@ -21,10 +21,13 @@ function seed(page, extraDone = []) {
   }, [...DONE_BEFORE, ...extraDone]);
 }
 
-test('Hevnasîn UNÎTE 3 e û dersa 1ê piştî Silavdan vedibe', async ({ page }) => {
+test('Hevnasîn UNÎTE 1 e û dersa 1ê piştî Silavdan vedibe', async ({ page }) => {
   await seed(page);
   await page.goto('/hin-bibe?lang=ku');
-  await expect(page.getByText(/UNÎTE 3 · 0\/5/)).toBeVisible();
+  await expect(page.getByText(/UNÎTE 1 · 0\/5/)).toBeVisible();
+  // Alfabe û Silavdan ne UNÎTE ne: bi navê xwe tên nîşandan.
+  await expect(page.getByText(/^ALFABE · 7\/7/)).toBeVisible();
+  await expect(page.getByText(/^SILAVDAN · 5\/5/)).toBeVisible();
   const lesson1 = page.getByRole('button', { name: 'Ders 1: Nav · Heval · Bajar' });
   await expect(lesson1).toBeEnabled();
   await lesson1.click();

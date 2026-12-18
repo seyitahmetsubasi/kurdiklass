@@ -83,6 +83,9 @@ const talk = (word, options, ask = 'barin', answer = 'ciyager') => ({
 
 const alfabe = {
   id: 'alfabe',
+  // Ne UNÎTE ye: li ser rêyê bi navê xwe tê nîşandan; jimartina UNÎTE bi Hevnasîn dest pê dike
+  // (daxwaza Seyit Ahmet, 2026-12-18).
+  numbered: false,
   title: 'Alfabe',
   text,
   // Rêber: notên kurt ên rêzimanê û dengan (bkz. ./alfabe.guide.js).

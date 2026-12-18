@@ -254,10 +254,17 @@ export default function HomePage({
             <h2 className="font-display font-black text-2xl sm:text-[26px]">{t.learn_title}</h2>
             {unit && (
               <span className="text-sm font-semibold text-muted">
-                {String(t.unit_label || '')
-                  .replace('1', String(unitNumber))
-                  .replace('۱', String(unitNumber).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]))}{' '}
-                · <span lang="ku">{unit.title}</span>
+                {unitNumber == null ? (
+                  // Alfabe û Silavdan ne UNÎTE ne: tenê navê wan (ALFABE, SILAVDAN).
+                  <span lang="ku">{String(unit.title || '').toUpperCase()}</span>
+                ) : (
+                  <>
+                    {String(t.unit_label || '')
+                      .replace('1', String(unitNumber))
+                      .replace('۱', String(unitNumber).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]))}{' '}
+                    · <span lang="ku">{unit.title}</span>
+                  </>
+                )}
               </span>
             )}
           </div>

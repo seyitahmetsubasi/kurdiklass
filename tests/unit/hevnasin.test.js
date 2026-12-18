@@ -109,3 +109,16 @@ describe('wêneyên Hevnasîn', () => {
     expect(existsSync(file(story.scene.picture))).toBe(true);
   });
 });
+
+describe('jimara UNÎTE', () => {
+  test('Alfabe û Silavdan bê jimar in, Hevnasîn UNÎTE 1 e', async () => {
+    const { unitNumber, unitLabel } = await import('../../src/learnPath/units');
+    expect(unitNumber('alfabe')).toBeNull();
+    expect(unitNumber('silavdan')).toBeNull();
+    expect(unitNumber('hevnasin')).toBe(1);
+    expect(unitLabel('alfabe', 'Alfabe', 'UNÎTE')).toBe('ALFABE');
+    expect(unitLabel('silavdan', 'Silavdan', 'UNÎTE')).toBe('SILAVDAN');
+    expect(unitLabel('hevnasin', 'Hevnasîn', 'UNÎTE')).toBe('UNÎTE 1');
+    expect(unitLabel('hevnasin', 'Hevnasîn', 'Ünite')).toBe('Ünite 1');
+  });
+});

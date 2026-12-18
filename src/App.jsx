@@ -44,7 +44,7 @@ import {
 import { supabase } from './supabaseClient';
 import { ferhengWordFromPath, ferhengWordPath } from './ferhengUrl';
 import { localDay, previousDay, loadProgress } from './learnPath/progress';
-import LEARN_PATH_UNITS from './learnPath/units';
+import LEARN_PATH_UNITS, { unitNumber } from './learnPath/units';
 import { localizeUnit } from './learnPath/i18n';
 import HomePage from './home/HomePage';
 import LangWelcome from './home/LangWelcome';
@@ -6120,7 +6120,7 @@ export default function App() {
             t={siteText}
             letters={FERHENG_ALPHABET}
             unit={homeUnit}
-            unitNumber={homeUnitIndex + 1}
+            unitNumber={LEARN_PATH_UNITS[homeUnitIndex] ? unitNumber(LEARN_PATH_UNITS[homeUnitIndex].id) : 1}
             lessonsDone={homeLessonsDone}
             wordOfDay={homeWordOfDay}
             categoryLabel={categoryLabelBySlug}

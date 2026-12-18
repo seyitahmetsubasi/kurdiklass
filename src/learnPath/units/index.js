@@ -8,3 +8,20 @@ import hevnasin from './hevnasin';
 const LEARN_PATH_UNITS = [alfabe, silavdan, hevnasin];
 
 export default LEARN_PATH_UNITS;
+
+// Jimara UNÎTE ya yekîneyekê: tenê yên `numbered: false` tune ne tên jimartin
+// (Alfabe û Silavdan bi navê xwe ne, Hevnasîn UNÎTE 1 e). Nirx: jimar an null.
+export function unitNumber(unitId, units = LEARN_PATH_UNITS) {
+  let n = 0;
+  for (const u of units) {
+    if (u.numbered !== false) n += 1;
+    if (u.id === unitId) return u.numbered === false ? null : n;
+  }
+  return null;
+}
+
+// Etîketa li ser yekîneyê: "UNÎTE 1" an navê wê bi tîpên mezin ("ALFABE").
+export function unitLabel(unitId, title, unitWord, units = LEARN_PATH_UNITS) {
+  const n = unitNumber(unitId, units);
+  return n == null ? String(title || '').toUpperCase() : `${unitWord} ${n}`;
+}

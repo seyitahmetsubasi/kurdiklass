@@ -3,7 +3,7 @@
 // Guhertin di tabloya site_translations de tên tomarkirin (bkz. ../textOverrides.js).
 
 import SITE_TEXT, { getSiteText } from '../home/siteText';
-import LEARN_PATH_UNITS from '../learnPath/units/index.js';
+import LEARN_PATH_UNITS, { unitNumber } from '../learnPath/units/index.js';
 import {
   LEARN_TEXT_SOURCES,
   baseCharacterName,
@@ -23,7 +23,8 @@ export const TEXT_SECTIONS = [
 const CHARACTER_IDS = ['barin', 'ciyager', 'ogretmen', 'nine'];
 
 function unitLabel(unit) {
-  return `UNÎTE: ${unit.title}`;
+  const n = unitNumber(unit.id);
+  return n == null ? String(unit.title).toUpperCase() : `UNÎTE ${n}: ${unit.title}`;
 }
 
 // langs: lîsteya kodên zimanan (KU, ZZA...).

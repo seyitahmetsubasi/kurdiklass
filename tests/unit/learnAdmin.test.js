@@ -26,3 +26,13 @@ describe('Rêya Hînbûnê: rêveber', () => {
     expect(html).toContain('hemû unîte û ders ji te re vekirî ne');
   });
 });
+
+describe('Rêya Hînbûnê: etîketên unîteyan', () => {
+  test('ALFABE, SILAVDAN, UNÎTE 1', () => {
+    const html = renderToString(React.createElement(LearnPath, { selectedLang: 'KU' }));
+    expect(html).toMatch(/ALFABE<!-- --> · <!-- -->0/);
+    expect(html).toMatch(/SILAVDAN<!-- --> · <!-- -->0/);
+    expect(html).toMatch(/UNÎTE 1<!-- --> · <!-- -->0/);
+    expect(html).not.toMatch(/UNÎTE 2|UNÎTE 3/);
+  });
+});
