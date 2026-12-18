@@ -6,6 +6,7 @@ import {
   Home,
   Lock,
   Menu,
+  MessagesSquare,
   PlayCircle,
   Users,
   X
@@ -19,7 +20,8 @@ export const SITE_SECTIONS = [
   { view: 'ferheng', label: 'nav_ferheng', tab: 'tab_ferheng', icon: BookA },
   { view: 'ders', label: 'nav_ders', tab: 'tab_ders', icon: PlayCircle },
   { view: 'ebook', label: 'nav_ebook', tab: 'tab_ebook', icon: BookOpen },
-  { view: 'teacher', label: 'nav_teacher', tab: null, icon: Users }
+  { view: 'teacher', label: 'nav_teacher', tab: null, icon: Users },
+  { view: 'civat', label: 'nav_civat', tab: null, icon: MessagesSquare }
 ];
 
 function Logo({ onClick }) {

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Edit3, LayoutDashboard, Lock, LogOut, Trash2, Upload } from 'lucide-react';
 import AdminInbox from '../chat/AdminInbox';
+import AdminCivat from '../civat/AdminCivat';
 import { TextEditorPanel } from './TextEditing';
 import {
   ACCEPTED_CONTENT_TYPES,
@@ -14,6 +15,7 @@ import {
 // Hemû rewş û fonksiyon ji App wek props tên.
 export default function AdminPanel(props) {
   const {
+    onOpenCivat,
     adminDictQuery,
     adminDictRows,
     adminEmail,
@@ -263,6 +265,8 @@ export default function AdminPanel(props) {
           )}
 
           <AdminInbox t={siteText} lang={selectedLang} onUnreadChange={refreshChatUnread} />
+
+          <AdminCivat t={siteText} lang={selectedLang} onOpenRoom={onOpenCivat} />
 
           <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
             <h2 className="text-sm font-black text-slate-900">Depoya dosyayan</h2>

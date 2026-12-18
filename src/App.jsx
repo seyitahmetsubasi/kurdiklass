@@ -71,6 +71,7 @@ const VIEW_PATHS = {
   ders: '/ders',
   ebook: '/e-pirtuk',
   teacher: '/mamoste',
+  civat: '/civat',
   admin: '/reveber'
 };
 
@@ -78,6 +79,7 @@ const VIEW_PATHS = {
 // Beşên giran an tenê-rêveber cuda tên barkirin, da ku rûpela pêşîn zûtir vebe.
 const LearnPath = lazy(() => import('./learnPath/LearnPath'));
 const AdminPanel = lazy(() => import('./admin/AdminPanel'));
+const CivatPage = lazy(() => import('./civat/CivatPage'));
 const AdminGameEditorModal = lazy(() => import('./admin/AdminGameEditorModal'));
 const InlineTextEditor = lazy(() =>
   import('./admin/TextEditing').then((m) => ({ default: m.InlineTextEditor }))
@@ -6186,6 +6188,12 @@ export default function App() {
           />
         )}
 
+        {activeView === 'civat' && (
+          <Suspense fallback={<LazyFallback />}>
+            <CivatPage t={siteText} lang={selectedLang} isAdmin={isAdmin} onOpenAdmin={() => navigateTo('admin', 'civat')} />
+          </Suspense>
+        )}
+
         {activeView === 'ders' && (
           <>
             {activeMaterial ? (
@@ -7253,6 +7261,7 @@ export default function App() {
         {activeView === 'admin' && (
           <Suspense fallback={<LazyFallback />}>
             <AdminPanel
+              onOpenCivat={() => navigateTo('civat')}
               adminDictQuery={adminDictQuery}
               adminDictRows={adminDictRows}
               adminEmail={adminEmail}
