@@ -50,5 +50,6 @@ test('diyalog rêz bi rêz tê', async ({ page }) => {
   await page.getByRole('button', { name: 'Ders 4: Berfin û Aram' }).click();
   await expect(page.getByText('Silav! Navê te çi ye?')).toBeVisible();
   await expect(page.getByText('Ev pirtûka me ye.')).toHaveCount(0);
-  await expect(page.getByText('Navê min Aram e. Lê navê te?')).toBeVisible();
+  // Rêz di panela rêveber de dikare were guhertin; tenê destpêka wê tê kontrolkirin.
+  await expect(page.getByText(/^Navê min Aram e\./).first()).toBeVisible();
 });

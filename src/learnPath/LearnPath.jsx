@@ -704,7 +704,8 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLos
 
   const handleBack = () => {
     if (!canGoBack(nav)) return;
-    const frontierAnswered = !revisit && (status !== 'answering' || PASSIVE_TYPES.has(ex?.type));
+    // Rahênana "pêş" tenê gava bersiv hatibe kontrolkirin wek qedandî tê hesibandin.
+    const frontierAnswered = !revisit && status !== 'answering';
     setNav(goBack(nav, frontierAnswered));
     setValue(null);
     setStatus('answering');
