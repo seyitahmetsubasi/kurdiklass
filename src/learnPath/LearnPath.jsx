@@ -1,7 +1,17 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Heart, Lock, RotateCcw, Star, X } from 'lucide-react';
+import { ArrowLeft, Check, Heart, Lock, RotateCcw, Star, X } from 'lucide-react';
 import LEARN_PATH_UNITS from './units/index.js';
 import CHARACTERS from './characters';
+import {
+  canGoBack,
+  createLessonNav,
+  currentExercise,
+  goBack,
+  goForward,
+  isRevisit,
+  markWrong,
+  progressPercent
+} from './lessonNav';
 import { characterName, getLearnTexts, localizeUnit } from './i18n';
 import {
   MAX_HEARTS,
@@ -642,19 +652,20 @@ function ExerciseView(props) {
 const PASSIVE_TYPES = new Set(['intro', 'story']);
 
 function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLoseHeart, onExit, onFinish }) {
-  const [queue, setQueue] = useState(() => lesson.exercises.map((_, i) => i));
-  const [pos, setPos] = useState(0);
+  const [nav, setNav] = useState(() => createLessonNav(lesson.exercises.length));
   const [value, setValue] = useState(null);
   const [status, setStatus] = useState('answering'); // answering | correct | wrong
   const [mistakes, setMistakes] = useState(0);
-  const [requeued, setRequeued] = useState([]);
   // Rahênanên ku bi kêmî carekê şaş hatin bersivandin (ji bo dubarekirina peyvan).
   const [missed, setMissed] = useState([]);
   const addMissed = (idx) => setMissed((list) => (list.includes(idx) ? list : [...list, idx]));
   const [result, setResult] = useState(null); // { failed } | { done, mistakes }
 
-  const exIdx = queue[pos];
+  const exIdx = currentExercise(nav);
   const ex = lesson.exercises[exIdx];
+  // Vegera li rahênaneke berê: dil, şaşî û XP naguherin.
+  const revisit = isRevisit(nav);
+  const pos = nav.view;
 
   // Rahênana hevberkirinê bixwe temam dibe.
   useEffect(() => {
@@ -670,12 +681,10 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLos
       return;
     }
     setStatus('wrong');
+    if (revisit) return;
     setMistakes((m) => m + 1);
     addMissed(exIdx);
-    if (!requeued.includes(exIdx)) {
-      setRequeued((r) => [...r, exIdx]);
-      setQueue((q) => [...q, exIdx]);
-    }
+    setNav((n) => markWrong(n));
     if (!practice) {
       const left = onLoseHeart();
       if (left <= 0) setResult({ failed: true });
@@ -683,16 +692,25 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLos
   };
 
   const handleContinue = () => {
-    if (pos + 1 >= queue.length) {
+    const { nav: next, finished } = goForward(nav);
+    if (finished) {
       setResult({ done: true, mistakes });
       return;
     }
-    setPos((p) => p + 1);
+    setNav(next);
     setValue(null);
     setStatus('answering');
   };
 
-  const progressPct = Math.round((pos / queue.length) * 100);
+  const handleBack = () => {
+    if (!canGoBack(nav)) return;
+    const frontierAnswered = !revisit && (status !== 'answering' || PASSIVE_TYPES.has(ex?.type));
+    setNav(goBack(nav, frontierAnswered));
+    setValue(null);
+    setStatus('answering');
+  };
+
+  const progressPct = progressPercent(nav);
   const canCheck =
     ex &&
     !PASSIVE_TYPES.has(ex.type) &&
@@ -775,6 +793,16 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLos
         >
           <X className="w-5 h-5" />
         </button>
+        <button
+          type="button"
+          onClick={handleBack}
+          disabled={!canGoBack(nav)}
+          title={t.back_btn}
+          aria-label={t.back_btn}
+          className="p-2 rounded-xl hover:bg-slate-100 text-slate-500 disabled:opacity-30 disabled:hover:bg-transparent"
+        >
+          <ArrowLeft className="w-5 h-5 rtl:rotate-180" />
+        </button>
         <div className="flex-1 h-3 rounded-full bg-slate-100 overflow-hidden">
           <div
             className="h-full bg-emerald-500 rounded-full transition-all duration-500"
@@ -797,6 +825,16 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLos
         <bdi>{review ? t.review_title : `${unit.title} · ${lesson.title}`}</bdi>
       </div>
 
+      {revisit && (
+        <div
+          role="status"
+          className="flex items-center gap-2 rounded-xl bg-sun-50 border border-sun-300 px-3 py-2 text-xs font-bold text-slate-700"
+        >
+          <RotateCcw className="w-4 h-4 shrink-0 text-brand-700" aria-hidden />
+          <span>{t.revisit_note}</span>
+        </div>
+      )}
+
       {ex && (
         <ExerciseView
           key={`${pos}-${exIdx}`}
@@ -805,6 +843,7 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLos
           setValue={setValue}
           locked={status !== 'answering'}
           onMistake={() => {
+            if (revisit) return;
             setMistakes((m) => m + 1);
             addMissed(exIdx);
           }}

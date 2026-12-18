@@ -67,3 +67,27 @@ test('rêbera Silavdan bi Erebî ji rastê ber bi çepê ye', async ({ page }) =
   await expect(guide.getByRole('heading', { name: /ردّ بالتحية نفسها/ })).toBeVisible();
   await expect(guide.getByText('Beyanîbaş! — Beyanîbaş!')).toBeVisible();
 });
+
+test('di nav dersê de vedigere rahênana berê', async ({ page }) => {
+  await page.goto('/hin-bibe?lang=ku');
+  await page.getByRole('button', { name: 'Ders 1: A · B · C · Ç · D' }).click();
+  const back = page.getByRole('button', { name: 'Rahênana berê' });
+  await expect(back).toBeDisabled();
+  await expect(page.getByText('Agir', { exact: true }).first()).toBeVisible();
+  await page.getByRole('button', { name: 'Bidomîne' }).click();
+  await expect(page.getByText('Bilbil', { exact: true }).first()).toBeVisible();
+  await back.click();
+  await expect(page.getByText('Agir', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText(/Tu vegeriyayî rahênaneke berê/)).toBeVisible();
+  await page.getByRole('button', { name: 'Bidomîne' }).click();
+  await expect(page.getByText('Bilbil', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText(/Tu vegeriyayî rahênaneke berê/)).toHaveCount(0);
+});
+
+test('bi Tirkî "Önceki oyun" bişkok heye', async ({ page }) => {
+  await page.goto('/hin-bibe?lang=tr');
+  await page.getByRole('button', { name: /^Ders 1: / }).first().click();
+  await page.getByRole('button', { name: /^(Devam|Devam et)/ }).first().click();
+  await page.getByRole('button', { name: 'Önceki oyun' }).click();
+  await expect(page.getByText('Önceki bir oyuna döndün. Burada yanlışlar kalp götürmez ve sayılmaz.')).toBeVisible();
+});
