@@ -2,7 +2,7 @@
 import { describe, expect, test } from 'vitest';
 import CIVAT_TEXT from '../../src/civat/civatText';
 import { getSiteText } from '../../src/home/siteText';
-import { civatErrorText, isCivatToken } from '../../src/civat/CivatPage';
+import { civatErrorText, isCivatToken } from '../../src/civat/civatUtil';
 
 const LANGS = ['KU', 'TR', 'EN', 'DE', 'FR', 'IT', 'AR', 'FA', 'CKB', 'ZZA'];
 

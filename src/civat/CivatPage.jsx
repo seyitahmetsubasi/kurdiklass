@@ -4,21 +4,17 @@ import { supabase } from '../supabaseClient';
 import { fillText } from '../home/siteText';
 import { PageHeader } from '../home/SiteChrome';
 import { formatChatTime } from '../chat/ChatWidget';
+import { CIVAT_TOKEN_KEY, civatErrorText, isCivatToken } from './civatUtil';
+
+const MAX_LEN = 1000;
+const POLL_MS = 5000;
+const STATUS_POLL_MS = 20000;
 
 // Civat (/civat): odeya axaftinê ya hevpar ji bo xwendekaran.
 // Xwendekar bê hesab e: geroka wî kodeke veşartî (64 tîpên hex) di localStorage de
 // digire. Bi wê kodê daxwaza tevlêbûnê dişîne; piştî ku rêveber qebûl bike, bi
 // fonksiyonên civat_* odeyê dixwîne û dinivîse. Rêveber li vir rasterast bi
 // tabloyan dixebite (RLS tenê destûrê dide rêveber).
-
-export const CIVAT_TOKEN_KEY = 'kurdiklass_civat_token';
-const MAX_LEN = 1000;
-const POLL_MS = 5000;
-const STATUS_POLL_MS = 20000;
-
-export function isCivatToken(t) {
-  return /^[0-9a-f]{64}$/.test(String(t || ''));
-}
 
 function readToken() {
   try {
@@ -40,24 +36,6 @@ function makeToken() {
   const bytes = new Uint8Array(32);
   crypto.getRandomValues(bytes);
   return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
-}
-
-export function civatErrorText(t, code) {
-  const map = {
-    rate: t.civat_err_rate,
-    dup: t.civat_err_dup,
-    no_links: t.civat_err_links,
-    personal: t.civat_err_personal,
-    bad_name: t.civat_err_name,
-    name_taken: t.civat_err_name_taken,
-    need_ok: t.civat_err_need_ok,
-    too_long: t.civat_err_long,
-    wait: t.civat_err_wait,
-    busy: t.civat_err_busy,
-    paused: t.civat_err_paused,
-    blocked: t.civat_err_blocked
-  };
-  return map[code] || t.civat_err_generic;
 }
 
 // Rengekî sabît ji bo her navî, da ku peyamên kesan ji hev cuda bin.
