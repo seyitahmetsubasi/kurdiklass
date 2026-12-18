@@ -36,6 +36,8 @@ const STORY = [
 const hevnasin = {
   id: 'hevnasin',
   title: 'Hevnasîn',
+  // Karakterên li kêleka rêya vê unîteyê (ji diyaloga tabloyê).
+  cast: ['berfin', 'aram'],
   text,
   // Rêber: notên kurt ên rêzimanê (bkz. ./hevnasin.guide.js).
   guide,

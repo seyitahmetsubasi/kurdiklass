@@ -907,6 +907,8 @@ export function localizeUnit(unit, lang) {
     subtitle: T.subtitle,
     description: T.description,
     poster: unit.poster || null,
+    // Du karakterên li kêleka rêyê (standard: Barîn û Çiyager).
+    cast: unit.cast || ['barin', 'ciyager'],
     // Rêber: notên kurt ên rêzimanê (wek "Guidebook"). Tenê notên bi sernav.
     guide: ((unit.guide && unit.guide.tips) || [])
       .map((tip) => ({

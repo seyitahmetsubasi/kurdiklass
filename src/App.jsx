@@ -435,7 +435,7 @@ const UI_TRANSLATIONS = {
     guide_download_btn: 'PDF-ya Rêberê Daxe',
     learn_title: 'Hînbûn û Lîstikên Ziman',
     learn_subtitle:
-      'Bi Barîn û Çiyager re gav bi gav Kurdî fêr bibe: pêşî alfabe, paşê silavdan.',
+      'Bi Barîn û Çiyager re gav bi gav Kurdî fêr bibe: pêşî alfabe, paşê silavdan û hevnasîn.',
     learn_xp_label: 'XP',
     learn_streak_suffix: 'Roj Rêz',
     learn_done_badge: 'Qonax Qediya',
@@ -530,7 +530,7 @@ const UI_TRANSLATIONS = {
     guide_download_btn: 'PDF-yê Rehberî Ronê War',
     learn_title: 'Musayîş û Kayê Ziwanî',
     learn_subtitle:
-      'Barîn û Çiyager reyde gam bi gam Kurdkî bimuse: verê alfabe, dima silamdayîş.',
+      'Barîn û Çiyager reyde gam bi gam Kurdkî bimuse: verê alfabe, dima silamdayîş û nasnayîş.',
     learn_xp_label: 'XP',
     learn_streak_suffix: 'Roje Rêze',
     learn_done_badge: 'Merhale Temam Bi',
@@ -621,7 +621,7 @@ const UI_TRANSLATIONS = {
     guide_download_btn: 'داگرتنی PDF ڕێبەر',
     learn_title: 'فێربوون و یارییەکانی زمان',
     learn_subtitle:
-      'لەگەڵ بارین و چیاگەر هەنگاو بە هەنگاو کوردی فێربە: سەرەتا ئەلفوبێ، پاشان سڵاوکردن.',
+      'لەگەڵ بارین و چیاگەر هەنگاو بە هەنگاو کوردی فێربە: سەرەتا ئەلفوبێ، پاشان سڵاوکردن و ناسین.',
     learn_xp_label: 'XP',
     learn_streak_suffix: 'ڕۆژ بەدوای یەک',
     learn_done_badge: 'قۆناغ تەواو بوو',
@@ -712,7 +712,7 @@ const UI_TRANSLATIONS = {
     guide_download_btn: 'Rehber PDF İndir',
     learn_title: 'Dil Öğrenme ve Oyunlar',
     learn_subtitle:
-      'Barîn ve Çiyager ile adım adım Kürtçe öğren: önce alfabe, sonra selamlaşma.',
+      'Barîn ve Çiyager ile adım adım Kürtçe öğren: önce alfabe, sonra selamlaşma ve tanışma.',
     learn_xp_label: 'XP',
     learn_streak_suffix: 'Gün Seri',
     learn_done_badge: 'Aşama Tamamlandı',
@@ -803,7 +803,7 @@ const UI_TRANSLATIONS = {
     guide_download_btn: 'Download Guide PDF',
     learn_title: 'Language Learning & Games',
     learn_subtitle:
-      'Learn Kurdish step by step with Barîn and Çiyager: the alphabet first, then greetings.',
+      'Learn Kurdish step by step with Barîn and Çiyager: the alphabet first, then greetings and meeting people.',
     learn_xp_label: 'XP',
     learn_streak_suffix: 'Day Streak',
     learn_done_badge: 'Units Done',
@@ -894,7 +894,7 @@ const UI_TRANSLATIONS = {
     guide_download_btn: 'Handreichung als PDF laden',
     learn_title: 'Sprachenlernen & Spiele',
     learn_subtitle:
-      'Lerne Kurdisch Schritt für Schritt mit Barîn und Çiyager: zuerst das Alphabet, dann Begrüßungen.',
+      'Lerne Kurdisch Schritt für Schritt mit Barîn und Çiyager: zuerst das Alphabet, dann Begrüßungen und Kennenlernen.',
     learn_xp_label: 'XP',
     learn_streak_suffix: 'Tage Serie',
     learn_done_badge: 'Einheiten fertig',
@@ -985,7 +985,7 @@ const UI_TRANSLATIONS = {
     guide_download_btn: 'Télécharger le guide PDF',
     learn_title: 'Apprentissage des langues et jeux',
     learn_subtitle:
-      'Apprenez le kurde pas à pas avec Barîn et Çiyager : d’abord l’alphabet, puis les salutations.',
+      'Apprenez le kurde pas à pas avec Barîn et Çiyager : d’abord l’alphabet, puis les salutations et les présentations.',
     learn_xp_label: 'XP',
     learn_streak_suffix: 'Jours de suite',
     learn_done_badge: 'Unités terminées',
@@ -1076,7 +1076,7 @@ const UI_TRANSLATIONS = {
     guide_download_btn: 'Scarica guida PDF',
     learn_title: 'Apprendimento lingue e giochi',
     learn_subtitle:
-      'Impara il curdo passo dopo passo con Barîn e Çiyager: prima l’alfabeto, poi i saluti.',
+      'Impara il curdo passo dopo passo con Barîn e Çiyager: prima l’alfabeto, poi i saluti e le presentazioni.',
     learn_xp_label: 'XP',
     learn_streak_suffix: 'Giorni di fila',
     learn_done_badge: 'Unità completate',
@@ -1167,7 +1167,7 @@ const UI_TRANSLATIONS = {
     guide_download_btn: 'تنزيل دليل المعلم PDF',
     learn_title: 'تعلّم اللغة والألعاب',
     learn_subtitle:
-      'تعلّم الكردية خطوة بخطوة مع بارين وچياگر: الأبجدية أولاً، ثم التحية.',
+      'تعلّم الكردية خطوة بخطوة مع بارين وچياگر: الأبجدية أولاً، ثم التحية والتعارف.',
     learn_xp_label: 'XP',
     learn_streak_suffix: 'أيام متتالية',
     learn_done_badge: 'وحدات مكتملة',
@@ -1258,7 +1258,7 @@ const UI_TRANSLATIONS = {
     guide_download_btn: 'دانلود راهنمای معلم PDF',
     learn_title: 'یادگیری زبان و بازی‌ها',
     learn_subtitle:
-      'کردی را قدم به قدم با بارین و چیاگر یاد بگیرید: اول الفبا، بعد سلام و احوال‌پرسی.',
+      'کردی را قدم به قدم با بارین و چیاگر یاد بگیرید: اول الفبا، بعد سلام و احوال‌پرسی و آشنایی.',
     learn_xp_label: 'XP',
     learn_streak_suffix: 'روز پیاپی',
     learn_done_badge: 'واحدهای تمام‌شده',

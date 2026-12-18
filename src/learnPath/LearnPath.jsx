@@ -1361,15 +1361,15 @@ export default function LearnPath({
 
                 <div className="relative flex flex-col items-center gap-5 py-2">
                   <div className="hidden sm:block absolute left-2 top-6">
-                    <Avatar who="barin" size={84} />
+                    <Avatar who={unit.cast[0]} size={84} />
                     <div className="text-center text-xs font-extrabold text-slate-600 mt-1">
-                      {characterName('barin', selectedLang)}
+                      {characterName(unit.cast[0], selectedLang)}
                     </div>
                   </div>
                   <div className="hidden sm:block absolute right-2 bottom-6">
-                    <Avatar who="ciyager" size={84} />
+                    <Avatar who={unit.cast[1]} size={84} />
                     <div className="text-center text-xs font-extrabold text-slate-600 mt-1">
-                      {characterName('ciyager', selectedLang)}
+                      {characterName(unit.cast[1], selectedLang)}
                     </div>
                   </div>
 
