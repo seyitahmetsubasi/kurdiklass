@@ -11,8 +11,8 @@ import SITE_TEXT, { getSiteText } from '../../src/home/siteText';
 const publicFile = (p) => fileURLToPath(new URL(`../../public${p}`, import.meta.url));
 
 describe('yekîne û ders', () => {
-  test('rêz: Alfabe, paşê Silavdan', () => {
-    expect(units.map((u) => u.id).slice(0, 2)).toEqual(['alfabe', 'silavdan']);
+  test('rêz: Alfabe, Silavdan, paşê Hevnasîn', () => {
+    expect(units.map((u) => u.id).slice(0, 3)).toEqual(['alfabe', 'silavdan', 'hevnasin']);
   });
 
   test('nasnameyên dersan tekane ne', () => {
@@ -36,6 +36,20 @@ describe('yekîne û ders', () => {
             if (ex.type === 'match') {
               ex.words.forEach((w) => expect(byId.has(w), `${where}: ${w}`).toBe(true));
               return;
+            }
+            if (ex.type === 'story') {
+              expect(ex.lines.length, where).toBeGreaterThan(1);
+              ex.lines.forEach((l) => expect(l.text, where).toBeTruthy());
+              return;
+            }
+            if (ex.type === 'dialogue' && ex.choices) {
+              expect(ex.choices, where).toContain(ex.answer);
+              expect(new Set(ex.choices).size, where).toBe(ex.choices.length);
+              expect(ex.lines.filter((l) => l.blank), where).toHaveLength(1);
+              return;
+            }
+            if (ex.type === 'fill') {
+              expect(byId.get(ex.word)?.sentence, where).toMatch(/___/);
             }
             expect(byId.has(ex.word), `${where}: ${ex.word}`).toBe(true);
             if (ex.type === 'letter') {
@@ -76,6 +90,10 @@ describe('yekîne û ders', () => {
             const where = `${lang} ${lesson.id} #${i} (${ex.type})`;
             if (ex.type === 'intro') {
               expect(ex.word, where).toBeTruthy();
+              return;
+            }
+            if (ex.type === 'story') {
+              expect(ex.lines.length, where).toBeGreaterThan(1);
               return;
             }
             expect(typeof ex.prompt, where).toBe('string');

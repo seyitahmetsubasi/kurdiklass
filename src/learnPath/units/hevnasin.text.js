@@ -1,0 +1,584 @@
+// Nivîsên unîteya "Hevnasîn" bi hemû zimanên malperê.
+// meanings: wateya peyvan (di moda Kurmancî de: ravekirin).
+// captions: wêneyên ku tabloyê xwestine (bi Kurmancî wek di tabloyê de) û sahneya diyalogê.
+// sentences: wergera hevokên "Hîndarî - Hevoksazî" (piştî bersivê tê nîşandan).
+// lines: wergera rêzên diyalogê (di bin rêzê de tê nîşandan; ne bi Kurmancî).
+// AR, FA, CKB, ZZA bi makîneyê hatine nivîsîn; hêj nehatine kontrolkirin.
+// Zimanê kêm an mifteya kêm → EN tê bikaranîn.
+
+const text = {
+  KU: {
+    subtitle: 'Hevnasîn û lihevpirsîn',
+    description:
+      'Bi Berfin û Aram re hîn bibe ka mirov çawa xwe dide nasîn, hal û hewalan dipirse û kes û tiştan nas dike.',
+    meanings: {
+      nav: 'Navê kesekî: Aram, Berfin…',
+      heval: 'Kesê nêzîkî te, dost',
+      bajar: 'Cihê mezin ê ku gelek mirov lê dijîn',
+      bas: 'Rind, ne xerab',
+      spas: 'Ji bo sipasiyê tê gotin',
+      kefxwes: 'Dilxweş, bi kêf',
+      mamoste: 'Kesê ku ders dide',
+      pirtuk: 'Tiştê bi rûpelan ku tê xwendin',
+      penus: 'Tiştê ku pê tê nivîsîn'
+    },
+    lessons: {
+      'hevnasin-1': 'Hevnasîn',
+      'hevnasin-2': 'Lihevpirsîn',
+      'hevnasin-3': 'Nasîna kes û tiştan',
+      'hevnasin-4': 'Diyaloga roja yekem',
+      'hevnasin-5': 'Dubarekirina unîteyê'
+    },
+    captions: {
+      nav: 'Qertek ku nav li ser nivisandiye.',
+      heval: 'Du heval.',
+      bajar: 'Bajar.',
+      bas: 'Kesek ku xwe baş hîs dike.',
+      spas: 'Kesek ku spas dike.',
+      kefxwes: 'Kesek kêfxweş.',
+      mamoste: 'Mamosteyek.',
+      pirtuk: 'Pirtûkek.',
+      penus: 'Pênûseke şîn.',
+      story: 'Du xwendekar di roja yekem ya kursa kurdî de hev nas dikin.'
+    }
+  },
+  ZZA: {
+    subtitle: 'Nasnayîş',
+    description:
+      'Bi Berfin û Aramî reyde bimuse ke merdim senî xo dano naskerdiş, halê yewî perseno û merdiman û çîyan nas keno.',
+    meanings: {
+      nav: 'name',
+      heval: 'embaz',
+      bajar: 'şar',
+      bas: 'weş, rind',
+      spas: 'sipas',
+      kefxwes: 'keyfweş',
+      mamoste: 'malim',
+      pirtuk: 'kitab',
+      penus: 'qelem'
+    },
+    lessons: {
+      'hevnasin-1': 'Nasnayîş',
+      'hevnasin-2': 'Hal persayîş',
+      'hevnasin-3': 'Merdimî û çîyî',
+      'hevnasin-4': 'Diyaloga roja verêne',
+      'hevnasin-5': 'Dubarekerdişê yewîye'
+    },
+    captions: {
+      nav: 'Yew kart ke name sero nusîyayo.',
+      heval: 'Di embazî.',
+      bajar: 'Yew şar.',
+      bas: 'Yew kes ke xo rind hîs keno.',
+      spas: 'Yew kes ke sipas keno.',
+      kefxwes: 'Yew merdimo keyfweş.',
+      mamoste: 'Yew malim.',
+      pirtuk: 'Yew kitab.',
+      penus: 'Yew qelemo kewe.',
+      story: 'Di wendekarî roja verêne ya kursê kurdkî de yewbînan nas kenê.'
+    },
+    sentences: {
+      nav: 'No name zaf weş o.',
+      heval: 'Ma embaz ê.',
+      bajar: 'No şar gird o.',
+      bas: 'Ez weş a.',
+      spas: 'Zaf sipas!',
+      kefxwes: 'Ez ewro keyfweş a.',
+      mamoste: 'O malim o.',
+      pirtuk: 'No kitab newe yo.',
+      penus: 'No qelem kewe yo.'
+    },
+    lines: {
+      d1: 'Silam! Nameyê to çi yo?',
+      d2: 'Nameyê mi Aram o. Ya nameyê to?',
+      d3: 'Nameyê mi Berfin o.',
+      d4: 'Ti kotî ra yê?',
+      d5: 'Ez Amed ra ya. Ti senî yê?',
+      d6: 'Ez weş a, sipas.',
+      d7: 'No kam o?',
+      d8: 'A malima ma ya.',
+      d9: 'No çi yo?',
+      d10: 'No kitabê ma yo.',
+      cawa: 'Ti senî yê?',
+      amed: 'Ez Amed ra ya.'
+    }
+  },
+  CKB: {
+    subtitle: 'ناسین',
+    description:
+      'لەگەڵ بەرفین و ئارام فێربە چۆن خۆت بناسێنیت، هەواڵ بپرسیت و کەس و شتەکان بناسیت.',
+    meanings: {
+      nav: 'ناو',
+      heval: 'هاوڕێ',
+      bajar: 'شار',
+      bas: 'باش',
+      spas: 'سوپاس',
+      kefxwes: 'دڵخۆش',
+      mamoste: 'مامۆستا',
+      pirtuk: 'کتێب',
+      penus: 'پێنووس'
+    },
+    lessons: {
+      'hevnasin-1': 'ناسین',
+      'hevnasin-2': 'هەواڵپرسین',
+      'hevnasin-3': 'کەس و شت',
+      'hevnasin-4': 'گفتوگۆی ڕۆژی یەکەم',
+      'hevnasin-5': 'دووبارەکردنەوەی یەکە'
+    },
+    captions: {
+      nav: 'کارتێک ناوێکی لەسەر نووسراوە.',
+      heval: 'دوو هاوڕێ.',
+      bajar: 'شارێک.',
+      bas: 'کەسێک هەست بە باشی دەکات.',
+      spas: 'کەسێک سوپاس دەکات.',
+      kefxwes: 'کەسێکی دڵخۆش.',
+      mamoste: 'مامۆستایەک.',
+      pirtuk: 'کتێبێک.',
+      penus: 'پێنووسێکی شین.',
+      story: 'دوو خوێندکار لە یەکەم ڕۆژی خولی کوردیدا یەکتر دەناسن.'
+    },
+    sentences: {
+      nav: 'ئەم ناوە زۆر جوانە.',
+      heval: 'ئێمە هاوڕێین.',
+      bajar: 'ئەم شارە گەورەیە.',
+      bas: 'من باشم.',
+      spas: 'زۆر سوپاس!',
+      kefxwes: 'من ئەمڕۆ دڵخۆشم.',
+      mamoste: 'ئەو مامۆستایە.',
+      pirtuk: 'ئەم کتێبە نوێیە.',
+      penus: 'ئەم پێنووسە شینە.'
+    },
+    lines: {
+      d1: 'سڵاو! ناوت چییە؟',
+      d2: 'ناوی من ئارامە. ئەی ناوی تۆ؟',
+      d3: 'ناوی من بەرفینە.',
+      d4: 'خەڵکی کوێیت؟',
+      d5: 'من خەڵکی ئامەدم. چۆنی؟',
+      d6: 'باشم، سوپاس.',
+      d7: 'ئەمە کێیە؟',
+      d8: 'ئەوە مامۆستاکەمانە.',
+      d9: 'ئەمە چییە؟',
+      d10: 'ئەمە کتێبەکەمانە.',
+      cawa: 'چۆنی؟',
+      amed: 'من خەڵکی ئامەدم.'
+    }
+  },
+  TR: {
+    subtitle: 'Tanışma',
+    description: 'Berfin ve Aram ile tanışmayı, hal hatır sormayı, kişileri ve nesneleri tanımayı öğren.',
+    meanings: {
+      nav: 'isim, ad',
+      heval: 'arkadaş',
+      bajar: 'şehir',
+      bas: 'iyi',
+      spas: 'teşekkürler',
+      kefxwes: 'mutlu',
+      mamoste: 'öğretmen',
+      pirtuk: 'kitap',
+      penus: 'kalem'
+    },
+    lessons: {
+      'hevnasin-1': 'Tanışma',
+      'hevnasin-2': 'Hal hatır sorma',
+      'hevnasin-3': 'Kişiler ve nesneler',
+      'hevnasin-4': 'İlk gün diyaloğu',
+      'hevnasin-5': 'Ünite tekrarı'
+    },
+    captions: {
+      nav: 'Üzerinde isim yazan bir kart.',
+      heval: 'İki arkadaş.',
+      bajar: 'Bir şehir.',
+      bas: 'Kendini iyi hisseden biri.',
+      spas: 'Teşekkür eden biri.',
+      kefxwes: 'Mutlu biri.',
+      mamoste: 'Bir öğretmen.',
+      pirtuk: 'Bir kitap.',
+      penus: 'Mavi bir kalem.',
+      story: 'İki öğrenci Kürtçe kursunun ilk gününde tanışır.'
+    },
+    sentences: {
+      nav: 'Bu isim çok güzel.',
+      heval: 'Biz arkadaşız.',
+      bajar: 'Bu şehir büyük.',
+      bas: 'İyiyim.',
+      spas: 'Çok teşekkürler!',
+      kefxwes: 'Bugün mutluyum.',
+      mamoste: 'O öğretmen.',
+      pirtuk: 'Bu kitap yeni.',
+      penus: 'Bu kalem mavi.'
+    },
+    lines: {
+      d1: 'Selam! Adın ne?',
+      d2: 'Benim adım Aram. Peki senin adın?',
+      d3: 'Benim adım Berfin.',
+      d4: 'Nerelisin?',
+      d5: 'Amed’denim. Nasılsın?',
+      d6: 'İyiyim, teşekkürler.',
+      d7: 'Bu kim?',
+      d8: 'O bizim öğretmenimiz.',
+      d9: 'Bu ne?',
+      d10: 'Bu bizim kitabımız.',
+      cawa: 'Nasılsın?',
+      amed: 'Amed’denim.'
+    }
+  },
+  EN: {
+    subtitle: 'Meeting people',
+    description:
+      'Learn with Berfin and Aram how to introduce yourself, ask how someone is, and name people and things.',
+    meanings: {
+      nav: 'name',
+      heval: 'friend',
+      bajar: 'city',
+      bas: 'good, well',
+      spas: 'thanks',
+      kefxwes: 'happy',
+      mamoste: 'teacher',
+      pirtuk: 'book',
+      penus: 'pen'
+    },
+    lessons: {
+      'hevnasin-1': 'Getting to know each other',
+      'hevnasin-2': 'Asking how someone is',
+      'hevnasin-3': 'People and things',
+      'hevnasin-4': 'First-day dialogue',
+      'hevnasin-5': 'Unit review'
+    },
+    captions: {
+      nav: 'A card with a name written on it.',
+      heval: 'Two friends.',
+      bajar: 'A city.',
+      bas: 'Someone who feels well.',
+      spas: 'Someone saying thank you.',
+      kefxwes: 'A happy person.',
+      mamoste: 'A teacher.',
+      pirtuk: 'A book.',
+      penus: 'A blue pen.',
+      story: 'Two students meet on the first day of a Kurdish course.'
+    },
+    sentences: {
+      nav: 'This name is very nice.',
+      heval: 'We are friends.',
+      bajar: 'This city is big.',
+      bas: 'I am well.',
+      spas: 'Thank you very much!',
+      kefxwes: 'I am happy today.',
+      mamoste: 'He/She is a teacher.',
+      pirtuk: 'This book is new.',
+      penus: 'This pen is blue.'
+    },
+    lines: {
+      d1: 'Hi! What’s your name?',
+      d2: 'My name is Aram. And yours?',
+      d3: 'My name is Berfin.',
+      d4: 'Where are you from?',
+      d5: 'I’m from Amed. How are you?',
+      d6: 'I’m fine, thanks.',
+      d7: 'Who is this?',
+      d8: 'That’s our teacher.',
+      d9: 'What is this?',
+      d10: 'This is our book.',
+      cawa: 'How are you?',
+      amed: 'I’m from Amed.'
+    }
+  },
+  DE: {
+    subtitle: 'Kennenlernen',
+    description:
+      'Lerne mit Berfin und Aram, dich vorzustellen, nach dem Befinden zu fragen und Personen und Dinge zu benennen.',
+    meanings: {
+      nav: 'Name',
+      heval: 'Freund, Freundin',
+      bajar: 'Stadt',
+      bas: 'gut',
+      spas: 'danke',
+      kefxwes: 'froh, glücklich',
+      mamoste: 'Lehrer, Lehrerin',
+      pirtuk: 'Buch',
+      penus: 'Stift'
+    },
+    lessons: {
+      'hevnasin-1': 'Sich kennenlernen',
+      'hevnasin-2': 'Nach dem Befinden fragen',
+      'hevnasin-3': 'Personen und Dinge',
+      'hevnasin-4': 'Dialog am ersten Tag',
+      'hevnasin-5': 'Wiederholung der Einheit'
+    },
+    captions: {
+      nav: 'Eine Karte mit einem Namen darauf.',
+      heval: 'Zwei Freunde.',
+      bajar: 'Eine Stadt.',
+      bas: 'Jemand, der sich gut fühlt.',
+      spas: 'Jemand, der sich bedankt.',
+      kefxwes: 'Ein fröhlicher Mensch.',
+      mamoste: 'Eine Lehrkraft.',
+      pirtuk: 'Ein Buch.',
+      penus: 'Ein blauer Stift.',
+      story: 'Zwei Lernende lernen sich am ersten Tag eines Kurdischkurses kennen.'
+    },
+    sentences: {
+      nav: 'Dieser Name ist sehr schön.',
+      heval: 'Wir sind Freunde.',
+      bajar: 'Diese Stadt ist groß.',
+      bas: 'Mir geht es gut.',
+      spas: 'Vielen Dank!',
+      kefxwes: 'Ich bin heute froh.',
+      mamoste: 'Er/Sie ist Lehrer/in.',
+      pirtuk: 'Dieses Buch ist neu.',
+      penus: 'Dieser Stift ist blau.'
+    },
+    lines: {
+      d1: 'Hallo! Wie heißt du?',
+      d2: 'Ich heiße Aram. Und du?',
+      d3: 'Ich heiße Berfin.',
+      d4: 'Woher kommst du?',
+      d5: 'Ich komme aus Amed. Wie geht es dir?',
+      d6: 'Mir geht es gut, danke.',
+      d7: 'Wer ist das?',
+      d8: 'Das ist unsere Lehrerin.',
+      d9: 'Was ist das?',
+      d10: 'Das ist unser Buch.',
+      cawa: 'Wie geht es dir?',
+      amed: 'Ich komme aus Amed.'
+    }
+  },
+  FR: {
+    subtitle: 'Faire connaissance',
+    description:
+      'Apprends avec Berfin et Aram à te présenter, à demander des nouvelles et à nommer les personnes et les objets.',
+    meanings: {
+      nav: 'nom',
+      heval: 'ami, amie',
+      bajar: 'ville',
+      bas: 'bien',
+      spas: 'merci',
+      kefxwes: 'content, heureux',
+      mamoste: 'professeur',
+      pirtuk: 'livre',
+      penus: 'stylo'
+    },
+    lessons: {
+      'hevnasin-1': 'Faire connaissance',
+      'hevnasin-2': 'Demander des nouvelles',
+      'hevnasin-3': 'Personnes et objets',
+      'hevnasin-4': 'Dialogue du premier jour',
+      'hevnasin-5': 'Révision de l’unité'
+    },
+    captions: {
+      nav: 'Une carte avec un nom écrit dessus.',
+      heval: 'Deux amis.',
+      bajar: 'Une ville.',
+      bas: 'Quelqu’un qui se sent bien.',
+      spas: 'Quelqu’un qui dit merci.',
+      kefxwes: 'Une personne heureuse.',
+      mamoste: 'Un professeur.',
+      pirtuk: 'Un livre.',
+      penus: 'Un stylo bleu.',
+      story: 'Deux élèves se rencontrent le premier jour d’un cours de kurde.'
+    },
+    sentences: {
+      nav: 'Ce nom est très joli.',
+      heval: 'Nous sommes amis.',
+      bajar: 'Cette ville est grande.',
+      bas: 'Je vais bien.',
+      spas: 'Merci beaucoup !',
+      kefxwes: 'Je suis content aujourd’hui.',
+      mamoste: 'Il/Elle est professeur.',
+      pirtuk: 'Ce livre est neuf.',
+      penus: 'Ce stylo est bleu.'
+    },
+    lines: {
+      d1: 'Salut ! Comment tu t’appelles ?',
+      d2: 'Je m’appelle Aram. Et toi ?',
+      d3: 'Je m’appelle Berfin.',
+      d4: 'Tu viens d’où ?',
+      d5: 'Je viens d’Amed. Comment vas-tu ?',
+      d6: 'Je vais bien, merci.',
+      d7: 'Qui est-ce ?',
+      d8: 'C’est notre professeure.',
+      d9: 'Qu’est-ce que c’est ?',
+      d10: 'C’est notre livre.',
+      cawa: 'Comment vas-tu ?',
+      amed: 'Je viens d’Amed.'
+    }
+  },
+  IT: {
+    subtitle: 'Conoscersi',
+    description:
+      'Impara con Berfin e Aram a presentarti, a chiedere come sta qualcuno e a nominare persone e oggetti.',
+    meanings: {
+      nav: 'nome',
+      heval: 'amico, amica',
+      bajar: 'città',
+      bas: 'bene, buono',
+      spas: 'grazie',
+      kefxwes: 'felice',
+      mamoste: 'insegnante',
+      pirtuk: 'libro',
+      penus: 'penna'
+    },
+    lessons: {
+      'hevnasin-1': 'Conoscersi',
+      'hevnasin-2': 'Chiedere come stai',
+      'hevnasin-3': 'Persone e oggetti',
+      'hevnasin-4': 'Dialogo del primo giorno',
+      'hevnasin-5': 'Ripasso dell’unità'
+    },
+    captions: {
+      nav: 'Un cartellino con un nome scritto sopra.',
+      heval: 'Due amici.',
+      bajar: 'Una città.',
+      bas: 'Qualcuno che si sente bene.',
+      spas: 'Qualcuno che ringrazia.',
+      kefxwes: 'Una persona felice.',
+      mamoste: 'Un insegnante.',
+      pirtuk: 'Un libro.',
+      penus: 'Una penna blu.',
+      story: 'Due studenti si conoscono il primo giorno di un corso di curdo.'
+    },
+    sentences: {
+      nav: 'Questo nome è molto bello.',
+      heval: 'Siamo amici.',
+      bajar: 'Questa città è grande.',
+      bas: 'Sto bene.',
+      spas: 'Grazie mille!',
+      kefxwes: 'Oggi sono felice.',
+      mamoste: 'Lui/Lei è insegnante.',
+      pirtuk: 'Questo libro è nuovo.',
+      penus: 'Questa penna è blu.'
+    },
+    lines: {
+      d1: 'Ciao! Come ti chiami?',
+      d2: 'Mi chiamo Aram. E tu?',
+      d3: 'Mi chiamo Berfin.',
+      d4: 'Di dove sei?',
+      d5: 'Sono di Amed. Come stai?',
+      d6: 'Sto bene, grazie.',
+      d7: 'Chi è?',
+      d8: 'È la nostra insegnante.',
+      d9: 'Che cos’è?',
+      d10: 'Questo è il nostro libro.',
+      cawa: 'Come stai?',
+      amed: 'Sono di Amed.'
+    }
+  },
+  AR: {
+    subtitle: 'التعارف',
+    description: 'تعلّم مع برفين وآرام كيف تعرّف بنفسك، وتسأل عن الحال، وتسمّي الأشخاص والأشياء.',
+    meanings: {
+      nav: 'اسم',
+      heval: 'صديق',
+      bajar: 'مدينة',
+      bas: 'جيد، بخير',
+      spas: 'شكرًا',
+      kefxwes: 'سعيد',
+      mamoste: 'معلّم',
+      pirtuk: 'كتاب',
+      penus: 'قلم'
+    },
+    lessons: {
+      'hevnasin-1': 'التعارف',
+      'hevnasin-2': 'السؤال عن الحال',
+      'hevnasin-3': 'الأشخاص والأشياء',
+      'hevnasin-4': 'حوار اليوم الأول',
+      'hevnasin-5': 'مراجعة الوحدة'
+    },
+    captions: {
+      nav: 'بطاقة مكتوب عليها اسم.',
+      heval: 'صديقان.',
+      bajar: 'مدينة.',
+      bas: 'شخص يشعر أنه بخير.',
+      spas: 'شخص يقول شكرًا.',
+      kefxwes: 'شخص سعيد.',
+      mamoste: 'معلّم.',
+      pirtuk: 'كتاب.',
+      penus: 'قلم أزرق.',
+      story: 'طالبان يتعارفان في اليوم الأول من دورة اللغة الكردية.'
+    },
+    sentences: {
+      nav: 'هذا الاسم جميل جدًا.',
+      heval: 'نحن أصدقاء.',
+      bajar: 'هذه المدينة كبيرة.',
+      bas: 'أنا بخير.',
+      spas: 'شكرًا جزيلًا!',
+      kefxwes: 'أنا سعيد اليوم.',
+      mamoste: 'هو/هي معلّم.',
+      pirtuk: 'هذا الكتاب جديد.',
+      penus: 'هذا القلم أزرق.'
+    },
+    lines: {
+      d1: 'مرحبًا! ما اسمك؟',
+      d2: 'اسمي آرام. وأنتِ، ما اسمك؟',
+      d3: 'اسمي برفين.',
+      d4: 'من أين أنت؟',
+      d5: 'أنا من آمد. كيف حالك؟',
+      d6: 'أنا بخير، شكرًا.',
+      d7: 'من هذه؟',
+      d8: 'هذه معلّمتنا.',
+      d9: 'ما هذا؟',
+      d10: 'هذا كتابنا.',
+      cawa: 'كيف حالك؟',
+      amed: 'أنا من آمد.'
+    }
+  },
+  FA: {
+    subtitle: 'آشنایی',
+    description: 'با برفین و آرام یاد بگیر خودت را معرفی کنی، حال کسی را بپرسی و آدم‌ها و چیزها را نام ببری.',
+    meanings: {
+      nav: 'نام',
+      heval: 'دوست',
+      bajar: 'شهر',
+      bas: 'خوب',
+      spas: 'ممنون',
+      kefxwes: 'خوشحال',
+      mamoste: 'معلم',
+      pirtuk: 'کتاب',
+      penus: 'خودکار'
+    },
+    lessons: {
+      'hevnasin-1': 'آشنایی',
+      'hevnasin-2': 'احوال‌پرسی',
+      'hevnasin-3': 'آدم‌ها و چیزها',
+      'hevnasin-4': 'گفت‌وگوی روز اول',
+      'hevnasin-5': 'مرور واحد'
+    },
+    captions: {
+      nav: 'کارتی که رویش نامی نوشته شده.',
+      heval: 'دو دوست.',
+      bajar: 'یک شهر.',
+      bas: 'کسی که حالش خوب است.',
+      spas: 'کسی که تشکر می‌کند.',
+      kefxwes: 'آدمی خوشحال.',
+      mamoste: 'یک معلم.',
+      pirtuk: 'یک کتاب.',
+      penus: 'یک خودکار آبی.',
+      story: 'دو دانشجو در روز اول کلاس زبان کردی با هم آشنا می‌شوند.'
+    },
+    sentences: {
+      nav: 'این نام خیلی قشنگ است.',
+      heval: 'ما دوست هستیم.',
+      bajar: 'این شهر بزرگ است.',
+      bas: 'من خوبم.',
+      spas: 'خیلی ممنون!',
+      kefxwes: 'امروز خوشحالم.',
+      mamoste: 'او معلم است.',
+      pirtuk: 'این کتاب نو است.',
+      penus: 'این خودکار آبی است.'
+    },
+    lines: {
+      d1: 'سلام! اسمت چیست؟',
+      d2: 'اسم من آرام است. اسم تو چیست؟',
+      d3: 'اسم من برفین است.',
+      d4: 'اهل کجایی؟',
+      d5: 'من اهل آمد هستم. حالت چطور است؟',
+      d6: 'خوبم، ممنون.',
+      d7: 'این کیست؟',
+      d8: 'او معلم ماست.',
+      d9: 'این چیست؟',
+      d10: 'این کتاب ماست.',
+      cawa: 'حالت چطور است؟',
+      amed: 'من اهل آمد هستم.'
+    }
+  }
+};
+
+export default text;

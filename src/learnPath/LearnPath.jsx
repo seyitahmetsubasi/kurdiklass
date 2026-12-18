@@ -53,6 +53,7 @@ export function isAnswerCorrect(exercise, value) {
   if (!exercise) return false;
   switch (exercise.type) {
     case 'intro':
+    case 'story':
       return true;
     case 'match':
       return value === 'done';
@@ -135,9 +136,11 @@ function SceneCard({ scene, big = false }) {
         {scene.icon}
       </div>
       <div className="space-y-1 min-w-0">
-        <span className="inline-block px-2 py-0.5 rounded-lg bg-white/70 text-slate-900 text-xs font-black tabular-nums">
-          🕒 {scene.time}
-        </span>
+        {scene.time && (
+          <span className="inline-block px-2 py-0.5 rounded-lg bg-white/70 text-slate-900 text-xs font-black tabular-nums">
+            🕒 {scene.time}
+          </span>
+        )}
         {scene.caption && <p className="text-sm font-bold leading-snug">{scene.caption}</p>}
       </div>
     </div>
@@ -160,6 +163,42 @@ function PictureCard({ src, big = false }) {
   );
 }
 
+// Wêneya peyvê bi îkonê (unîteya Hevnasîn).
+function IconCard({ icon, big = false }) {
+  if (!icon) return null;
+  return (
+    <div className="flex justify-center">
+      <div
+        className={`${
+          big ? 'w-36 h-36 sm:w-44 sm:h-44 text-7xl sm:text-8xl' : 'w-24 h-24 sm:w-28 sm:h-28 text-5xl sm:text-6xl'
+        } rounded-3xl bg-emerald-50 border-2 border-emerald-100 flex items-center justify-center leading-none select-none`}
+        aria-hidden
+      >
+        {icon}
+      </div>
+    </div>
+  );
+}
+
+// Hevoka bi valahî: "___" bi bersivê (an xêzekê) tê guhertin.
+function BlankText({ text, value }) {
+  const parts = String(text || '').split('___');
+  if (parts.length < 2) return <>{text}</>;
+  return (
+    <>
+      {parts[0]}
+      <span
+        className={`inline-block min-w-[3.5em] mx-0.5 px-1.5 rounded-lg border-b-4 text-center ${
+          value ? 'text-brand-800 border-brand-300 bg-brand-50' : 'text-slate-400 border-slate-400 bg-slate-100'
+        }`}
+      >
+        {value || '\u00a0'}
+      </span>
+      {parts.slice(1).join('___')}
+    </>
+  );
+}
+
 // Tîpa ku ne di destpêka peyvê de ye bi sor nîşan dide (Tivir, Roj, Guh...).
 function LetterWord({ word, index }) {
   const w = String(word || '');
@@ -173,7 +212,7 @@ function LetterWord({ word, index }) {
   );
 }
 
-function Bubbles({ lines, blankValue, lang }) {
+function Bubbles({ lines, blankValue, lang, animate = false, talking = -1 }) {
   return (
     <div className="space-y-3">
       {lines.map((line, idx) => {
@@ -181,9 +220,13 @@ function Bubbles({ lines, blankValue, lang }) {
         return (
           <div
             key={idx}
-            className={`flex items-end gap-2 ${right ? 'flex-row-reverse text-end' : ''}`}
+            className={`flex items-end gap-2 ${right ? 'flex-row-reverse text-end' : ''} ${
+              animate ? 'kk-bubble-in' : ''
+            }`}
           >
-            <Avatar who={line.who} size={48} />
+            <div className={idx === talking ? 'kk-talk' : ''}>
+              <Avatar who={line.who} size={48} />
+            </div>
             <div className={`space-y-0.5 ${right ? 'items-end' : ''}`}>
               <div className="text-[11px] font-extrabold text-slate-500">
                 {characterName(line.who, lang)}
@@ -197,8 +240,17 @@ function Bubbles({ lines, blankValue, lang }) {
                     : 'bg-white border-slate-200 text-slate-900'
                 } ${right ? 'rounded-br-md' : 'rounded-bl-md'}`}
               >
-                <bdi>{line.blank ? blankValue || '_____' : line.text}</bdi>
+                <bdi>
+                  {line.blank && line.text ? (
+                    <BlankText text={line.text} value={blankValue} />
+                  ) : line.blank ? (
+                    blankValue || '_____'
+                  ) : (
+                    line.text
+                  )}
+                </bdi>
               </div>
+              {line.tr && <div className="text-xs font-semibold text-slate-500 max-w-[16rem]">{line.tr}</div>}
             </div>
           </div>
         );
@@ -304,7 +356,27 @@ function ChoiceExercise({ ex, value, setValue, locked, t }) {
   return (
     <div className="space-y-4">
       <h3 className="text-lg sm:text-xl font-black text-slate-900">{ex.prompt}</h3>
-      {ex.type === 'picture' && (ex.image ? <PictureCard src={ex.image} big /> : <SceneCard scene={ex.scene} big />)}
+      {ex.type === 'picture' &&
+        (ex.image ? (
+          <PictureCard src={ex.image} big />
+        ) : ex.icon ? (
+          <IconCard icon={ex.icon} big />
+        ) : (
+          <SceneCard scene={ex.scene} big />
+        ))}
+      {ex.type === 'fill' && (
+        <div className="space-y-3">
+          <IconCard icon={ex.icon} />
+          <div className="text-center text-2xl sm:text-3xl font-black text-slate-900 leading-relaxed">
+            <bdi>
+              <BlankText text={ex.sentence} value={value} />
+            </bdi>
+          </div>
+          {locked && ex.translation && (
+            <p className="text-center text-sm font-bold text-slate-500">{ex.translation}</p>
+          )}
+        </div>
+      )}
       {ex.type === 'letter' && (
         <div className="space-y-3">
           <PictureCard src={ex.image} big />
@@ -343,6 +415,54 @@ function ChoiceExercise({ ex, value, setValue, locked, t }) {
         answer={ex.answer}
         letters={ex.type === 'letter'}
       />
+    </div>
+  );
+}
+
+// Diyaloga bi anîmasyon: rêz yek bi yek tên, axêver dilive.
+const STORY_STEP_MS = 1500;
+
+function StoryExercise({ ex, t }) {
+  const total = ex.lines.length;
+  const reduce =
+    typeof window !== 'undefined' &&
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [shown, setShown] = useState(reduce ? total : 1);
+  const [round, setRound] = useState(0);
+  useEffect(() => {
+    if (shown >= total) return undefined;
+    const id = setTimeout(() => setShown((n) => Math.min(total, n + 1)), STORY_STEP_MS);
+    return () => clearTimeout(id);
+  }, [shown, total]);
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-lg sm:text-xl font-black text-slate-900">{t.story_label}</h3>
+        {shown >= total && !reduce && (
+          <button
+            type="button"
+            onClick={() => {
+              setShown(1);
+              setRound((r) => r + 1);
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            {t.story_replay}
+          </button>
+        )}
+      </div>
+      <SceneCard scene={ex.scene} />
+      <div aria-live="polite">
+        <Bubbles
+          key={round}
+          lines={ex.lines.slice(0, shown)}
+          lang={t.lang}
+          animate={!reduce}
+          talking={reduce ? -1 : shown - 1}
+        />
+      </div>
     </div>
   );
 }
@@ -483,12 +603,16 @@ function MatchExercise({ ex, setValue, locked, onMistake, t }) {
 function ExerciseView(props) {
   const { ex } = props;
   if (ex.type === 'intro') return <IntroExercise {...props} />;
+  if (ex.type === 'story') return <StoryExercise {...props} />;
   if (ex.type === 'build') return <BuildExercise {...props} />;
   if (ex.type === 'match') return <MatchExercise {...props} />;
   return <ChoiceExercise {...props} />;
 }
 
 // ---------- Lîstikvanê dersê ----------
+// Rahênanên ku bersiv naxwazin (tenê "Bidomîne").
+const PASSIVE_TYPES = new Set(['intro', 'story']);
+
 function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLoseHeart, onExit, onFinish }) {
   const [queue, setQueue] = useState(() => lesson.exercises.map((_, i) => i));
   const [pos, setPos] = useState(0);
@@ -543,7 +667,7 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLos
   const progressPct = Math.round((pos / queue.length) * 100);
   const canCheck =
     ex &&
-    ex.type !== 'intro' &&
+    !PASSIVE_TYPES.has(ex.type) &&
     ex.type !== 'match' &&
     (Array.isArray(value) ? value.length > 0 : Boolean(value));
 
@@ -670,7 +794,7 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLos
         }`}
       >
         <div className="text-sm font-extrabold">
-          {status === 'correct' && ex?.type !== 'intro' && (
+          {status === 'correct' && !PASSIVE_TYPES.has(ex?.type) && (
             <span className="text-emerald-800">
               <Check className="inline w-4 h-4 me-1" />
               {t.correct}
@@ -685,7 +809,7 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLos
             </span>
           )}
         </div>
-        {ex?.type === 'intro' || status !== 'answering' ? (
+        {PASSIVE_TYPES.has(ex?.type) || status !== 'answering' ? (
           <button
             type="button"
             onClick={handleContinue}

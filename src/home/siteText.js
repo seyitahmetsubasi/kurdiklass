@@ -19,7 +19,7 @@ const SITE_TEXT = {
     aud_student_t: 'Ez xwendekar im', aud_student_x: 'Ji alfabeyê dest pê bike û her roj dersek kurt bike.', aud_student_l: 'Dest pê bike',
     aud_teacher_t: 'Ez mamoste me', aud_teacher_x: 'Materyal, rêberê mamoste û çalakiyên polê li gorî ast û temenê bibîne.', aud_teacher_l: 'Here beşa Mamoste',
     aud_family_t: 'Ez dê an bav im', aud_family_x: 'Bi zarokê xwe re bi lîstik û çîrokan Kurdî hîn bibin.', aud_family_l: 'Lîstikên zarokan',
-    learn_title: 'Hîn Bibe / Lîstik', unit_label: 'Yekîne 1', progress_label: 'Pêşveçûna yekîneyê', continue_lesson: 'Dersa {n}an bidomîne', start_path: 'Dest bi dersa yekem bike', path_done: 'Te hemû ders qedandin. Dubare bike!', abc_game: 'Lîstika Alfabeyê',
+    learn_title: 'Hîn Bibe / Lîstik', unit_label: 'UNÎTE 1', progress_label: 'Pêşveçûna unîteyê', continue_lesson: 'Dersa {n}an bidomîne', start_path: 'Dest bi dersa yekem bike', path_done: 'Te hemû ders qedandin. Dubare bike!', abc_game: 'Lîstika Alfabeyê',
     wod: 'PEYVA ROJÊ', wod_open: 'Di Ferhengê de veke', abc_title: 'Alfabe · 31 tîp',
     ders_title: 'Ders / Vîdeo', ders_sub: 'Ders, vîdeo, deng û belgeyên çapkirinê li gorî ast, mijar û temenê.', by_level: 'Li gorî astê', by_topic: 'Li gorî mijarê',
     lv_a: 'Destpêk', lv_b: 'Navîn', lv_c: 'Pêşketî', lv_kids: 'Zarok',

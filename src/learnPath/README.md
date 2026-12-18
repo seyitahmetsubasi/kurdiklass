@@ -53,3 +53,17 @@ Peyv `letter` û `image` jî hene. Ji bo I, O, U, Û, V, Y tîp di nava peyvê d
 | `dialogue` | bê `scene`: wêneya peyvê tê nîşandan |
 
 Lîstika ALFABE ya kevn (4 moda, bankeya peyvan a rêveber) hate rakirin; ev yekîne cihê wê digire.
+
+## UNÎTE Hevnasîn (`units/hevnasin.js`)
+
+Silavdan'dan sonra gelen ünite. İçerik Seyit Ahmet'in tablosundan ("malper seyit ehmed", "UNÎTE 1 – HEVNASÎN"): 9 kelime (nav, heval, bajar, baş, spas, kêfxweş, mamoste, pirtûk, pênûs), her kelime için boşluklu cümle (`words[].sentence`), resim (`words[].icon`, sahne yazısı `captions`) ve Berfin–Aram diyaloğu. Karakterler `berfin`, `aram`.
+
+| type | Alanlar |
+| --- | --- |
+| `fill` | `word`, `options` — tablodaki cümle (`words[].sentence`, `___` boşluk); cevaptan sonra çeviri (`text.sentences`) |
+| `story` | `scene`, `lines` — canlandırmalı diyalog: satırlar tek tek gelir, konuşan karakter kıpırdar; kalp harcamaz |
+| `dialogue` + `choices` | `lines`, `answer`, `choices` — cevap bir kelime değil, diyalogdan tam bir satır |
+| `dialogue` (boşluklu satır) | boş satırda `text: 'Ez ___ im, spas.'` olursa yalnız `___` doldurulur |
+| `picture` (ikon) | `scene` yoksa ve kelimede `icon` varsa: "Ev çi ye?" |
+
+Satırlarda `t` (çeviri `text.lines`) ya da `s` (çeviri `text.sentences`) varsa satırın altında seçili dilde çeviri görünür (Kurmancîde görünmez).

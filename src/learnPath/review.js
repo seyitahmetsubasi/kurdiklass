@@ -26,7 +26,7 @@ const intervalFor = (box) => REVIEW_INTERVALS[Math.min(MAX_BOX, Math.max(1, box)
 
 // Peyvên ku rahênanek li ser wan e (intro tê hesibandin ku nehatiye pirsîn).
 export function exerciseWordIds(ex) {
-  if (!ex || ex.type === 'intro') return [];
+  if (!ex || ex.type === 'intro' || ex.type === 'story') return [];
   if (Array.isArray(ex.wordIds)) return ex.wordIds;
   if (ex.type === 'match' && Array.isArray(ex.words)) return ex.words;
   return ex.word ? [ex.word] : [];

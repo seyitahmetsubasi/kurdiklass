@@ -27,13 +27,13 @@ const text = {
   KU: {
     'bas.title': 'Dem + baş',
     'bas.body':
-      'Her çar silav bi heman awayî çêdibin: pêşî dema rojê, paşê [baş].\nCarinan wek du peyvan jî tên nivîsîn: [Êvar baş].\n[Roj] di yekîneya Alfabeyê de wêneya tavê bû; li vir wateya wê dem e: roj.',
+      'Her çar silav bi heman awayî çêdibin: pêşî dema rojê, paşê [baş].\nCarinan wek du peyvan jî tên nivîsîn: [Êvar baş].\n[Roj] di unîteya Alfabeyê de wêneya tavê bû; li vir wateya wê dem e: roj.',
     'when.title': 'Kîjan silav kengê?',
     'when.body':
       'Silavê li gorî dema rojê hilbijêre. [Rojbaş] di piraniya rojê de wek “merheba” jî tê gotin. [Şevbaş] bi şev, dema mirov diçe an radikeve tê gotin.',
     'reply.title': 'Bi heman silavê bersiv bide',
     'reply.body':
-      'Ger yek ji te re bêje [Beyanîbaş!], tu jî dibêjî [Beyanîbaş!]. Barîn û Çiyager di axaftinên vê yekîneyê de her tim wisa dikin.'
+      'Ger yek ji te re bêje [Beyanîbaş!], tu jî dibêjî [Beyanîbaş!]. Barîn û Çiyager di axaftinên vê unîteyê de her tim wisa dikin.'
   },
   ZZA: {
     'bas.title': 'Wext + baş',

@@ -1,0 +1,308 @@
+// UNÎTE: Hevnasîn (tanışma) — piştî Silavdan tê.
+// Naverok ji tabloya Seyit Ahmet ("malper seyit ehmed", pelê "UNÎTE 1 – HEVNASÎN"):
+//   Mijar: Hevnasîn · Lihevpirsîn · Nasîna kes û tiştan
+//   Peyv: nav, heval, bajar · baş, spas, kêfxweş · mamoste, pirtûk, pênûs
+//   Hîndarî - Hevoksazî: ji bo her peyvê hevokek bi valahî (words[].sentence)
+//   Wêneyên ku bên bikaranîn: ji bo her peyvê wêneyek (words[].icon, sahne)
+//   Ji bo anîmasyonê diyalogek: Berfin û Aram (rahênana 'story')
+// Nivîsên Kurmancî wek di tabloyê de ne.
+//
+// Cureyên nû yên vê unîteyê (bkz. ../README.md):
+//   fill   – hevoka tabloyê bi valahî; peyva rast hilbijêre (wêne li jor)
+//   story  – diyaloga bi anîmasyon: rêz yek bi yek tên (dil naxwe)
+//   dialogue bi `choices` – bersiva tevahî ya diyalogê hilbijêre
+//   dialogue bi rêza valahî ya bi `text` ('Ez ___ im, spas.')
+// Rêzên axaftinê `t` (wergera ji text.lines) an `s` (ji text.sentences) digirin.
+
+import text from './hevnasin.text';
+import guide from './hevnasin.guide';
+
+const scene = (word, icon) => ({ icon, tone: 'day', caption: word });
+
+// Rêzên diyaloga tabloyê (bi rêz).
+const STORY = [
+  { who: 'berfin', text: 'Silav! Navê te çi ye?', t: 'd1' },
+  { who: 'aram', text: 'Navê min Aram e. Lê navê te?', t: 'd2' },
+  { who: 'berfin', text: 'Navê min Berfin e.', t: 'd3' },
+  { who: 'aram', text: 'Tu ji ku derê yî?', t: 'd4' },
+  { who: 'berfin', text: 'Ez ji Amedê me. Tu çawa yî?', t: 'd5' },
+  { who: 'aram', text: 'Ez baş im, spas.', t: 'd6' },
+  { who: 'berfin', text: 'Ev kî ye?', t: 'd7' },
+  { who: 'aram', text: 'Ew mamosteya me ye.', t: 'd8' },
+  { who: 'berfin', text: 'Ev çi ye?', t: 'd9' },
+  { who: 'aram', text: 'Ev pirtûka me ye.', t: 'd10' }
+];
+
+const hevnasin = {
+  id: 'hevnasin',
+  title: 'Hevnasîn',
+  text,
+  // Rêber: notên kurt ên rêzimanê (bkz. ./hevnasin.guide.js).
+  guide,
+  words: [
+    { id: 'nav', ku: 'nav', parts: ['nav'], icon: '🪪', sentence: 'Ev ___ pir xweş e.' },
+    { id: 'heval', ku: 'heval', parts: ['he', 'val'], icon: '🧑‍🤝‍🧑', sentence: 'Em ___ in.' },
+    { id: 'bajar', ku: 'bajar', parts: ['ba', 'jar'], icon: '🏙️', sentence: 'Ev ___ mezin e.' },
+    { id: 'bas', ku: 'baş', parts: ['baş'], icon: '🙂', sentence: 'Ez ___ im.' },
+    { id: 'spas', ku: 'spas', parts: ['spas'], icon: '🙏', sentence: 'Zor ___!' },
+    { id: 'kefxwes', ku: 'kêfxweş', parts: ['kêf', 'xweş'], icon: '😄', sentence: 'Ez îro ___ im.' },
+    { id: 'mamoste', ku: 'mamoste', parts: ['ma', 'mos', 'te'], icon: '🧑‍🏫', sentence: 'Ew ___ ye.' },
+    { id: 'pirtuk', ku: 'pirtûk', parts: ['pir', 'tûk'], icon: '📖', sentence: 'Ev ___ nû ye.' },
+    { id: 'penus', ku: 'pênûs', parts: ['pê', 'nûs'], icon: '🖊️', sentence: 'Ev ___ şîn e.' }
+  ],
+  lessons: [
+    {
+      id: 'hevnasin-1',
+      title: 'Nav · Heval · Bajar',
+      icon: '👋',
+      exercises: [
+        {
+          type: 'intro',
+          word: 'nav',
+          scene: scene('nav', '🪪'),
+          lines: [
+            { who: 'aram', text: 'Navê min Aram e. Lê navê te?', t: 'd2' },
+            { who: 'berfin', text: 'Navê min Berfin e.', t: 'd3' },
+            { who: 'aram', text: 'Ev nav pir xweş e.', s: 'nav' }
+          ]
+        },
+        { type: 'translate', dir: 'ku-x', word: 'nav', options: ['bajar', 'nav', 'heval'] },
+        {
+          type: 'intro',
+          word: 'heval',
+          scene: scene('heval', '🧑‍🤝‍🧑'),
+          lines: [{ who: 'berfin', text: 'Em heval in.', s: 'heval' }]
+        },
+        { type: 'picture', word: 'heval', options: ['nav', 'heval', 'bajar'] },
+        {
+          type: 'intro',
+          word: 'bajar',
+          scene: scene('bajar', '🏙️'),
+          lines: [
+            { who: 'aram', text: 'Tu ji ku derê yî?', t: 'd4' },
+            { who: 'berfin', text: 'Ez ji Amedê me.', t: 'amed' },
+            { who: 'aram', text: 'Ev bajar mezin e.', s: 'bajar' }
+          ]
+        },
+        { type: 'fill', word: 'nav', options: ['nav', 'bajar', 'heval'] },
+        { type: 'fill', word: 'heval', options: ['bajar', 'heval', 'nav'] },
+        { type: 'fill', word: 'bajar', options: ['heval', 'nav', 'bajar'] },
+        { type: 'match', words: ['nav', 'heval', 'bajar'] },
+        { type: 'build', word: 'bajar', tiles: ['jar', 'ba', 'val'] }
+      ]
+    },
+    {
+      id: 'hevnasin-2',
+      title: 'Baş · Spas · Kêfxweş',
+      icon: '🙂',
+      exercises: [
+        {
+          type: 'intro',
+          word: 'bas',
+          scene: scene('bas', '🙂'),
+          lines: [
+            { who: 'berfin', text: 'Tu çawa yî?', t: 'cawa' },
+            { who: 'aram', text: 'Ez baş im, spas.', t: 'd6' }
+          ]
+        },
+        { type: 'translate', dir: 'ku-x', word: 'bas', options: ['kefxwes', 'bas', 'spas'] },
+        {
+          type: 'intro',
+          word: 'spas',
+          scene: scene('spas', '🙏'),
+          lines: [{ who: 'aram', text: 'Zor spas!', s: 'spas' }]
+        },
+        {
+          type: 'dialogue',
+          ask: 'reply',
+          lines: [
+            { who: 'berfin', text: 'Tu çawa yî?', t: 'cawa' },
+            { who: 'aram', blank: true, text: 'Ez ___ im, spas.' }
+          ],
+          word: 'bas',
+          options: ['bas', 'nav', 'spas']
+        },
+        {
+          type: 'intro',
+          word: 'kefxwes',
+          scene: scene('kefxwes', '😄'),
+          lines: [{ who: 'berfin', text: 'Ez îro kêfxweş im.', s: 'kefxwes' }]
+        },
+        { type: 'picture', word: 'spas', options: ['spas', 'kefxwes', 'bas'] },
+        { type: 'fill', word: 'bas', options: ['bas', 'bajar', 'spas'] },
+        { type: 'fill', word: 'spas', options: ['nav', 'spas', 'bajar'] },
+        { type: 'fill', word: 'kefxwes', options: ['heval', 'spas', 'kefxwes'] },
+        {
+          type: 'dialogue',
+          ask: 'reply',
+          lines: [
+            { who: 'berfin', text: 'Tu çawa yî?', t: 'cawa' },
+            { who: 'aram', blank: true, text: 'Ez baş im, ___.' }
+          ],
+          word: 'spas',
+          options: ['heval', 'spas', 'nav']
+        },
+        { type: 'build', word: 'kefxwes', tiles: ['xweş', 'spas', 'kêf'] }
+      ]
+    },
+    {
+      id: 'hevnasin-3',
+      title: 'Mamoste · Pirtûk · Pênûs',
+      icon: '📖',
+      exercises: [
+        {
+          type: 'intro',
+          word: 'mamoste',
+          scene: scene('mamoste', '🧑‍🏫'),
+          lines: [
+            { who: 'berfin', text: 'Ev kî ye?', t: 'd7' },
+            { who: 'aram', text: 'Ew mamoste ye.', s: 'mamoste' }
+          ]
+        },
+        { type: 'translate', dir: 'ku-x', word: 'mamoste', options: ['heval', 'mamoste', 'nav'] },
+        {
+          type: 'intro',
+          word: 'pirtuk',
+          scene: scene('pirtuk', '📖'),
+          lines: [
+            { who: 'berfin', text: 'Ev çi ye?', t: 'd9' },
+            { who: 'aram', text: 'Ev pirtûk nû ye.', s: 'pirtuk' }
+          ]
+        },
+        { type: 'picture', word: 'pirtuk', options: ['pirtuk', 'penus', 'mamoste'] },
+        {
+          type: 'intro',
+          word: 'penus',
+          scene: scene('penus', '🖊️'),
+          lines: [{ who: 'aram', text: 'Ev pênûs şîn e.', s: 'penus' }]
+        },
+        { type: 'fill', word: 'mamoste', options: ['penus', 'mamoste', 'bajar'] },
+        { type: 'fill', word: 'pirtuk', options: ['pirtuk', 'penus', 'bajar'] },
+        { type: 'fill', word: 'penus', options: ['mamoste', 'pirtuk', 'penus'] },
+        {
+          type: 'dialogue',
+          ask: 'reply',
+          scene: { icon: '🧑‍🏫', tone: 'day' },
+          lines: [
+            { who: 'berfin', text: 'Ev kî ye?', t: 'd7' },
+            { who: 'aram', blank: true, text: 'Ew ___ ye.' }
+          ],
+          word: 'mamoste',
+          options: ['mamoste', 'pirtuk', 'spas']
+        },
+        {
+          type: 'dialogue',
+          ask: 'reply',
+          scene: { icon: '📖', tone: 'day' },
+          lines: [
+            { who: 'berfin', text: 'Ev çi ye?', t: 'd9' },
+            { who: 'aram', blank: true, text: 'Ev ___ nû ye.' }
+          ],
+          word: 'pirtuk',
+          options: ['penus', 'pirtuk', 'heval']
+        },
+        { type: 'match', words: ['mamoste', 'pirtuk', 'penus'] },
+        { type: 'build', word: 'mamoste', tiles: ['te', 'ma', 'pê', 'mos'] }
+      ]
+    },
+    {
+      id: 'hevnasin-4',
+      title: 'Berfin û Aram',
+      icon: '🎬',
+      exercises: [
+        // Diyaloga ji bo anîmasyonê: rêz yek bi yek tên.
+        { type: 'story', scene: { icon: '🏫', tone: 'day', caption: 'story' }, lines: STORY },
+        {
+          type: 'dialogue',
+          ask: 'first',
+          lines: [
+            { who: 'berfin', blank: true },
+            { who: 'aram', text: 'Navê min Aram e. Lê navê te?', t: 'd2' }
+          ],
+          answer: 'Silav! Navê te çi ye?',
+          choices: ['Ev çi ye?', 'Silav! Navê te çi ye?', 'Ez baş im, spas.']
+        },
+        {
+          type: 'dialogue',
+          ask: 'reply',
+          lines: [
+            { who: 'berfin', text: 'Silav! Navê te çi ye?', t: 'd1' },
+            { who: 'aram', blank: true }
+          ],
+          answer: 'Navê min Aram e. Lê navê te?',
+          choices: ['Navê min Aram e. Lê navê te?', 'Ez ji Amedê me. Tu çawa yî?', 'Ev pirtûka me ye.']
+        },
+        {
+          type: 'dialogue',
+          ask: 'reply',
+          lines: [
+            { who: 'aram', text: 'Tu ji ku derê yî?', t: 'd4' },
+            { who: 'berfin', blank: true }
+          ],
+          answer: 'Ez ji Amedê me. Tu çawa yî?',
+          choices: ['Navê min Berfin e.', 'Ez ji Amedê me. Tu çawa yî?', 'Ew mamosteya me ye.']
+        },
+        {
+          type: 'dialogue',
+          ask: 'reply',
+          lines: [
+            { who: 'berfin', text: 'Ez ji Amedê me. Tu çawa yî?', t: 'd5' },
+            { who: 'aram', blank: true }
+          ],
+          answer: 'Ez baş im, spas.',
+          choices: ['Navê min Aram e. Lê navê te?', 'Ev pirtûka me ye.', 'Ez baş im, spas.']
+        },
+        {
+          type: 'dialogue',
+          ask: 'reply',
+          scene: { icon: '🧑‍🏫', tone: 'day' },
+          lines: [
+            { who: 'berfin', text: 'Ev kî ye?', t: 'd7' },
+            { who: 'aram', blank: true }
+          ],
+          answer: 'Ew mamosteya me ye.',
+          choices: ['Ew mamosteya me ye.', 'Ev pirtûka me ye.', 'Ez baş im, spas.']
+        },
+        {
+          type: 'dialogue',
+          ask: 'reply',
+          scene: { icon: '📖', tone: 'day' },
+          lines: [
+            { who: 'berfin', text: 'Ev çi ye?', t: 'd9' },
+            { who: 'aram', blank: true }
+          ],
+          answer: 'Ev pirtûka me ye.',
+          choices: ['Ew mamosteya me ye.', 'Navê min Berfin e.', 'Ev pirtûka me ye.']
+        }
+      ]
+    },
+    {
+      id: 'hevnasin-5',
+      title: 'Dubarekirin',
+      icon: '⭐',
+      exercises: [
+        { type: 'match', words: ['nav', 'bas', 'mamoste', 'heval'] },
+        { type: 'fill', word: 'bajar', options: ['pirtuk', 'bajar', 'spas'] },
+        { type: 'translate', dir: 'x-ku', word: 'kefxwes', options: ['bas', 'kefxwes', 'spas', 'heval'] },
+        { type: 'picture', word: 'penus', options: ['penus', 'pirtuk', 'nav', 'bajar'] },
+        { type: 'fill', word: 'heval', options: ['heval', 'bajar', 'penus'] },
+        {
+          type: 'dialogue',
+          ask: 'reply',
+          lines: [
+            { who: 'aram', text: 'Navê min Aram e. Lê navê te?', t: 'd2' },
+            { who: 'berfin', blank: true }
+          ],
+          answer: 'Navê min Berfin e.',
+          choices: ['Ez baş im, spas.', 'Navê min Berfin e.', 'Ev pirtûka me ye.']
+        },
+        { type: 'match', words: ['spas', 'kefxwes', 'pirtuk', 'bajar', 'penus'] },
+        { type: 'build', word: 'pirtuk', tiles: ['tûk', 'nûs', 'pir'] },
+        { type: 'translate', dir: 'x-ku', word: 'spas', options: ['nav', 'spas', 'mamoste', 'kefxwes'] },
+        { type: 'fill', word: 'penus', options: ['penus', 'heval', 'nav'] }
+      ]
+    }
+  ]
+};
+
+export default hevnasin;

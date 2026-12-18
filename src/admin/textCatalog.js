@@ -20,10 +20,10 @@ export const TEXT_SECTIONS = [
   { id: 'game', label: 'Lîstik: nivîsên Kurmancî (ji bo hemû zimanan)' }
 ];
 
-const CHARACTER_IDS = ['barin', 'ciyager', 'ogretmen', 'nine'];
+const CHARACTER_IDS = ['barin', 'ciyager', 'ogretmen', 'nine', 'berfin', 'aram'];
 
 function unitLabel(unit) {
-  return `Yekîne: ${unit.title}`;
+  return `UNÎTE: ${unit.title}`;
 }
 
 // langs: lîsteya kodên zimanan (KU, ZZA...).
@@ -70,7 +70,7 @@ export function buildTextCatalog({ langs, ui, ferheng }) {
       const ul = unitLabel(unit);
       add('unit', lang, `${pre}subtitle`, T.subtitle, `${ul} · binnav`);
       add('unit', lang, `${pre}description`, T.description, `${ul} · şirove`);
-      ['meanings', 'notes', 'lessons', 'captions', 'guide'].forEach((group) => {
+      ['meanings', 'notes', 'lessons', 'captions', 'sentences', 'lines', 'guide'].forEach((group) => {
         Object.keys(T[group] || {}).forEach((id) =>
           add('unit', lang, `${pre}${group}.${id}`, T[group][id], `${ul} · ${group} · ${id}`)
         );
@@ -82,7 +82,12 @@ export function buildTextCatalog({ langs, ui, ferheng }) {
   LEARN_PATH_UNITS.forEach((unit) => {
     const pre = `unit.${unit.id}.`;
     const ul = unitLabel(unit);
-    add('game', ALL_LANG, `${pre}title`, unit.title, `${ul} · navê yekîneyê`);
+    add('game', ALL_LANG, `${pre}title`, unit.title, `${ul} · navê unîteyê`);
+    unit.words
+      .filter((w) => w.sentence)
+      .forEach((w) =>
+        add('game', ALL_LANG, `${pre}sentence.${w.id}`, w.sentence, `${ul} · hevoka bi valahî · ${w.ku}`)
+      );
     unit.lessons.forEach((lesson, li) => {
       add('game', ALL_LANG, `${pre}lesson_title.${lesson.id}`, lesson.title, `${ul} · Ders ${li + 1} · sernav`);
       lesson.exercises.forEach((ex, exIdx) => {

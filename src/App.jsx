@@ -272,7 +272,7 @@ export const DEFAULT_GRADES = [
 
 // Fêrbûnê/malperê: çend nivîsên piçûk ku berê tenê bi Kurmancî bûn.
 const EXTRA_UI_TEXT = {
-  KU: { open_new_window: 'Di Pencereya Nû de Veke / Daxe', practice_units_title: 'Yekîneyên Rahênanê', clear_btn: 'Paqij Bike', upload_too_big: 'Ev dosya {size} MB e. Herî zêde {limit} dikare were barkirin. Ji bo vîdyoyên dirêj, girêdana YouTube-ê têxe qada URL-ya naverokê.', upload_limit_hint: 'Herî zêde {limit}. Ji bo vîdyoyên dirêj girêdana YouTube-ê bi kar bîne.' },
+  KU: { open_new_window: 'Di Pencereya Nû de Veke / Daxe', practice_units_title: 'Unîteyên Rahênanê', clear_btn: 'Paqij Bike', upload_too_big: 'Ev dosya {size} MB e. Herî zêde {limit} dikare were barkirin. Ji bo vîdyoyên dirêj, girêdana YouTube-ê têxe qada URL-ya naverokê.', upload_limit_hint: 'Herî zêde {limit}. Ji bo vîdyoyên dirêj girêdana YouTube-ê bi kar bîne.' },
   ZZA: { open_new_window: 'Pençereya Neweye de Ake / Bar Ke', practice_units_title: 'Yewîyê Hewldayîşî', clear_btn: 'Pak Ke', upload_too_big: 'Na dosya {size} MB a. Tewr zaf {limit} bar bena. Seba vîdeoyanê dergan, girêdayîşê YouTube-î qada URL-ya naverokî de bike.', upload_limit_hint: 'Tewr zaf {limit}. Seba vîdeoyanê dergan girêdayîşê YouTube-î bişuxulne.' },
   CKB: { open_new_window: 'لە پەنجەرەی نوێ بیکەرەوە / دایبگرە', practice_units_title: 'یەکەکانی ڕاهێنان', clear_btn: 'پاککردنەوە', upload_too_big: 'ئەم فایلە {size} MB ـە. زۆرترین قەبارەی بارکردن {limit} ـە. بۆ ڤیدیۆی درێژ، بەستەری یوتیوب لە خانەی ناونیشانی ناوەڕۆک دابنێ.', upload_limit_hint: 'زۆرترین {limit}. بۆ ڤیدیۆی درێژ بەستەری یوتیوب بەکاربهێنە.' },
   TR: { open_new_window: 'Yeni Pencerede Aç / İndir', practice_units_title: 'Alıştırma Üniteleri', clear_btn: 'Temizle', upload_too_big: 'Bu dosya {size} MB. En fazla {limit} yüklenebilir. Uzun videolar için içerik adresi alanına YouTube linki yapıştırın.', upload_limit_hint: 'En fazla {limit}. Uzun videolar için YouTube linki kullanın.' },
@@ -4311,7 +4311,7 @@ export default function App() {
   const [gamesReset, setGamesReset] = useState(false);
   const [editingGameExercise, setEditingGameExercise] = useState(null);
 
-  const [exUnitTitle, setExUnitTitle] = useState('Yekîne 1: Silav û Nasandin');
+  const [exUnitTitle, setExUnitTitle] = useState('UNÎTE 1: Silav û Nasandin');
   const [exType, setExType] = useState('choice');
   const [exQuestion, setExQuestion] = useState('');
   const [exOptionsRaw, setExOptionsRaw] = useState('');
@@ -5588,10 +5588,10 @@ export default function App() {
       setEditingUnitTitleVal('');
       if (selectedUnit === oldUnitName) setSelectedUnit(nextTitle);
       await fetchExercises();
-      setExMsg(`Navê yekîneyê bû "${nextTitle}".`);
+      setExMsg(`Navê unîteyê bû "${nextTitle}".`);
     } catch (err) {
       setExMsg(
-        'Navê yekîneyê nehat guherandin: ' + (err?.message || 'Xeletiya nediyar')
+        'Navê unîteyê nehat guherandin: ' + (err?.message || 'Xeletiya nediyar')
       );
     }
   };
@@ -5672,7 +5672,7 @@ export default function App() {
       .filter(Boolean);
 
     const payload = {
-      unit_title: exUnitTitle.trim() || 'Yekîne 1',
+      unit_title: exUnitTitle.trim() || 'UNÎTE 1',
       exercise_type: exType,
       question_text: exQuestion.trim(),
       options: parsedOpts,

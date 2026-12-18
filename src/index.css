@@ -36,3 +36,36 @@ body.kk-edit-mode :not([data-kk-editor]):not([data-kk-editor] *):hover:not(:has(
   outline-offset: 2px;
   cursor: text;
 }
+
+/* Rêya Hînbûnê: diyaloga bi anîmasyon (UNÎTE Hevnasîn) */
+@keyframes kk-bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes kk-talk {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+.kk-bubble-in {
+  animation: kk-bubble-in 0.4s ease-out both;
+}
+.kk-talk {
+  animation: kk-talk 0.45s ease-in-out 3;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kk-bubble-in,
+  .kk-talk {
+    animation: none;
+  }
+}

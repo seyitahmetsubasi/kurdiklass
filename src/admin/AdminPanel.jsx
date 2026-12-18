@@ -605,7 +605,7 @@ export default function AdminPanel(props) {
             >
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Navê Yekîneyê / Lîstikê
+                  Navê Unîteyê / Lîstikê
                 </label>
                 <input
                   type="text"

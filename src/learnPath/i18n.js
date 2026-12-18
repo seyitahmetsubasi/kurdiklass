@@ -14,7 +14,7 @@ const UI = {
   KU: {
     path_title: 'Rêya Hînbûnê',
     path_sub: 'Ders bi ders pêş de here; Barîn û Çiyager bi te re ne.',
-    unit: 'Yekîne',
+    unit: 'UNÎTE',
     lesson: 'Ders',
     start: 'Dest pê bike',
     continue: 'Bidomîne',
@@ -37,13 +37,13 @@ const UI = {
     next_heart: 'Dilê din',
     words_btn: 'Peyv',
     guide_btn: 'Rêber',
-    guide_title: 'Rêbera yekîneyê: çawa dixebite?',
+    guide_title: 'Rêbera unîteyê: çawa dixebite?',
     exit: 'Derkeve',
     match_done: 'Hemû cot hatin dîtin!',
     build_hint: 'Li perçeyan bitikîne û ava bike. Ji bo vegerandinê li perçeya jorîn bitikîne.',
     no_hearts: 'Dilê te nema. Dersek qedandî dubare bike û +1 dil bistîne.',
     practice_note: 'Dersên dubarekirinê dil naxwin; dema biqedin +1 dil didin.',
-    unit_done: 'Yekîne qediya',
+    unit_done: 'UNÎTE qediya',
     heart_bonus: '+1 dil',
     check: 'Kontrol Bike',
     correct: 'Bijî! Bersiva te rast e.',
@@ -56,7 +56,9 @@ const UI = {
     review_none: 'Îro dubarekirin tune. Dubarekirina din: {date}',
     review_learned: 'Peyvên ku te hîn bûne: {n}',
     review_hint: 'Peyvên ku te şaş kirine roja din, yên ku tu dizanî çend roj şûnde dîsa tên pirsîn.',
-    review_done: 'Dubarekirin qediya! Peyvên te dê di dema xwe de dîsa werin.'
+    review_done: 'Dubarekirin qediya! Peyvên te dê di dema xwe de dîsa werin.',
+    story_label: 'Diyalogê bixwîne',
+    story_replay: 'Dîsa nîşan bide'
   },
   ZZA: {
     path_title: 'Rayîra Musayîşî',
@@ -103,7 +105,9 @@ const UI = {
     review_none: 'Ewro dubarekerdiş çin o. Dubarekerdişo bîn: {date}',
     review_learned: 'Vateyê ke to musayî: {n}',
     review_hint: 'Vateyê ke to xelet kerdî roja bîne, yê ke to zanenê çend rojî dime reyna persîyenê.',
-    review_done: 'Dubarekerdiş qedîya! Vateyê to wextê xo de reyna yenê.'
+    review_done: 'Dubarekerdiş qedîya! Vateyê to wextê xo de reyna yenê.',
+    story_label: 'Diyalogî biwane',
+    story_replay: 'Reyna bimocne'
   },
   CKB: {
     path_title: 'ڕێگای فێربوون',
@@ -150,7 +154,9 @@ const UI = {
     review_none: 'ئەمڕۆ دووبارەکردنەوە نییە. دووبارەکردنەوەی داهاتوو: {date}',
     review_learned: 'ئەو وشانەی فێربوویت: {n}',
     review_hint: 'ئەو وشانەی هەڵەت تێدا کردوون ڕۆژی دواتر، ئەوانەی دەیانزانیت چەند ڕۆژێک دواتر دووبارە دەپرسرێنەوە.',
-    review_done: 'دووبارەکردنەوە تەواو بوو! وشەکانت لە کاتی خۆیدا دەگەڕێنەوە.'
+    review_done: 'دووبارەکردنەوە تەواو بوو! وشەکانت لە کاتی خۆیدا دەگەڕێنەوە.',
+    story_label: 'گفتوگۆکە بخوێنەوە',
+    story_replay: 'دووبارە نیشانی بدە'
   },
   TR: {
     path_title: 'Öğrenme Yolu',
@@ -197,7 +203,9 @@ const UI = {
     review_none: 'Bugün tekrar yok. Sonraki tekrar: {date}',
     review_learned: 'Öğrendiğin kelimeler: {n}',
     review_hint: 'Yanlış yaptığın kelimeler ertesi gün, bildiklerin birkaç gün sonra yeniden sorulur.',
-    review_done: 'Tekrar bitti! Kelimeler zamanı gelince yeniden karşına çıkacak.'
+    review_done: 'Tekrar bitti! Kelimeler zamanı gelince yeniden karşına çıkacak.',
+    story_label: 'Diyaloğu oku',
+    story_replay: 'Yeniden oynat'
   },
   EN: {
     path_title: 'Learning Path',
@@ -243,7 +251,9 @@ const UI = {
     review_none: 'No review today. Next review: {date}',
     review_learned: 'Words learned: {n}',
     review_hint: 'Words you missed come back the next day; words you know come back a few days later.',
-    review_done: 'Review done! Your words will come back when it is time.'
+    review_done: 'Review done! Your words will come back when it is time.',
+    story_label: 'Read the dialogue',
+    story_replay: 'Play again'
   },
   DE: {
     path_title: 'Lernpfad',
@@ -290,7 +300,9 @@ const UI = {
     review_none: 'Heute keine Wiederholung. Nächste Wiederholung: {date}',
     review_learned: 'Gelernte Wörter: {n}',
     review_hint: 'Falsch beantwortete Wörter kommen am nächsten Tag wieder, bekannte Wörter nach ein paar Tagen.',
-    review_done: 'Wiederholung geschafft! Deine Wörter kommen wieder, wenn es Zeit ist.'
+    review_done: 'Wiederholung geschafft! Deine Wörter kommen wieder, wenn es Zeit ist.',
+    story_label: 'Lies den Dialog',
+    story_replay: 'Noch einmal abspielen'
   },
   FR: {
     path_title: 'Parcours',
@@ -337,7 +349,9 @@ const UI = {
     review_none: 'Pas de révision aujourd’hui. Prochaine révision : {date}',
     review_learned: 'Mots appris : {n}',
     review_hint: 'Les mots ratés reviennent le lendemain, les mots connus quelques jours plus tard.',
-    review_done: 'Révision terminée ! Tes mots reviendront au bon moment.'
+    review_done: 'Révision terminée ! Tes mots reviendront au bon moment.',
+    story_label: 'Lis le dialogue',
+    story_replay: 'Rejouer'
   },
   IT: {
     path_title: 'Percorso',
@@ -384,7 +398,9 @@ const UI = {
     review_none: 'Nessun ripasso oggi. Prossimo ripasso: {date}',
     review_learned: 'Parole imparate: {n}',
     review_hint: 'Le parole sbagliate tornano il giorno dopo, quelle che sai dopo qualche giorno.',
-    review_done: 'Ripasso finito! Le tue parole torneranno al momento giusto.'
+    review_done: 'Ripasso finito! Le tue parole torneranno al momento giusto.',
+    story_label: 'Leggi il dialogo',
+    story_replay: 'Riproduci di nuovo'
   },
   AR: {
     path_title: 'مسار التعلّم',
@@ -430,7 +446,9 @@ const UI = {
     review_none: 'لا مراجعة اليوم. المراجعة القادمة: {date}',
     review_learned: 'الكلمات التي تعلّمتها: {n}',
     review_hint: 'الكلمات التي أخطأت فيها تعود في اليوم التالي، والكلمات التي تعرفها تعود بعد بضعة أيام.',
-    review_done: 'انتهت المراجعة! ستعود كلماتك في وقتها.'
+    review_done: 'انتهت المراجعة! ستعود كلماتك في وقتها.',
+    story_label: 'اقرأ الحوار',
+    story_replay: 'أعد العرض'
   },
   FA: {
     path_title: 'مسیر یادگیری',
@@ -477,7 +495,9 @@ const UI = {
     review_none: 'امروز مروری نیست. مرور بعدی: {date}',
     review_learned: 'واژه‌هایی که یاد گرفته‌ای: {n}',
     review_hint: 'واژه‌هایی که اشتباه زدی روز بعد و واژه‌هایی که بلدی چند روز بعد دوباره پرسیده می‌شوند.',
-    review_done: 'مرور تمام شد! واژه‌هایت به‌موقع برمی‌گردند.'
+    review_done: 'مرور تمام شد! واژه‌هایت به‌موقع برمی‌گردند.',
+    story_label: 'گفت‌وگو را بخوان',
+    story_replay: 'دوباره پخش کن'
   }
 };
 
@@ -495,7 +515,8 @@ const PROMPTS = {
     q_match_image: 'Peyvan û wêneyan li hev bîne.',
     d_reply: '{name} çi bersiv dide?',
     d_first: '{name} pêşî çi dibêje?',
-    d_bedtime: '{name} berî razanê çi dibêje?'
+    d_bedtime: '{name} berî razanê çi dibêje?',
+    q_fill: 'Hevokê temam bike.'
   },
   ZZA: {
     q_meaning: '“{w}” yanî çi?',
@@ -509,7 +530,8 @@ const PROMPTS = {
     q_match_image: 'Çekuyan û resiman pêser bîyare.',
     d_reply: '{name} çi cewab dano?',
     d_first: '{name} verê çi vano?',
-    d_bedtime: '{name} verê rakewtişî çi vano?'
+    d_bedtime: '{name} verê rakewtişî çi vano?',
+    q_fill: 'Cumle temam bike.'
   },
   CKB: {
     q_meaning: '«{w}» واتای چییە؟',
@@ -523,7 +545,8 @@ const PROMPTS = {
     q_match_image: 'وشەکان بە وێنەکان ببەستەوە.',
     d_reply: '{name} چی وەڵام دەداتەوە؟',
     d_first: '{name} یەکەمجار چی دەڵێت؟',
-    d_bedtime: '{name} پێش خەوتن چی دەڵێت؟'
+    d_bedtime: '{name} پێش خەوتن چی دەڵێت؟',
+    q_fill: 'ڕستەکە تەواو بکە.'
   },
   TR: {
     q_meaning: '“{w}” ne demek?',
@@ -537,7 +560,8 @@ const PROMPTS = {
     q_match_image: 'Kelimeleri resimlerle eşleştir.',
     d_reply: '{name} ne cevap verir?',
     d_first: '{name} ilk ne der?',
-    d_bedtime: '{name} yatmadan önce ne der?'
+    d_bedtime: '{name} yatmadan önce ne der?',
+    q_fill: 'Cümleyi tamamla.'
   },
   EN: {
     q_meaning: 'What does “{w}” mean?',
@@ -551,7 +575,8 @@ const PROMPTS = {
     q_match_image: 'Match the words to the pictures.',
     d_reply: 'What does {name} answer?',
     d_first: 'What does {name} say first?',
-    d_bedtime: 'What does {name} say before bed?'
+    d_bedtime: 'What does {name} say before bed?',
+    q_fill: 'Complete the sentence.'
   },
   DE: {
     q_meaning: 'Was bedeutet „{w}“?',
@@ -565,7 +590,8 @@ const PROMPTS = {
     q_match_image: 'Ordne die Wörter den Bildern zu.',
     d_reply: 'Was antwortet {name}?',
     d_first: 'Was sagt {name} zuerst?',
-    d_bedtime: 'Was sagt {name} vor dem Schlafengehen?'
+    d_bedtime: 'Was sagt {name} vor dem Schlafengehen?',
+    q_fill: 'Vervollständige den Satz.'
   },
   FR: {
     q_meaning: 'Que veut dire « {w} » ?',
@@ -579,7 +605,8 @@ const PROMPTS = {
     q_match_image: 'Associe les mots aux images.',
     d_reply: 'Que répond {name} ?',
     d_first: 'Que dit {name} en premier ?',
-    d_bedtime: 'Que dit {name} avant d’aller dormir ?'
+    d_bedtime: 'Que dit {name} avant d’aller dormir ?',
+    q_fill: 'Complète la phrase.'
   },
   IT: {
     q_meaning: 'Che cosa significa «{w}»?',
@@ -593,7 +620,8 @@ const PROMPTS = {
     q_match_image: 'Abbina le parole alle immagini.',
     d_reply: 'Che cosa risponde {name}?',
     d_first: 'Che cosa dice {name} per primo?',
-    d_bedtime: 'Che cosa dice {name} prima di dormire?'
+    d_bedtime: 'Che cosa dice {name} prima di dormire?',
+    q_fill: 'Completa la frase.'
   },
   AR: {
     q_meaning: 'ما معنى «{w}»؟',
@@ -607,7 +635,8 @@ const PROMPTS = {
     q_match_image: 'طابق الكلمات مع الصور.',
     d_reply: 'ما ردّ {name}؟',
     d_first: 'ما أول تحية من {name}؟',
-    d_bedtime: 'ما تحية {name} قبل النوم؟'
+    d_bedtime: 'ما تحية {name} قبل النوم؟',
+    q_fill: 'أكمل الجملة.'
   },
   FA: {
     q_meaning: '«{w}» یعنی چه؟',
@@ -621,7 +650,8 @@ const PROMPTS = {
     q_match_image: 'واژه‌ها را با تصویرها جفت کن.',
     d_reply: '{name} چه جواب می‌دهد؟',
     d_first: '{name} اول چه می‌گوید؟',
-    d_bedtime: '{name} پیش از خواب چه می‌گوید؟'
+    d_bedtime: '{name} پیش از خواب چه می‌گوید؟',
+    q_fill: 'جمله را کامل کن.'
   }
 };
 
@@ -629,17 +659,17 @@ const PROMPTS = {
 const NAMES = {
   KU: { ogretmen: 'Mamoste', nine: 'Dapîr' },
   ZZA: { ogretmen: 'Mamoste', nine: 'Dapîre' },
-  CKB: { barin: 'بارین', ciyager: 'چیاگەر', ogretmen: 'مامۆستا', nine: 'داپیرە' },
+  CKB: { barin: 'بارین', ciyager: 'چیاگەر', berfin: 'بەرفین', aram: 'ئارام', ogretmen: 'مامۆستا', nine: 'داپیرە' },
   TR: { ogretmen: 'Öğretmen', nine: 'Nine' },
   EN: { ogretmen: 'Teacher', nine: 'Grandma' },
   DE: { ogretmen: 'Lehrer', nine: 'Oma' },
   FR: { ogretmen: 'Professeur', nine: 'Mamie' },
   IT: { ogretmen: 'Insegnante', nine: 'Nonna' },
-  AR: { barin: 'بارين', ciyager: 'چياگر', ogretmen: 'المعلم', nine: 'الجدة' },
-  FA: { barin: 'بارین', ciyager: 'چیاگر', ogretmen: 'معلم', nine: 'مادربزرگ' }
+  AR: { barin: 'بارين', ciyager: 'چياگر', berfin: 'برفين', aram: 'آرام', ogretmen: 'المعلم', nine: 'الجدة' },
+  FA: { barin: 'بارین', ciyager: 'چیاگر', berfin: 'برفین', aram: 'آرام', ogretmen: 'معلم', nine: 'مادربزرگ' }
 };
 
-const DEFAULT_NAMES = { barin: 'Barîn', ciyager: 'Çiyager' };
+const DEFAULT_NAMES = { barin: 'Barîn', ciyager: 'Çiyager', berfin: 'Berfin', aram: 'Aram' };
 
 const fill = (tpl, vars) =>
   String(tpl || '').replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? vars[k] : ''));
@@ -682,6 +712,8 @@ function unitText(unit, lang) {
     notes: merge('notes'),
     lessons: merge('lessons'),
     captions: merge('captions'),
+    sentences: merge('sentences'),
+    lines: merge('lines'),
     guide: withOverrides(baseGuideText(unit, lang), lang, `${pre}guide.`)
   };
 }
@@ -699,11 +731,17 @@ export function localizeUnit(unit, lang) {
   const P = withOverrides(PROMPTS[lang] || PROMPTS.EN, lang, 'learn.prompt.');
   const pre = `unit.${unit.id}.`;
   // Rêzên axaftinê (Kurmancî) ji bo hemû zimanan dikarin bên guhertin.
+  // Wergera rêzê (t → text.lines, s → text.sentences); di Kurmancî de tune ye.
+  const showTr = lang !== 'KU';
+  const trOf = (l) =>
+    !showTr ? '' : l.t ? T.lines[l.t] || '' : l.s ? T.sentences[l.s] || '' : '';
   const lines = (lessonId, exIdx, list) =>
     (list || []).map((l, i) => {
       if (l.blank) return l;
       const v = getOverrideAll(`${pre}line.${lessonId}.${exIdx}.${i}`);
-      return v ? { ...l, text: v } : l;
+      const out = v ? { ...l, text: v } : l;
+      const tr = trOf(l);
+      return tr ? { ...out, tr } : out;
     });
   const byId = new Map(unit.words.map((w) => [w.id, w]));
   const ku = (id) => byId.get(id).ku;
@@ -764,6 +802,16 @@ export function localizeUnit(unit, lang) {
             options: ex.options.map(ku)
           };
         }
+        // Wêneya peyvê bi îkonê (unîteya Hevnasîn): "Ev çi ye?"
+        if (!ex.scene && byId.get(ex.word).icon) {
+          return {
+            type: 'picture',
+            prompt: P.q_image,
+            icon: byId.get(ex.word).icon,
+            answer: ku(ex.word),
+            options: ex.options.map(ku)
+          };
+        }
         return {
           type: 'picture',
           prompt: P.q_picture,
@@ -816,16 +864,38 @@ export function localizeUnit(unit, lang) {
         };
       case 'dialogue': {
         const blank = ex.lines.find((l) => l.blank);
+        // choices: bersivên tevahî yên diyalogê (Kurmancî), ne peyvên unîteyê.
+        const choices = Array.isArray(ex.choices);
         return {
           type: 'dialogue',
           prompt: fill(P[`d_${ex.ask || 'reply'}`] || P.d_reply, { name: name(blank?.who) }),
           scene: scene(ex.scene),
-          image: ex.scene ? undefined : byId.get(ex.word).image,
+          image: ex.scene || !ex.word ? undefined : byId.get(ex.word).image,
           lines: lines(lessonId, exIdx, ex.lines),
+          answer: choices ? ex.answer : ku(ex.word),
+          options: choices ? [...ex.choices] : ex.options.map(ku)
+        };
+      }
+      case 'fill': {
+        // Hîndarî - Hevoksazî: hevoka bi valahî (___) ji tabloyê.
+        const w = byId.get(ex.word);
+        return {
+          type: 'fill',
+          prompt: P.q_fill,
+          icon: w.icon,
+          sentence: getOverrideAll(`${pre}sentence.${ex.word}`) || w.sentence,
+          translation: showTr ? T.sentences[ex.word] || '' : '',
           answer: ku(ex.word),
           options: ex.options.map(ku)
         };
       }
+      case 'story':
+        // Diyaloga bi anîmasyon: rêz yek bi yek tên; dil naxwe.
+        return {
+          type: 'story',
+          scene: scene(ex.scene),
+          lines: lines(lessonId, exIdx, ex.lines)
+        };
       default:
         return ex;
     }
@@ -903,6 +973,8 @@ export function baseUnitText(unit, lang) {
     notes: merge('notes'),
     lessons: merge('lessons'),
     captions: merge('captions'),
+    sentences: merge('sentences'),
+    lines: merge('lines'),
     guide: baseGuideText(unit, lang)
   };
 }

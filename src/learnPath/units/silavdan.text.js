@@ -24,7 +24,7 @@ const text = {
       'silavdan-2': 'Silava êvar û şevê',
       'silavdan-3': 'Kîjan silav di kîjan demê de?',
       'silavdan-4': 'Çîroka rojekê',
-      'silavdan-5': 'Dubarekirina yekîneyê'
+      'silavdan-5': 'Dubarekirina unîteyê'
     },
     captions: {
       c1: 'Sibeh. Barîn dema diçe dibistanê Çiyager dibîne.',
