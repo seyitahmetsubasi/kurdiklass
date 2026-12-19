@@ -1432,8 +1432,11 @@ export default function LearnPath({
                       ? fillText(t.review_none, { date: formatDay(nextDue, selectedLang) })
                       : ''}
                   </div>
+                  {/* Her beş di span-a xwe de ye, da ku moda guherandinê her yekê cuda bibîne. */}
                   <div className="text-xs font-bold text-slate-600">
-                    {fillText(t.review_learned, { n: learnedCount })} · {t.review_hint}
+                    <span data-review-part="learned">{fillText(t.review_learned, { n: learnedCount })}</span>
+                    <span aria-hidden> · </span>
+                    <span data-review-part="hint">{t.review_hint}</span>
                   </div>
                 </div>
               </div>
