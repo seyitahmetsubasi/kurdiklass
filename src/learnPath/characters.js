@@ -1,20 +1,23 @@
 // Karakterên çîrokê. Barîn û Çiyager karakterên sereke ne.
 // Karakterên alîkar (yan karakter) dikarin li vir werin zêdekirin.
+// photo: wêneyê karakterê (avatara gilover). Heke bar nebe, avatara SVG (look) tê nîşandan.
 // look: rengê porê/kincan ji bo avatarê SVG.
 const CHARACTERS = {
   barin: {
     name: 'Barîn',
     main: true,
     side: 'left',
-    bg: '#fee2e2',
-    look: { skin: '#f2c9a0', hair: '#3b2416', shirt: '#dc2626', longHair: true }
+    bg: '#FDF0CF',
+    photo: '/karakter/barin.webp',
+    look: { skin: '#f2c9a0', hair: '#3b2416', shirt: '#7a2240', longHair: true }
   },
   ciyager: {
     name: 'Çiyager',
     main: true,
     side: 'right',
-    bg: '#dcfce7',
-    look: { skin: '#e8b98d', hair: '#1f1a17', shirt: '#16a34a', longHair: false }
+    bg: '#E8F1EC',
+    photo: '/karakter/ciyager.webp',
+    look: { skin: '#e8b98d', hair: '#1f1a17', shirt: '#0f5257', longHair: false }
   },
   ogretmen: {
     name: 'Mamoste',

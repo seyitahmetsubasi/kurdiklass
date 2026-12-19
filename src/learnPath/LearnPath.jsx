@@ -83,10 +83,30 @@ function answerText(exercise) {
   return exercise.answer;
 }
 
-// ---------- Avatar (SVG) ----------
+// ---------- Avatar (wêne an SVG) ----------
 export function Avatar({ who, size = 44 }) {
   const c = CHARACTERS[who];
+  const [photoFailed, setPhotoFailed] = useState(false);
   if (!c) return null;
+  if (c.photo && !photoFailed) {
+    return (
+      <span
+        className="shrink-0 inline-block rounded-full overflow-hidden align-bottom"
+        style={{ width: size, height: size, background: c.bg }}
+      >
+        <img
+          src={c.photo}
+          alt={c.name}
+          width={size}
+          height={size}
+          className="w-full h-full object-cover select-none"
+          draggable="false"
+          loading="lazy"
+          onError={() => setPhotoFailed(true)}
+        />
+      </span>
+    );
+  }
   const { skin, hair, shirt, longHair, glasses, scarf } = c.look;
   return (
     <svg
