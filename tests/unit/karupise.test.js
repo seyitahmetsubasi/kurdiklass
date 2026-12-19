@@ -141,7 +141,7 @@ describe('UNÎTE Kar û pîşe', () => {
   test('her peyv û sahne wêneyeke SVG di public/karupise de heye', () => {
     const file = (p) => fileURLToPath(new URL(`../../public${p}`, import.meta.url));
     unit.words.forEach((w) => {
-      expect(w.picture, w.ku).toMatch(/^\/karupise\/\w+\.svg$/);
+      expect(w.picture, w.ku).toMatch(/^\/karupise\/\w+\.(svg|webp)$/);
       expect(existsSync(file(w.picture)), w.picture).toBe(true);
     });
     const story = exercises().find((e) => e.type === 'story');

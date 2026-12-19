@@ -102,7 +102,7 @@ describe('wêneyên Hevnasîn', () => {
     const { fileURLToPath } = await import('node:url');
     const file = (p) => fileURLToPath(new URL(`../../public${p}`, import.meta.url));
     unit.words.forEach((w) => {
-      expect(w.picture, w.ku).toMatch(/^\/hevnasin\/\w+\.svg$/);
+      expect(w.picture, w.ku).toMatch(/^\/hevnasin\/\w+\.(svg|webp)$/);
       expect(existsSync(file(w.picture)), w.picture).toBe(true);
     });
     const story = unit.lessons.flatMap((l) => l.exercises).find((e) => e.type === 'story');

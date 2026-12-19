@@ -21,7 +21,9 @@ import guide from './hevnasin.guide';
 
 // Wêne: public/hevnasin/<id>.svg (bi destan hatine xêzkirin, li gorî stûna
 // "Wêneyên ku bên bikaranîn"). Heke wêne bar nebe, îkon (emoji) tê nîşandan.
-const pic = (id) => `/hevnasin/${id}.svg`;
+// Wêneya ku bikarhêner şandiye (2026-12-19): mamoste wêneyê .webp bikar tîne.
+const PHOTO = new Set(['mamoste']);
+const pic = (id) => `/hevnasin/${id}.${PHOTO.has(id) ? 'webp' : 'svg'}`;
 const scene = (word, icon) => ({ icon, picture: pic(word), tone: 'day', caption: word });
 
 // Rêzên diyaloga tabloyê (bi rêz).

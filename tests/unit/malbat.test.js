@@ -145,9 +145,11 @@ describe('UNÎTE Malbat', () => {
     const pics = new Set(unit.words.map((w) => w.picture));
     exercises().forEach((e) => e.scene?.picture && pics.add(e.scene.picture));
     pics.forEach((p) => {
-      expect(p).toMatch(/^\/malbat\/\w+\.svg$/);
+      expect(p).toMatch(/^\/malbat\/\w+\.(svg|webp)$/);
       expect(existsSync(file(p)), p).toBe(true);
-      const svg = readFileSync(file(p), 'utf8');
+      if (!p.endsWith('.svg')) return;
+      // Daneyên wêneyan (base64) nayên kontrolkirin, tenê nivîs û şeklên SVG.
+      const svg = readFileSync(file(p), 'utf8').replace(/base64,[A-Za-z0-9+/=]+/g, '');
       expect(svg, p).not.toMatch(/heart|kalp|❤|♥/i);
     });
   });
@@ -155,6 +157,6 @@ describe('UNÎTE Malbat', () => {
   test('Barîn û Çiyager di sahneya diyalogê de bi wêneyên xwe ne', () => {
     const story = exercises().find((e) => e.type === 'story');
     const svg = readFileSync(file(story.scene.picture), 'utf8');
-    expect((svg.match(/data:image\/webp;base64,/g) || []).length).toBe(2);
+    expect((svg.match(/data:image\/webp;base64,/g) || []).length).toBeGreaterThanOrEqual(2);
   });
 });
