@@ -11,8 +11,8 @@ import SITE_TEXT, { getSiteText } from '../../src/home/siteText';
 const publicFile = (p) => fileURLToPath(new URL(`../../public${p}`, import.meta.url));
 
 describe('yekîne û ders', () => {
-  test('rêz: Alfabe, Silavdan, Hevnasîn, paşê Kar û pîşe', () => {
-    expect(units.map((u) => u.id).slice(0, 4)).toEqual(['alfabe', 'silavdan', 'hevnasin', 'karupise']);
+  test('rêz: Alfabe, Silavdan, Hevnasîn, Kar û pîşe, paşê Malbat', () => {
+    expect(units.map((u) => u.id).slice(0, 5)).toEqual(['alfabe', 'silavdan', 'hevnasin', 'karupise', 'malbat']);
   });
 
   test('nasnameyên dersan tekane ne', () => {

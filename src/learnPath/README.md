@@ -83,3 +83,9 @@ Tablonun üstüne, dünyadaki büyük dil uygulamalarının (Duolingo, Babbel, B
 | type | Alanlar |
 | --- | --- |
 | `order` | `word`, `text` (Kurmancî cümle), `t` / `s` (çeviri anahtarı), `extra` (çeldirici kelimeler) — kelimelere dokunarak cümleyi sırayla kur; noktalama parça değildir. Kurmancîde çeviri yerine kelimenin resmi görünür. |
+
+## UNÎTE Malbat (`units/malbat.js`)
+
+Kar û pîşe'den sonra gelen ünite (UNÎTE 3), 7 ders. Tablodaki "UNÎTE 3 – MALBAT" sayfası: 6 kelime (dayik, bav, xwişk · çav, reş, dirêj), boşluklu cümleleri, resim notları ve Barîn'in aile fotoğrafını Çiyager'e gösterdiği diyalog (sahne notunda "Berfîn" yazıyor, satırlarda Barîn; Barîn kullanıldı). Seyit Ahmet'in isteğiyle eklenenler: dapîr, bapîr, bira, xal, xaltî, ap, met, pismam, dotmam; ayrıca malbat, kur, keç, por, şîn, kurt. Her kelimenin kendi boşluklu cümlesi var.
+
+Resimler `public/malbat/*.svg`: akrabalık kelimeleri Barîn'in gerçek resmiyle küçük bir aile ağacı olarak çizildi, öğretilen kişi sarı çerçevede. Diyalog sahnesi (`wene.svg`) Barîn ve Çiyager'in kendi resimlerini kullanır. Hiçbir resimde kalp yok. Dilbilgisi notları: "-ê / -a" (bavê min, diya min), ap/met ve xal/xaltî, pismam/dotmam ve "kurê xalê min", kişi tarif etme (wê / wî, çavên … in).

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<defs><clipPath id="card"><rect width="200" height="200" rx="36"/></clipPath><clipPath id="n1"><circle cx="100" cy="104" r="78"/></clipPath></defs>
+<rect width="200" height="200" rx="36" fill="#FAF7F2"/>
+<circle cx="100" cy="104" r="78" fill="#DCEEFB"/>
+<g clip-path="url(#n1)"><path d="M40.5 220 Q40.5 131.2 100 131.2 Q159.5 131.2 159.5 220Z" fill="#0d9488"/><path d="M61.9 153.3 Q57.5 64.9 100 67.3 Q142.5 64.9 138.1 153.3Z" fill="#8b5a2b"/><circle cx="100" cy="104" r="34" fill="#f1c7a5"/><path d="M66 101.3 Q66 70 100 70.7 Q134 70 134 101.3 Q120.4 83.6 100 87 Q79.6 83.6 66 101.3Z" fill="#8b5a2b"/><circle cx="87.1" cy="105.4" r="3.4" fill="#1f2937"/><circle cx="78.9" cy="113.9" r="3.7" fill="#f59e9e" opacity="0.6"/><circle cx="112.9" cy="105.4" r="3.4" fill="#1f2937"/><circle cx="121.1" cy="113.9" r="3.7" fill="#f59e9e" opacity="0.6"/><path d="M89.8 116.2 Q100 125.1 110.2 116.2" stroke="#7c2d12" stroke-width="3.1" fill="none" stroke-linecap="round"/></g><path d="M168 30 L136 58" stroke="#F2B630" stroke-width="8" stroke-linecap="round"/><path d="M128 52 L134 64 L146 60Z" fill="#F2B630" stroke="#F2B630" stroke-width="6" stroke-linejoin="round"/>
+</svg>
