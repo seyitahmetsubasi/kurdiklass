@@ -52,3 +52,13 @@ test('diyaloga li kolanê bi Tirkî werger nîşan dide', async ({ page }) => {
   await expect(page.getByText('Barîn, ne iş yapıyorsun?')).toBeVisible();
   await expect(page.getByText('Belê, heye, dibe.')).toBeVisible();
 });
+
+test('derketina ji dersê vedigere heman dersê, ne serê rêyê', async ({ page }) => {
+  await seed(page);
+  await page.goto('/hin-bibe?lang=ku');
+  const lesson1 = page.getByRole('button', { name: 'Ders 1: Yek · Du · Sê' });
+  await lesson1.click();
+  await expect(page.getByText('Peyva nû')).toBeVisible();
+  await page.getByRole('button', { name: 'Derkeve' }).click();
+  await expect(lesson1).toBeInViewport();
+});

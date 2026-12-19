@@ -13,6 +13,7 @@ import {
   progressPercent
 } from './lessonNav';
 import { characterName, getLearnTexts, localizeUnit } from './i18n';
+import { currentLessonIdsFor, planAfterLesson } from './pathNav';
 import {
   MAX_HEARTS,
   XP_LESSON,
@@ -1203,6 +1204,8 @@ export default function LearnPath({
   const [openGuide, setOpenGuide] = useState(null);
   const boxRef = useRef(null);
   const firstRenderRef = useRef(true);
+  // Dema vegera rêyê: dersa ku divê li ber çavan be (ne serê rêyê).
+  const focusLessonRef = useRef(null);
 
   // Dema ders dest pê dike an diqede, qutîkê bîne ber çavan.
   useEffect(() => {
@@ -1211,6 +1214,15 @@ export default function LearnPath({
       return;
     }
     if (!boxRef.current) return;
+    const focusId = focusLessonRef.current;
+    focusLessonRef.current = null;
+    if (!active && focusId) {
+      const node = boxRef.current.querySelector(`[data-lesson-id="${focusId}"]`);
+      if (node) {
+        node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+    }
     const top = boxRef.current.getBoundingClientRect().top;
     if (top < 0 || top > window.innerHeight * 0.4) {
       boxRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1238,17 +1250,10 @@ export default function LearnPath({
   // Dersa vekirî: dersa yekem a neqedandî li ser hemû rêyê, û her wiha
   // di yekîneyeke ku berê dest pê kiribû de dersa wê ya din (wek Silavdan,
   // dema yekîneyek nû berî wê hat zêdekirin).
-  const currentLessonIds = useMemo(() => {
-    const open = new Set();
-    const next = flatLessons.find(({ lesson }) => !progress.done[lesson.id]);
-    if (next) open.add(next.lesson.id);
-    units.forEach((u) => {
-      if (!u.lessons.some((l) => progress.done[l.id])) return;
-      const n = u.lessons.find((l) => !progress.done[l.id]);
-      if (n) open.add(n.id);
-    });
-    return open;
-  }, [flatLessons, units, progress.done]);
+  const currentLessonIds = useMemo(
+    () => currentLessonIdsFor(units, progress.done),
+    [units, progress.done]
+  );
 
   // ---------- Dubarekirina peyvan ----------
   const today = localDay(new Date(now));
@@ -1299,16 +1304,39 @@ export default function LearnPath({
     const exercises = (active.review ? reviewLesson : activeLesson)?.exercises || [];
     const results = lessonWordResults(exercises, new Set(missed));
     const day = localDay();
-    setProgress((p) => {
+    const update = (p) => {
       let next = active.review ? p : markLessonDone(p, active.lessonId, mistakes);
       if (active.practice) next = gainHeart(next);
       return {
         ...next,
         srs: applyWordResults(next.srs, results, day, { review: Boolean(active.review) })
       };
-    });
+    };
+    setProgress(update);
     if (typeof onAwardXp === 'function') onAwardXp(xp);
     if (typeof onDailyActivity === 'function') onDailyActivity();
+    // Dubarekirina peyvan: vegere rêyê. Dersek: "Bidomîne" dersa din vedike.
+    if (active.review) {
+      setActive(null);
+      return;
+    }
+    const plan = planAfterLesson({
+      units,
+      progress: update(progress),
+      lessonId: active.lessonId,
+      isAdmin
+    });
+    if (plan.start) {
+      setActive(plan.start);
+      return;
+    }
+    focusLessonRef.current = plan.focus;
+    setActive(null);
+  };
+
+  // Derketina ji dersê: vegere rêyê li ber heman dersê.
+  const exitLesson = () => {
+    if (active && !active.review) focusLessonRef.current = active.lessonId;
     setActive(null);
   };
 
@@ -1376,7 +1404,7 @@ export default function LearnPath({
           hearts={progress.hearts}
           t={t}
           onLoseHeart={handleLoseHeart}
-          onExit={() => setActive(null)}
+          onExit={exitLesson}
           onFinish={handleFinish}
         />
       ) : (
@@ -1500,6 +1528,7 @@ export default function LearnPath({
                     return (
                       <div
                         key={lesson.id}
+                        data-lesson-id={lesson.id}
                         className="flex flex-col items-center"
                         style={{ transform: `translateX(${offset}px)` }}
                       >
