@@ -76,9 +76,9 @@ Yönetici (`app_metadata.role = 'admin'`) olarak girilince `LearnPath`'e `isAdmi
 
 ## UNÎTE Kar û pîşe (`units/karupise.js`)
 
-Hevnasîn'den sonra gelen ünite (UNÎTE 2). İçerik Seyit Ahmet'in tablosundan ("malper seyit ehmed", "UNÎTE 2 – KAR Û PÎŞE"): 12 kelime (yek, du, sê · bijîşk, endazyar, karker · dibistan, nexweşxane, dikan · heye, hene, tune), her kelime için boşluklu cümle, resim ve Barîn–Çiyager diyaloğu. Resimler `public/karupise/*.svg`; diyalog sahnesi (`kolan.svg`) Barîn ve Çiyager'in kendi resimlerini kullanır.
+Hevnasîn'den sonra gelen ünite (UNÎTE 2), 8 ders. İçerik Seyit Ahmet'in tablosundan ("malper seyit ehmed", "UNÎTE 2 – KAR Û PÎŞE"): 12 kelime (yek, du, sê · bijîşk, endazyar, karker · dibistan, nexweşxane, dikan · heye, hene, tune), her kelime için boşluklu cümle, resim ve Barîn–Çiyager diyaloğu. Resimler `public/karupise/*.svg`; diyalog sahnesi (`kolan.svg`) Barîn ve Çiyager'in kendi resimlerini kullanır.
 
-Tablonun üstüne, dünyadaki büyük dil uygulamalarının (Duolingo, Babbel, Busuu) ünite yapısına göre eklenenler: her dersin bir konuşma hedefi (ders alt başlığı), kelimelerin kısa soru-cevap diyaloglarıyla tanıtılması, cümle kurma alıştırması (`order`), diyalogdan sonra anlama soruları ve 4 dilbilgisi notu (Rêber).
+Tablonun üstüne, dünyadaki büyük dil uygulamalarının (Duolingo, Babbel, Busuu) ünite yapısına göre eklenenler: her dersin bir konuşma hedefi (ders alt başlığı), kelimelerin kısa soru-cevap diyaloglarıyla tanıtılması, cümle kurma alıştırması (`order`), diyalogdan sonra anlama soruları ve 4 dilbilgisi notu (Rêber). Seyit Ahmet'in isteğiyle 1–100 arası sayılar için iki ders eklendi (`karupise-deh`: 4–10, `karupise-sed`: 11–19 ve onluklar; yazılış "dozdeh", "nod"). Sayı kelimelerinde `number` alanı var, resimleri `public/karupise/<id>.svg`.
 
 | type | Alanlar |
 | --- | --- |

@@ -12,7 +12,8 @@
 //   - peyv di nav diyalogên kurt de tên nasandin (pirs û bersiv: "Çend …?", "… çi karî dike?")
 //   - rahênana nû 'order': hevokê ji peyvan rêz bike (bankeya peyvan)
 //   - pirsên têgihiştinê yên piştî diyalogê (bersiva rast ji diyalogê)
-//   - rêber (4 not): hejmar 1–10, "Ez … im" bi karan, "li …ê", heye / hene / tune ye
+//   - du dersên hejmaran (4–10 û 11–100), li ser daxwaza Seyit Ahmet
+//   - rêber (4 not): hejmar 1–100, "Ez … im" bi karan, "li …ê", heye / hene / tune ye
 
 import text from './karupise.text';
 import guide from './karupise.guide';
@@ -53,7 +54,33 @@ const karupise = {
     { id: 'dikan', picture: pic('dikan'), ku: 'dikan', parts: ['di', 'kan'], icon: '🏪', sentence: 'Ev ___ vekirî ye.' },
     { id: 'heye', picture: pic('heye'), ku: 'heye', parts: ['he', 'ye'], icon: '🪵', sentence: 'Li vir maseyek ___.' },
     { id: 'hene', picture: pic('hene'), ku: 'hene', parts: ['he', 'ne'], icon: '🖊️', sentence: 'Li vir du pênûs ___.' },
-    { id: 'tune', picture: pic('tune'), ku: 'tune', parts: ['tu', 'ne'], icon: '🫙', sentence: 'Li vir av ___ ye.' }
+    { id: 'tune', picture: pic('tune'), ku: 'tune', parts: ['tu', 'ne'], icon: '🫙', sentence: 'Li vir av ___ ye.' },
+    // Hejmarên 4–100 (li ser daxwaza Seyit Ahmet, 2026-12-19: "dozdeh" û "nod")
+    { id: 'car', picture: pic('car'), ku: 'çar', parts: ['çar'], icon: '🔢', number: 4 },
+    { id: 'penc', picture: pic('penc'), ku: 'pênc', parts: ['pênc'], icon: '🔢', number: 5 },
+    { id: 'ses', picture: pic('ses'), ku: 'şeş', parts: ['şeş'], icon: '🔢', number: 6 },
+    { id: 'heft', picture: pic('heft'), ku: 'heft', parts: ['heft'], icon: '🔢', number: 7 },
+    { id: 'hest', picture: pic('hest'), ku: 'heşt', parts: ['heşt'], icon: '🔢', number: 8 },
+    { id: 'neh', picture: pic('neh'), ku: 'neh', parts: ['neh'], icon: '🔢', number: 9 },
+    { id: 'deh', picture: pic('deh'), ku: 'deh', parts: ['deh'], icon: '🔢', number: 10 },
+    { id: 'yazdeh', picture: pic('yazdeh'), ku: 'yazdeh', parts: ['yaz', 'deh'], icon: '🔢', number: 11 },
+    { id: 'dozdeh', picture: pic('dozdeh'), ku: 'dozdeh', parts: ['doz', 'deh'], icon: '🔢', number: 12 },
+    { id: 'sezdeh', picture: pic('sezdeh'), ku: 'sêzdeh', parts: ['sêz', 'deh'], icon: '🔢', number: 13 },
+    { id: 'cardeh', picture: pic('cardeh'), ku: 'çardeh', parts: ['çar', 'deh'], icon: '🔢', number: 14 },
+    { id: 'panzdeh', picture: pic('panzdeh'), ku: 'panzdeh', parts: ['panz', 'deh'], icon: '🔢', number: 15 },
+    { id: 'sanzdeh', picture: pic('sanzdeh'), ku: 'şanzdeh', parts: ['şanz', 'deh'], icon: '🔢', number: 16 },
+    { id: 'hivdeh', picture: pic('hivdeh'), ku: 'hivdeh', parts: ['hiv', 'deh'], icon: '🔢', number: 17 },
+    { id: 'hejdeh', picture: pic('hejdeh'), ku: 'hejdeh', parts: ['hej', 'deh'], icon: '🔢', number: 18 },
+    { id: 'nozdeh', picture: pic('nozdeh'), ku: 'nozdeh', parts: ['noz', 'deh'], icon: '🔢', number: 19 },
+    { id: 'bist', picture: pic('bist'), ku: 'bîst', parts: ['bîst'], icon: '🔢', number: 20 },
+    { id: 'si', picture: pic('si'), ku: 'sî', parts: ['sî'], icon: '🔢', number: 30 },
+    { id: 'cil', picture: pic('cil'), ku: 'çil', parts: ['çil'], icon: '🔢', number: 40 },
+    { id: 'penci', picture: pic('penci'), ku: 'pêncî', parts: ['pên', 'cî'], icon: '🔢', number: 50 },
+    { id: 'sest', picture: pic('sest'), ku: 'şêst', parts: ['şêst'], icon: '🔢', number: 60 },
+    { id: 'hefte', picture: pic('hefte'), ku: 'heftê', parts: ['hef', 'tê'], icon: '🔢', number: 70 },
+    { id: 'heste', picture: pic('heste'), ku: 'heştê', parts: ['heş', 'tê'], icon: '🔢', number: 80 },
+    { id: 'nod', picture: pic('nod'), ku: 'nod', parts: ['nod'], icon: '🔢', number: 90 },
+    { id: 'sed', picture: pic('sed'), ku: 'sed', parts: ['sed'], icon: '🔢', number: 100 }
   ],
   lessons: [
     {
@@ -95,6 +122,72 @@ const karupise = {
         { type: 'fill', word: 'se', options: ['du', 'yek', 'se'] },
         { type: 'order', word: 'se', text: 'Li vir sê kursî hene.', s: 'se', extra: ['du', 'heye'] },
         { type: 'match', words: ['yek', 'du', 'se'] }
+      ]
+    },
+    {
+      id: 'karupise-deh',
+      title: 'Çar … Deh',
+      icon: '🔟',
+      exercises: [
+        { type: 'intro', word: 'car', scene: scene('car', '🔢'), lines: [{ who: 'barin', text: 'Yek, du, sê, çar.', t: 'jimar4' }] },
+        { type: 'intro', word: 'penc', scene: scene('penc', '🔢'), lines: [] },
+        { type: 'translate', dir: 'ku-x', word: 'car', options: ['car', 'penc', 'se'] },
+        { type: 'picture', word: 'penc', options: ['car', 'penc', 'ses'] },
+        { type: 'intro', word: 'ses', scene: scene('ses', '🔢'), lines: [] },
+        { type: 'intro', word: 'heft', scene: scene('heft', '🔢'), lines: [] },
+        { type: 'match', words: ['car', 'penc', 'ses', 'heft'] },
+        { type: 'intro', word: 'hest', scene: scene('hest', '🔢'), lines: [] },
+        { type: 'intro', word: 'neh', scene: scene('neh', '🔢'), lines: [] },
+        { type: 'picture', word: 'neh', options: ['hest', 'neh', 'heft'] },
+        { type: 'intro', word: 'deh', scene: scene('deh', '🔢'), lines: [{ who: 'ciyager', text: 'Deh mamoste hene.', t: 's7' }] },
+        { type: 'translate', dir: 'x-ku', word: 'hest', options: ['hest', 'ses', 'neh', 'car'] },
+        {
+          type: 'dialogue',
+          ask: 'reply',
+          scene: { icon: '🔢', picture: pic('heft'), tone: 'day' },
+          lines: [
+            { who: 'barin', text: 'Çend pirtûk hene?', t: 'cend_pirtuk' },
+            { who: 'ciyager', blank: true, text: 'Li vir ___ pirtûk hene.' }
+          ],
+          word: 'heft',
+          options: ['heft', 'hest', 'neh']
+        },
+        { type: 'order', word: 'penc', text: 'Li vir pênc kursî hene.', t: 'penc_kursi', extra: ['çar', 'heye'] },
+        { type: 'match', words: ['hest', 'neh', 'deh', 'penc', 'du'] }
+      ]
+    },
+    {
+      id: 'karupise-sed',
+      title: 'Yazdeh … Sed',
+      icon: '💯',
+      exercises: [
+        { type: 'intro', word: 'yazdeh', scene: scene('yazdeh', '🔢'), lines: [] },
+        { type: 'intro', word: 'dozdeh', scene: scene('dozdeh', '🔢'), lines: [] },
+        { type: 'translate', dir: 'ku-x', word: 'dozdeh', options: ['yazdeh', 'dozdeh', 'deh'] },
+        { type: 'intro', word: 'sezdeh', scene: scene('sezdeh', '🔢'), lines: [] },
+        { type: 'intro', word: 'cardeh', scene: scene('cardeh', '🔢'), lines: [] },
+        { type: 'intro', word: 'panzdeh', scene: scene('panzdeh', '🔢'), lines: [] },
+        { type: 'match', words: ['yazdeh', 'dozdeh', 'sezdeh', 'cardeh', 'panzdeh'] },
+        { type: 'intro', word: 'sanzdeh', scene: scene('sanzdeh', '🔢'), lines: [] },
+        { type: 'intro', word: 'hivdeh', scene: scene('hivdeh', '🔢'), lines: [] },
+        { type: 'intro', word: 'hejdeh', scene: scene('hejdeh', '🔢'), lines: [] },
+        { type: 'intro', word: 'nozdeh', scene: scene('nozdeh', '🔢'), lines: [] },
+        { type: 'match', words: ['sanzdeh', 'hivdeh', 'hejdeh', 'nozdeh'] },
+        { type: 'intro', word: 'bist', scene: scene('bist', '🔢'), lines: [{ who: 'ciyager', text: 'Li vir bîst û yek kursî hene.', t: 'bist_kursi' }] },
+        { type: 'intro', word: 'si', scene: scene('si', '🔢'), lines: [] },
+        { type: 'intro', word: 'cil', scene: scene('cil', '🔢'), lines: [] },
+        { type: 'intro', word: 'penci', scene: scene('penci', '🔢'), lines: [] },
+        { type: 'picture', word: 'cil', options: ['cil', 'car', 'cardeh'] },
+        { type: 'intro', word: 'sest', scene: scene('sest', '🔢'), lines: [] },
+        { type: 'intro', word: 'hefte', scene: scene('hefte', '🔢'), lines: [] },
+        { type: 'intro', word: 'heste', scene: scene('heste', '🔢'), lines: [] },
+        { type: 'intro', word: 'nod', scene: scene('nod', '🔢'), lines: [] },
+        { type: 'intro', word: 'sed', scene: scene('sed', '🔢'), lines: [] },
+        { type: 'match', words: ['bist', 'si', 'cil', 'penci', 'sest'] },
+        { type: 'match', words: ['hefte', 'heste', 'nod', 'sed', 'deh'] },
+        { type: 'order', word: 'bist', text: 'Li vir bîst û yek kursî hene.', t: 'bist_kursi', extra: ['sî', 'heye'] },
+        { type: 'order', word: 'si', text: 'Li dibistana me sî û pênc mamoste hene.', t: 'si_mamoste', extra: ['çil', 'heye'] },
+        { type: 'translate', dir: 'x-ku', word: 'sed', options: ['sed', 'deh', 'nod', 'hest'] }
       ]
     },
     {
@@ -333,6 +426,7 @@ const karupise = {
         { type: 'translate', dir: 'x-ku', word: 'endazyar', options: ['endazyar', 'karker', 'bijisk', 'yek'] },
         { type: 'match', words: ['du', 'endazyar', 'nexwesxane', 'hene', 'dikan'] },
         { type: 'build', word: 'dibistan', tiles: ['bis', 'di', 'tan', 'kan'] },
+        { type: 'translate', dir: 'x-ku', word: 'bist', options: ['bist', 'si', 'dozdeh', 'deh'] },
         { type: 'fill', word: 'dikan', options: ['dikan', 'dibistan', 'heye'] },
         { type: 'order', word: 'hene', text: 'Li vir du pênûs hene.', s: 'hene', extra: ['heye', 'sê'] }
       ]

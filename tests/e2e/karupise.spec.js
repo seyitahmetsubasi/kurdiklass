@@ -25,7 +25,7 @@ function seed(page, extraDone = []) {
 test('Kar û pîşe UNÎTE 2 e û dersa 1ê piştî Hevnasîn vedibe', async ({ page }) => {
   await seed(page);
   await page.goto('/hin-bibe?lang=ku');
-  await expect(page.getByText(/UNÎTE 2 · 0\/6/)).toBeVisible();
+  await expect(page.getByText(/UNÎTE 2 · 0\/8/)).toBeVisible();
   const lesson1 = page.getByRole('button', { name: 'Ders 1: Yek · Du · Sê' });
   await expect(lesson1).toBeEnabled();
   await lesson1.click();
@@ -33,9 +33,19 @@ test('Kar û pîşe UNÎTE 2 e û dersa 1ê piştî Hevnasîn vedibe', async ({ 
   await expect(page.getByText('Ez tenê yek dixwazim.')).toBeVisible();
 });
 
+test('dersa hejmarên heta 100 piştî dersa 1–10 vedibe', async ({ page }) => {
+  await seed(page, ['karupise-1', 'karupise-deh']);
+  await page.goto('/hin-bibe?lang=tr');
+  const lesson = page.getByRole('button', { name: /: Yazdeh … Sed$/ });
+  await expect(lesson).toBeEnabled();
+  await lesson.click();
+  await expect(page.getByText('yazdeh', { exact: true })).toBeVisible();
+  await expect(page.getByText(/on bir \(11\)/)).toBeVisible();
+});
+
 test('diyaloga li kolanê bi Tirkî werger nîşan dide', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await seed(page, ['karupise-1', 'karupise-2', 'karupise-3', 'karupise-4']);
+  await seed(page, ['karupise-1', 'karupise-deh', 'karupise-sed', 'karupise-2', 'karupise-3', 'karupise-4']);
   await page.goto('/hin-bibe?lang=tr');
   await page.getByRole('button', { name: /: Li kolanê$/ }).click();
   await expect(page.getByText('Barîn, tu çi karî dikî?')).toBeVisible();

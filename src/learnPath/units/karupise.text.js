@@ -24,7 +24,32 @@ const text = {
       dikan: 'Cihê ku tişt lê tên firotin',
       heye: 'Ji bo tiştekî: hebûn',
       hene: 'Ji bo çend tiştan: hebûn',
-      tune: 'Ne li vir e, nîne'
+      tune: 'Ne li vir e, nîne',
+      car: 'Hejmara 4',
+      penc: 'Hejmara 5',
+      ses: 'Hejmara 6',
+      heft: 'Hejmara 7',
+      hest: 'Hejmara 8',
+      neh: 'Hejmara 9',
+      deh: 'Hejmara 10',
+      yazdeh: 'Hejmara 11',
+      dozdeh: 'Hejmara 12',
+      sezdeh: 'Hejmara 13',
+      cardeh: 'Hejmara 14',
+      panzdeh: 'Hejmara 15',
+      sanzdeh: 'Hejmara 16',
+      hivdeh: 'Hejmara 17',
+      hejdeh: 'Hejmara 18',
+      nozdeh: 'Hejmara 19',
+      bist: 'Hejmara 20',
+      si: 'Hejmara 30',
+      cil: 'Hejmara 40',
+      penci: 'Hejmara 50',
+      sest: 'Hejmara 60',
+      hefte: 'Hejmara 70',
+      heste: 'Hejmara 80',
+      nod: 'Hejmara 90',
+      sed: 'Hejmara 100'
     },
     lessons: {
       'karupise-1': 'Heta sê bijmêre',
@@ -32,7 +57,9 @@ const text = {
       'karupise-3': 'Cihên kar nas bike',
       'karupise-4': 'Bibêje çi heye û çi tune',
       'karupise-5': 'Diyaloga li kolanê',
-      'karupise-6': 'Dubarekirina unîteyê'
+      'karupise-6': 'Dubarekirina unîteyê',
+      'karupise-deh': 'Heta deh bijmêre',
+      'karupise-sed': 'Heta sed bijmêre'
     },
     captions: {
       yek: 'Sêvek.',
@@ -66,7 +93,32 @@ const text = {
       dikan: 'dikan',
       heye: 'esto (yew çî)',
       hene: 'estê (zaf çîyî)',
-      tune: 'çin o'
+      tune: 'çin o',
+      car: 'çar (4)',
+      penc: 'panc (5)',
+      ses: 'şeş (6)',
+      heft: 'hewt (7)',
+      hest: 'heşt (8)',
+      neh: 'new (9)',
+      deh: 'des (10)',
+      yazdeh: 'yewendes (11)',
+      dozdeh: 'diwês (12)',
+      sezdeh: 'hîrês (13)',
+      cardeh: 'çarês (14)',
+      panzdeh: 'pancês (15)',
+      sanzdeh: 'şîyês (16)',
+      hivdeh: 'hewtês (17)',
+      hejdeh: 'heştês (18)',
+      nozdeh: 'newês (19)',
+      bist: 'vîst (20)',
+      si: 'hîris (30)',
+      cil: 'çewres (40)',
+      penci: 'pancas (50)',
+      sest: 'şeştî (60)',
+      hefte: 'hewtay (70)',
+      heste: 'heştay (80)',
+      nod: 'neway (90)',
+      sed: 'se (100)'
     },
     lessons: {
       'karupise-1': 'Heta hîrê bihûmarne',
@@ -74,7 +126,9 @@ const text = {
       'karupise-3': 'Cayanê karî nas bike',
       'karupise-4': 'Vace çi esto, çi çin o',
       'karupise-5': 'Diyalogê kuçe',
-      'karupise-6': 'Dubarekerdişê yewîye'
+      'karupise-6': 'Dubarekerdişê yewîye',
+      'karupise-deh': 'Heta des bihûmarne',
+      'karupise-sed': 'Heta se bihûmarne'
     },
     captions: {
       yek: 'Yew sae.',
@@ -128,7 +182,11 @@ const text = {
       ci_heye: 'Tîya çi esto?',
       cend_penus: 'Tîya çend qelemî estê?',
       av_heye: 'Tîya awe esta?',
-      av_tune: 'Nê, tîya awe çin a.'
+      av_tune: 'Nê, tîya awe çin a.',
+      jimar4: 'Yew, di, hîrê, çar.',
+      penc_kursi: 'Tîya panc kursî estê.',
+      bist_kursi: 'Tîya vîst û yew kursî estê.',
+      si_mamoste: 'Mektebê ma de hîris û panc malimî estê.'
     }
   },
   CKB: {
@@ -147,7 +205,32 @@ const text = {
       dikan: 'دوکان',
       heye: 'هەیە (یەک شت)',
       hene: 'هەن (چەند شت)',
-      tune: 'نییە'
+      tune: 'نییە',
+      car: 'چوار (٤)',
+      penc: 'پێنج (٥)',
+      ses: 'شەش (٦)',
+      heft: 'حەوت (٧)',
+      hest: 'هەشت (٨)',
+      neh: 'نۆ (٩)',
+      deh: 'دە (١٠)',
+      yazdeh: 'یازدە (١١)',
+      dozdeh: 'دوازدە (١٢)',
+      sezdeh: 'سیازدە (١٣)',
+      cardeh: 'چواردە (١٤)',
+      panzdeh: 'پازدە (١٥)',
+      sanzdeh: 'شازدە (١٦)',
+      hivdeh: 'حەڤدە (١٧)',
+      hejdeh: 'هەژدە (١٨)',
+      nozdeh: 'نۆزدە (١٩)',
+      bist: 'بیست (٢٠)',
+      si: 'سی (٣٠)',
+      cil: 'چل (٤٠)',
+      penci: 'پەنجا (٥٠)',
+      sest: 'شەست (٦٠)',
+      hefte: 'حەفتا (٧٠)',
+      heste: 'هەشتا (٨٠)',
+      nod: 'نەوەد (٩٠)',
+      sed: 'سەد (١٠٠)'
     },
     lessons: {
       'karupise-1': 'تا سێ بژمێرە',
@@ -155,7 +238,9 @@ const text = {
       'karupise-3': 'شوێنەکانی کار بناسە',
       'karupise-4': 'بڵێ چی هەیە و چی نییە',
       'karupise-5': 'گفتوگۆ لە شەقام',
-      'karupise-6': 'دووبارەکردنەوەی یەکە'
+      'karupise-6': 'دووبارەکردنەوەی یەکە',
+      'karupise-deh': 'تا دە بژمێرە',
+      'karupise-sed': 'تا سەد بژمێرە'
     },
     captions: {
       yek: 'سێوێک.',
@@ -209,7 +294,11 @@ const text = {
       ci_heye: 'لێرە چی هەیە؟',
       cend_penus: 'لێرە چەند پێنووس هەن؟',
       av_heye: 'لێرە ئاو هەیە؟',
-      av_tune: 'نەخێر، لێرە ئاو نییە.'
+      av_tune: 'نەخێر، لێرە ئاو نییە.',
+      jimar4: 'یەک، دوو، سێ، چوار.',
+      penc_kursi: 'لێرە پێنج کورسی هەن.',
+      bist_kursi: 'لێرە بیست و یەک کورسی هەن.',
+      si_mamoste: 'لە قوتابخانەکەمان سی و پێنج مامۆستا هەن.'
     }
   },
   TR: {
@@ -228,7 +317,32 @@ const text = {
       dikan: 'dükkân',
       heye: 'var (tek şey)',
       hene: 'var (birden çok)',
-      tune: 'yok'
+      tune: 'yok',
+      car: 'dört (4)',
+      penc: 'beş (5)',
+      ses: 'altı (6)',
+      heft: 'yedi (7)',
+      hest: 'sekiz (8)',
+      neh: 'dokuz (9)',
+      deh: 'on (10)',
+      yazdeh: 'on bir (11)',
+      dozdeh: 'on iki (12)',
+      sezdeh: 'on üç (13)',
+      cardeh: 'on dört (14)',
+      panzdeh: 'on beş (15)',
+      sanzdeh: 'on altı (16)',
+      hivdeh: 'on yedi (17)',
+      hejdeh: 'on sekiz (18)',
+      nozdeh: 'on dokuz (19)',
+      bist: 'yirmi (20)',
+      si: 'otuz (30)',
+      cil: 'kırk (40)',
+      penci: 'elli (50)',
+      sest: 'altmış (60)',
+      hefte: 'yetmiş (70)',
+      heste: 'seksen (80)',
+      nod: 'doksan (90)',
+      sed: 'yüz (100)'
     },
     lessons: {
       'karupise-1': 'Üçe kadar say',
@@ -236,7 +350,9 @@ const text = {
       'karupise-3': 'İş yerlerini tanı',
       'karupise-4': 'Ne var, ne yok söyle',
       'karupise-5': 'Sokakta sohbet',
-      'karupise-6': 'Ünite tekrarı'
+      'karupise-6': 'Ünite tekrarı',
+      'karupise-deh': '10’a kadar say',
+      'karupise-sed': '100’e kadar say'
     },
     captions: {
       yek: 'Bir elma.',
@@ -290,7 +406,11 @@ const text = {
       ci_heye: 'Burada ne var?',
       cend_penus: 'Burada kaç kalem var?',
       av_heye: 'Burada su var mı?',
-      av_tune: 'Hayır, burada su yok.'
+      av_tune: 'Hayır, burada su yok.',
+      jimar4: 'Bir, iki, üç, dört.',
+      penc_kursi: 'Burada beş sandalye var.',
+      bist_kursi: 'Burada yirmi bir sandalye var.',
+      si_mamoste: 'Okulumuzda otuz beş öğretmen var.'
     }
   },
   EN: {
@@ -309,7 +429,32 @@ const text = {
       dikan: 'shop',
       heye: 'there is',
       hene: 'there are',
-      tune: 'there isn’t, none'
+      tune: 'there isn’t, none',
+      car: 'four (4)',
+      penc: 'five (5)',
+      ses: 'six (6)',
+      heft: 'seven (7)',
+      hest: 'eight (8)',
+      neh: 'nine (9)',
+      deh: 'ten (10)',
+      yazdeh: 'eleven (11)',
+      dozdeh: 'twelve (12)',
+      sezdeh: 'thirteen (13)',
+      cardeh: 'fourteen (14)',
+      panzdeh: 'fifteen (15)',
+      sanzdeh: 'sixteen (16)',
+      hivdeh: 'seventeen (17)',
+      hejdeh: 'eighteen (18)',
+      nozdeh: 'nineteen (19)',
+      bist: 'twenty (20)',
+      si: 'thirty (30)',
+      cil: 'forty (40)',
+      penci: 'fifty (50)',
+      sest: 'sixty (60)',
+      hefte: 'seventy (70)',
+      heste: 'eighty (80)',
+      nod: 'ninety (90)',
+      sed: 'one hundred (100)'
     },
     lessons: {
       'karupise-1': 'Count to three',
@@ -317,7 +462,9 @@ const text = {
       'karupise-3': 'Name workplaces',
       'karupise-4': 'Say what there is and isn’t',
       'karupise-5': 'A chat on the street',
-      'karupise-6': 'Unit review'
+      'karupise-6': 'Unit review',
+      'karupise-deh': 'Count to ten',
+      'karupise-sed': 'Count to a hundred'
     },
     captions: {
       yek: 'An apple.',
@@ -332,6 +479,31 @@ const text = {
       heye: 'A table.',
       hene: 'Two pens.',
       tune: 'An empty water bottle.',
+      car: '4',
+      penc: '5',
+      ses: '6',
+      heft: '7',
+      hest: '8',
+      neh: '9',
+      deh: '10',
+      yazdeh: '11',
+      dozdeh: '12',
+      sezdeh: '13',
+      cardeh: '14',
+      panzdeh: '15',
+      sanzdeh: '16',
+      hivdeh: '17',
+      hejdeh: '18',
+      nozdeh: '19',
+      bist: '20',
+      si: '30',
+      cil: '40',
+      penci: '50',
+      sest: '60',
+      hefte: '70',
+      heste: '80',
+      nod: '90',
+      sed: '100',
       story: 'Barîn and Çiyager walk together and talk about jobs and workplaces.'
     },
     sentences: {
@@ -371,7 +543,11 @@ const text = {
       ci_heye: 'What is there here?',
       cend_penus: 'How many pens are there here?',
       av_heye: 'Is there water here?',
-      av_tune: 'No, there is no water here.'
+      av_tune: 'No, there is no water here.',
+      jimar4: 'One, two, three, four.',
+      penc_kursi: 'There are five chairs here.',
+      bist_kursi: 'There are twenty-one chairs here.',
+      si_mamoste: 'There are thirty-five teachers at our school.'
     }
   },
   DE: {
@@ -390,7 +566,32 @@ const text = {
       dikan: 'Laden',
       heye: 'es gibt (eins)',
       hene: 'es gibt (mehrere)',
-      tune: 'es gibt nicht, keine'
+      tune: 'es gibt nicht, keine',
+      car: 'vier (4)',
+      penc: 'fünf (5)',
+      ses: 'sechs (6)',
+      heft: 'sieben (7)',
+      hest: 'acht (8)',
+      neh: 'neun (9)',
+      deh: 'zehn (10)',
+      yazdeh: 'elf (11)',
+      dozdeh: 'zwölf (12)',
+      sezdeh: 'dreizehn (13)',
+      cardeh: 'vierzehn (14)',
+      panzdeh: 'fünfzehn (15)',
+      sanzdeh: 'sechzehn (16)',
+      hivdeh: 'siebzehn (17)',
+      hejdeh: 'achtzehn (18)',
+      nozdeh: 'neunzehn (19)',
+      bist: 'zwanzig (20)',
+      si: 'dreißig (30)',
+      cil: 'vierzig (40)',
+      penci: 'fünfzig (50)',
+      sest: 'sechzig (60)',
+      hefte: 'siebzig (70)',
+      heste: 'achtzig (80)',
+      nod: 'neunzig (90)',
+      sed: 'hundert (100)'
     },
     lessons: {
       'karupise-1': 'Bis drei zählen',
@@ -398,7 +599,9 @@ const text = {
       'karupise-3': 'Arbeitsorte benennen',
       'karupise-4': 'Sag, was es gibt und was nicht',
       'karupise-5': 'Gespräch auf der Straße',
-      'karupise-6': 'Wiederholung der Einheit'
+      'karupise-6': 'Wiederholung der Einheit',
+      'karupise-deh': 'Bis zehn zählen',
+      'karupise-sed': 'Bis hundert zählen'
     },
     captions: {
       yek: 'Ein Apfel.',
@@ -452,7 +655,11 @@ const text = {
       ci_heye: 'Was gibt es hier?',
       cend_penus: 'Wie viele Stifte gibt es hier?',
       av_heye: 'Gibt es hier Wasser?',
-      av_tune: 'Nein, hier gibt es kein Wasser.'
+      av_tune: 'Nein, hier gibt es kein Wasser.',
+      jimar4: 'Eins, zwei, drei, vier.',
+      penc_kursi: 'Hier gibt es fünf Stühle.',
+      bist_kursi: 'Hier gibt es einundzwanzig Stühle.',
+      si_mamoste: 'An unserer Schule gibt es fünfunddreißig Lehrer.'
     }
   },
   FR: {
@@ -471,7 +678,32 @@ const text = {
       dikan: 'magasin',
       heye: 'il y a (un)',
       hene: 'il y a (plusieurs)',
-      tune: 'il n’y a pas'
+      tune: 'il n’y a pas',
+      car: 'quatre (4)',
+      penc: 'cinq (5)',
+      ses: 'six (6)',
+      heft: 'sept (7)',
+      hest: 'huit (8)',
+      neh: 'neuf (9)',
+      deh: 'dix (10)',
+      yazdeh: 'onze (11)',
+      dozdeh: 'douze (12)',
+      sezdeh: 'treize (13)',
+      cardeh: 'quatorze (14)',
+      panzdeh: 'quinze (15)',
+      sanzdeh: 'seize (16)',
+      hivdeh: 'dix-sept (17)',
+      hejdeh: 'dix-huit (18)',
+      nozdeh: 'dix-neuf (19)',
+      bist: 'vingt (20)',
+      si: 'trente (30)',
+      cil: 'quarante (40)',
+      penci: 'cinquante (50)',
+      sest: 'soixante (60)',
+      hefte: 'soixante-dix (70)',
+      heste: 'quatre-vingts (80)',
+      nod: 'quatre-vingt-dix (90)',
+      sed: 'cent (100)'
     },
     lessons: {
       'karupise-1': 'Compter jusqu’à trois',
@@ -479,7 +711,9 @@ const text = {
       'karupise-3': 'Nommer les lieux de travail',
       'karupise-4': 'Dire ce qu’il y a ou non',
       'karupise-5': 'Discussion dans la rue',
-      'karupise-6': 'Révision de l’unité'
+      'karupise-6': 'Révision de l’unité',
+      'karupise-deh': 'Compter jusqu’à dix',
+      'karupise-sed': 'Compter jusqu’à cent'
     },
     captions: {
       yek: 'Une pomme.',
@@ -533,7 +767,11 @@ const text = {
       ci_heye: 'Qu’est-ce qu’il y a ici ?',
       cend_penus: 'Combien de stylos y a-t-il ici ?',
       av_heye: 'Il y a de l’eau ici ?',
-      av_tune: 'Non, il n’y a pas d’eau ici.'
+      av_tune: 'Non, il n’y a pas d’eau ici.',
+      jimar4: 'Un, deux, trois, quatre.',
+      penc_kursi: 'Il y a cinq chaises ici.',
+      bist_kursi: 'Il y a vingt et une chaises ici.',
+      si_mamoste: 'Il y a trente-cinq professeurs dans notre école.'
     }
   },
   IT: {
@@ -552,7 +790,32 @@ const text = {
       dikan: 'negozio',
       heye: 'c’è',
       hene: 'ci sono',
-      tune: 'non c’è'
+      tune: 'non c’è',
+      car: 'quattro (4)',
+      penc: 'cinque (5)',
+      ses: 'sei (6)',
+      heft: 'sette (7)',
+      hest: 'otto (8)',
+      neh: 'nove (9)',
+      deh: 'dieci (10)',
+      yazdeh: 'undici (11)',
+      dozdeh: 'dodici (12)',
+      sezdeh: 'tredici (13)',
+      cardeh: 'quattordici (14)',
+      panzdeh: 'quindici (15)',
+      sanzdeh: 'sedici (16)',
+      hivdeh: 'diciassette (17)',
+      hejdeh: 'diciotto (18)',
+      nozdeh: 'diciannove (19)',
+      bist: 'venti (20)',
+      si: 'trenta (30)',
+      cil: 'quaranta (40)',
+      penci: 'cinquanta (50)',
+      sest: 'sessanta (60)',
+      hefte: 'settanta (70)',
+      heste: 'ottanta (80)',
+      nod: 'novanta (90)',
+      sed: 'cento (100)'
     },
     lessons: {
       'karupise-1': 'Contare fino a tre',
@@ -560,7 +823,9 @@ const text = {
       'karupise-3': 'Nominare i luoghi di lavoro',
       'karupise-4': 'Dire che cosa c’è e non c’è',
       'karupise-5': 'Una chiacchierata per strada',
-      'karupise-6': 'Ripasso dell’unità'
+      'karupise-6': 'Ripasso dell’unità',
+      'karupise-deh': 'Contare fino a dieci',
+      'karupise-sed': 'Contare fino a cento'
     },
     captions: {
       yek: 'Una mela.',
@@ -614,7 +879,11 @@ const text = {
       ci_heye: 'Che cosa c’è qui?',
       cend_penus: 'Quante penne ci sono qui?',
       av_heye: 'Qui c’è acqua?',
-      av_tune: 'No, qui non c’è acqua.'
+      av_tune: 'No, qui non c’è acqua.',
+      jimar4: 'Uno, due, tre, quattro.',
+      penc_kursi: 'Qui ci sono cinque sedie.',
+      bist_kursi: 'Qui ci sono ventuno sedie.',
+      si_mamoste: 'Nella nostra scuola ci sono trentacinque insegnanti.'
     }
   },
   AR: {
@@ -633,7 +902,32 @@ const text = {
       dikan: 'متجر',
       heye: 'يوجد (شيء واحد)',
       hene: 'يوجد (عدة أشياء)',
-      tune: 'لا يوجد'
+      tune: 'لا يوجد',
+      car: 'أربعة (٤)',
+      penc: 'خمسة (٥)',
+      ses: 'ستة (٦)',
+      heft: 'سبعة (٧)',
+      hest: 'ثمانية (٨)',
+      neh: 'تسعة (٩)',
+      deh: 'عشرة (١٠)',
+      yazdeh: 'أحد عشر (١١)',
+      dozdeh: 'اثنا عشر (١٢)',
+      sezdeh: 'ثلاثة عشر (١٣)',
+      cardeh: 'أربعة عشر (١٤)',
+      panzdeh: 'خمسة عشر (١٥)',
+      sanzdeh: 'ستة عشر (١٦)',
+      hivdeh: 'سبعة عشر (١٧)',
+      hejdeh: 'ثمانية عشر (١٨)',
+      nozdeh: 'تسعة عشر (١٩)',
+      bist: 'عشرون (٢٠)',
+      si: 'ثلاثون (٣٠)',
+      cil: 'أربعون (٤٠)',
+      penci: 'خمسون (٥٠)',
+      sest: 'ستون (٦٠)',
+      hefte: 'سبعون (٧٠)',
+      heste: 'ثمانون (٨٠)',
+      nod: 'تسعون (٩٠)',
+      sed: 'مئة (١٠٠)'
     },
     lessons: {
       'karupise-1': 'عُدّ حتى ثلاثة',
@@ -641,7 +935,9 @@ const text = {
       'karupise-3': 'تعرّف على أماكن العمل',
       'karupise-4': 'قل ما يوجد وما لا يوجد',
       'karupise-5': 'حديث في الشارع',
-      'karupise-6': 'مراجعة الوحدة'
+      'karupise-6': 'مراجعة الوحدة',
+      'karupise-deh': 'عُدّ حتى عشرة',
+      'karupise-sed': 'عُدّ حتى مئة'
     },
     captions: {
       yek: 'تفاحة.',
@@ -695,7 +991,11 @@ const text = {
       ci_heye: 'ماذا يوجد هنا؟',
       cend_penus: 'كم قلمًا يوجد هنا؟',
       av_heye: 'هل يوجد ماء هنا؟',
-      av_tune: 'لا، لا يوجد ماء هنا.'
+      av_tune: 'لا، لا يوجد ماء هنا.',
+      jimar4: 'واحد، اثنان، ثلاثة، أربعة.',
+      penc_kursi: 'توجد هنا خمسة كراسٍ.',
+      bist_kursi: 'يوجد هنا واحد وعشرون كرسيًا.',
+      si_mamoste: 'في مدرستنا خمسة وثلاثون معلّمًا.'
     }
   },
   FA: {
@@ -714,7 +1014,32 @@ const text = {
       dikan: 'مغازه',
       heye: 'هست (یک چیز)',
       hene: 'هستند (چند چیز)',
-      tune: 'نیست'
+      tune: 'نیست',
+      car: 'چهار (۴)',
+      penc: 'پنج (۵)',
+      ses: 'شش (۶)',
+      heft: 'هفت (۷)',
+      hest: 'هشت (۸)',
+      neh: 'نه (۹)',
+      deh: 'ده (۱۰)',
+      yazdeh: 'یازده (۱۱)',
+      dozdeh: 'دوازده (۱۲)',
+      sezdeh: 'سیزده (۱۳)',
+      cardeh: 'چهارده (۱۴)',
+      panzdeh: 'پانزده (۱۵)',
+      sanzdeh: 'شانزده (۱۶)',
+      hivdeh: 'هفده (۱۷)',
+      hejdeh: 'هجده (۱۸)',
+      nozdeh: 'نوزده (۱۹)',
+      bist: 'بیست (۲۰)',
+      si: 'سی (۳۰)',
+      cil: 'چهل (۴۰)',
+      penci: 'پنجاه (۵۰)',
+      sest: 'شصت (۶۰)',
+      hefte: 'هفتاد (۷۰)',
+      heste: 'هشتاد (۸۰)',
+      nod: 'نود (۹۰)',
+      sed: 'صد (۱۰۰)'
     },
     lessons: {
       'karupise-1': 'تا سه بشمار',
@@ -722,7 +1047,9 @@ const text = {
       'karupise-3': 'محل‌های کار را بشناس',
       'karupise-4': 'بگو چه هست و چه نیست',
       'karupise-5': 'گفتگو در خیابان',
-      'karupise-6': 'مرور واحد'
+      'karupise-6': 'مرور واحد',
+      'karupise-deh': 'تا ده بشمار',
+      'karupise-sed': 'تا صد بشمار'
     },
     captions: {
       yek: 'یک سیب.',
@@ -776,7 +1103,11 @@ const text = {
       ci_heye: 'اینجا چه هست؟',
       cend_penus: 'اینجا چند خودکار هست؟',
       av_heye: 'اینجا آب هست؟',
-      av_tune: 'نه، اینجا آب نیست.'
+      av_tune: 'نه، اینجا آب نیست.',
+      jimar4: 'یک، دو، سه، چهار.',
+      penc_kursi: 'اینجا پنج صندلی هست.',
+      bist_kursi: 'اینجا بیست و یک صندلی هست.',
+      si_mamoste: 'در مدرسهٔ ما سی و پنج معلم هست.'
     }
   }
 };

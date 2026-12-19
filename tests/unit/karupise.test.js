@@ -48,12 +48,26 @@ describe('UNÎTE Kar û pîşe', () => {
   });
 
   test('peyv û hevokên tabloyê wek xwe ne', () => {
-    expect(unit.words.map((w) => [w.ku, w.sentence])).toEqual(SHEET);
+    expect(unit.words.filter((w) => w.sentence).map((w) => [w.ku, w.sentence])).toEqual(SHEET);
   });
 
   test('her peyv rahênana hevoksaziyê heye', () => {
     const filled = new Set(exercises().filter((e) => e.type === 'fill').map((e) => e.word));
-    unit.words.forEach((w) => expect(filled.has(w.id), w.ku).toBe(true));
+    unit.words.filter((w) => w.sentence).forEach((w) => expect(filled.has(w.id), w.ku).toBe(true));
+  });
+
+  test('hejmar 1–10, 11–19 û dehan heta 100 (dozdeh, nod)', () => {
+    const nums = new Map([['yek', 1], ['du', 2], ['sê', 3]]);
+    unit.words.filter((w) => w.number).forEach((w) => nums.set(w.ku, w.number));
+    const want = [...Array.from({ length: 20 }, (_, i) => i + 1), 30, 40, 50, 60, 70, 80, 90, 100];
+    expect([...nums.values()].sort((a, b) => a - b)).toEqual(want);
+    expect(nums.get('dozdeh')).toBe(12);
+    expect(nums.get('nod')).toBe(90);
+    // Her hejmara nû bi kartê "Peyva nû" tê nasandin.
+    const introduced = new Set(exercises().filter((e) => e.type === 'intro').map((e) => e.word));
+    unit.words.filter((w) => w.number).forEach((w) => expect(introduced.has(w.id), w.ku).toBe(true));
+    const ids = unit.lessons.map((l) => l.id);
+    expect(ids.slice(0, 3)).toEqual(['karupise-1', 'karupise-deh', 'karupise-sed']);
   });
 
   test('diyaloga anîmasyonê tevahî û bi rêz e (Barîn û Çiyager)', () => {
@@ -69,14 +83,15 @@ describe('UNÎTE Kar û pîşe', () => {
       .forEach((e) => e.choices.forEach((c) => expect(DIALOGUE).toContain(c)));
   });
 
-  test('hevokên rêzkirinê ji tabloyê an diyalogê ne', () => {
-    const filled = SHEET.map(([w, s]) => s.replace('___', w));
+  test('hevokên rêzkirinê tenê peyvên unîteyê bi kar tînin', () => {
+    const tok = (t) => t.toLocaleLowerCase('ku').match(/\p{L}+/gu) || [];
+    const vocab = new Set();
+    unit.words.forEach((w) => tok(w.ku).forEach((x) => vocab.add(x)));
+    exercises().forEach((x) => (x.lines || []).forEach((l) => l.text && tok(l.text).forEach((y) => vocab.add(y))));
     const orders = exercises().filter((e) => e.type === 'order');
-    expect(orders.length).toBeGreaterThanOrEqual(6);
+    expect(orders.length).toBeGreaterThanOrEqual(8);
     orders.forEach((e) => {
-      const known = filled.includes(e.text) || DIALOGUE.includes(e.text) ||
-        exercises().some((x) => (x.lines || []).some((l) => l.text === e.text));
-      expect(known, e.text).toBe(true);
+      tok(e.text).forEach((x) => expect(vocab.has(x), `${e.text}: ${x}`).toBe(true));
       // Çeldirîner peyvên bersivê nînin, da ku tenê rêzek rast hebe.
       (e.extra || []).forEach((x) => expect(orderWords(e.text), `${e.text}: ${x}`).not.toContain(x));
     });
