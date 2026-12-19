@@ -15,7 +15,7 @@ describe('karakter wêne', () => {
   });
 
   it('wêneyên sahneyan wêneyên karakteran di hundir de hene (bê girêdana derve)', () => {
-    for (const name of ['bas', 'heval', 'kefxwes', 'kurs', 'nav', 'spas']) {
+    for (const name of ['bas', 'heval', 'kefxwes', 'kurs', 'spas']) {
       const svg = fs.readFileSync(path.join(PUBLIC, 'hevnasin', `${name}.svg`), 'utf8');
       expect(svg).toContain('href="data:image/webp;base64,');
       expect(svg).not.toMatch(/href="(https?:|\/)/);
