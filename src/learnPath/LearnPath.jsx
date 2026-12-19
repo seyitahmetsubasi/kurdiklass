@@ -13,7 +13,7 @@ import {
   progressPercent
 } from './lessonNav';
 import { characterName, getLearnTexts, localizeUnit } from './i18n';
-import { currentLessonIdsFor, planAfterLesson } from './pathNav';
+import { currentLessonIdsFor, focusAfterLesson } from './pathNav';
 import {
   MAX_HEARTS,
   XP_LESSON,
@@ -1206,6 +1206,13 @@ export default function LearnPath({
   const firstRenderRef = useRef(true);
   // Dema vegera rêyê: dersa ku divê li ber çavan be (ne serê rêyê).
   const focusLessonRef = useRef(null);
+  // Dersa din piştî "Bidomîne": çend çirkeyan tê ronîkirin.
+  const [highlightId, setHighlightId] = useState(null);
+  useEffect(() => {
+    if (!highlightId) return undefined;
+    const id = setTimeout(() => setHighlightId(null), 4000);
+    return () => clearTimeout(id);
+  }, [highlightId]);
 
   // Dema ders dest pê dike an diqede, qutîkê bîne ber çavan.
   useEffect(() => {
@@ -1296,6 +1303,7 @@ export default function LearnPath({
     // Rêveber: dersa girtî wek dubarekirinê vedibe (dil naxwe).
     const practice = state === 'done' || state === 'locked' || (isAdmin && progress.hearts <= 0);
     if (!practice && progress.hearts <= 0) return;
+    setHighlightId(null);
     setActive({ unitId: unit.id, lessonId: lesson.id, practice });
   };
 
@@ -1315,22 +1323,17 @@ export default function LearnPath({
     setProgress(update);
     if (typeof onAwardXp === 'function') onAwardXp(xp);
     if (typeof onDailyActivity === 'function') onDailyActivity();
-    // Dubarekirina peyvan: vegere rêyê. Dersek: "Bidomîne" dersa din vedike.
-    if (active.review) {
-      setActive(null);
-      return;
+    // Dersek: vegere rêyê li ber dersa din (xwendekar bi xwe dest pê dike).
+    if (!active.review) {
+      const focusId = focusAfterLesson({
+        units,
+        progress: update(progress),
+        lessonId: active.lessonId,
+        isAdmin
+      });
+      focusLessonRef.current = focusId;
+      setHighlightId(focusId);
     }
-    const plan = planAfterLesson({
-      units,
-      progress: update(progress),
-      lessonId: active.lessonId,
-      isAdmin
-    });
-    if (plan.start) {
-      setActive(plan.start);
-      return;
-    }
-    focusLessonRef.current = plan.focus;
     setActive(null);
   };
 
@@ -1525,11 +1528,15 @@ export default function LearnPath({
                     const record = progress.done[lesson.id];
                     const blockedByHearts = state === 'current' && progress.hearts <= 0 && !isAdmin;
                     const adminOpen = isAdmin && state === 'locked';
+                    const highlighted = highlightId === lesson.id;
                     return (
                       <div
                         key={lesson.id}
                         data-lesson-id={lesson.id}
-                        className="flex flex-col items-center"
+                        data-highlight={highlighted ? 'true' : undefined}
+                        className={`flex flex-col items-center rounded-3xl transition ${
+                          highlighted ? 'ring-4 ring-sun-300 bg-sun-50 px-4 py-2 motion-safe:animate-pulse' : ''
+                        }`}
                         style={{ transform: `translateX(${offset}px)` }}
                       >
                         {state === 'current' && (

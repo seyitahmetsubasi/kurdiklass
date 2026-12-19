@@ -39,26 +39,20 @@ export function nextLessonAfter(units, lessonId) {
   return flat[i + 1];
 }
 
-// Piştî ku ders qediya û "Bidomîne" hat pêlêkirin, ka çi bibe.
+// Piştî ku ders qediya û "Bidomîne" hat pêlêkirin: ders bixwe venabe
+// (xwendekar bi xwe lê dixe), lê rê li ber dersa din tê nîşandan.
 //   progress – pêşveçûna NÛ (ders jixwe wek qedandî hatiye nîşankirin)
-// Encam:
-//   { start: { unitId, lessonId, practice } } – dersa din rasterast dest pê dike
-//   { focus: lessonId }                      – vegera rêyê, li ber vê dersê
-export function planAfterLesson({ units, progress, lessonId, isAdmin = false }) {
+// Encam: id-ya dersa ku divê li ber çavan be.
+export function focusAfterLesson({ units, progress, lessonId, isAdmin = false }) {
   const next = nextLessonAfter(units, lessonId);
-  // Dersa dawî ya hemû rêyê: vegere rêyê, li ber dersa ku niha qediya.
-  if (!next) return { focus: lessonId };
+  // Dersa dawî ya hemû rêyê: li ber dersa ku niha qediya.
+  if (!next) return lessonId;
   const state = lessonStateFor(units, progress.done, next.lesson.id);
-  const hearts = progress.hearts ?? 0;
   if (state === 'locked' && !isAdmin) {
-    // Nabe ku xwendekar dersa girtî veke: vegere cihê ku lê mabû.
-    const current = units
-      .flatMap((u) => u.lessons)
-      .find((l) => currentLessonIdsFor(units, progress.done).has(l.id));
-    return { focus: current ? current.id : lessonId };
+    // Dersa din girtî ye: cihê ku xwendekar lê mabû (dersa vekirî ya yekem).
+    const open = currentLessonIdsFor(units, progress.done);
+    const current = units.flatMap((u) => u.lessons).find((l) => open.has(l.id));
+    return current ? current.id : lessonId;
   }
-  // Wek startLesson di LearnPath.jsx de.
-  const practice = state === 'done' || state === 'locked' || (isAdmin && hearts <= 0);
-  if (!practice && hearts <= 0) return { focus: next.lesson.id };
-  return { start: { unitId: next.unit.id, lessonId: next.lesson.id, practice } };
+  return next.lesson.id;
 }
