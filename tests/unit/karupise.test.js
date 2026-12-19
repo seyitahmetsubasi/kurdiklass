@@ -110,7 +110,7 @@ describe('UNÎTE Kar û pîşe', () => {
     // Kurmancî: werger tune, wêne tê nîşandan.
     const ku = localizeUnit(unit, 'KU').lessons[0].exercises.find((e) => e.type === 'order');
     expect(ku.translation).toBe('');
-    expect(ku.picture).toBe('/karupise/se.svg');
+    expect(ku.picture).toBe('/karupise/se.webp');
   });
 
   test('dubarekirina peyvan hevokan jî dikare bipirse', () => {
