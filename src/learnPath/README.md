@@ -73,3 +73,13 @@ Resimler `public/hevnasin/*.svg` (elle çizilmiş SVG, tablodaki "Wêneyên ku b
 ## Yönetici
 
 Yönetici (`app_metadata.role = 'admin'`) olarak girilince `LearnPath`'e `isAdmin` gelir: kilitli dersler sarı ve açık görünür, kalp harcamadan (tekrar gibi) açılır. Ziyaretçiler normal sırayı görür.
+
+## UNÎTE Kar û pîşe (`units/karupise.js`)
+
+Hevnasîn'den sonra gelen ünite (UNÎTE 2). İçerik Seyit Ahmet'in tablosundan ("malper seyit ehmed", "UNÎTE 2 – KAR Û PÎŞE"): 12 kelime (yek, du, sê · bijîşk, endazyar, karker · dibistan, nexweşxane, dikan · heye, hene, tune), her kelime için boşluklu cümle, resim ve Barîn–Çiyager diyaloğu. Resimler `public/karupise/*.svg`; diyalog sahnesi (`kolan.svg`) Barîn ve Çiyager'in kendi resimlerini kullanır.
+
+Tablonun üstüne, dünyadaki büyük dil uygulamalarının (Duolingo, Babbel, Busuu) ünite yapısına göre eklenenler: her dersin bir konuşma hedefi (ders alt başlığı), kelimelerin kısa soru-cevap diyaloglarıyla tanıtılması, cümle kurma alıştırması (`order`), diyalogdan sonra anlama soruları ve 4 dilbilgisi notu (Rêber).
+
+| type | Alanlar |
+| --- | --- |
+| `order` | `word`, `text` (Kurmancî cümle), `t` / `s` (çeviri anahtarı), `extra` (çeldirici kelimeler) — kelimelere dokunarak cümleyi sırayla kur; noktalama parça değildir. Kurmancîde çeviri yerine kelimenin resmi görünür. |

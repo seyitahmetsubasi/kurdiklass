@@ -11,8 +11,8 @@ import SITE_TEXT, { getSiteText } from '../../src/home/siteText';
 const publicFile = (p) => fileURLToPath(new URL(`../../public${p}`, import.meta.url));
 
 describe('yekîne û ders', () => {
-  test('rêz: Alfabe, Silavdan, paşê Hevnasîn', () => {
-    expect(units.map((u) => u.id).slice(0, 3)).toEqual(['alfabe', 'silavdan', 'hevnasin']);
+  test('rêz: Alfabe, Silavdan, Hevnasîn, paşê Kar û pîşe', () => {
+    expect(units.map((u) => u.id).slice(0, 4)).toEqual(['alfabe', 'silavdan', 'hevnasin', 'karupise']);
   });
 
   test('nasnameyên dersan tekane ne', () => {
@@ -104,6 +104,17 @@ describe('yekîne û ders', () => {
                 expect(a, where).toBeTruthy();
                 expect(b, where).toBeTruthy();
               });
+            } else if (ex.type === 'order') {
+              // Hevok ji peyvan: hemû peyvên bersivê di nav perçeyan de ne.
+              const tiles = [...ex.tiles];
+              ex.answer.forEach((word) => {
+                const at = tiles.indexOf(word);
+                expect(at, `${where}: peyv ${word}`).toBeGreaterThanOrEqual(0);
+                tiles.splice(at, 1);
+              });
+              expect(ex.full, where).toMatch(/[.?!]$/);
+              if (lang === 'KU') expect(ex.translation, where).toBe('');
+              else expect(ex.translation.trim(), where).not.toBe('');
             } else if (ex.type !== 'build') {
               expect(ex.options, where).toContain(ex.answer);
               expect(new Set(ex.options).size, `${where}: vebijarkên dubare`).toBe(ex.options.length);

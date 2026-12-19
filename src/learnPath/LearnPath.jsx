@@ -72,6 +72,11 @@ export function isAnswerCorrect(exercise, value) {
       const built = value.map((i) => exercise.tiles[i]).join('');
       return built === exercise.answer.join('');
     }
+    case 'order': {
+      // Hevok ji peyvan: rêza peyvan girîng e (peyvên wek hev dikarin cih biguherin).
+      if (!Array.isArray(value)) return false;
+      return value.map((i) => exercise.tiles[i]).join(' ') === exercise.answer.join(' ');
+    }
     default:
       return value === exercise.answer;
   }
@@ -79,6 +84,7 @@ export function isAnswerCorrect(exercise, value) {
 
 function answerText(exercise) {
   if (exercise.type === 'build') return exercise.answer.join('');
+  if (exercise.type === 'order') return exercise.full || exercise.answer.join(' ');
   if (exercise.type === 'match') return '';
   return exercise.answer;
 }
@@ -525,14 +531,27 @@ function StoryExercise({ ex, t }) {
   );
 }
 
+// build: peyv ji perçeyan; order: hevok ji peyvan (bankeya peyvan).
 function BuildExercise({ ex, value, setValue, locked, t }) {
   const order = useMemo(() => shuffle(ex.tiles.map((_, i) => i)), [ex]);
   const chosen = Array.isArray(value) ? value : [];
+  const sentence = ex.type === 'order';
   return (
     <div className="space-y-4">
       <h3 className="text-lg sm:text-xl font-black text-slate-900">{ex.prompt}</h3>
       {ex.image && <PictureCard src={ex.image} />}
-      <p className="text-xs font-bold text-slate-500">{t.build_hint}</p>
+      {sentence &&
+        (ex.translation ? (
+          <div className="flex items-center gap-3">
+            <Avatar who="barin" size={52} />
+            <div className="px-4 py-2.5 rounded-2xl bg-white border-2 border-slate-200 text-lg font-black text-slate-900">
+              <bdi>{ex.translation}</bdi>
+            </div>
+          </div>
+        ) : (
+          <IconCard icon={ex.icon} src={ex.picture} />
+        ))}
+      <p className="text-xs font-bold text-slate-500">{sentence ? t.order_hint : t.build_hint}</p>
       <div
         dir="ltr"
         className="min-h-[64px] p-3 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 flex flex-wrap items-center gap-1.5"
@@ -548,7 +567,7 @@ function BuildExercise({ ex, value, setValue, locked, t }) {
             {ex.tiles[tileIdx]}
           </button>
         ))}
-        {chosen.length > 0 && (
+        {!sentence && chosen.length > 0 && (
           <span className="ml-auto text-lg font-black text-brand-700">
             = {chosen.map((i) => ex.tiles[i]).join('')}
           </span>
@@ -662,7 +681,7 @@ function ExerciseView(props) {
   const { ex } = props;
   if (ex.type === 'intro') return <IntroExercise {...props} />;
   if (ex.type === 'story') return <StoryExercise {...props} />;
-  if (ex.type === 'build') return <BuildExercise {...props} />;
+  if (ex.type === 'build' || ex.type === 'order') return <BuildExercise {...props} />;
   if (ex.type === 'match') return <MatchExercise {...props} />;
   return <ChoiceExercise {...props} />;
 }

@@ -41,6 +41,7 @@ const UI = {
     exit: 'Derkeve',
     match_done: 'Hemû cot hatin dîtin!',
     build_hint: 'Li perçeyan bitikîne û ava bike. Ji bo vegerandinê li perçeya jorîn bitikîne.',
+    order_hint: 'Li peyvan bitikîne û hevokê ava bike. Ji bo vegerandinê li peyva jorîn bitikîne.',
     no_hearts: 'Dilê te nema. Dersek qedandî dubare bike û +1 dil bistîne.',
     practice_note: 'Dersên dubarekirinê dil naxwin; dema biqedin +1 dil didin.',
     back_btn: 'Rahênana berê',
@@ -94,6 +95,7 @@ const UI = {
     exit: 'Vecî',
     match_done: 'Pêro cutî dîyayî!',
     build_hint: 'Parçeyan bitikne û virazî. Qey peyser girewtişî parçeyê corênî bitikne.',
+    order_hint: 'Çekuyan bitikne û cumle virazî. Qey peyser girewtişî çekuya corênî bitikne.',
     no_hearts: 'Canê to nêmend. Dersêko temamkerde dubare bike, +1 can bigîre.',
     practice_note: 'Dersê dubarekerdişî can nêwenê; peynîye de +1 can danê.',
     back_btn: 'Egzersizo verêne',
@@ -147,6 +149,7 @@ const UI = {
     exit: 'دەرچوون',
     match_done: 'هەموو جووتەکان دۆزرانەوە!',
     build_hint: 'دەست لە پارچەکان بدە بۆ دروستکردن. بۆ گەڕاندنەوە دەست لە پارچەی سەرەوە بدە.',
+    order_hint: 'دەست لە وشەکان بدە بۆ دروستکردنی ڕستە. بۆ گەڕاندنەوە دەست لە وشەی سەرەوە بدە.',
     no_hearts: 'دڵت نەماوە. وانەیەکی تەواوکراو دووبارە بکەرەوە بۆ +1 دڵ.',
     practice_note: 'وانەکانی دووبارەکردنەوە دڵ ناخۆن و لە کۆتاییدا +1 دڵ دەدەن.',
     back_btn: 'ڕاهێنانی پێشوو',
@@ -200,6 +203,7 @@ const UI = {
     exit: 'Çık',
     match_done: 'Tüm eşler bulundu!',
     build_hint: 'Parçalara dokunarak kur. Geri almak için üstteki parçaya dokun.',
+    order_hint: 'Kelimelere dokunarak cümleyi kur. Geri almak için üstteki kelimeye dokun.',
     no_hearts: 'Kalbin kalmadı. Bitirdiğin bir dersi tekrar edersen +1 kalp kazanırsın.',
     practice_note: 'Tekrar dersleri kalp harcamaz, bitince +1 kalp verir.',
     back_btn: 'Önceki oyun',
@@ -252,6 +256,7 @@ const UI = {
     exit: 'Exit',
     match_done: 'All pairs found!',
     build_hint: 'Tap the pieces to build it. Tap a piece above to take it back.',
+    order_hint: 'Tap the words to build the sentence. Tap a word above to take it back.',
     no_hearts: 'No hearts left. Practice a finished lesson to earn +1 heart.',
     practice_note: 'Practice lessons cost no hearts and give +1 heart when finished.',
     back_btn: 'Previous exercise',
@@ -305,6 +310,7 @@ const UI = {
     exit: 'Beenden',
     match_done: 'Alle Paare gefunden!',
     build_hint: 'Tippe auf die Teile, um das Wort zu bilden. Tippe oben auf ein Teil, um es zurückzunehmen.',
+    order_hint: 'Tippe auf die Wörter, um den Satz zu bilden. Tippe oben auf ein Wort, um es zurückzunehmen.',
     no_hearts: 'Keine Herzen mehr. Übe eine fertige Lektion für +1 Herz.',
     practice_note: 'Übungslektionen kosten keine Herzen und geben am Ende +1 Herz.',
     back_btn: 'Vorherige Übung',
@@ -358,6 +364,7 @@ const UI = {
     exit: 'Quitter',
     match_done: 'Toutes les paires sont trouvées !',
     build_hint: 'Touche les morceaux pour former le mot. Touche un morceau en haut pour le retirer.',
+    order_hint: 'Touche les mots pour former la phrase. Touche un mot en haut pour le retirer.',
     no_hearts: 'Plus de cœurs. Révise une leçon terminée pour gagner +1 cœur.',
     practice_note: 'Les révisions ne coûtent pas de cœur et donnent +1 cœur à la fin.',
     back_btn: 'Exercice précédent',
@@ -411,6 +418,7 @@ const UI = {
     exit: 'Esci',
     match_done: 'Tutte le coppie trovate!',
     build_hint: 'Tocca i pezzi per comporre la parola. Tocca un pezzo in alto per toglierlo.',
+    order_hint: 'Tocca le parole per comporre la frase. Tocca una parola in alto per toglierla.',
     no_hearts: 'Niente cuori. Ripassa una lezione finita per avere +1 cuore.',
     practice_note: 'I ripassi non costano cuori e danno +1 cuore alla fine.',
     back_btn: 'Esercizio precedente',
@@ -463,6 +471,7 @@ const UI = {
     exit: 'خروج',
     match_done: 'وجدت كل الأزواج!',
     build_hint: 'اضغط على القطع لتكوين الكلمة. اضغط على قطعة في الأعلى لإرجاعها.',
+    order_hint: 'اضغط على الكلمات لتكوين الجملة. اضغط على كلمة في الأعلى لإرجاعها.',
     no_hearts: 'لم يبق لديك قلوب. راجع درسًا منتهيًا لتحصل على +1 قلب.',
     practice_note: 'دروس المراجعة لا تستهلك قلوبًا وتمنح +1 قلب عند انتهائها.',
     back_btn: 'التمرين السابق',
@@ -516,6 +525,7 @@ const UI = {
     exit: 'خروج',
     match_done: 'همه جفت‌ها پیدا شد!',
     build_hint: 'روی تکه‌ها بزن تا واژه را بسازی. برای برگرداندن، روی تکه بالا بزن.',
+    order_hint: 'روی واژه‌ها بزن تا جمله را بسازی. برای برگرداندن، روی واژهٔ بالا بزن.',
     no_hearts: 'قلبی نمانده. یک درس تمام‌شده را مرور کن تا +1 قلب بگیری.',
     practice_note: 'درس‌های مرور قلب مصرف نمی‌کنند و در پایان +1 قلب می‌دهند.',
     back_btn: 'تمرین قبلی',
@@ -556,7 +566,8 @@ const PROMPTS = {
     d_reply: '{name} çi bersiv dide?',
     d_first: '{name} pêşî çi dibêje?',
     d_bedtime: '{name} berî razanê çi dibêje?',
-    q_fill: 'Hevokê temam bike.'
+    q_fill: 'Hevokê temam bike.',
+    q_order: 'Hevokê ji peyvan rêz bike.'
   },
   ZZA: {
     q_meaning: '“{w}” yanî çi?',
@@ -571,7 +582,8 @@ const PROMPTS = {
     d_reply: '{name} çi cewab dano?',
     d_first: '{name} verê çi vano?',
     d_bedtime: '{name} verê rakewtişî çi vano?',
-    q_fill: 'Cumle temam bike.'
+    q_fill: 'Cumle temam bike.',
+    q_order: 'Cumle çekuyan ra rêz bike.'
   },
   CKB: {
     q_meaning: '«{w}» واتای چییە؟',
@@ -586,7 +598,8 @@ const PROMPTS = {
     d_reply: '{name} چی وەڵام دەداتەوە؟',
     d_first: '{name} یەکەمجار چی دەڵێت؟',
     d_bedtime: '{name} پێش خەوتن چی دەڵێت؟',
-    q_fill: 'ڕستەکە تەواو بکە.'
+    q_fill: 'ڕستەکە تەواو بکە.',
+    q_order: 'ڕستەکە بە کوردیی کورمانجی لە وشەکان دروست بکە.'
   },
   TR: {
     q_meaning: '“{w}” ne demek?',
@@ -601,7 +614,8 @@ const PROMPTS = {
     d_reply: '{name} ne cevap verir?',
     d_first: '{name} ilk ne der?',
     d_bedtime: '{name} yatmadan önce ne der?',
-    q_fill: 'Cümleyi tamamla.'
+    q_fill: 'Cümleyi tamamla.',
+    q_order: 'Cümleyi Kurmancî olarak kelimelerden kur.'
   },
   EN: {
     q_meaning: 'What does “{w}” mean?',
@@ -616,7 +630,8 @@ const PROMPTS = {
     d_reply: 'What does {name} answer?',
     d_first: 'What does {name} say first?',
     d_bedtime: 'What does {name} say before bed?',
-    q_fill: 'Complete the sentence.'
+    q_fill: 'Complete the sentence.',
+    q_order: 'Build the sentence in Kurmanji.'
   },
   DE: {
     q_meaning: 'Was bedeutet „{w}“?',
@@ -631,7 +646,8 @@ const PROMPTS = {
     d_reply: 'Was antwortet {name}?',
     d_first: 'Was sagt {name} zuerst?',
     d_bedtime: 'Was sagt {name} vor dem Schlafengehen?',
-    q_fill: 'Vervollständige den Satz.'
+    q_fill: 'Vervollständige den Satz.',
+    q_order: 'Bilde den Satz auf Kurmandschi.'
   },
   FR: {
     q_meaning: 'Que veut dire « {w} » ?',
@@ -646,7 +662,8 @@ const PROMPTS = {
     d_reply: 'Que répond {name} ?',
     d_first: 'Que dit {name} en premier ?',
     d_bedtime: 'Que dit {name} avant d’aller dormir ?',
-    q_fill: 'Complète la phrase.'
+    q_fill: 'Complète la phrase.',
+    q_order: 'Forme la phrase en kurmandji.'
   },
   IT: {
     q_meaning: 'Che cosa significa «{w}»?',
@@ -661,7 +678,8 @@ const PROMPTS = {
     d_reply: 'Che cosa risponde {name}?',
     d_first: 'Che cosa dice {name} per primo?',
     d_bedtime: 'Che cosa dice {name} prima di dormire?',
-    q_fill: 'Completa la frase.'
+    q_fill: 'Completa la frase.',
+    q_order: 'Componi la frase in curmangi.'
   },
   AR: {
     q_meaning: 'ما معنى «{w}»؟',
@@ -676,7 +694,8 @@ const PROMPTS = {
     d_reply: 'ما ردّ {name}؟',
     d_first: 'ما أول تحية من {name}؟',
     d_bedtime: 'ما تحية {name} قبل النوم؟',
-    q_fill: 'أكمل الجملة.'
+    q_fill: 'أكمل الجملة.',
+    q_order: 'كوّن الجملة بالكرمانجية.'
   },
   FA: {
     q_meaning: '«{w}» یعنی چه؟',
@@ -691,7 +710,8 @@ const PROMPTS = {
     d_reply: '{name} چه جواب می‌دهد؟',
     d_first: '{name} اول چه می‌گوید؟',
     d_bedtime: '{name} پیش از خواب چه می‌گوید؟',
-    q_fill: 'جمله را کامل کن.'
+    q_fill: 'جمله را کامل کن.',
+    q_order: 'جمله را به کرمانجی بساز.'
   }
 };
 
@@ -763,6 +783,14 @@ function unitText(unit, lang) {
 function baseGuideText(unit, lang) {
   const g = (unit.guide && unit.guide.text) || {};
   return { ...(g.EN || {}), ...(g[lang] || {}) };
+}
+
+// Peyvên hevokeke Kurmancî bê xalbendî: "Ez bijîşk im." → ['Ez', 'bijîşk', 'im'].
+export function orderWords(sentence) {
+  return String(sentence || '')
+    .replace(/[.,!?;:]/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
 }
 
 // Yekîneya bê ziman (bi id) dike yekîneyeke amade ji bo zimanê hilbijartî.
@@ -929,6 +957,22 @@ export function localizeUnit(unit, lang) {
           translation: showTr ? T.sentences[ex.word] || '' : '',
           answer: ku(ex.word),
           options: ex.options.map(ku)
+        };
+      }
+      case 'order': {
+        // Hevokê ji peyvan rêz bike (bankeya peyvan, wek Duolingo).
+        // Xalbendî ne perçe ye; ew tenê di bersiva tevahî de tê nîşandan.
+        const w = byId.get(ex.word);
+        const answer = orderWords(ex.text);
+        return {
+          type: 'order',
+          prompt: P.q_order,
+          icon: w.icon,
+          picture: w.picture,
+          translation: trOf(ex),
+          full: ex.text,
+          answer,
+          tiles: [...answer, ...(ex.extra || [])]
         };
       }
       case 'story':

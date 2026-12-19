@@ -1,0 +1,44 @@
+// UNÎTE 2 Kar û pîşe: piştî Hevnasîn, diyalog û rêzkirina hevokan.
+import { test, expect } from './fixtures';
+
+const DONE_BEFORE = [
+  ...Array.from({ length: 7 }, (_, i) => `alfabe-${i + 1}`),
+  ...Array.from({ length: 5 }, (_, i) => `silavdan-${i + 1}`),
+  ...Array.from({ length: 5 }, (_, i) => `hevnasin-${i + 1}`)
+];
+
+function seed(page, extraDone = []) {
+  return page.addInitScript((ids) => {
+    if (sessionStorage.getItem('seeded')) return;
+    sessionStorage.setItem('seeded', '1');
+    const done = {};
+    ids.forEach((id) => {
+      done[id] = { times: 1, best: 0, at: '2026-01-01T10:00:00.000Z' };
+    });
+    localStorage.setItem(
+      'kurdiklass_path_v1',
+      JSON.stringify({ done, hearts: 5, heartsAt: Date.now(), srs: {} })
+    );
+  }, [...DONE_BEFORE, ...extraDone]);
+}
+
+test('Kar û pîşe UNÎTE 2 e û dersa 1ê piştî Hevnasîn vedibe', async ({ page }) => {
+  await seed(page);
+  await page.goto('/hin-bibe?lang=ku');
+  await expect(page.getByText(/UNÎTE 2 · 0\/6/)).toBeVisible();
+  const lesson1 = page.getByRole('button', { name: 'Ders 1: Yek · Du · Sê' });
+  await expect(lesson1).toBeEnabled();
+  await lesson1.click();
+  await expect(page.getByText('Peyva nû')).toBeVisible();
+  await expect(page.getByText('Ez tenê yek dixwazim.')).toBeVisible();
+});
+
+test('diyaloga li kolanê bi Tirkî werger nîşan dide', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await seed(page, ['karupise-1', 'karupise-2', 'karupise-3', 'karupise-4']);
+  await page.goto('/hin-bibe?lang=tr');
+  await page.getByRole('button', { name: /: Li kolanê$/ }).click();
+  await expect(page.getByText('Barîn, tu çi karî dikî?')).toBeVisible();
+  await expect(page.getByText('Barîn, ne iş yapıyorsun?')).toBeVisible();
+  await expect(page.getByText('Belê, heye, dibe.')).toBeVisible();
+});

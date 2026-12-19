@@ -28,11 +28,13 @@ describe('Rêya Hînbûnê: rêveber', () => {
 });
 
 describe('Rêya Hînbûnê: etîketên unîteyan', () => {
-  test('ALFABE, SILAVDAN, UNÎTE 1', () => {
+  test('ALFABE, SILAVDAN, UNÎTE 1, UNÎTE 2', () => {
     const html = renderToString(React.createElement(LearnPath, { selectedLang: 'KU' }));
     expect(html).toMatch(/ALFABE<!-- --> · <!-- -->0/);
     expect(html).toMatch(/SILAVDAN<!-- --> · <!-- -->0/);
     expect(html).toMatch(/UNÎTE 1<!-- --> · <!-- -->0/);
-    expect(html).not.toMatch(/UNÎTE 2|UNÎTE 3/);
+    // Kar û pîşe piştî Hevnasîn UNÎTE 2 ye.
+    expect(html).toMatch(/UNÎTE 2<!-- --> · <!-- -->0/);
+    expect(html).not.toMatch(/UNÎTE 3/);
   });
 });
