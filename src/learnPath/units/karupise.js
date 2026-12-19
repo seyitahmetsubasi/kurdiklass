@@ -21,7 +21,7 @@ import guide from './karupise.guide';
 // Wêne: public/karupise/<id>.svg (bi destan hatine xêzkirin, li gorî stûna
 // "Wêneyên ku bên bikaranîn"). Heke wêne bar nebe, îkon (emoji) tê nîşandan.
 // Wêneyên ku bikarhêner şandine (2026-12-19): ev peyv wêneyên .webp bikar tînin.
-const PHOTO = new Set(['bijisk', 'endazyar', 'karker', 'dibistan', 'nexwesxane', 'dikan']);
+const PHOTO = new Set(['bijisk', 'endazyar', 'karker', 'dibistan', 'nexwesxane', 'dikan', 'yek']);
 const pic = (id) => `/karupise/${id}.${PHOTO.has(id) ? 'webp' : 'svg'}`;
 const scene = (word, icon) => ({ icon, picture: pic(word), tone: 'day', caption: word });
 
