@@ -15,6 +15,7 @@ describe('karakter wêne', () => {
   });
 
   it('sahneyên Barîn û Çiyager ên Hevnasînê wêneyên ku bikarhêner şandine ne (.webp)', () => {
+    expect(fs.existsSync(path.join(PUBLIC, 'karupise', 'kolan.webp'))).toBe(true);
     for (const name of ['bas', 'heval', 'kefxwes', 'kurs', 'nav', 'spas']) {
       expect(fs.existsSync(path.join(PUBLIC, 'hevnasin', `${name}.webp`)), name).toBe(true);
       expect(fs.existsSync(path.join(PUBLIC, 'hevnasin', `${name}.svg`)), name).toBe(false);
@@ -22,7 +23,7 @@ describe('karakter wêne', () => {
   });
 
   it('sahneyên SVG yên bi karakteran wêneyên xwe di hundir de hene (bê girêdana derve)', () => {
-    for (const file of ['karupise/kolan.svg', 'malbat/wene.svg']) {
+    for (const file of ['malbat/wene.svg']) {
       const svg = fs.readFileSync(path.join(PUBLIC, file), 'utf8');
       expect(svg).toContain('href="data:image/webp;base64,');
       expect(svg).not.toMatch(/href="(https?:|\/)/);
