@@ -1,6 +1,8 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowLeft, Check, Heart, Lock, RotateCcw, Star, X } from 'lucide-react';
+import { ArrowLeft, Check, Heart, Lock, RotateCcw, Star, Volume2, X } from 'lucide-react';
+import { supabase } from '../supabaseClient';
+import { audioUrlFor, fillBlank, loadLessonAudio, playAudioUrl, stopAudio, subscribeAudio } from './audio';
 import LEARN_PATH_UNITS, { unitLabel, unitNumber } from './units/index.js';
 import CHARACTERS from './characters';
 import {
@@ -42,6 +44,66 @@ import {
 } from './review';
 
 // ---------- Alîkar ----------
+// Bişkoka dengê: tenê gava rêveber ji bo vê nivîsê deng tomar kiribe xuya dibe.
+function SpeakButton({ text, letter = false, label = 'Listen', size = 'md', className = '' }) {
+  const url = audioUrlFor(text, { letter });
+  if (!url) return null;
+  const big = size === 'lg';
+  return (
+    <button
+      type="button"
+      data-speak
+      onClick={(e) => {
+        e.stopPropagation();
+        playAudioUrl(url);
+      }}
+      title={label}
+      aria-label={label}
+      className={`inline-flex items-center justify-center shrink-0 rounded-xl bg-sky-500 hover:bg-sky-600 text-white border-b-4 border-sky-700 align-middle ${
+        big ? 'w-12 h-12' : 'w-8 h-8 rounded-lg border-b-2'
+      } ${className}`}
+    >
+      <Volume2 className={big ? 'w-6 h-6' : 'w-4 h-4'} aria-hidden />
+    </button>
+  );
+}
+
+// Dengê nivîsekê carekê lê dide (gava rahênan vedibe), heke tomar hebe.
+function useAutoPlay(text, { letter = false, enabled = true } = {}) {
+  useEffect(() => {
+    if (!enabled || !text) return undefined;
+    const url = audioUrlFor(text, { letter });
+    if (!url) return undefined;
+    const id = setTimeout(() => playAudioUrl(url), 250);
+    return () => clearTimeout(id);
+  }, [text, letter, enabled]);
+}
+
+// Nivîsa Kurmancî ya bersiva rast (ji bo dengê piştî kontrolê).
+function answerSpeech(ex) {
+  if (!ex) return null;
+  switch (ex.type) {
+    case 'fill':
+      return { text: fillBlank(ex.sentence, ex.answer) };
+    case 'order':
+      return { text: ex.full };
+    case 'build':
+      return { text: ex.answer.join('') };
+    case 'letter':
+      return { text: ex.answer, letter: true };
+    case 'dialogue': {
+      const blank = (ex.lines || []).find((l) => l.blank);
+      return { text: blank && blank.text ? fillBlank(blank.text, ex.answer) : ex.answer };
+    }
+    case 'picture':
+      return { text: ex.answer };
+    case 'translate':
+      return ex.dir === 'x-ku' ? { text: ex.answer } : null;
+    default:
+      return null;
+  }
+}
+
 function shuffle(list) {
   const arr = [...list];
   for (let i = arr.length - 1; i > 0; i -= 1) {
@@ -278,7 +340,7 @@ function LetterWord({ word, index }) {
   );
 }
 
-function Bubbles({ lines, blankValue, lang, animate = false, talking = -1 }) {
+function Bubbles({ lines, blankValue, lang, animate = false, talking = -1, listenLabel }) {
   return (
     <div className="space-y-3">
       {lines.map((line, idx) => {
@@ -316,6 +378,9 @@ function Bubbles({ lines, blankValue, lang, animate = false, talking = -1 }) {
                   )}
                 </bdi>
               </div>
+              {!line.blank && line.text && (
+                <SpeakButton text={line.text} label={listenLabel} className={right ? 'me-1.5' : 'ms-1.5'} />
+              )}
               {line.tr && <div className="text-xs font-semibold text-slate-500 max-w-[16rem]">{line.tr}</div>}
             </div>
           </div>
@@ -327,6 +392,12 @@ function Bubbles({ lines, blankValue, lang, animate = false, talking = -1 }) {
 
 // ---------- Cureyên rahênanê ----------
 function OptionButtons({ options, value, setValue, locked, answer, letters = false }) {
+  // Wek Duolingo: bijartina vebijêrkeke Kurmancî dengê wê lê dide (heke hebe).
+  const pick = (opt) => {
+    setValue(opt);
+    const url = audioUrlFor(opt, { letter: letters });
+    if (url) playAudioUrl(url);
+  };
   return (
     <div
       className={letters ? 'grid grid-cols-3 gap-2.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-2.5'}
@@ -340,7 +411,7 @@ function OptionButtons({ options, value, setValue, locked, answer, letters = fal
             key={opt}
             type="button"
             disabled={locked}
-            onClick={() => setValue(opt)}
+            onClick={() => pick(opt)}
             className={`p-3.5 rounded-xl border-2 border-b-4 font-extrabold transition ${
               letters ? 'text-center text-2xl' : 'text-start text-base'
             } ${
@@ -362,6 +433,9 @@ function OptionButtons({ options, value, setValue, locked, answer, letters = fal
 }
 
 function IntroExercise({ ex, t }) {
+  // Peyva nû: deng bixwe lê dide (tîp → dengê tîpê, heke tune be dengê peyvê).
+  const letterUrl = ex.letter ? audioUrlFor(ex.letter, { letter: true }) : null;
+  useAutoPlay(letterUrl ? ex.letter : ex.word, { letter: !!letterUrl });
   if (ex.letter) {
     return (
       <div className="space-y-4">
@@ -378,6 +452,7 @@ function IntroExercise({ ex, t }) {
               {ex.letter.toLowerCase()}
             </span>
           </div>
+          <SpeakButton text={ex.letter} letter label={t.listen} size="lg" />
           <PictureCard src={ex.image} />
         </div>
         <div className="flex flex-wrap items-baseline gap-3">
@@ -386,6 +461,7 @@ function IntroExercise({ ex, t }) {
               <LetterWord word={ex.word} index={ex.letterIndex} />
             </bdi>
           </div>
+          <SpeakButton text={ex.word} label={t.listen} className="self-center" />
           {ex.meaning && (
             <div className="text-lg font-bold text-slate-500">
               = <bdi>{ex.meaning}</bdi>
@@ -393,7 +469,7 @@ function IntroExercise({ ex, t }) {
           )}
         </div>
         {ex.letterIndex > 0 && ex.note && <p className="text-sm text-slate-600">{ex.note}</p>}
-        <Bubbles lines={ex.lines || []} lang={t.lang} />
+        <Bubbles lines={ex.lines || []} lang={t.lang} listenLabel={t.listen} />
       </div>
     );
   }
@@ -403,6 +479,7 @@ function IntroExercise({ ex, t }) {
         {t.new_word}
       </div>
       <div className="flex flex-wrap items-baseline gap-3">
+        <SpeakButton text={ex.word} label={t.listen} size="lg" className="self-center" />
         <div className="text-3xl sm:text-4xl font-black text-slate-900">
           <bdi>{ex.word}</bdi>
         </div>
@@ -412,13 +489,14 @@ function IntroExercise({ ex, t }) {
       </div>
       {ex.note && <p className="text-sm text-slate-600">{ex.note}</p>}
       <SceneCard scene={ex.scene} />
-      <Bubbles lines={ex.lines || []} lang={t.lang} />
+      <Bubbles lines={ex.lines || []} lang={t.lang} listenLabel={t.listen} />
     </div>
   );
 }
 
 function ChoiceExercise({ ex, value, setValue, locked, t }) {
   const options = useMemo(() => shuffle(ex.options), [ex]);
+  useAutoPlay(ex.text, { enabled: ex.type === 'translate' && ex.dir === 'ku-x' });
   return (
     <div className="space-y-4">
       <h3 className="text-lg sm:text-xl font-black text-slate-900">{ex.prompt}</h3>
@@ -438,6 +516,11 @@ function ChoiceExercise({ ex, value, setValue, locked, t }) {
               <BlankText text={ex.sentence} value={value} />
             </bdi>
           </div>
+          {locked && (
+            <div className="flex justify-center">
+              <SpeakButton text={fillBlank(ex.sentence, ex.answer)} label={t.listen} />
+            </div>
+          )}
           {locked && ex.translation && (
             <p className="text-center text-sm font-bold text-slate-500">{ex.translation}</p>
           )}
@@ -465,12 +548,13 @@ function ChoiceExercise({ ex, value, setValue, locked, t }) {
           <div className="px-4 py-2.5 rounded-2xl bg-white border-2 border-slate-200 text-xl font-black text-slate-900">
             <bdi>{ex.text}</bdi>
           </div>
+          {ex.dir === 'ku-x' && <SpeakButton text={ex.text} label={t.listen} />}
         </div>
       )}
       {ex.type === 'dialogue' && (
         <>
           {ex.image ? <PictureCard src={ex.image} /> : <SceneCard scene={ex.scene} />}
-          <Bubbles lines={ex.lines} blankValue={value} lang={t.lang} />
+          <Bubbles lines={ex.lines} blankValue={value} lang={t.lang} listenLabel={t.listen} />
         </>
       )}
       <OptionButtons
@@ -496,11 +580,29 @@ function StoryExercise({ ex, t }) {
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const [shown, setShown] = useState(reduce ? total : 1);
   const [round, setRound] = useState(0);
+  // Rêza nû dengê xwe lê dide (heke tomar hebe); rêza din piştî dawiya dengê tê.
   useEffect(() => {
-    if (shown >= total) return undefined;
-    const id = setTimeout(() => setShown((n) => Math.min(total, n + 1)), STORY_STEP_MS);
-    return () => clearTimeout(id);
-  }, [shown, total]);
+    const line = ex.lines[shown - 1];
+    const url = !reduce && line && !line.blank ? audioUrlFor(line.text) : null;
+    let timer = null;
+    let audio = null;
+    const next = (ms) => {
+      if (shown >= total) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => setShown((n) => Math.min(total, n + 1)), ms);
+    };
+    if (url) {
+      audio = playAudioUrl(url);
+      if (audio) audio.onended = () => next(500);
+      next(12000);
+    } else {
+      next(STORY_STEP_MS);
+    }
+    return () => {
+      clearTimeout(timer);
+      if (audio) audio.onended = null;
+    };
+  }, [shown, total, round]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -525,6 +627,7 @@ function StoryExercise({ ex, t }) {
           key={round}
           lines={ex.lines.slice(0, shown)}
           lang={t.lang}
+          listenLabel={t.listen}
           animate={!reduce}
           talking={reduce ? -1 : shown - 1}
         />
@@ -645,7 +748,11 @@ function MatchExercise({ ex, setValue, locked, onMistake, t }) {
               key={w}
               type="button"
               disabled={locked || matched.includes(w)}
-              onClick={() => setSelLeft(w)}
+              onClick={() => {
+                setSelLeft(w);
+                const url = audioUrlFor(w);
+                if (url) playAudioUrl(url);
+              }}
               className={cls(matched.includes(w), selLeft === w, wrongFlash?.[0] === w)}
             >
               <bdi>{w}</bdi>
@@ -752,6 +859,14 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLos
 
   const exIdx = currentExercise(nav);
   const ex = lesson.exercises[exIdx];
+  // Piştî kontrolê dengê bersiva rast (wek Duolingo); dema rahênan diguhere deng radiweste.
+  const speech = status !== 'answering' ? answerSpeech(ex) : null;
+  useEffect(() => {
+    if (!speech) return;
+    const url = audioUrlFor(speech.text, { letter: !!speech.letter });
+    if (url) playAudioUrl(url);
+  }, [status]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => stopAudio(), []);
   // Vegera li rahênaneke berê: dil, şaşî û XP naguherin.
   const revisit = isRevisit(nav);
   const pos = nav.view;
@@ -980,6 +1095,7 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLos
               </span>
             </span>
           )}
+          {speech && <SpeakButton text={speech.text} letter={!!speech.letter} label={t.listen} className="ms-2" />}
         </div>
         {PASSIVE_TYPES.has(ex?.type) || status !== 'answering' ? (
           <button
@@ -1300,6 +1416,13 @@ export default function LearnPath({
     return { ...p, srs: seedFromDone(p.srs, LEARN_PATH_UNITS, p.done) };
   });
   const [now, setNow] = useState(Date.now());
+  // Dengên dersan (tomarên rêveber): gava bar dibin, bişkokên dengê xuya dibin.
+  const [, setAudioVersion] = useState(0);
+  useEffect(() => {
+    const off = subscribeAudio(() => setAudioVersion((v) => v + 1));
+    loadLessonAudio(supabase);
+    return off;
+  }, []);
   const [active, setActive] = useState(null); // { unitId, lessonId, practice }
   const [openWords, setOpenWords] = useState(null);
   const [openGuide, setOpenGuide] = useState(null);

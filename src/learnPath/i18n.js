@@ -62,6 +62,7 @@ const UI = {
     review_done: 'Dubarekirin qediya! Peyvên te dê di dema xwe de dîsa werin.',
     story_label: 'Diyalogê bixwîne',
     story_replay: 'Dîsa nîşan bide',
+    listen: 'Guhdarî bike',
     admin_note: 'Tu wek rêveber têketî yî: hemû unîte û ders ji te re vekirî ne. Mêvan rêza asayî dibînin.',
     admin_open: 'Ji rêveber re vekirî'
   },
@@ -116,6 +117,7 @@ const UI = {
     review_done: 'Dubarekerdiş qedîya! Vateyê to wextê xo de reyna yenê.',
     story_label: 'Diyalogî biwane',
     story_replay: 'Reyna bimocne',
+    listen: 'Goştarî bike',
     admin_note: 'Ti sey rayber kewtî yê: hemû yewîyî û dersî to rê akerdeyî yê. Mêmanî rêzê normalî vînenê.',
     admin_open: 'Rayber rê akerde'
   },
@@ -170,6 +172,7 @@ const UI = {
     review_done: 'دووبارەکردنەوە تەواو بوو! وشەکانت لە کاتی خۆیدا دەگەڕێنەوە.',
     story_label: 'گفتوگۆکە بخوێنەوە',
     story_replay: 'دووبارە نیشانی بدە',
+    listen: 'گوێ بگرە',
     admin_note: 'تۆ وەک بەڕێوەبەر چوویتە ژوورەوە: هەموو یەکە و وانەکان بۆت کراوەن. میوانەکان ڕیزبەندی ئاسایی دەبینن.',
     admin_open: 'بۆ بەڕێوەبەر کراوەیە'
   },
@@ -224,6 +227,7 @@ const UI = {
     review_done: 'Tekrar bitti! Kelimeler zamanı gelince yeniden karşına çıkacak.',
     story_label: 'Diyaloğu oku',
     story_replay: 'Yeniden oynat',
+    listen: 'Dinle',
     admin_note: 'Yönetici olarak girdin: tüm üniteler ve dersler sana açık. Ziyaretçiler normal sırayı görür.',
     admin_open: 'Yöneticiye açık'
   },
@@ -277,6 +281,7 @@ const UI = {
     review_done: 'Review done! Your words will come back when it is time.',
     story_label: 'Read the dialogue',
     story_replay: 'Play again',
+    listen: 'Listen',
     admin_note: 'You are signed in as admin: every unit and lesson is open to you. Visitors see the normal order.',
     admin_open: 'Open for admin'
   },
@@ -331,6 +336,7 @@ const UI = {
     review_done: 'Wiederholung geschafft! Deine Wörter kommen wieder, wenn es Zeit ist.',
     story_label: 'Lies den Dialog',
     story_replay: 'Noch einmal abspielen',
+    listen: 'Anhören',
     admin_note: 'Du bist als Admin angemeldet: Alle Einheiten und Lektionen sind für dich offen. Besucher sehen die normale Reihenfolge.',
     admin_open: 'Für Admin offen'
   },
@@ -385,6 +391,7 @@ const UI = {
     review_done: 'Révision terminée ! Tes mots reviendront au bon moment.',
     story_label: 'Lis le dialogue',
     story_replay: 'Rejouer',
+    listen: 'Écouter',
     admin_note: 'Tu es connecté en tant qu’admin : toutes les unités et leçons te sont ouvertes. Les visiteurs voient l’ordre normal.',
     admin_open: 'Ouvert pour l’admin'
   },
@@ -439,6 +446,7 @@ const UI = {
     review_done: 'Ripasso finito! Le tue parole torneranno al momento giusto.',
     story_label: 'Leggi il dialogo',
     story_replay: 'Riproduci di nuovo',
+    listen: 'Ascolta',
     admin_note: 'Hai effettuato l’accesso come amministratore: tutte le unità e le lezioni sono aperte per te. I visitatori vedono l’ordine normale.',
     admin_open: 'Aperto per l’admin'
   },
@@ -492,6 +500,7 @@ const UI = {
     review_done: 'انتهت المراجعة! ستعود كلماتك في وقتها.',
     story_label: 'اقرأ الحوار',
     story_replay: 'أعد العرض',
+    listen: 'استمع',
     admin_note: 'دخلت بصفتك مشرفًا: كل الوحدات والدروس مفتوحة لك. يرى الزوار الترتيب العادي.',
     admin_open: 'مفتوح للمشرف'
   },
@@ -546,6 +555,7 @@ const UI = {
     review_done: 'مرور تمام شد! واژه‌هایت به‌موقع برمی‌گردند.',
     story_label: 'گفت‌وگو را بخوان',
     story_replay: 'دوباره پخش کن',
+    listen: 'گوش کن',
     admin_note: 'به‌عنوان مدیر وارد شده‌ای: همهٔ واحدها و درس‌ها برایت باز است. بازدیدکنندگان ترتیب عادی را می‌بینند.',
     admin_open: 'برای مدیر باز است'
   }

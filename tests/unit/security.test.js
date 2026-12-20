@@ -12,7 +12,9 @@ describe('ewlehî', () => {
     expect(get('Content-Security-Policy')).toContain("frame-ancestors 'none'");
     expect(get('X-Content-Type-Options')).toBe('nosniff');
     expect(get('Referrer-Policy')).toBeTruthy();
-    expect(get('Permissions-Policy')).toContain('microphone=()');
+    // Mîkrofon tenê ji bo malperê bi xwe (rêveber dengên dersan tomar dike), ne ji bo çarçoveyên biyanî.
+    expect(get('Permissions-Policy')).toContain('microphone=(self)');
+    expect(get('Permissions-Policy')).toContain('camera=()');
   });
 
   describe('/api/r2-upload?check=1', () => {
