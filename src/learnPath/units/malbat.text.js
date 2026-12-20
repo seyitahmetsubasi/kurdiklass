@@ -197,6 +197,7 @@ const text = {
       res_sin: 'Porrê aye sîya yo û çimê aye kewe yê.',
       ap_ki: 'O birayê pîyê mi yo.',
       xwisk_cawa: 'Waya to senî ya?',
+      bav_cav: 'Çimê ey qehweyî yê.',
       dotmam_ev1: 'A dotmama mi ya.'
     }
   },
@@ -328,6 +329,7 @@ const text = {
       res_sin: 'قژی ڕەشە و چاوەکانی شینن.',
       ap_ki: 'ئەو برای باوکمە.',
       xwisk_cawa: 'خوشکەکەت چۆن کەسێکە؟',
+      bav_cav: 'چاوەکانی قاوەیین.',
       dotmam_ev1: 'ئەمە ئامۆزامە.'
     }
   },
@@ -459,6 +461,7 @@ const text = {
       res_sin: 'Saçı siyah ve gözleri mavi.',
       ap_ki: 'O babamın erkek kardeşi.',
       xwisk_cawa: 'Kız kardeşin nasıl biri?',
+      bav_cav: 'Gözleri kahverengi.',
       dotmam_ev1: 'Bu benim amca kızım.'
     }
   },
@@ -590,6 +593,7 @@ const text = {
       res_sin: 'Her hair is black and her eyes are blue.',
       ap_ki: 'He is my father’s brother.',
       xwisk_cawa: 'What is your sister like?',
+      bav_cav: 'His eyes are brown.',
       dotmam_ev1: 'This is my cousin.'
     }
   },
@@ -721,6 +725,7 @@ const text = {
       res_sin: 'Ihr Haar ist schwarz und ihre Augen sind blau.',
       ap_ki: 'Er ist der Bruder meines Vaters.',
       xwisk_cawa: 'Wie ist deine Schwester?',
+      bav_cav: 'Seine Augen sind braun.',
       dotmam_ev1: 'Das ist meine Cousine.'
     }
   },
@@ -852,6 +857,7 @@ const text = {
       res_sin: 'Elle a les cheveux noirs et les yeux bleus.',
       ap_ki: 'C’est le frère de mon père.',
       xwisk_cawa: 'Comment est ta sœur ?',
+      bav_cav: 'Il a les yeux marron.',
       dotmam_ev1: 'C’est ma cousine.'
     }
   },
@@ -983,6 +989,7 @@ const text = {
       res_sin: 'Ha i capelli neri e gli occhi azzurri.',
       ap_ki: 'È il fratello di mio padre.',
       xwisk_cawa: 'Com’è tua sorella?',
+      bav_cav: 'Ha gli occhi castani.',
       dotmam_ev1: 'Questa è mia cugina.'
     }
   },
@@ -1113,6 +1120,7 @@ const text = {
       res_sin: 'شعرها أسود وعيناها زرقاوان.',
       ap_ki: 'هو أخو أبي.',
       xwisk_cawa: 'كيف هي أختك؟',
+      bav_cav: 'عيناه بنيتان.',
       dotmam_ev1: 'هذه ابنة عمي.'
     }
   },
@@ -1243,6 +1251,7 @@ const text = {
       res_sin: 'مویش سیاه است و چشم‌هایش آبی.',
       ap_ki: 'او برادر پدرم است.',
       xwisk_cawa: 'خواهرت چه شکلی است؟',
+      bav_cav: 'چشم‌هایش قهوه‌ای است.',
       dotmam_ev1: 'این دخترعموی من است.'
     }
   }

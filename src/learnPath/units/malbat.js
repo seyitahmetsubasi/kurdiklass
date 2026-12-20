@@ -90,7 +90,7 @@ const malbat = {
           type: 'intro',
           word: 'bav',
           scene: scene('bav', '👨'),
-          lines: [say('ciyager', 's5', 'Ev zilam kî ye?'), say('barin', 's6', 'Ev bavê min e.')]
+          lines: [say('ciyager', 's5', 'Ev zilam kî ye?'), say('barin', 's6', 'Ev bavê min e.'), say('barin', 'bav_cav', 'Çavên wî qehweyî ne.')]
         },
         { type: 'picture', word: 'bav', options: ['dayik', 'bav', 'malbat'] },
         {
