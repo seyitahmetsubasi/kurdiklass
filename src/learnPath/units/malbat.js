@@ -117,6 +117,8 @@ const malbat = {
     },
     {
       id: 'malbat-2',
+      // Bersiva nivîskî: piştî rahênana bi rêza `after` (bkz. ../typed.js).
+      typed: [{ after: 14, mode: 'word', word: 'dayik' }],
       title: 'Dapîr · Bapîr · Kur · Keç',
       icon: '👵',
       exercises: [
@@ -169,6 +171,8 @@ const malbat = {
     },
     {
       id: 'malbat-3',
+      // Bersiva nivîskî: piştî rahênana bi rêza `after` (bkz. ../typed.js).
+      typed: [{ after: 15, mode: 'blank', word: 'bira' }],
       title: 'Ap · Met · Xal · Xaltî',
       icon: '🌳',
       exercises: [
@@ -227,6 +231,8 @@ const malbat = {
     },
     {
       id: 'malbat-4',
+      // Bersiva nivîskî: piştî rahênana bi rêza `after` (bkz. ../typed.js).
+      typed: [{ after: 10, mode: 'word', word: 'ap' }],
       title: 'Pismam · Dotmam',
       icon: '🧒',
       exercises: [
@@ -263,6 +269,8 @@ const malbat = {
     },
     {
       id: 'malbat-5',
+      // Bersiva nivîskî: piştî rahênana bi rêza `after` (bkz. ../typed.js).
+      typed: [{ after: 19, mode: 'sentence', from: 'malbat-1', at: 13 }],
       title: 'Çav · Por · Reş · Şîn · Dirêj · Kurt',
       icon: '👀',
       exercises: [
@@ -381,6 +389,8 @@ const malbat = {
     },
     {
       id: 'malbat-7',
+      // Bersiva nivîskî: piştî rahênana bi rêza `after` (bkz. ../typed.js).
+      typed: [{ after: 4, mode: 'sentence', from: 'malbat-4', at: 7 }, { after: 9, mode: 'word', word: 'xalti' }],
       title: 'Dubarekirin',
       icon: '⭐',
       exercises: [

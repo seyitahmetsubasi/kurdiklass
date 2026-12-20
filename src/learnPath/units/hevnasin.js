@@ -100,6 +100,8 @@ const hevnasin = {
     },
     {
       id: 'hevnasin-2',
+      // Bersiva nivîskî: piştî rahênana bi rêza `after` (bkz. ../typed.js).
+      typed: [{ after: 10, mode: 'word', word: 'heval' }],
       title: 'Baş · Spas · Kêfxweş',
       icon: '🙂',
       exercises: [
@@ -154,6 +156,8 @@ const hevnasin = {
     },
     {
       id: 'hevnasin-3',
+      // Bersiva nivîskî: piştî rahênana bi rêza `after` (bkz. ../typed.js).
+      typed: [{ after: 11, mode: 'blank', word: 'kefxwes' }],
       title: 'Mamoste · Pirtûk · Pênûs',
       icon: '📖',
       exercises: [
@@ -285,6 +289,8 @@ const hevnasin = {
     },
     {
       id: 'hevnasin-5',
+      // Bersiva nivîskî: piştî rahênana bi rêza `after` (bkz. ../typed.js).
+      typed: [{ after: 4, mode: 'word', word: 'spas' }, { after: 9, mode: 'blank', word: 'pirtuk' }],
       title: 'Dubarekirin',
       icon: '⭐',
       exercises: [

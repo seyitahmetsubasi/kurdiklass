@@ -51,6 +51,8 @@ import LangWelcome from './home/LangWelcome';
 import { BottomBar, PageHeader, SiteFooter, SiteHeader } from './home/SiteChrome';
 import { EbookPage, TeacherPage } from './home/SectionPages';
 import { getSiteText } from './home/siteText';
+import KurdishKeys from './KurdishKeys';
+import { insertAt } from './learnPath/typed';
 import { setOverrideStore, withOverrides, getOverrideAll } from './textOverrides';
 import { buildTextCatalog } from './admin/textCatalog';
 import ChatWidget, { useAdminChatUnread } from './chat/ChatWidget';
@@ -3400,7 +3402,7 @@ const FERHENG_TEXT = {
     loadError: 'Hin peyv nehatin barkirin. Rûpelê nû bike.',
     sectionWords: 'Peyvên Kurmancî',
     sectionMeanings: 'Di wateyê de derbas dibin',
-    browse: 'A–Z bigere',
+    browse: 'Li gorî tîpan bigere',
     back: 'Vegere',
     wordOfDay: 'Peyva rojê',
     tryThese: 'Van biceribîne',
@@ -3416,6 +3418,8 @@ const FERHENG_TEXT = {
     showAllForms: 'Hemû forman nîşan bide',
     notFound: 'Ev peyv di ferhengê de nehat dîtin.',
     searchFor: 'Li «{word}» bigere',
+    totalLine: 'Di ferhengê de {n} peyv hene',
+    letterTitle: 'Peyvên bi «{letter}» dest pê dikin',
     wordLoading: 'Peyv tê barkirin...'
   },
   TR: {
@@ -3431,7 +3435,7 @@ const FERHENG_TEXT = {
     loadError: 'Bazı kelimeler yüklenemedi. Sayfayı yenile.',
     sectionWords: 'Kurmancî kelimeler',
     sectionMeanings: 'Anlamında geçenler',
-    browse: 'A–Z göz at',
+    browse: 'Harf harf göz at',
     back: 'Geri dön',
     wordOfDay: 'Günün kelimesi',
     tryThese: 'Şunları dene',
@@ -3447,6 +3451,8 @@ const FERHENG_TEXT = {
     showAllForms: 'Bütün biçimleri göster',
     notFound: 'Bu kelime sözlükte bulunamadı.',
     searchFor: '«{word}» için ara',
+    totalLine: 'Sözlükte {n} kelime var',
+    letterTitle: '«{letter}» ile başlayan kelimeler',
     wordLoading: 'Kelime yükleniyor...'
   },
   EN: {
@@ -3462,7 +3468,7 @@ const FERHENG_TEXT = {
     loadError: 'Some words could not be loaded. Please refresh.',
     sectionWords: 'Kurmanji words',
     sectionMeanings: 'Found in meanings',
-    browse: 'Browse A–Z',
+    browse: 'Browse by letter',
     back: 'Back',
     wordOfDay: 'Word of the day',
     tryThese: 'Try these',
@@ -3478,6 +3484,8 @@ const FERHENG_TEXT = {
     showAllForms: 'Show all forms',
     notFound: 'This word was not found in the dictionary.',
     searchFor: 'Search for “{word}”',
+    totalLine: 'The dictionary has {n} words',
+    letterTitle: 'Words starting with “{letter}”',
     wordLoading: 'Loading the word...'
   },
   AR: {
@@ -3493,7 +3501,7 @@ const FERHENG_TEXT = {
     loadError: 'تعذّر تحميل بعض الكلمات. حدّث الصفحة.',
     sectionWords: 'كلمات كرمانجية',
     sectionMeanings: 'وردت في المعاني',
-    browse: 'تصفّح A–Z',
+    browse: 'تصفّح حسب الحرف',
     back: 'رجوع',
     wordOfDay: 'كلمة اليوم',
     tryThese: 'جرّب هذه',
@@ -3509,6 +3517,8 @@ const FERHENG_TEXT = {
     showAllForms: 'عرض كل الصيغ',
     notFound: 'لم يتم العثور على هذه الكلمة في القاموس.',
     searchFor: 'ابحث عن «{word}»',
+    totalLine: 'في القاموس {n} كلمة',
+    letterTitle: 'كلمات تبدأ بـ «{letter}»',
     wordLoading: 'جارٍ تحميل الكلمة...'
   },
   FA: {
@@ -3524,7 +3534,7 @@ const FERHENG_TEXT = {
     loadError: 'برخی واژه‌ها بارگذاری نشدند. صفحه را تازه کنید.',
     sectionWords: 'واژه‌های کرمانجی',
     sectionMeanings: 'در معناها آمده',
-    browse: 'مرور A–Z',
+    browse: 'مرور بر اساس حرف',
     back: 'بازگشت',
     wordOfDay: 'واژه روز',
     tryThese: 'این‌ها را امتحان کنید',
@@ -3540,14 +3550,26 @@ const FERHENG_TEXT = {
     showAllForms: 'نمایش همه شکل‌ها',
     notFound: 'این واژه در فرهنگ لغت پیدا نشد.',
     searchFor: 'جستجوی «{word}»',
+    totalLine: 'فرهنگ لغت {n} واژه دارد',
+    letterTitle: 'واژه‌هایی که با «{letter}» شروع می‌شوند',
     wordLoading: 'در حال بارگذاری واژه...'
   }
 };
 
+// Ji bo zimanên bê bloka xwe ya tevahî: tenê nivîsên göz atmayê (yên din ji KU/EN tên).
+// ZZA, CKB, DE, FR, IT: ZZA û CKB bi makîneyê hatine nivîsandin.
+const FERHENG_TEXT_EXTRA = {
+  ZZA: { browse: 'Goreyê herfan bigêre', totalLine: 'Ferheng de {n} çekuyî estê', letterTitle: 'Çekuyê ke bi «{letter}» dest pêkenê' },
+  CKB: { browse: 'بەپێی پیت بگەڕێ', totalLine: 'فەرهەنگەکە {n} وشەی تێدایە', letterTitle: 'ئەو وشانەی بە «{letter}» دەست پێدەکەن' },
+  DE: { browse: 'Nach Buchstaben stöbern', totalLine: 'Das Wörterbuch hat {n} Wörter', letterTitle: 'Wörter mit „{letter}“' },
+  FR: { browse: 'Parcourir par lettre', totalLine: 'Le dictionnaire compte {n} mots', letterTitle: 'Mots commençant par « {letter} »' },
+  IT: { browse: 'Sfoglia per lettera', totalLine: 'Il dizionario ha {n} parole', letterTitle: 'Parole che iniziano con «{letter}»' }
+};
+
 function getFerhengText(lang) {
   if (FERHENG_TEXT[lang]) return FERHENG_TEXT[lang];
-  if (lang === 'ZZA' || lang === 'CKB') return FERHENG_TEXT.KU;
-  return FERHENG_TEXT.EN;
+  const base = lang === 'ZZA' || lang === 'CKB' ? FERHENG_TEXT.KU : FERHENG_TEXT.EN;
+  return FERHENG_TEXT_EXTRA[lang] ? { ...base, ...FERHENG_TEXT_EXTRA[lang] } : base;
 }
 
 function getFerhengPosLabel(pos, lang) {
@@ -4358,6 +4380,8 @@ export default function App() {
   const [dictQuery, setDictQuery] = useState('');
   const [dictPages, setDictPages] = useState(1);
   const [dictBrowse, setDictBrowse] = useState(false);
+  // Qada lêgerînê ya Ferhengê (ji bo tuşên ê î û ç ş).
+  const dictInputRef = useRef(null);
   const [dictSuggestOpen, setDictSuggestOpen] = useState(false);
   const [dictSuggestIdx, setDictSuggestIdx] = useState(-1);
   const [dictPos, setDictPos] = useState('all');
@@ -6999,7 +7023,9 @@ export default function App() {
                   <div className="relative">
                     <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
                     <input
+                      ref={dictInputRef}
                       type="text"
+                      lang="ku"
                       value={dictQuery}
                       autoComplete="off"
                       onChange={(e) => {
@@ -7052,6 +7078,25 @@ export default function App() {
                       </div>
                     )}
                   </div>
+
+                  <KurdishKeys
+                    label={siteText.keys}
+                    onKey={(k) => {
+                      const el = dictInputRef.current;
+                      const { value: next, caret } = insertAt(
+                        dictQuery,
+                        el?.selectionStart,
+                        el?.selectionEnd,
+                        k
+                      );
+                      setDictQuery(next);
+                      requestAnimationFrame(() => {
+                        if (!el) return;
+                        el.focus();
+                        el.setSelectionRange(caret, caret);
+                      });
+                    }}
+                  />
 
                   {!showList && (
                     <p className="text-xs font-semibold text-slate-500">{ft.hintLine}</p>
@@ -7134,8 +7179,8 @@ export default function App() {
                           {ft.browse}
                         </button>
                         {dictTotalWords ? (
-                          <span className="text-xs font-bold text-slate-500">
-                            {dictTotalWords.toLocaleString('tr-TR')} {ft.words}
+                          <span data-dict-total className="text-xs font-bold text-slate-500">
+                            {String(ft.totalLine || '{n}').replace('{n}', dictTotalWords.toLocaleString('tr-TR'))}
                           </span>
                         ) : !dictStatsDone ? (
                           <span aria-hidden="true" className="h-3.5 w-24 rounded bg-slate-200 animate-pulse" />
@@ -7148,8 +7193,15 @@ export default function App() {
                 {showList && (
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-                      <h2 className="text-sm font-black text-slate-800">
-                        {isSearching ? ft.results : ft.allWords}
+                      <h2 data-dict-list-title className="text-sm font-black text-slate-800">
+                        {isSearching
+                          ? ft.results
+                          : serverBrowse || dictLetter !== 'all'
+                          ? String(ft.letterTitle || ft.allWords).replace(
+                              '{letter}',
+                              serverBrowse ? dictBrowseLetter : dictLetter
+                            )
+                          : ft.allWords}
                         {dictLoading && dictSearch.total === 0 ? null : (
                           <span className="ms-2 text-xs font-extrabold text-slate-500">
                             {dictSearch.total}

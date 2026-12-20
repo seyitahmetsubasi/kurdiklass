@@ -3,6 +3,8 @@
 // cihê şaş di hevok/peyvê de, û nota Rêberê ya ku behsa peyvê dike.
 // Tu qaîdeya nû ya rêzimanê li vir nayê nivîsîn.
 
+import { foldTyped, normTyped } from './typed';
+
 // Nivîsê ji bo berhevdanê sade dike: tîpên biçûk, bê xalbendî.
 export function normKu(text) {
   return String(text || '')
@@ -112,6 +114,24 @@ export function wrongFeedback(ex, value) {
     out.tokens = markInOrder(mine, ex.answer || []);
     out.joiner = ex.type === 'build' ? '' : ' ';
     out.tip = pickTip(ex.tips, info.answerId, null);
+  } else if (ex.type === 'type') {
+    // Bersiva nivîskî: nivîsa şagirt; di hevokê de peyvên ne li cihê xwe bi sor.
+    const mine = String(value).trim();
+    if (!mine) return null;
+    const key = normTyped(mine);
+    if (ex.mode === 'sentence') {
+      const words = normTyped(mine).split(' ').filter(Boolean);
+      const marked = markInOrder(
+        words.map(foldTyped),
+        normTyped(ex.answer).split(' ').filter(Boolean).map(foldTyped)
+      );
+      out.tokens = marked.map((m, i) => ({ text: words[i], ok: m.ok }));
+      out.joiner = ' ';
+    } else {
+      out.mine = { text: mine, gloss: ids[key] !== info.answerId ? gloss[key] || '' : '' };
+      out.answerGloss = gloss[normTyped(ex.answer)] || '';
+    }
+    out.tip = pickTip(ex.tips, info.answerId, ids[key], { needBoth: ex.mode === 'word' });
   } else if (ex.type === 'letter') {
     const [before, after] = ex.masked || ['', ''];
     const shape = (l) => (before ? String(l).toLowerCase() : String(l));

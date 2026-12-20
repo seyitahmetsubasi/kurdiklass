@@ -138,7 +138,8 @@ describe('dueWordKeys û nextDueDay', () => {
 });
 
 describe('dersa dubarekirinê bi yekîneyên rastîn', () => {
-  const pool = reviewPool(units);
+  // Wek di LearnPath de: hewz ji yekîneyên lokalîzekirî (bi rahênanên nivîskî re).
+  const pool = reviewPool(units.map((u) => localizeUnit(u, 'KU')));
 
   test('her peyva ku di dersê de tê pirsîn rahênanek dubarekirinê heye', () => {
     expect(pool.size).toBeGreaterThan(0);

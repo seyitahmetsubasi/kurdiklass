@@ -85,3 +85,13 @@ body.kk-lesson-open [data-kk-chrome],
 body.kk-lesson-open [data-kk-chat] {
   visibility: hidden;
 }
+
+/* Jimarên kurteriyên klavyeyê (1, 2, 3 …): tenê li ser komputerê bi mişkê. */
+.kk-kbd-hint {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .kk-kbd-hint {
+    display: inline-flex;
+  }
+}

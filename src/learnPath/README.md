@@ -102,3 +102,19 @@ Wek Busuu / Babbel: gava şagirt şaş bersiv dide, li jêr "Bersiva rast" ev j�
 - **Nota Rêberê:** heke not behsa peyvê dike (mînakên `{ word }`, mînakên `{ ku }` an `[peyv]` di nivîsê de). Ji bo wêne/werger/tîp tenê gava not her du peyvan (bijartin û bersiv) dide ber hev.
 
 `localizeUnit` ji her rahênanê re `explain: { gloss, ids, answerId }` û `tips` zêde dike. Nivîs: `learn.your_answer` (10 ziman, di moda guherandinê de tê guhertin).
+
+## Bersiva nivîskî û klavye (`typed.js`, `../KurdishKeys.jsx`)
+
+Wek Duolingo / Busuu: hin rahênan şagirt bi Kurmancî dinivîse. Naveroka nû tune; her tişt ji peyv û hevokên dersan tê. Di pelê yekîneyê de, li ser dersê `typed` (rahênanên din rêza xwe diparêzin, ji ber vê guhertinên rêveber û deng naguherin):
+
+| mode | Alan | Çi tê nîşandan |
+| --- | --- | --- |
+| `word` | `after`, `word` | wate (an wêne, heke wate tune be) → peyv |
+| `blank` | `after`, `word` | hevoka peyvê (`words[].sentence`) bi valahî → peyv |
+| `sentence` | `after`, `from` (ders), `at` (rêza rahênana `order`) | wergera hevokê → hevok; di Kurmancî de (bê werger) dibe `blank` |
+
+Kontrol (`checkTyped`): tîpên mezin/biçûk, valahî û xalbendî ne girîng in. Bê kumik (`e` ji bo `ê`, `ı` ji bo `i`) tê qebûlkirin bi nota "Bala xwe bide tîpên bi kumik"; di peyvên 6+ tîpî de şaşiyeke yek tîpî jî ("şaşiyeke biçûk") — heke nebe peyveke din a yekîneyê. Bersiva şaş bi `explain.js` tê ravekirin.
+
+Tuşên ê î û ç ş (bi "Aa" tîpên mezin) di bin qada nivîsê de û li Ferhengê. Li ser komputerê: 1–9 (0 = 10) vebijêrk / perçe / cot hildibijêre, Enter kontrol dike û didomîne, Backspace perçeya dawî vedigerîne. Jimar tenê li ser cîhazên bi mişkê xuya dibin (`.kk-kbd-hint`).
+
+Hejmar: Alfabe 5, Silavdan 4, Hevnasîn 4, Kar û pîşe 6, Malbat 6.

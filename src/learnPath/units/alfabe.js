@@ -142,6 +142,8 @@ const alfabe = {
     },
     {
       id: 'alfabe-3',
+      // Bersiva nivîskî: piştî rahênana bi rêza `after` (bkz. ../typed.js).
+      typed: [{ after: 10, mode: 'word', word: 'ch' }],
       title: 'I · Î · J · K · L',
       icon: '🦔',
       exercises: [
@@ -180,6 +182,8 @@ const alfabe = {
     },
     {
       id: 'alfabe-5',
+      // Bersiva nivîskî: piştî rahênana bi rêza `after` (bkz. ../typed.js).
+      typed: [{ after: 9, mode: 'word', word: 'ee' }],
       title: 'R · S · Ş · T · U',
       icon: '🦁',
       exercises: [
@@ -199,6 +203,8 @@ const alfabe = {
     },
     {
       id: 'alfabe-6',
+      // Bersiva nivîskî: piştî rahênana bi rêza `after` (bkz. ../typed.js).
+      typed: [{ after: 12, mode: 'word', word: 'sh' }],
       title: 'Û · V · W · X · Y · Z',
       icon: '🍉',
       exercises: [
@@ -220,6 +226,8 @@ const alfabe = {
     },
     {
       id: 'alfabe-7',
+      // Bersiva nivîskî: piştî rahênana bi rêza `after` (bkz. ../typed.js).
+      typed: [{ after: 4, mode: 'word', word: 'ii' }, { after: 9, mode: 'word', word: 'uu' }],
       title: 'Dubarekirin',
       icon: '⭐',
       exercises: [

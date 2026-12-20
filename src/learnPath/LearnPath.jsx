@@ -18,6 +18,8 @@ import { characterName, getLearnTexts, localizeUnit } from './i18n';
 import { currentLessonIdsFor, focusAfterLesson } from './pathNav';
 import { streakText } from '../plural';
 import { wrongFeedback } from './explain';
+import { checkTyped, insertAt } from './typed';
+import KurdishKeys from '../KurdishKeys';
 import {
   MAX_HEARTS,
   XP_LESSON,
@@ -107,6 +109,8 @@ function answerSpeech(ex) {
       return { text: ex.answer };
     case 'translate':
       return ex.dir === 'x-ku' ? { text: ex.answer } : null;
+    case 'type':
+      return { text: ex.mode === 'blank' ? fillBlank(ex.sentence, ex.answer) : ex.answer };
     default:
       return null;
   }
@@ -139,6 +143,8 @@ export function isAnswerCorrect(exercise, value) {
       return true;
     case 'match':
       return value === 'done';
+    case 'type':
+      return checkTyped(exercise, value).ok;
     case 'build': {
       if (!Array.isArray(value)) return false;
       const built = value.map((i) => exercise.tiles[i]).join('');
@@ -410,7 +416,7 @@ function OptionButtons({ options, value, setValue, locked, answer, letters = fal
     <div
       className={letters ? 'grid grid-cols-3 gap-2.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-2.5'}
     >
-      {options.map((opt) => {
+      {options.map((opt, i) => {
         const active = value === opt;
         const showRight = locked && opt === answer;
         const showWrong = locked && active && opt !== answer;
@@ -419,8 +425,9 @@ function OptionButtons({ options, value, setValue, locked, answer, letters = fal
             key={opt}
             type="button"
             disabled={locked}
+            data-kbd={i < 9 ? i + 1 : undefined}
             onClick={() => pick(opt)}
-            className={`p-3.5 rounded-xl border-2 border-b-4 font-extrabold transition ${
+            className={`relative p-3.5 rounded-xl border-2 border-b-4 font-extrabold transition ${
               letters ? 'text-center text-2xl' : 'text-start text-base'
             } ${
               showRight
@@ -432,10 +439,109 @@ function OptionButtons({ options, value, setValue, locked, answer, letters = fal
                 : 'bg-white border-slate-200 text-slate-800 hover:bg-slate-50'
             } disabled:cursor-default`}
           >
+            {i < 9 ? <KbdHint n={i + 1} corner={letters} /> : null}
             <bdi>{opt}</bdi>
           </button>
         );
       })}
+    </div>
+  );
+}
+
+// Jimara kurteriya klavyeyê (tenê li ser komputerê bi mişkê xuya dibe).
+function KbdHint({ n, corner = false }) {
+  return (
+    <span
+      aria-hidden
+      className={`kk-kbd-hint items-center justify-center w-5 h-5 rounded-md border border-slate-300 bg-white text-[11px] font-black text-slate-400 ${
+        corner ? 'absolute top-1 start-1' : 'me-2 align-middle'
+      }`}
+    >
+      {n}
+    </span>
+  );
+}
+
+// Li ser komputerê qada nivîsê bixwe tê fokûskirin (li ser telefonê na, da ku klavye ne rabe).
+const finePointer = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia &&
+  window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+// Bersiva nivîskî: peyv an hevokê bi Kurmancî binivîse.
+function TypeExercise({ ex, value, setValue, locked, onSubmit, t }) {
+  const inputRef = useRef(null);
+  const text = typeof value === 'string' ? value : '';
+  useEffect(() => {
+    if (finePointer() && inputRef.current) inputRef.current.focus({ preventScroll: true });
+  }, []);
+  const addKey = (k) => {
+    const el = inputRef.current;
+    const { value: next, caret } = insertAt(text, el?.selectionStart, el?.selectionEnd, k);
+    setValue(next);
+    requestAnimationFrame(() => {
+      if (!el) return;
+      el.focus();
+      el.setSelectionRange(caret, caret);
+    });
+  };
+  const sentence = ex.mode === 'sentence';
+  const Field = sentence ? 'textarea' : 'input';
+  return (
+    <div className="space-y-4" data-type-exercise={ex.mode}>
+      <h3 className="text-lg sm:text-xl font-black text-slate-900">{ex.prompt}</h3>
+      {ex.mode === 'word' &&
+        (ex.image ? <PictureCard src={ex.image} big /> : <IconCard icon={ex.icon} src={ex.picture} big />)}
+      {ex.mode === 'sentence' && (
+        <div className="space-y-3">
+          <IconCard icon={ex.icon} src={ex.picture} />
+          <div className="flex items-center gap-3">
+            <Avatar who="barin" size={52} />
+            <div className="px-4 py-2.5 rounded-2xl bg-white border-2 border-slate-200 text-lg font-black text-slate-900">
+              <bdi>{ex.text}</bdi>
+            </div>
+          </div>
+        </div>
+      )}
+      {ex.mode === 'blank' && (
+        <div className="space-y-3">
+          <IconCard icon={ex.icon} src={ex.picture} />
+          <div dir="ltr" className="text-center text-2xl sm:text-3xl font-black text-slate-900 leading-relaxed">
+            <BlankText text={ex.sentence} value={text.trim() || null} />
+          </div>
+          {locked && ex.translation && (
+            <p className="text-center text-sm font-bold text-slate-500">{ex.translation}</p>
+          )}
+        </div>
+      )}
+      <Field
+        ref={inputRef}
+        data-type-input
+        value={text}
+        readOnly={locked}
+        onChange={(e) => setValue(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+            e.preventDefault();
+            onSubmit();
+          }
+        }}
+        rows={sentence ? 2 : undefined}
+        type={sentence ? undefined : 'text'}
+        lang="ku"
+        dir="ltr"
+        autoComplete="off"
+        autoCorrect="off"
+        autoCapitalize="off"
+        spellCheck={false}
+        enterKeyHint="done"
+        aria-label={t.type_placeholder}
+        placeholder={t.type_placeholder}
+        className={`w-full px-4 py-3 rounded-2xl border-2 text-lg font-bold text-slate-900 bg-white resize-none focus:outline-none focus:border-brand-600 ${
+          locked ? 'border-slate-200 bg-slate-50' : 'border-slate-300'
+        }`}
+      />
+      <KurdishKeys onKey={addKey} label={t.keys_label} capsLabel={t.keys_caps} disabled={locked} />
     </div>
   );
 }
@@ -674,6 +780,7 @@ function BuildExercise({ ex, value, setValue, locked, t }) {
             key={`${tileIdx}-${pos}`}
             type="button"
             disabled={locked}
+            data-kbd-undo
             onClick={() => setValue(chosen.filter((_, p) => p !== pos))}
             className="px-3 py-2 rounded-xl bg-white border-2 border-b-4 border-slate-300 text-base font-black text-slate-900"
           >
@@ -687,13 +794,14 @@ function BuildExercise({ ex, value, setValue, locked, t }) {
         )}
       </div>
       <div dir="ltr" className="flex flex-wrap gap-2">
-        {order.map((tileIdx) => {
+        {order.map((tileIdx, pos) => {
           const used = chosen.includes(tileIdx);
           return (
             <button
               key={tileIdx}
               type="button"
               disabled={locked || used}
+              data-kbd={pos < 9 ? pos + 1 : undefined}
               onClick={() => setValue([...chosen, tileIdx])}
               className={`px-3 py-2 rounded-xl border-2 border-b-4 text-base font-black transition ${
                 used
@@ -751,10 +859,11 @@ function MatchExercise({ ex, setValue, locked, onMistake, t }) {
       <h3 className="text-lg sm:text-xl font-black text-slate-900">{ex.prompt}</h3>
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-2">
-          {left.map((w) => (
+          {left.map((w, i) => (
             <button
               key={w}
               type="button"
+              data-kbd={i + 1}
               disabled={locked || matched.includes(w)}
               onClick={() => {
                 setSelLeft(w);
@@ -768,10 +877,11 @@ function MatchExercise({ ex, setValue, locked, onMistake, t }) {
           ))}
         </div>
         <div className="space-y-2">
-          {right.map((w) => (
+          {right.map((w, i) => (
             <button
               key={w}
               type="button"
+              data-kbd={left.length + i + 1}
               disabled={locked || matchedRight.includes(w)}
               onClick={() => setSelRight(w)}
               className={`${cls(matchedRight.includes(w), selRight === w, wrongFlash?.[1] === w)} ${
@@ -800,6 +910,7 @@ function ExerciseView(props) {
   if (ex.type === 'story') return <StoryExercise {...props} />;
   if (ex.type === 'build' || ex.type === 'order') return <BuildExercise {...props} />;
   if (ex.type === 'match') return <MatchExercise {...props} />;
+  if (ex.type === 'type') return <TypeExercise {...props} />;
   return <ChoiceExercise {...props} />;
 }
 
@@ -928,7 +1039,68 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, daily = 
     ex &&
     !PASSIVE_TYPES.has(ex.type) &&
     ex.type !== 'match' &&
-    (Array.isArray(value) ? value.length > 0 : Boolean(value));
+    (Array.isArray(value)
+      ? value.length > 0
+      : typeof value === 'string'
+      ? value.trim().length > 0
+      : Boolean(value));
+  // Bersiva nivîskî ya rast lê bê kumik an bi şaşiyeke biçûk: not (wek Duolingo).
+  const typedNote =
+    ex?.type === 'type' && status === 'correct' ? checkTyped(ex, value) : null;
+
+  // Enter: kontrol bike / bidomîne (ji qada nivîsê an ji her derê).
+  const submit = () => {
+    if (result) return;
+    if (PASSIVE_TYPES.has(ex?.type) || status !== 'answering') handleContinue();
+    else if (canCheck) handleCheck();
+  };
+
+  // Kurteriyên klavyeyê li ser komputerê (wek Duolingo): 1–9 (0 = 10) vebijêrkekê
+  // hildibijêre, Enter kontrol dike an didomîne, Backspace perçeya dawî vedigerîne.
+  // Di qadên nivîsê de tenê qada bi xwe Enter digire.
+  const keyRef = useRef(null);
+  keyRef.current = { submit, result, onExit, onFinish, mistakes, missed, practice };
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey) return;
+      const el = e.target;
+      const tag = el && el.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (el && el.isContentEditable)) return;
+      const cur = keyRef.current;
+      if (e.key === 'Enter') {
+        if (e.repeat) return;
+        // Bişkokeke din a fokûskirî (wek Derkeve) bila karê xwe bike.
+        if ((tag === 'BUTTON' || tag === 'A') && !el.closest('[data-lesson-body]')) return;
+        e.preventDefault();
+        if (cur.result?.failed) cur.onExit();
+        else if (cur.result?.done) {
+          const btn = document.querySelector('[data-lesson-finish]');
+          if (btn) btn.click();
+        } else cur.submit();
+        return;
+      }
+      const body = document.querySelector('[data-lesson-body]');
+      if (!body || cur.result) return;
+      if (e.key === 'Backspace') {
+        const undo = body.querySelectorAll('[data-kbd-undo]:not(:disabled)');
+        if (undo.length) {
+          e.preventDefault();
+          undo[undo.length - 1].click();
+        }
+        return;
+      }
+      const m = /^(?:Digit|Numpad)(\d)$/.exec(e.code || '');
+      if (!m) return;
+      const n = m[1] === '0' ? 10 : Number(m[1]);
+      const btn = body.querySelector(`[data-kbd="${n}"]`);
+      if (btn && !btn.disabled) {
+        e.preventDefault();
+        btn.click();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   if (result?.failed) {
     return (
@@ -991,6 +1163,7 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, daily = 
         ) : null}
         <button
           type="button"
+          data-lesson-finish
           onClick={() => onFinish({ mistakes, xp, missed })}
           className="px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-extrabold border-b-4 border-brand-900"
         >
@@ -1068,6 +1241,7 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, daily = 
           value={value}
           setValue={setValue}
           locked={status !== 'answering'}
+          onSubmit={submit}
           onMistake={() => {
             if (revisit) return;
             setMistakes((m) => m + 1);
@@ -1092,12 +1266,24 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, daily = 
       >
         <div className="max-w-2xl mx-auto w-full px-4 sm:px-6 py-3 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
         <div className="text-sm font-extrabold empty:hidden sm:empty:block">
-          {status === 'correct' && !PASSIVE_TYPES.has(ex?.type) && (
-            <span className="text-emerald-800">
-              <Check className="inline w-4 h-4 me-1" />
-              {t.correct}
-            </span>
-          )}
+          {status === 'correct' && !PASSIVE_TYPES.has(ex?.type) &&
+            (typedNote && typedNote.kind !== 'exact' ? (
+              <span data-typed-note={typedNote.kind} className="text-emerald-800">
+                <Check className="inline w-4 h-4 me-1" />
+                {typedNote.kind === 'hats' ? t.type_hats : t.type_typo}{' '}
+                <bdi dir="ltr" lang="ku" className="font-black text-slate-900">
+                  {typedNote.expected}
+                </bdi>
+                {typedNote.hats.length ? (
+                  <span className="font-black text-amber-700"> ({typedNote.hats.join(' ')})</span>
+                ) : null}
+              </span>
+            ) : (
+              <span className="text-emerald-800">
+                <Check className="inline w-4 h-4 me-1" />
+                {t.correct}
+              </span>
+            ))}
           {status === 'wrong' && (
             <WrongFeedback
               ex={ex}

@@ -136,6 +136,8 @@ const silavdan = {
     },
     {
       id: 'silavdan-3',
+      // Bersiva nivîskî: piştî rahênana bi rêza `after` (bkz. ../typed.js).
+      typed: [{ after: 5, mode: 'word', word: 'morning' }],
       title: 'Kîjan saet?',
       icon: '🕖',
       exercises: [
@@ -150,6 +152,8 @@ const silavdan = {
     },
     {
       id: 'silavdan-4',
+      // Bersiva nivîskî: piştî rahênana bi rêza `after` (bkz. ../typed.js).
+      typed: [{ after: 5, mode: 'word', word: 'day' }],
       title: 'Rojek bi Barîn û Çiyager re',
       icon: '📖',
       exercises: [
@@ -213,6 +217,8 @@ const silavdan = {
     },
     {
       id: 'silavdan-5',
+      // Bersiva nivîskî: piştî rahênana bi rêza `after` (bkz. ../typed.js).
+      typed: [{ after: 3, mode: 'word', word: 'evening' }, { after: 5, mode: 'word', word: 'night' }],
       title: 'Dubarekirin',
       icon: '⭐',
       exercises: [

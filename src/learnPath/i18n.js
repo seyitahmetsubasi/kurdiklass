@@ -8,6 +8,7 @@
 import { getOverride, getOverrideAll, withOverrides } from '../textOverrides';
 import { exerciseWordIds } from './review';
 import { tipWordIds } from './explain';
+import { normTyped } from './typed';
 
 export const LEARN_LANGS = ['KU', 'ZZA', 'CKB', 'TR', 'EN', 'DE', 'FR', 'IT', 'AR', 'FA'];
 
@@ -53,6 +54,11 @@ const UI = {
     correct: 'Bijî! Bersiva te rast e.',
     wrong_prefix: 'Bersiva rast:',
     your_answer: 'Bersiva te:',
+    type_placeholder: 'Bi Kurmancî binivîse',
+    type_hats: 'Rast e! Bala xwe bide tîpên bi kumik:',
+    type_typo: 'Rast e! Şaşiyeke biçûk a nivîsandinê heye:',
+    keys_label: 'Tîpên taybet:',
+    keys_caps: 'Tîpên mezin',
     lesson_count: 'ders',
     review_lesson: 'Dubarekirin',
     review_title: 'Dubarekirina peyvan',
@@ -121,6 +127,11 @@ const UI = {
     correct: 'Zaf weş! Cewabê to raşt o.',
     wrong_prefix: 'Cewabê raştî:',
     your_answer: 'Cewabê to:',
+    type_placeholder: 'Bi Kurmancî binuse',
+    type_hats: 'Raşt o! Dîqet bike herfanê bi kumike:',
+    type_typo: 'Raşt o! Yew xeta nuştişî ya qijkeke esta:',
+    keys_label: 'Herfê xasî:',
+    keys_caps: 'Herfê girdî',
     lesson_count: 'dersî',
     review_lesson: 'Tekrar',
     review_title: 'Dubarekerdişê vateyan',
@@ -189,6 +200,11 @@ const UI = {
     correct: 'نایابە! وەڵامەکەت ڕاستە.',
     wrong_prefix: 'وەڵامی ڕاست:',
     your_answer: 'وەڵامی تۆ:',
+    type_placeholder: 'بە کورمانجی بنووسە',
+    type_hats: 'ڕاستە! ئاگاداری پیتە تایبەتەکان بە:',
+    type_typo: 'ڕاستە! هەڵەیەکی بچووکی نووسین هەیە:',
+    keys_label: 'پیتە تایبەتەکان:',
+    keys_caps: 'پیتی گەورە',
     lesson_count: 'وانە',
     review_lesson: 'پێداچوونەوە',
     review_title: 'دووبارەکردنەوەی وشەکان',
@@ -257,6 +273,11 @@ const UI = {
     correct: 'Harika! Cevabın doğru.',
     wrong_prefix: 'Doğru cevap:',
     your_answer: 'Senin cevabın:',
+    type_placeholder: 'Kurmancî yaz',
+    type_hats: 'Doğru! Şapkalı harflere dikkat:',
+    type_typo: 'Doğru! Küçük bir yazım hatası var:',
+    keys_label: 'Özel harfler:',
+    keys_caps: 'Büyük harf',
     lesson_count: 'ders',
     review_lesson: 'Tekrar',
     review_title: 'Kelime tekrarı',
@@ -324,6 +345,11 @@ const UI = {
     correct: 'Great! Your answer is correct.',
     wrong_prefix: 'Correct answer:',
     your_answer: 'Your answer:',
+    type_placeholder: 'Type in Kurmanji',
+    type_hats: 'Correct! Watch the special letters:',
+    type_typo: 'Correct! You have a small typo:',
+    keys_label: 'Special letters:',
+    keys_caps: 'Capital letters',
     lesson_count: 'lessons',
     review_lesson: 'Review',
     review_title: 'Word review',
@@ -392,6 +418,11 @@ const UI = {
     correct: 'Super! Deine Antwort ist richtig.',
     wrong_prefix: 'Richtige Antwort:',
     your_answer: 'Deine Antwort:',
+    type_placeholder: 'Auf Kurmandschi schreiben',
+    type_hats: 'Richtig! Achte auf die Sonderzeichen:',
+    type_typo: 'Richtig! Du hast einen kleinen Tippfehler:',
+    keys_label: 'Sonderzeichen:',
+    keys_caps: 'Großbuchstaben',
     lesson_count: 'Lektionen',
     review_lesson: 'Wiederholung',
     review_title: 'Wörter wiederholen',
@@ -460,6 +491,11 @@ const UI = {
     correct: 'Bravo ! Ta réponse est correcte.',
     wrong_prefix: 'Bonne réponse :',
     your_answer: 'Ta réponse :',
+    type_placeholder: 'Écris en kurmandji',
+    type_hats: 'Correct ! Attention aux lettres spéciales :',
+    type_typo: 'Correct ! Il y a une petite faute de frappe :',
+    keys_label: 'Lettres spéciales :',
+    keys_caps: 'Majuscules',
     lesson_count: 'leçons',
     review_lesson: 'Révision',
     review_title: 'Révision des mots',
@@ -528,6 +564,11 @@ const UI = {
     correct: 'Ottimo! La tua risposta è giusta.',
     wrong_prefix: 'Risposta giusta:',
     your_answer: 'La tua risposta:',
+    type_placeholder: 'Scrivi in curmangi',
+    type_hats: 'Giusto! Attenzione alle lettere speciali:',
+    type_typo: 'Giusto! C’è un piccolo errore di battitura:',
+    keys_label: 'Lettere speciali:',
+    keys_caps: 'Maiuscole',
     lesson_count: 'lezioni',
     review_lesson: 'Ripasso',
     review_title: 'Ripasso parole',
@@ -595,6 +636,11 @@ const UI = {
     correct: 'رائع! إجابتك صحيحة.',
     wrong_prefix: 'الإجابة الصحيحة:',
     your_answer: 'إجابتك:',
+    type_placeholder: 'اكتب بالكرمانجية',
+    type_hats: 'صحيح! انتبه إلى الأحرف الخاصة:',
+    type_typo: 'صحيح! هناك خطأ إملائي صغير:',
+    keys_label: 'أحرف خاصة:',
+    keys_caps: 'أحرف كبيرة',
     lesson_count: 'دروس',
     review_lesson: 'مراجعة',
     review_title: 'مراجعة الكلمات',
@@ -663,6 +709,11 @@ const UI = {
     correct: 'عالی! پاسخت درست است.',
     wrong_prefix: 'پاسخ درست:',
     your_answer: 'پاسخ تو:',
+    type_placeholder: 'به کرمانجی بنویس',
+    type_hats: 'درست است! به حروف ویژه دقت کن:',
+    type_typo: 'درست است! یک غلط تایپی کوچک داری:',
+    keys_label: 'حروف ویژه:',
+    keys_caps: 'حروف بزرگ',
     lesson_count: 'درس',
     review_lesson: 'مرور',
     review_title: 'مرور واژه‌ها',
@@ -708,7 +759,11 @@ const PROMPTS = {
     d_first: '{name} pêşî çi dibêje?',
     d_bedtime: '{name} berî razanê çi dibêje?',
     q_fill: 'Hevokê temam bike.',
-    q_order: 'Hevokê ji peyvan rêz bike.'
+    q_order: 'Hevokê ji peyvan rêz bike.',
+    q_type_word: '“{m}” bi Kurmancî binivîse.',
+    q_type_image: 'Navê vê wêneyê binivîse.',
+    q_type_blank: 'Peyva kêm binivîse.',
+    q_type_sentence: 'Vê hevokê bi Kurmancî binivîse.'
   },
   ZZA: {
     q_meaning: '“{w}” yanî çi?',
@@ -724,7 +779,11 @@ const PROMPTS = {
     d_first: '{name} verê çi vano?',
     d_bedtime: '{name} verê rakewtişî çi vano?',
     q_fill: 'Cumle temam bike.',
-    q_order: 'Cumle çekuyan ra rêz bike.'
+    q_order: 'Cumle çekuyan ra rêz bike.',
+    q_type_word: '“{m}” bi Kurmancî binuse.',
+    q_type_image: 'Nameyê na resimî binuse.',
+    q_type_blank: 'Çekuya kêmi binuse.',
+    q_type_sentence: 'Na cumle bi Kurmancî binuse.'
   },
   CKB: {
     q_meaning: '«{w}» واتای چییە؟',
@@ -740,7 +799,11 @@ const PROMPTS = {
     d_first: '{name} یەکەمجار چی دەڵێت؟',
     d_bedtime: '{name} پێش خەوتن چی دەڵێت؟',
     q_fill: 'ڕستەکە تەواو بکە.',
-    q_order: 'ڕستەکە بە کوردیی کورمانجی لە وشەکان دروست بکە.'
+    q_order: 'ڕستەکە بە کوردیی کورمانجی لە وشەکان دروست بکە.',
+    q_type_word: '«{m}» بە کوردیی کورمانجی بنووسە.',
+    q_type_image: 'ناوی ئەم وێنەیە بە کورمانجی بنووسە.',
+    q_type_blank: 'وشە ونبووەکە بنووسە.',
+    q_type_sentence: 'ئەم ڕستەیە بە کوردیی کورمانجی بنووسە.'
   },
   TR: {
     q_meaning: '“{w}” ne demek?',
@@ -756,7 +819,11 @@ const PROMPTS = {
     d_first: '{name} ilk ne der?',
     d_bedtime: '{name} yatmadan önce ne der?',
     q_fill: 'Cümleyi tamamla.',
-    q_order: 'Cümleyi Kurmancî olarak kelimelerden kur.'
+    q_order: 'Cümleyi Kurmancî olarak kelimelerden kur.',
+    q_type_word: '“{m}” Kurmancî olarak yaz.',
+    q_type_image: 'Bu resmin adını Kurmancî yaz.',
+    q_type_blank: 'Eksik kelimeyi yaz.',
+    q_type_sentence: 'Bu cümleyi Kurmancî yaz.'
   },
   EN: {
     q_meaning: 'What does “{w}” mean?',
@@ -772,7 +839,11 @@ const PROMPTS = {
     d_first: 'What does {name} say first?',
     d_bedtime: 'What does {name} say before bed?',
     q_fill: 'Complete the sentence.',
-    q_order: 'Build the sentence in Kurmanji.'
+    q_order: 'Build the sentence in Kurmanji.',
+    q_type_word: 'Write “{m}” in Kurmanji.',
+    q_type_image: 'Write the name of this picture.',
+    q_type_blank: 'Type the missing word.',
+    q_type_sentence: 'Write this sentence in Kurmanji.'
   },
   DE: {
     q_meaning: 'Was bedeutet „{w}“?',
@@ -788,7 +859,11 @@ const PROMPTS = {
     d_first: 'Was sagt {name} zuerst?',
     d_bedtime: 'Was sagt {name} vor dem Schlafengehen?',
     q_fill: 'Vervollständige den Satz.',
-    q_order: 'Bilde den Satz auf Kurmandschi.'
+    q_order: 'Bilde den Satz auf Kurmandschi.',
+    q_type_word: 'Schreibe „{m}“ auf Kurmandschi.',
+    q_type_image: 'Schreibe den Namen dieses Bildes.',
+    q_type_blank: 'Schreibe das fehlende Wort.',
+    q_type_sentence: 'Schreibe diesen Satz auf Kurmandschi.'
   },
   FR: {
     q_meaning: 'Que veut dire « {w} » ?',
@@ -804,7 +879,11 @@ const PROMPTS = {
     d_first: 'Que dit {name} en premier ?',
     d_bedtime: 'Que dit {name} avant d’aller dormir ?',
     q_fill: 'Complète la phrase.',
-    q_order: 'Forme la phrase en kurmandji.'
+    q_order: 'Forme la phrase en kurmandji.',
+    q_type_word: 'Écris « {m} » en kurmandji.',
+    q_type_image: 'Écris le nom de cette image.',
+    q_type_blank: 'Écris le mot manquant.',
+    q_type_sentence: 'Écris cette phrase en kurmandji.'
   },
   IT: {
     q_meaning: 'Che cosa significa «{w}»?',
@@ -820,7 +899,11 @@ const PROMPTS = {
     d_first: 'Che cosa dice {name} per primo?',
     d_bedtime: 'Che cosa dice {name} prima di dormire?',
     q_fill: 'Completa la frase.',
-    q_order: 'Componi la frase in curmangi.'
+    q_order: 'Componi la frase in curmangi.',
+    q_type_word: 'Scrivi «{m}» in curmangi.',
+    q_type_image: 'Scrivi il nome di questa immagine.',
+    q_type_blank: 'Scrivi la parola mancante.',
+    q_type_sentence: 'Scrivi questa frase in curmangi.'
   },
   AR: {
     q_meaning: 'ما معنى «{w}»؟',
@@ -836,7 +919,11 @@ const PROMPTS = {
     d_first: 'ما أول تحية من {name}؟',
     d_bedtime: 'ما تحية {name} قبل النوم؟',
     q_fill: 'أكمل الجملة.',
-    q_order: 'كوّن الجملة بالكرمانجية.'
+    q_order: 'كوّن الجملة بالكرمانجية.',
+    q_type_word: 'اكتب «{m}» بالكرمانجية.',
+    q_type_image: 'اكتب اسم هذه الصورة بالكرمانجية.',
+    q_type_blank: 'اكتب الكلمة الناقصة.',
+    q_type_sentence: 'اكتب هذه الجملة بالكرمانجية.'
   },
   FA: {
     q_meaning: '«{w}» یعنی چه؟',
@@ -852,7 +939,11 @@ const PROMPTS = {
     d_first: '{name} اول چه می‌گوید؟',
     d_bedtime: '{name} پیش از خواب چه می‌گوید؟',
     q_fill: 'جمله را کامل کن.',
-    q_order: 'جمله را به کرمانجی بساز.'
+    q_order: 'جمله را به کرمانجی بساز.',
+    q_type_word: '«{m}» را به کرمانجی بنویس.',
+    q_type_image: 'نام این تصویر را به کرمانجی بنویس.',
+    q_type_blank: 'واژهٔ جاافتاده را بنویس.',
+    q_type_sentence: 'این جمله را به کرمانجی بنویس.'
   }
 };
 
@@ -1198,6 +1289,99 @@ export function localizeUnit(unit, lang) {
     }
   };
 
+  // Bersiva nivîskî (wek Duolingo): ji peyv û hevokên dersan, bê naveroka nû.
+  // mode 'word': wate/wêne → peyv; 'blank': hevoka peyvê bi valahî → peyv;
+  // 'sentence': wergera hevokeke rahênana `order` → hevok (di Kurmancî de, bê
+  // werger, dibe 'blank' bi hevoka peyvê).
+  const typedOthers = unit.words.map((w) => w.ku);
+  const typedGloss = {};
+  const typedIds = {};
+  unit.words.forEach((w) => {
+    const m = shownMeaning(w.id);
+    if (m) typedGloss[normTyped(w.ku)] = m;
+    typedIds[normTyped(w.ku)] = w.id;
+  });
+  const typedExercise = (item) => {
+    let it = item;
+    if (it.mode === 'sentence') {
+      const src = (unit.lessons.find((l) => l.id === it.from) || { exercises: [] }).exercises[it.at];
+      const w = src && byId.get(src.word);
+      const tr = src ? trOf(src) : '';
+      if (src && tr) {
+        return {
+          type: 'type',
+          mode: 'sentence',
+          word: src.word,
+          prompt: P.q_type_sentence,
+          text: tr,
+          icon: w.icon,
+          picture: src.picture || w.picture,
+          answer: src.text,
+          others: []
+        };
+      }
+      it = { mode: 'blank', word: src ? src.word : '' };
+    }
+    const w = byId.get(it.word);
+    if (it.mode === 'blank' && w.sentence) {
+      return {
+        type: 'type',
+        mode: 'blank',
+        word: w.id,
+        prompt: P.q_type_blank,
+        icon: w.icon,
+        picture: w.picture,
+        sentence: getOverrideAll(`${pre}sentence.${w.id}`) || w.sentence,
+        translation: showTr ? T.sentences[w.id] || '' : '',
+        answer: w.ku,
+        others: typedOthers
+      };
+    }
+    const m = shownMeaning(w.id);
+    return {
+      type: 'type',
+      mode: 'word',
+      word: w.id,
+      prompt: m ? fill(P.q_type_word, { m }) : P.q_type_image,
+      text: m,
+      image: w.image,
+      icon: w.icon,
+      picture: w.picture,
+      answer: w.ku,
+      others: typedOthers
+    };
+  };
+  const typedFor = (ex) => {
+    const tips = guideTips
+      .filter((tip) => tip.wordIds.includes(ex.word))
+      .map(({ title, body, wordIds }) => ({ title, body, wordIds }));
+    return {
+      ...ex,
+      explain: { gloss: ex.mode === 'sentence' ? {} : typedGloss, ids: typedIds, answerId: ex.word },
+      tips,
+      unitId: unit.id,
+      wordIds: [ex.word]
+    };
+  };
+  // Rahênanên nivîskî piştî rahênana `after` tên danîn; rêzên rahênanên din
+  // (ji bo guhertinên rêveber û dengan) naguherin, ji ber ku berî vê tên lokalîzekirin.
+  const withTyped = (lesson, list) => {
+    const items = Array.isArray(lesson.typed) ? lesson.typed : [];
+    if (!items.length) return list;
+    const byAfter = new Map();
+    items.forEach((item) => {
+      const at = Math.min(Math.max(0, item.after ?? list.length - 1), list.length - 1);
+      if (!byAfter.has(at)) byAfter.set(at, []);
+      byAfter.get(at).push(typedFor(typedExercise(item)));
+    });
+    const out = [];
+    list.forEach((ex, i) => {
+      out.push(ex);
+      (byAfter.get(i) || []).forEach((t) => out.push(t));
+    });
+    return out;
+  };
+
   return {
     id: unit.id,
     title: getOverrideAll(`${pre}title`) || unit.title,
@@ -1226,11 +1410,14 @@ export function localizeUnit(unit, lang) {
       icon: l.icon,
       subtitle: T.lessons[l.id] || '',
       // unitId û wordIds ji bo dubarekirina peyvan (bkz. ./review.js).
-      exercises: l.exercises.map((ex, i) => ({
-        ...explainFor(ex, localizeExercise(l.id)(ex, i)),
-        unitId: unit.id,
-        wordIds: exerciseWordIds(ex)
-      }))
+      exercises: withTyped(
+        l,
+        l.exercises.map((ex, i) => ({
+          ...explainFor(ex, localizeExercise(l.id)(ex, i)),
+          unitId: unit.id,
+          wordIds: exerciseWordIds(ex)
+        }))
+      )
     }))
   };
 }

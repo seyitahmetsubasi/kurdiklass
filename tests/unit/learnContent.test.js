@@ -115,6 +115,20 @@ describe('yekîne û ders', () => {
               expect(ex.full, where).toMatch(/[.?!]$/);
               if (lang === 'KU') expect(ex.translation, where).toBe('');
               else expect(ex.translation.trim(), where).not.toBe('');
+            } else if (ex.type === 'type') {
+              // Bersiva nivîskî: bersiv ji peyv/hevokên dersê, û tiştekî ku tê nîşandan.
+              expect(String(ex.answer || '').trim(), where).not.toBe('');
+              expect(ex.wordIds, where).toHaveLength(1);
+              expect(unit.words.map((w) => w.id), where).toContain(ex.wordIds[0]);
+              if (ex.mode === 'blank') expect(ex.sentence, where).toContain('___');
+              else if (ex.mode === 'sentence') {
+                expect(lang, where).not.toBe('KU');
+                expect(ex.text.trim(), where).not.toBe('');
+                expect(ex.answer, where).toMatch(/[.?!]$/);
+              } else {
+                expect(ex.mode, where).toBe('word');
+                expect(Boolean(ex.text || ex.image || ex.icon || ex.picture), where).toBe(true);
+              }
             } else if (ex.type !== 'build') {
               expect(ex.options, where).toContain(ex.answer);
               expect(new Set(ex.options).size, `${where}: vebijarkên dubare`).toBe(ex.options.length);

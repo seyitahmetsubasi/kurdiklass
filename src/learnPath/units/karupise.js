@@ -196,6 +196,8 @@ const karupise = {
     },
     {
       id: 'karupise-2',
+      // Bersiva nivîskî: piştî rahênana bi rêza `after` (bkz. ../typed.js).
+      typed: [{ after: 11, mode: 'word', word: 'se' }],
       title: 'Bijîşk · Endazyar · Karker',
       icon: '💼',
       exercises: [
@@ -249,6 +251,8 @@ const karupise = {
     },
     {
       id: 'karupise-3',
+      // Bersiva nivîskî: piştî rahênana bi rêza `after` (bkz. ../typed.js).
+      typed: [{ after: 10, mode: 'blank', word: 'bijisk' }],
       title: 'Dibistan · Nexweşxane · Dikan',
       icon: '🏫',
       exercises: [
@@ -291,6 +295,8 @@ const karupise = {
     },
     {
       id: 'karupise-4',
+      // Bersiva nivîskî: piştî rahênana bi rêza `after` (bkz. ../typed.js).
+      typed: [{ after: 10, mode: 'word', word: 'dibistan' }],
       title: 'Heye · Hene · Tune',
       icon: '✅',
       exercises: [
@@ -353,6 +359,8 @@ const karupise = {
     },
     {
       id: 'karupise-5',
+      // Bersiva nivîskî: piştî rahênana bi rêza `after` (bkz. ../typed.js).
+      typed: [{ after: 7, mode: 'sentence', from: 'karupise-2', at: 9 }],
       title: 'Li kolanê',
       icon: '🎬',
       exercises: [
@@ -418,6 +426,8 @@ const karupise = {
     },
     {
       id: 'karupise-6',
+      // Bersiva nivîskî: piştî rahênana bi rêza `after` (bkz. ../typed.js).
+      typed: [{ after: 8, mode: 'sentence', from: 'karupise-3', at: 8 }, { after: 11, mode: 'word', word: 'nexwesxane' }],
       title: 'Dubarekirin',
       icon: '⭐',
       exercises: [
