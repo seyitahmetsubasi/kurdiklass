@@ -11,7 +11,7 @@ import {
   letterKey,
   setAudioMap
 } from '../../src/learnPath/audio';
-import { audioFileSlug, extForMime } from '../../src/admin/LessonAudioAdmin';
+import { audioFileSlug, extForMime } from '../../src/admin/audioFile';
 
 describe('audioKey', () => {
   test('xalbendî û tîpên mezin ferq nakin', () => {

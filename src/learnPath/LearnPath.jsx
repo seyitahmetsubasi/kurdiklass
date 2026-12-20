@@ -1,7 +1,6 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowLeft, Check, Heart, Lock, RotateCcw, Star, Volume2, X } from 'lucide-react';
-import { supabase } from '../supabaseClient';
 import { audioUrlFor, fillBlank, loadLessonAudio, playAudioUrl, stopAudio, subscribeAudio } from './audio';
 import LEARN_PATH_UNITS, { unitLabel, unitNumber } from './units/index.js';
 import CHARACTERS from './characters';
@@ -1420,7 +1419,10 @@ export default function LearnPath({
   const [, setAudioVersion] = useState(0);
   useEffect(() => {
     const off = subscribeAudio(() => setAudioVersion((v) => v + 1));
-    loadLessonAudio(supabase);
+    // Supabase bi dereng tê barkirin (rê bê wê jî dixebite).
+    import('../supabaseClient')
+      .then((m) => loadLessonAudio(m.supabase))
+      .catch(() => {});
     return off;
   }, []);
   const [active, setActive] = useState(null); // { unitId, lessonId, practice }
