@@ -31,7 +31,7 @@ const SITE_TEXT = {
     ebook_from_library: 'Pirtûkên di beşa Ders / Vîdeo de',
     teachers_title: 'Ji bo mamosteyan', teachers_text: 'Materyal û rêberên mamoste li gorî pol û astê. Plana dersê û kartên çalakiyê jî tên.',
     teachers_browse: 'Materyalan bibîne', teacher_sub: 'Ji bo dersên Kurdî materyal, rêberê mamoste û çalakiyên polê.',
-    teacher_guides_title: 'Materyalên bi rêberê mamoste', teacher_guides_text: '{n} materyal bi rêberê mamoste hene.', teacher_guides_btn: 'Materyalan veke',
+    teacher_guides_title: 'Materyalên bi rêberê mamoste', teacher_guides_text: '{n} materyal bi rêberê mamoste hene.', teacher_guides_btn: 'Materyalan veke', teacher_guides_none: 'Materyalên bi rêberê mamoste hîn nehatine barkirin. Dema yekem amade bin, ew ê li vir xuya bibin.',
     teacher_soon_title: 'Plana dersê û kartên çalakiyê', teacher_soon_text: 'Planên dersê, kartên çalakiyê û PDFên çapkirinê li gorî pol û astê. Ev beş di amadekirinê de ye.',
     teacher_admin_title: 'Têketina rêveberan', teacher_admin_text: 'Rêveber li vir materyal, lîstik û peyvên Ferhengê lê zêde dikin.', teacher_admin_btn: 'Têkeve',
     tagline: 'Platforma perwerdehiyê ya Kurdî, ji bo her kesî û belaş.', foot_sections: 'Beş'
@@ -60,7 +60,7 @@ const SITE_TEXT = {
     ebook_from_library: 'Kitabê ke qismê Ders / Vîdeo de yê',
     teachers_title: 'Seba mamosteyan', teachers_text: 'Materyal û rayberê mamosteyî goreyê sinif û sewîye. Planê dersan û kartê aktîvîteyan zî yenê.',
     teachers_browse: 'Materyalan bivîne', teacher_sub: 'Seba dersanê Kurdkî materyal, rayberê mamosteyî û aktîvîteyê sinifî.',
-    teacher_guides_title: 'Materyalê bi rayberê mamosteyî', teacher_guides_text: '{n} materyalî bi rayberê mamosteyî estê.', teacher_guides_btn: 'Materyalan ake',
+    teacher_guides_title: 'Materyalê bi rayberê mamosteyî', teacher_guides_text: '{n} materyalî bi rayberê mamosteyî estê.', teacher_guides_btn: 'Materyalan ake', teacher_guides_none: 'Materyalê bi rayberê mamosteyî hema bar nêbîyê. Ke verênî hazir bîy, tiya asenê.',
     teacher_soon_title: 'Planê dersan û kartê aktîvîteyan', teacher_soon_text: 'Planê dersan, kartê aktîvîteyan û PDFê çapkerdişî goreyê sinif û sewîye. No qism hazir beno.',
     teacher_admin_title: 'Kewtişê îdarekeran', teacher_admin_text: 'Îdarekerî tiya materyal, kay û çekuyanê Ferhengî zêde kenê.', teacher_admin_btn: 'Bikewe',
     tagline: 'Platformê perwerdeyê Kurdkî, seba her kesî û bêpere.', foot_sections: 'Qismî'
@@ -89,7 +89,7 @@ const SITE_TEXT = {
     ebook_from_library: 'کتێبەکانی بەشی وانە / ڤیدیۆ',
     teachers_title: 'بۆ مامۆستایان', teachers_text: 'کەرەستە و ڕێبەری مامۆستا بەپێی پۆل و ئاست. پلانی وانە و کارتی چالاکیش دێن.',
     teachers_browse: 'کەرەستەکان ببینە', teacher_sub: 'کەرەستە، ڕێبەری مامۆستا و چالاکی پۆل بۆ وانەی کوردی.',
-    teacher_guides_title: 'کەرەستە لەگەڵ ڕێبەری مامۆستا', teacher_guides_text: '{n} کەرەستە ڕێبەری مامۆستایان هەیە.', teacher_guides_btn: 'کەرەستەکان بکەرەوە',
+    teacher_guides_title: 'کەرەستە لەگەڵ ڕێبەری مامۆستا', teacher_guides_text: '{n} کەرەستە ڕێبەری مامۆستایان هەیە.', teacher_guides_btn: 'کەرەستەکان بکەرەوە', teacher_guides_none: 'هێشتا هیچ کەرەستەیەک بە ڕێبەری مامۆستاوە بار نەکراوە. کاتێک ئامادە بوون لێرە دەردەکەون.',
     teacher_soon_title: 'پلانی وانە و کارتی چالاکی', teacher_soon_text: 'پلانی وانە، کارتی چالاکی و PDFی چاپکردن بەپێی پۆل و ئاست. ئەم بەشە ئامادە دەکرێت.',
     teacher_admin_title: 'چوونەژوورەوەی بەڕێوەبەران', teacher_admin_text: 'بەڕێوەبەران لێرە کەرەستە، یاری و وشەی فەرهەنگ زیاد دەکەن.', teacher_admin_btn: 'بچۆ ژوورەوە',
     tagline: 'پلاتفۆرمی پەروەردەی کوردی، بۆ هەمووان و بەخۆڕایی.', foot_sections: 'بەشەکان'
@@ -118,7 +118,7 @@ const SITE_TEXT = {
     ebook_from_library: 'Ders / Video bölümündeki kitaplar',
     teachers_title: 'Öğretmenler için', teachers_text: 'Sınıfa ve seviyeye göre materyaller ve öğretmen rehberleri. Ders planları ve etkinlik kartları da geliyor.',
     teachers_browse: 'Materyallere göz at', teacher_sub: 'Kürtçe dersleri için materyal, öğretmen rehberi ve sınıf etkinlikleri.',
-    teacher_guides_title: 'Öğretmen rehberli materyaller', teacher_guides_text: 'Öğretmen rehberi olan {n} materyal var.', teacher_guides_btn: 'Materyalleri aç',
+    teacher_guides_title: 'Öğretmen rehberli materyaller', teacher_guides_text: 'Öğretmen rehberi olan {n} materyal var.', teacher_guides_btn: 'Materyalleri aç', teacher_guides_none: 'Öğretmen rehberli materyaller henüz yüklenmedi. İlkler hazır olduğunda burada görünecek.',
     teacher_soon_title: 'Ders planları ve etkinlik kartları', teacher_soon_text: 'Sınıfa ve seviyeye göre ders planları, etkinlik kartları ve yazdırılabilir PDF’ler. Bu bölüm hazırlanıyor.',
     teacher_admin_title: 'Yönetici girişi', teacher_admin_text: 'Yöneticiler buradan materyal, oyun ve sözlük kelimesi ekler.', teacher_admin_btn: 'Giriş yap',
     tagline: 'Herkes için ücretsiz Kürtçe eğitim platformu.', foot_sections: 'Bölümler'
@@ -147,7 +147,7 @@ const SITE_TEXT = {
     ebook_from_library: 'Books in Lessons / Video',
     teachers_title: 'For teachers', teachers_text: 'Materials and teacher guides by grade and level. Lesson plans and activity cards are coming too.',
     teachers_browse: 'Browse materials', teacher_sub: 'Materials, teacher guides and class activities for Kurdish lessons.',
-    teacher_guides_title: 'Materials with a teacher guide', teacher_guides_text: '{n} materials come with a teacher guide.', teacher_guides_btn: 'Open materials',
+    teacher_guides_title: 'Materials with a teacher guide', teacher_guides_text: '{n} materials come with a teacher guide.', teacher_guides_btn: 'Open materials', teacher_guides_none: 'No materials with a teacher guide yet. The first ones will appear here when they are ready.',
     teacher_soon_title: 'Lesson plans and activity cards', teacher_soon_text: 'Lesson plans, activity cards and printable PDFs by grade and level. This section is being prepared.',
     teacher_admin_title: 'Admin sign-in', teacher_admin_text: 'Admins add materials, games and dictionary words here.', teacher_admin_btn: 'Sign in',
     tagline: 'A free Kurdish learning platform for everyone.', foot_sections: 'Sections'
@@ -176,7 +176,7 @@ const SITE_TEXT = {
     ebook_from_library: 'Bücher im Bereich Unterricht / Video',
     teachers_title: 'Für Lehrkräfte', teachers_text: 'Materialien und Lehrerhandreichungen nach Klasse und Niveau. Unterrichtspläne und Aktivitätskarten folgen.',
     teachers_browse: 'Materialien ansehen', teacher_sub: 'Materialien, Lehrerhandreichungen und Klassenaktivitäten für den Kurdischunterricht.',
-    teacher_guides_title: 'Materialien mit Lehrerhandreichung', teacher_guides_text: '{n} Materialien haben eine Lehrerhandreichung.', teacher_guides_btn: 'Materialien öffnen',
+    teacher_guides_title: 'Materialien mit Lehrerhandreichung', teacher_guides_text: '{n} Materialien haben eine Lehrerhandreichung.', teacher_guides_btn: 'Materialien öffnen', teacher_guides_none: 'Noch keine Materialien mit Lehrerhandreichung. Die ersten erscheinen hier, sobald sie bereit sind.',
     teacher_soon_title: 'Unterrichtspläne und Aktivitätskarten', teacher_soon_text: 'Unterrichtspläne, Aktivitätskarten und Druck-PDFs nach Klasse und Niveau. Dieser Bereich ist in Vorbereitung.',
     teacher_admin_title: 'Anmeldung für die Verwaltung', teacher_admin_text: 'Hier fügt die Verwaltung Materialien, Spiele und Wörterbucheinträge hinzu.', teacher_admin_btn: 'Anmelden',
     tagline: 'Eine kostenlose Lernplattform für Kurdisch, für alle.', foot_sections: 'Bereiche'
@@ -205,7 +205,7 @@ const SITE_TEXT = {
     ebook_from_library: 'Livres de la section Cours / Vidéo',
     teachers_title: 'Pour les enseignants', teachers_text: 'Ressources et guides pour l’enseignant par classe et par niveau. Fiches de cours et cartes d’activités à venir.',
     teachers_browse: 'Voir les ressources', teacher_sub: 'Ressources, guides pour l’enseignant et activités de classe pour les cours de kurde.',
-    teacher_guides_title: 'Ressources avec guide pour l’enseignant', teacher_guides_text: '{n} ressources ont un guide pour l’enseignant.', teacher_guides_btn: 'Ouvrir les ressources',
+    teacher_guides_title: 'Ressources avec guide pour l’enseignant', teacher_guides_text: '{n} ressources ont un guide pour l’enseignant.', teacher_guides_btn: 'Ouvrir les ressources', teacher_guides_none: 'Pas encore de ressources avec guide pour l’enseignant. Les premières apparaîtront ici dès qu’elles seront prêtes.',
     teacher_soon_title: 'Fiches de cours et cartes d’activités', teacher_soon_text: 'Fiches de cours, cartes d’activités et PDF imprimables par classe et par niveau. Cette section est en préparation.',
     teacher_admin_title: 'Connexion administrateur', teacher_admin_text: 'Les administrateurs ajoutent ici des ressources, des jeux et des mots du dictionnaire.', teacher_admin_btn: 'Se connecter',
     tagline: 'Une plateforme gratuite pour apprendre le kurde, pour tous.', foot_sections: 'Sections'
@@ -234,7 +234,7 @@ const SITE_TEXT = {
     ebook_from_library: 'Libri nella sezione Lezioni / Video',
     teachers_title: 'Per gli insegnanti', teachers_text: 'Materiali e guide per l’insegnante per classe e livello. In arrivo anche piani di lezione e schede di attività.',
     teachers_browse: 'Sfoglia i materiali', teacher_sub: 'Materiali, guide per l’insegnante e attività di classe per le lezioni di curdo.',
-    teacher_guides_title: 'Materiali con guida per l’insegnante', teacher_guides_text: '{n} materiali hanno una guida per l’insegnante.', teacher_guides_btn: 'Apri i materiali',
+    teacher_guides_title: 'Materiali con guida per l’insegnante', teacher_guides_text: '{n} materiali hanno una guida per l’insegnante.', teacher_guides_btn: 'Apri i materiali', teacher_guides_none: 'Non ci sono ancora materiali con guida per l’insegnante. I primi appariranno qui quando saranno pronti.',
     teacher_soon_title: 'Piani di lezione e schede di attività', teacher_soon_text: 'Piani di lezione, schede di attività e PDF da stampare per classe e livello. Questa sezione è in preparazione.',
     teacher_admin_title: 'Accesso amministratori', teacher_admin_text: 'Qui gli amministratori aggiungono materiali, giochi e parole del dizionario.', teacher_admin_btn: 'Accedi',
     tagline: 'Una piattaforma gratuita per imparare il curdo, per tutti.', foot_sections: 'Sezioni'
@@ -263,7 +263,7 @@ const SITE_TEXT = {
     ebook_from_library: 'كتب في قسم دروس / فيديو',
     teachers_title: 'للمعلّمين', teachers_text: 'مواد وأدلة للمعلّم حسب الصف والمستوى. خطط الدروس وبطاقات الأنشطة قادمة أيضاً.',
     teachers_browse: 'تصفّح المواد', teacher_sub: 'مواد وأدلة للمعلّم وأنشطة صفية لدروس اللغة الكردية.',
-    teacher_guides_title: 'مواد مع دليل للمعلّم', teacher_guides_text: 'يوجد {n} من المواد مع دليل للمعلّم.', teacher_guides_btn: 'افتح المواد',
+    teacher_guides_title: 'مواد مع دليل للمعلّم', teacher_guides_text: 'يوجد {n} من المواد مع دليل للمعلّم.', teacher_guides_btn: 'افتح المواد', teacher_guides_none: 'لا توجد بعد مواد مع دليل للمعلّم. ستظهر هنا أولى المواد عندما تجهز.',
     teacher_soon_title: 'خطط الدروس وبطاقات الأنشطة', teacher_soon_text: 'خطط دروس وبطاقات أنشطة وملفات PDF للطباعة حسب الصف والمستوى. هذا القسم قيد الإعداد.',
     teacher_admin_title: 'دخول الإدارة', teacher_admin_text: 'من هنا تضيف الإدارة المواد والألعاب وكلمات القاموس.', teacher_admin_btn: 'تسجيل الدخول',
     tagline: 'منصة تعليمية كردية، للجميع ومجانية.', foot_sections: 'الأقسام'
@@ -292,7 +292,7 @@ const SITE_TEXT = {
     ebook_from_library: 'کتاب‌های بخش درس / ویدیو',
     teachers_title: 'برای معلمان', teachers_text: 'مواد آموزشی و راهنمای معلم بر اساس کلاس و سطح. طرح درس و کارت فعالیت هم در راه است.',
     teachers_browse: 'دیدن مواد آموزشی', teacher_sub: 'مواد آموزشی، راهنمای معلم و فعالیت‌های کلاسی برای درس کردی.',
-    teacher_guides_title: 'مواد با راهنمای معلم', teacher_guides_text: '{n} مورد از مواد راهنمای معلم دارند.', teacher_guides_btn: 'باز کردن مواد',
+    teacher_guides_title: 'مواد با راهنمای معلم', teacher_guides_text: '{n} مورد از مواد راهنمای معلم دارند.', teacher_guides_btn: 'باز کردن مواد', teacher_guides_none: 'هنوز مطلبی با راهنمای معلم بارگذاری نشده است. نخستین موارد وقتی آماده شوند اینجا نمایش داده می‌شوند.',
     teacher_soon_title: 'طرح درس و کارت فعالیت', teacher_soon_text: 'طرح درس، کارت فعالیت و PDF قابل چاپ بر اساس کلاس و سطح. این بخش در حال آماده‌سازی است.',
     teacher_admin_title: 'ورود مدیران', teacher_admin_text: 'مدیران از اینجا مواد آموزشی، بازی و واژه‌های فرهنگ لغت را اضافه می‌کنند.', teacher_admin_btn: 'ورود',
     tagline: 'سکوی آموزش کردی، رایگان و برای همه.', foot_sections: 'بخش‌ها'

@@ -51,8 +51,8 @@ const UI = {
     check: 'Kontrol Bike',
     correct: 'Bijî! Bersiva te rast e.',
     wrong_prefix: 'Bersiva rast:',
-    streak: 'Roj Rêz',
     lesson_count: 'ders',
+    review_lesson: 'Dubarekirin',
     review_title: 'Dubarekirina peyvan',
     review_due: 'Îro {n} peyv li benda dubarekirinê ne',
     review_start: 'Dubare bike',
@@ -118,8 +118,8 @@ const UI = {
     check: 'Kontrol Bike',
     correct: 'Zaf weş! Cewabê to raşt o.',
     wrong_prefix: 'Cewabê raştî:',
-    streak: 'Roje Rêze',
     lesson_count: 'dersî',
+    review_lesson: 'Tekrar',
     review_title: 'Dubarekerdişê vateyan',
     review_due: 'Ewro {n} vateyî dubarekerdişî pawenê',
     review_start: 'Dubare bike',
@@ -185,8 +185,8 @@ const UI = {
     check: 'پشکنین',
     correct: 'نایابە! وەڵامەکەت ڕاستە.',
     wrong_prefix: 'وەڵامی ڕاست:',
-    streak: 'ڕۆژی بەردەوام',
     lesson_count: 'وانە',
+    review_lesson: 'پێداچوونەوە',
     review_title: 'دووبارەکردنەوەی وشەکان',
     review_due: 'ئەمڕۆ {n} وشە چاوەڕێی دووبارەکردنەوەن',
     review_start: 'دووبارە بکەرەوە',
@@ -252,8 +252,8 @@ const UI = {
     check: 'Kontrol Et',
     correct: 'Harika! Cevabın doğru.',
     wrong_prefix: 'Doğru cevap:',
-    streak: 'gün seri',
     lesson_count: 'ders',
+    review_lesson: 'Tekrar',
     review_title: 'Kelime tekrarı',
     review_due: 'Bugün {n} kelimenin tekrar zamanı geldi',
     review_start: 'Tekrar et',
@@ -318,8 +318,8 @@ const UI = {
     check: 'Check',
     correct: 'Great! Your answer is correct.',
     wrong_prefix: 'Correct answer:',
-    streak: 'day streak',
     lesson_count: 'lessons',
+    review_lesson: 'Review',
     review_title: 'Word review',
     review_due: '{n} words are ready for review today',
     review_start: 'Review now',
@@ -385,8 +385,8 @@ const UI = {
     check: 'Prüfen',
     correct: 'Super! Deine Antwort ist richtig.',
     wrong_prefix: 'Richtige Antwort:',
-    streak: 'Tage in Folge',
     lesson_count: 'Lektionen',
+    review_lesson: 'Wiederholung',
     review_title: 'Wörter wiederholen',
     review_due: 'Heute sind {n} Wörter zur Wiederholung fällig',
     review_start: 'Jetzt wiederholen',
@@ -452,8 +452,8 @@ const UI = {
     check: 'Vérifier',
     correct: 'Bravo ! Ta réponse est correcte.',
     wrong_prefix: 'Bonne réponse :',
-    streak: 'jours de suite',
     lesson_count: 'leçons',
+    review_lesson: 'Révision',
     review_title: 'Révision des mots',
     review_due: '{n} mots sont à réviser aujourd’hui',
     review_start: 'Réviser',
@@ -519,8 +519,8 @@ const UI = {
     check: 'Controlla',
     correct: 'Ottimo! La tua risposta è giusta.',
     wrong_prefix: 'Risposta giusta:',
-    streak: 'giorni di fila',
     lesson_count: 'lezioni',
+    review_lesson: 'Ripasso',
     review_title: 'Ripasso parole',
     review_due: 'Oggi ci sono {n} parole da ripassare',
     review_start: 'Ripassa',
@@ -585,8 +585,8 @@ const UI = {
     check: 'تحقّق',
     correct: 'رائع! إجابتك صحيحة.',
     wrong_prefix: 'الإجابة الصحيحة:',
-    streak: 'أيام متتالية',
     lesson_count: 'دروس',
+    review_lesson: 'مراجعة',
     review_title: 'مراجعة الكلمات',
     review_due: 'اليوم {n} كلمات جاهزة للمراجعة',
     review_start: 'راجع الآن',
@@ -652,8 +652,8 @@ const UI = {
     check: 'بررسی',
     correct: 'عالی! پاسخت درست است.',
     wrong_prefix: 'پاسخ درست:',
-    streak: 'روز پیاپی',
     lesson_count: 'درس',
+    review_lesson: 'مرور',
     review_title: 'مرور واژه‌ها',
     review_due: 'امروز {n} واژه آماده مرور است',
     review_start: 'مرور کن',
@@ -928,6 +928,7 @@ export function localizeUnit(unit, lang) {
   const T = unitText(unit, lang);
   const P = withOverrides(PROMPTS[lang] || PROMPTS.EN, lang, 'learn.prompt.');
   const pre = `unit.${unit.id}.`;
+  const reviewLessonTitle = getLearnTexts(lang).review_lesson || 'Dubarekirin';
   // Rêzên axaftinê (Kurmancî) ji bo hemû zimanan dikarin bên guhertin.
   // Wergera rêzê (t → text.lines, s → text.sentences); di Kurmancî de tune ye.
   const showTr = lang !== 'KU';
@@ -1157,7 +1158,10 @@ export function localizeUnit(unit, lang) {
     })),
     lessons: unit.lessons.map((l) => ({
       id: l.id,
-      title: getOverrideAll(`${pre}lesson_title.${l.id}`) || l.title,
+      // Dersa dubarekirinê ya dawiya unîteyê: sernav bi zimanê malperê (Kurmancî: Dubarekirin).
+      title:
+        getOverrideAll(`${pre}lesson_title.${l.id}`) ||
+        (l.title === 'Dubarekirin' ? reviewLessonTitle : l.title),
       icon: l.icon,
       subtitle: T.lessons[l.id] || '',
       // unitId û wordIds ji bo dubarekirina peyvan (bkz. ./review.js).

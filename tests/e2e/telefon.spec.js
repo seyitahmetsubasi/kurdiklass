@@ -64,3 +64,17 @@ for (const lang of ['ku', 'ar']) {
     expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe('hidden');
   });
 }
+
+test('barika jêrîn 4 beş e (E-Pirtûk tune), rêveberî ji mêvanan re veşartî ye', async ({ page }) => {
+  await page.goto('/?lang=tr');
+  await expect(page.locator('nav[data-kk-chrome] a')).toHaveCount(4);
+  await expect(page.locator('nav[data-kk-chrome]').getByText('E-Kitap')).toHaveCount(0);
+  // Binê rûpelê û menuya telefonê: girêdana /reveber tune.
+  await expect(page.locator('footer a[href="/reveber"]')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Menü' }).click();
+  await expect(page.locator('#kk-menu a[href="/reveber"]')).toHaveCount(0);
+  await expect(page.locator('#kk-menu').getByText('Yakında')).toBeVisible();
+  // Navnîşana rasterast hîn vedibe.
+  await page.goto('/reveber?lang=tr');
+  await expect(page.locator('input[type="password"]').first()).toBeVisible();
+});

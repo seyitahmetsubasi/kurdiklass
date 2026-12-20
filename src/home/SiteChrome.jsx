@@ -14,15 +14,25 @@ import {
 import { KilimBand } from './HomePage';
 
 // Rêza beşan: di menuya sereke, menuya telefonê û binê rûpelê de wek hev e.
+// E-Pirtûk hîn vala ye, loma ne di barika jêrîn a telefonê de ye (tab: null);
+// heta pirtûka yekem, li menuyê bi nîşana "Di demek nêzîk de" xuya dibe.
 export const SITE_SECTIONS = [
   { view: 'home', label: 'nav_home', tab: 'tab_home', icon: Home },
   { view: 'learn', label: 'nav_learn', tab: 'tab_learn', icon: GraduationCap },
   { view: 'ferheng', label: 'nav_ferheng', tab: 'tab_ferheng', icon: BookA },
   { view: 'ders', label: 'nav_ders', tab: 'tab_ders', icon: PlayCircle },
-  { view: 'ebook', label: 'nav_ebook', tab: 'tab_ebook', icon: BookOpen },
+  { view: 'ebook', label: 'nav_ebook', tab: null, icon: BookOpen },
   { view: 'teacher', label: 'nav_teacher', tab: null, icon: Users },
   { view: 'civat', label: 'nav_civat', tab: null, icon: MessagesSquare }
 ];
+
+function SoonBadge({ t }) {
+  return (
+    <span className="ms-1.5 align-middle px-1.5 py-0.5 rounded-full bg-sand/80 text-[10px] font-bold text-muted whitespace-nowrap">
+      {t.soon}
+    </span>
+  );
+}
 
 function Logo({ onClick }) {
   return (
@@ -75,7 +85,8 @@ export function SiteHeader({
   isAdmin,
   menuOpen,
   setMenuOpen,
-  paths
+  paths,
+  ebookSoon = false
 }) {
   const link = (s, cls) => {
     const active = activeView === s.view;
@@ -90,6 +101,7 @@ export function SiteHeader({
         className={`${cls} ${active ? 'bg-brand-50 text-brand-700' : 'text-ink hover:bg-[#F4F0EA]'}`}
       >
         {t[s.label]}
+        {s.view === 'ebook' && ebookSoon && <SoonBadge t={t} />}
       </a>
     );
   };
@@ -155,6 +167,7 @@ export function SiteHeader({
               {t.lang_label}
               <LanguageSelect t={t} value={lang} onChange={onLang} options={languageOptions} className="h-12 text-base" />
             </label>
+            {isAdmin && (
             <a
               href={sectionHref('admin', paths)}
               onClick={(e) => {
@@ -166,6 +179,7 @@ export function SiteHeader({
               <Lock aria-hidden="true" className="w-4 h-4" />
               {t.admin}
             </a>
+            )}
           </nav>
         </div>
       )}
@@ -208,7 +222,8 @@ export function BottomBar({ t, activeView, onNavigate, paths }) {
   );
 }
 
-export function SiteFooter({ t, onNavigate, paths, languageOptions, onLang }) {
+// Rêveberî ji mêvanan re nayê nîşandan; rêveber /reveber rasterast vedike.
+export function SiteFooter({ t, onNavigate, paths, languageOptions, onLang, isAdmin = false, ebookSoon = false }) {
   return (
     <>
       <footer className="bg-brand-800 text-brand-50 mt-6">
@@ -222,7 +237,7 @@ export function SiteFooter({ t, onNavigate, paths, languageOptions, onLang }) {
           <nav aria-label={t.foot_sections} className="flex-[1_1_180px]">
             <p className="mb-2 font-bold text-white">{t.foot_sections}</p>
             <ul className="flex flex-col gap-0.5 text-[15px]">
-              {[...SITE_SECTIONS, { view: 'admin', label: 'admin' }].map((s) => (
+              {[...SITE_SECTIONS, ...(isAdmin ? [{ view: 'admin', label: 'admin' }] : [])].map((s) => (
                 <li key={s.view}>
                   <a
                     href={sectionHref(s.view, paths)}
@@ -230,9 +245,12 @@ export function SiteFooter({ t, onNavigate, paths, languageOptions, onLang }) {
                       e.preventDefault();
                       onNavigate(s.view);
                     }}
-                    className="inline-flex items-center min-h-[36px] text-white hover:underline"
+                    className="inline-flex items-center gap-2 min-h-[36px] text-white hover:underline"
                   >
                     {t[s.label]}
+                    {s.view === 'ebook' && ebookSoon && (
+                      <span className="px-2 py-0.5 rounded-full bg-white/15 text-[11px] font-bold">{t.soon}</span>
+                    )}
                   </a>
                 </li>
               ))}

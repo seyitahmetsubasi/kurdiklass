@@ -55,6 +55,7 @@ import { setOverrideStore, withOverrides, getOverrideAll } from './textOverrides
 import { buildTextCatalog } from './admin/textCatalog';
 import ChatWidget, { useAdminChatUnread } from './chat/ChatWidget';
 import { ErrorBoundary } from './ErrorScreens';
+import { materialsCountText, streakText } from './plural';
 import {
   SUPABASE_MAX_UPLOAD_BYTES,
   callMigration,
@@ -263,6 +264,40 @@ export const DEFAULT_LEVELS = [
   'Zarok'
 ];
 
+// Ast di databasê de bi Kurmancî tên tomarkirin (mînak "Destpêk (A1-A2)");
+// li ser rûpelê bi zimanê malperê tên nîşandan (siteText lv_*). Asta nenas wek xwe dimîne.
+const LEVEL_KEYS = {
+  'Destpêk (A1-A2)': ['lv_a', 'A1–A2'],
+  'Navîn (B1-B2)': ['lv_b', 'B1–B2'],
+  'Pêşketî (C1-C2)': ['lv_c', 'C1–C2'],
+  Zarok: ['lv_kids', '']
+};
+export function levelDisplayName(level, t) {
+  const hit = LEVEL_KEYS[String(level || '').trim()];
+  if (!hit || !t || !t[hit[0]]) return level || '';
+  return hit[1] ? `${t[hit[0]]} (${hit[1]})` : t[hit[0]];
+}
+
+// Materyalê bê wêneyê bergê: bergeke bi rengên malperê, nîşana cureyê medyayê û sernav.
+function MaterialCoverPlaceholder({ item }) {
+  const media = DEFAULT_MEDIA_TYPES.find((m) => m.id === item.media_type);
+  const Icon = (media && media.icon) || BookOpen;
+  return (
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 px-6 bg-gradient-to-br from-brand-50 via-[#F3EEE4] to-sun-100"
+    >
+      <span className="w-14 h-14 rounded-2xl bg-white shadow-sm text-brand-700 flex items-center justify-center">
+        <Icon className="w-7 h-7" />
+      </span>
+      <span className="max-w-full text-center font-display font-black text-lg leading-tight text-brand-800 line-clamp-2">
+        {item.title}
+      </span>
+      <span className="absolute bottom-0 inset-x-0 h-1.5 bg-brand-700" />
+    </div>
+  );
+}
+
 export const DEFAULT_GRADES = [
   'Pola 1-4',
   'Pola 5-8',
@@ -345,7 +380,6 @@ const UI_FIELD_LABELS = [
   { key: 'filter_media_all', label: 'Parzûna Medyayê (Hemû)' },
   { key: 'reset_filters_btn', label: 'Bişkojka Paqijkirina Parzûnan' },
   { key: 'list_all_title', label: 'Sernavê Lîsteya Materyalan' },
-  { key: 'list_count_suffix', label: 'Paşgira Hejmara Materyalan' },
   { key: 'loading_text', label: 'Nivîsa Barkirinê' },
   { key: 'empty_title', label: 'Sernavê Vala' },
   { key: 'empty_subtitle', label: 'Binsernavê Vala' },
@@ -362,7 +396,6 @@ const UI_FIELD_LABELS = [
   { key: 'learn_title', label: 'Sernavê Hînbûn / Lîstik' },
   { key: 'learn_subtitle', label: 'Binsernavê Hînbûn / Lîstik' },
   { key: 'learn_xp_label', label: 'Etîketa XP' },
-  { key: 'learn_streak_suffix', label: 'Paşgira Rêza Rojan' },
   { key: 'learn_done_badge', label: 'Etîketa Qonaxên Qediyayî' },
   { key: 'learn_stage_prefix', label: 'Pêşgira Qonaxê' },
   { key: 'learn_win_title', label: 'Sernavê Serkeftinê' },
@@ -417,7 +450,6 @@ const UI_TRANSLATIONS = {
     filter_media_all: 'Hemû Medya',
     reset_filters_btn: 'Parzûnan Paqij Bike',
     list_all_title: 'Hemû Materyal',
-    list_count_suffix: 'materyal',
     loading_text: 'Materyal tên barkirin...',
     empty_title: 'Hîn materyal nehatiye dîtin',
     empty_subtitle:
@@ -437,7 +469,6 @@ const UI_TRANSLATIONS = {
     learn_subtitle:
       'Bi Barîn û Çiyager re gav bi gav Kurdî fêr bibe: pêşî alfabe, paşê silavdan û hevnasîn.',
     learn_xp_label: 'XP',
-    learn_streak_suffix: 'Roj Rêz',
     learn_done_badge: 'Qonax Qediya',
     learn_stage_prefix: 'Qonax',
     learn_win_title: 'Pîroz be! Te qonax bi serkeftî qedand.',
@@ -513,7 +544,6 @@ const UI_TRANSLATIONS = {
     filter_media_all: 'Pêro Medyayî',
     reset_filters_btn: 'Fîltreyan Pak Bike',
     list_all_title: 'Pêro Materyalî',
-    list_count_suffix: 'materyalî',
     loading_text: 'Materyalî bar benê...',
     empty_title: 'Derheqê nê materyalî de çîyêk nêameyê dîyene',
     empty_subtitle:
@@ -532,7 +562,6 @@ const UI_TRANSLATIONS = {
     learn_subtitle:
       'Barîn û Çiyager reyde gam bi gam Kurdkî bimuse: verê alfabe, dima silamdayîş û nasnayîş.',
     learn_xp_label: 'XP',
-    learn_streak_suffix: 'Roje Rêze',
     learn_done_badge: 'Merhale Temam Bi',
     learn_stage_prefix: 'Merhale',
     learn_win_title: 'Bimbarek bo! To merhale bi serkewtiş temam kerd.',
@@ -604,7 +633,6 @@ const UI_TRANSLATIONS = {
     filter_media_all: 'هەموو میدیاکان',
     reset_filters_btn: 'پاککردنەوەی پاڵاوتنەکان',
     list_all_title: 'هەموو کەرەستەکان',
-    list_count_suffix: 'کەرەستە',
     loading_text: 'کەرەستەکان بار دەکرێن...',
     empty_title: 'هێشتا هیچ کەرەستەیەک نەدۆزراوەتەوە',
     empty_subtitle:
@@ -623,7 +651,6 @@ const UI_TRANSLATIONS = {
     learn_subtitle:
       'لەگەڵ بارین و چیاگەر هەنگاو بە هەنگاو کوردی فێربە: سەرەتا ئەلفوبێ، پاشان سڵاوکردن و ناسین.',
     learn_xp_label: 'XP',
-    learn_streak_suffix: 'ڕۆژ بەدوای یەک',
     learn_done_badge: 'قۆناغ تەواو بوو',
     learn_stage_prefix: 'قۆناغ',
     learn_win_title: 'پیرۆزە! قۆناغەکەت بە سەرکەوتوویی تەواو کرد.',
@@ -695,7 +722,6 @@ const UI_TRANSLATIONS = {
     filter_media_all: 'Tüm Medyalar',
     reset_filters_btn: 'Filtreleri Temizle',
     list_all_title: 'Tüm Materyaller',
-    list_count_suffix: 'materyal',
     loading_text: 'Materyaller yükleniyor...',
     empty_title: 'Henüz materyal bulunamadı',
     empty_subtitle:
@@ -714,7 +740,6 @@ const UI_TRANSLATIONS = {
     learn_subtitle:
       'Barîn ve Çiyager ile adım adım Kürtçe öğren: önce alfabe, sonra selamlaşma ve tanışma.',
     learn_xp_label: 'XP',
-    learn_streak_suffix: 'Gün Seri',
     learn_done_badge: 'Aşama Tamamlandı',
     learn_stage_prefix: 'Aşama',
     learn_win_title: 'Tebrikler! Aşamayı başarıyla tamamladın.',
@@ -786,7 +811,6 @@ const UI_TRANSLATIONS = {
     filter_media_all: 'All Media',
     reset_filters_btn: 'Reset Filters',
     list_all_title: 'All Materials',
-    list_count_suffix: 'materials',
     loading_text: 'Loading materials...',
     empty_title: 'No materials found',
     empty_subtitle:
@@ -805,7 +829,6 @@ const UI_TRANSLATIONS = {
     learn_subtitle:
       'Learn Kurdish step by step with Barîn and Çiyager: the alphabet first, then greetings and meeting people.',
     learn_xp_label: 'XP',
-    learn_streak_suffix: 'Day Streak',
     learn_done_badge: 'Units Done',
     learn_stage_prefix: 'Stage',
     learn_win_title: 'Well done! You completed the stage.',
@@ -877,7 +900,6 @@ const UI_TRANSLATIONS = {
     filter_media_all: 'Alle Medien',
     reset_filters_btn: 'Filter zurücksetzen',
     list_all_title: 'Alle Materialien',
-    list_count_suffix: 'Materialien',
     loading_text: 'Materialien werden geladen...',
     empty_title: 'Noch keine Materialien gefunden',
     empty_subtitle:
@@ -896,7 +918,6 @@ const UI_TRANSLATIONS = {
     learn_subtitle:
       'Lerne Kurdisch Schritt für Schritt mit Barîn und Çiyager: zuerst das Alphabet, dann Begrüßungen und Kennenlernen.',
     learn_xp_label: 'XP',
-    learn_streak_suffix: 'Tage Serie',
     learn_done_badge: 'Einheiten fertig',
     learn_stage_prefix: 'Stufe',
     learn_win_title: 'Geschafft! Du hast die Stufe erfolgreich abgeschlossen.',
@@ -968,7 +989,6 @@ const UI_TRANSLATIONS = {
     filter_media_all: 'Tous les médias',
     reset_filters_btn: 'Réinitialiser les filtres',
     list_all_title: 'Toutes les ressources',
-    list_count_suffix: 'ressources',
     loading_text: 'Chargement des ressources...',
     empty_title: 'Aucune ressource trouvée',
     empty_subtitle:
@@ -987,7 +1007,6 @@ const UI_TRANSLATIONS = {
     learn_subtitle:
       'Apprenez le kurde pas à pas avec Barîn et Çiyager : d’abord l’alphabet, puis les salutations et les présentations.',
     learn_xp_label: 'XP',
-    learn_streak_suffix: 'Jours de suite',
     learn_done_badge: 'Unités terminées',
     learn_stage_prefix: 'Étape',
     learn_win_title: 'Bravo ! Vous avez terminé l’étape.',
@@ -1059,7 +1078,6 @@ const UI_TRANSLATIONS = {
     filter_media_all: 'Tutti i media',
     reset_filters_btn: 'Reimposta filtri',
     list_all_title: 'Tutti i materiali',
-    list_count_suffix: 'materiali',
     loading_text: 'Caricamento materiali...',
     empty_title: 'Nessun materiale trovato',
     empty_subtitle:
@@ -1078,7 +1096,6 @@ const UI_TRANSLATIONS = {
     learn_subtitle:
       'Impara il curdo passo dopo passo con Barîn e Çiyager: prima l’alfabeto, poi i saluti e le presentazioni.',
     learn_xp_label: 'XP',
-    learn_streak_suffix: 'Giorni di fila',
     learn_done_badge: 'Unità completate',
     learn_stage_prefix: 'Fase',
     learn_win_title: 'Ottimo! Hai completato la fase.',
@@ -1150,7 +1167,6 @@ const UI_TRANSLATIONS = {
     filter_media_all: 'كل أنواع الوسائط',
     reset_filters_btn: 'إعادة ضبط التصفية',
     list_all_title: 'كل المواد',
-    list_count_suffix: 'مادة',
     loading_text: 'جارٍ تحميل المواد...',
     empty_title: 'لم يتم العثور على مواد',
     empty_subtitle:
@@ -1169,7 +1185,6 @@ const UI_TRANSLATIONS = {
     learn_subtitle:
       'تعلّم الكردية خطوة بخطوة مع بارين وچياگر: الأبجدية أولاً، ثم التحية والتعارف.',
     learn_xp_label: 'XP',
-    learn_streak_suffix: 'أيام متتالية',
     learn_done_badge: 'وحدات مكتملة',
     learn_stage_prefix: 'المرحلة',
     learn_win_title: 'أحسنت! أكملت المرحلة.',
@@ -1241,7 +1256,6 @@ const UI_TRANSLATIONS = {
     filter_media_all: 'همه رسانه‌ها',
     reset_filters_btn: 'پاک کردن فیلترها',
     list_all_title: 'همه مطالب',
-    list_count_suffix: 'مطلب',
     loading_text: 'در حال بارگذاری مطالب...',
     empty_title: 'مطلبی پیدا نشد',
     empty_subtitle:
@@ -1260,7 +1274,6 @@ const UI_TRANSLATIONS = {
     learn_subtitle:
       'کردی را قدم به قدم با بارین و چیاگر یاد بگیرید: اول الفبا، بعد سلام و احوال‌پرسی و آشنایی.',
     learn_xp_label: 'XP',
-    learn_streak_suffix: 'روز پیاپی',
     learn_done_badge: 'واحدهای تمام‌شده',
     learn_stage_prefix: 'مرحله',
     learn_win_title: 'آفرین! مرحله را تمام کردی.',
@@ -4355,6 +4368,8 @@ export default function App() {
   const dictLoadedRef = useRef(false);
   const [dictOnlyFavorites, setDictOnlyFavorites] = useState(false);
   const [dictTotalWords, setDictTotalWords] = useState(0);
+  // Heta hejmara giştî ji serverê neyê, "164 peyv" (ferhenga piçûk a hundirîn) nayê nivîsandin.
+  const [dictStatsDone, setDictStatsDone] = useState(false);
   const [dictLetterCounts, setDictLetterCounts] = useState(() => new Map());
   const [dictRefreshKey, setDictRefreshKey] = useState(0);
   const [dictForms, setDictForms] = useState({ q: '', rows: [] });
@@ -4584,6 +4599,7 @@ export default function App() {
     } catch {
       setDictLoadError(true);
     }
+    setDictStatsDone(true);
   }, []);
 
   useEffect(() => {
@@ -6089,6 +6105,7 @@ export default function App() {
         menuOpen={menuOpen}
         setMenuOpen={setMenuOpen}
         paths={VIEW_PATHS}
+        ebookSoon={ebookMaterials.length === 0}
       />
 
       {showLangWelcome && (
@@ -6124,6 +6141,7 @@ export default function App() {
             lessonsDone={homeLessonsDone}
             wordOfDay={homeWordOfDay}
             categoryLabel={categoryLabelBySlug}
+            showEbookShelf={!loading && ebookMaterials.length > 0}
             onNavigate={navigateTo}
             onSearch={(q) => {
               setDictOnlyFavorites(false);
@@ -6176,6 +6194,8 @@ export default function App() {
           <TeacherPage
             t={siteText}
             guideCount={guideMaterialsCount}
+            loading={loading}
+            loadingLabel={ui.loading_text}
             isAdmin={isAdmin}
             onShowGuides={() => {
               setSelectedCategory('all');
@@ -6365,7 +6385,7 @@ export default function App() {
                       <option value="all">{ui.filter_level_all}</option>
                       {DEFAULT_LEVELS.map((lvl) => (
                         <option key={lvl} value={lvl}>
-                          {lvl}
+                          {levelDisplayName(lvl, siteText)}
                         </option>
                       ))}
                     </select>
@@ -6408,9 +6428,13 @@ export default function App() {
                     <h2 className="text-lg sm:text-xl font-black text-slate-900">
                       {ui.list_all_title}
                     </h2>
-                    <span className="text-xs font-extrabold text-slate-500">
-                      {filteredMaterials.length} {ui.list_count_suffix}
-                    </span>
+                    {loading ? (
+                      <span aria-hidden="true" className="h-4 w-20 rounded bg-slate-200 animate-pulse" />
+                    ) : (
+                      <span className="text-xs font-extrabold text-slate-500">
+                        {materialsCountText(selectedLang, filteredMaterials.length)}
+                      </span>
+                    )}
                   </div>
 
                   {dbError && (
@@ -6421,8 +6445,24 @@ export default function App() {
                   )}
 
                   {loading ? (
-                    <div className="p-10 text-center text-sm font-bold text-slate-500 bg-white rounded-2xl border border-slate-200">
-                      {ui.loading_text}
+                    <div
+                      role="status"
+                      aria-label={ui.loading_text}
+                      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+                    >
+                      {[0, 1, 2].map((n) => (
+                        <div key={n} aria-hidden="true" className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+                          <div className="h-44 bg-slate-100 animate-pulse" />
+                          <div className="p-4 space-y-2.5">
+                            <div className="h-3 w-16 rounded bg-slate-200 animate-pulse" />
+                            <div className="h-4 w-2/3 rounded bg-slate-200 animate-pulse" />
+                          </div>
+                          <div className="px-4 pb-4 pt-2 border-t border-slate-100 flex justify-between">
+                            <div className="h-3 w-24 rounded bg-slate-100 animate-pulse" />
+                            <div className="h-7 w-24 rounded-xl bg-slate-200 animate-pulse" />
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   ) : filteredMaterials.length === 0 ? (
                     <div className="p-10 text-center space-y-3 bg-white rounded-2xl border border-slate-200">
@@ -6432,13 +6472,15 @@ export default function App() {
                       <p className="text-xs text-slate-500 max-w-md mx-auto">
                         {ui.empty_subtitle}
                       </p>
-                      <button
-                        type="button"
-                        onClick={() => navigateTo('admin')}
-                        className="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-extrabold"
-                      >
-                        {ui.empty_button}
-                      </button>
+                      {isAdmin && (
+                        <button
+                          type="button"
+                          onClick={() => navigateTo('admin')}
+                          className="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-extrabold"
+                        >
+                          {ui.empty_button}
+                        </button>
+                      )}
                     </div>
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -6456,7 +6498,7 @@ export default function App() {
                                   className="w-full h-full object-cover"
                                 />
                               ) : (
-                                <BookOpen className="w-10 h-10 text-slate-400" />
+                                <MaterialCoverPlaceholder item={item} />
                               )}
                               <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-900/80 text-white text-[11px] font-extrabold">
                                 {getMediaTypeLabel(item.media_type)}
@@ -6469,8 +6511,8 @@ export default function App() {
                             </div>
 
                             <div className="p-4 space-y-2">
-                              <div className="text-[11px] font-extrabold uppercase text-brand-700">
-                                {item.category}
+                              <div className="text-[11px] font-extrabold text-brand-700">
+                                {categoryLabelBySlug(item.category)}
                               </div>
                               <h3 className="text-base font-extrabold text-slate-900 line-clamp-2">
                                 {item.title}
@@ -6485,7 +6527,7 @@ export default function App() {
 
                           <div className="px-4 pb-4 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
                             <div className="text-[11px] font-bold text-slate-500">
-                              {item.level || ''}
+                              {item.level ? levelDisplayName(item.level, siteText) : ''}
                             </div>
                             <button
                               type="button"
@@ -6525,7 +6567,7 @@ export default function App() {
                   {xp} {ui.learn_xp_label}
                 </span>
                 <span className="px-3 py-1.5 rounded-xl bg-sun-50 text-sun-700 border border-sun-200">
-                  {streak} {ui.learn_streak_suffix}
+                  🔥 {streakText(selectedLang, streak)}
                 </span>
                 <span className="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">
                   {completedUnits.length} {ui.learn_done_badge}
@@ -7021,8 +7063,17 @@ export default function App() {
                 )}
 
                 {dictLoading && showList && dictSearch.total === 0 && (
-                  <div className="p-4 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold text-center">
-                    {ft.loading}
+                  <div
+                    role="status"
+                    aria-label={ft.loading}
+                    className="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-100 overflow-hidden"
+                  >
+                    {[0, 1, 2, 3, 4].map((n) => (
+                      <div key={n} aria-hidden="true" className="px-4 py-3.5 flex items-center gap-3">
+                        <span className="h-4 w-28 rounded bg-slate-200 animate-pulse" />
+                        <span className="h-3 flex-1 max-w-[16rem] rounded bg-slate-100 animate-pulse" />
+                      </div>
+                    ))}
                   </div>
                 )}
 
@@ -7080,9 +7131,13 @@ export default function App() {
                         >
                           {ft.browse}
                         </button>
-                        <span className="text-xs font-bold text-slate-500">
-                          {(dictTotalWords || allDictionaryWords.length).toLocaleString('tr-TR')} {ft.words}
-                        </span>
+                        {dictTotalWords ? (
+                          <span className="text-xs font-bold text-slate-500">
+                            {dictTotalWords.toLocaleString('tr-TR')} {ft.words}
+                          </span>
+                        ) : !dictStatsDone ? (
+                          <span aria-hidden="true" className="h-3.5 w-24 rounded bg-slate-200 animate-pulse" />
+                        ) : null}
                       </div>
                     </div>
                   </div>
@@ -7093,10 +7148,12 @@ export default function App() {
                     <div className="flex flex-wrap items-center justify-between gap-2 px-1">
                       <h2 className="text-sm font-black text-slate-800">
                         {isSearching ? ft.results : ft.allWords}
-                        <span className="ml-2 text-xs font-extrabold text-slate-500">
-                          {dictSearch.total}
-                          {dictSearch.totalPlus ? '+' : ''} {isSearching ? '' : ft.words}
-                        </span>
+                        {dictLoading && dictSearch.total === 0 ? null : (
+                          <span className="ms-2 text-xs font-extrabold text-slate-500">
+                            {dictSearch.total}
+                            {dictSearch.totalPlus ? '+' : ''} {isSearching ? '' : ft.words}
+                          </span>
+                        )}
                       </h2>
                       {hasFilters && (
                         <button
@@ -7400,6 +7457,8 @@ export default function App() {
         paths={VIEW_PATHS}
         languageOptions={LANGUAGE_OPTIONS}
         onLang={setSelectedLang}
+        isAdmin={isAdmin}
+        ebookSoon={ebookMaterials.length === 0}
       />
 
       <BottomBar t={siteText} activeView={activeView} onNavigate={navigateTo} paths={VIEW_PATHS} />

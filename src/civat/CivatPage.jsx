@@ -148,6 +148,17 @@ function JoinForm({ t, lang, token, initialName = '', initialIntro = '', onDone,
         name="website"
         className="absolute -left-[9999px] w-px h-px opacity-0"
       />
+      {/* Kurallar onay kutularının hemen üstünde: öğrenci kutuyu işaretlemeden önce okur. */}
+      <section aria-labelledby="civat-form-rules" className="rounded-xl bg-[#F4F0EA] border border-sand p-4 space-y-2">
+        <h3 id="civat-form-rules" className="font-display font-black text-lg text-ink">
+          {t.civat_rules_title}
+        </h3>
+        <ol className="list-decimal ps-5 space-y-1 text-[15px] text-ink">
+          {[1, 2, 3, 4, 5].map((n) => (
+            <li key={n}>{t[`civat_rule${n}`]}</li>
+          ))}
+        </ol>
+      </section>
       <label className="flex items-start gap-3 text-[15px] text-ink">
         <input type="checkbox" checked={ageOk} onChange={(e) => setAgeOk(e.target.checked)} className="mt-1 w-5 h-5 accent-brand-700" />
         <span>{t.civat_age_ok}</span>
@@ -682,7 +693,7 @@ export default function CivatPage({ t, lang, isAdmin, onOpenAdmin }) {
       )}
 
       {(status === 'none' || canRetry || (status === 'pending' && editing)) && (
-        <div className="grid gap-4 md:grid-cols-2 items-start">
+        <div className="max-w-2xl">
           <div className="space-y-4">
             <JoinForm
               t={t}
@@ -708,7 +719,6 @@ export default function CivatPage({ t, lang, isAdmin, onOpenAdmin }) {
               />
             )}
           </div>
-          <Rules t={t} />
         </div>
       )}
 

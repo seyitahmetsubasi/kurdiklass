@@ -16,6 +16,7 @@ import {
 } from './lessonNav';
 import { characterName, getLearnTexts, localizeUnit } from './i18n';
 import { currentLessonIdsFor, focusAfterLesson } from './pathNav';
+import { streakText } from '../plural';
 import {
   MAX_HEARTS,
   XP_LESSON,
@@ -1782,7 +1783,7 @@ export default function LearnPath({
         </div>
         <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold">
           <span className="px-3 py-1.5 rounded-xl bg-orange-50 text-orange-800 border border-orange-200">
-            🔥 {streak} {t.streak}
+            🔥 {streakText(selectedLang, streak)}
           </span>
           <span
             className="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 flex items-center gap-1"

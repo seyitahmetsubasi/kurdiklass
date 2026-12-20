@@ -98,6 +98,8 @@ export default function HomePage({
   lessonsDone,
   wordOfDay,
   categoryLabel,
+  // E-Pirtûk hîn vala ye: refikên "di demek nêzîk de" li Destpêkê nayên nîşandan.
+  showEbookShelf = true,
   onNavigate,
   onSearch,
   onLetter,
@@ -406,6 +408,7 @@ export default function HomePage({
       </section>
 
       {/* E-Pirtûk */}
+      {showEbookShelf && (
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         <div className="flex flex-wrap justify-between items-baseline gap-2 mb-2.5">
           <h2 className="font-display font-black text-2xl sm:text-[28px]">{t.ebook_title}</h2>
@@ -416,6 +419,7 @@ export default function HomePage({
         <p className="mb-5 text-base leading-relaxed text-muted max-w-2xl">{t.ebook_sub}</p>
         <BookShelf t={t} onPick={() => onNavigate('ebook')} />
       </section>
+      )}
 
       {/* Mamoste */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-14">
