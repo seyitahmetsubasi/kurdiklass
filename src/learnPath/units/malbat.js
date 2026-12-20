@@ -21,7 +21,7 @@ import guide from './malbat.guide';
 // Wêne: public/malbat/<id>.svg. Dara malbatê her car ji çavê Barînê ye
 // (wêneyê wê yê rastîn); kesê ku tê nasandin bi zer tê nîşandan.
 // Wêneyên ku bikarhêner şandine (2026-12-19): ev peyv wêneyên .webp bikar tînin.
-const PHOTO = new Set(['cav', 'por', 'res', 'direj', 'kurt', 'kec', 'kur', 'sin', 'malbat']);
+const PHOTO = new Set(['cav', 'por', 'res', 'direj', 'kurt', 'kec', 'kur', 'sin', 'malbat', 'wene']);
 const pic = (id) => `/malbat/${id}.${PHOTO.has(id) ? 'webp' : 'svg'}`;
 const scene = (word, icon) => ({ icon, picture: pic(word), tone: 'day', caption: word });
 

@@ -22,8 +22,8 @@ describe('karakter wêne', () => {
     }
   });
 
-  it('sahneyên SVG yên bi karakteran wêneyên xwe di hundir de hene (bê girêdana derve)', () => {
-    for (const file of ['malbat/wene.svg']) {
+  it('darên malbatê yên SVG wêneyên xwe di hundir de hene (bê girêdana derve)', () => {
+    for (const file of ['malbat/bav.svg', 'malbat/dayik.svg']) {
       const svg = fs.readFileSync(path.join(PUBLIC, file), 'utf8');
       expect(svg).toContain('href="data:image/webp;base64,');
       expect(svg).not.toMatch(/href="(https?:|\/)/);

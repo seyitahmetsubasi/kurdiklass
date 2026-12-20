@@ -154,9 +154,9 @@ describe('UNÎTE Malbat', () => {
     });
   });
 
-  test('Barîn û Çiyager di sahneya diyalogê de bi wêneyên xwe ne', () => {
+  test('sahneya diyalogê wêneyê ku bikarhêner şandiye ye (Barîn û Çiyager)', () => {
     const story = exercises().find((e) => e.type === 'story');
-    const svg = readFileSync(file(story.scene.picture), 'utf8');
-    expect((svg.match(/data:image\/webp;base64,/g) || []).length).toBeGreaterThanOrEqual(2);
+    expect(story.scene.picture).toBe('/malbat/wene.webp');
+    expect(existsSync(file(story.scene.picture))).toBe(true);
   });
 });
