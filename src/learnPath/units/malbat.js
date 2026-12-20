@@ -92,7 +92,7 @@ const malbat = {
           scene: scene('bav', '👨'),
           lines: [say('ciyager', 's5', 'Ev zilam kî ye?'), say('barin', 's6', 'Ev bavê min e.'), say('barin', 'bav_cav', 'Çavên wî qehweyî ne.')]
         },
-        { type: 'picture', word: 'bav', options: ['dayik', 'bav', 'malbat'] },
+        { type: 'picture', ask: 'who', word: 'bav', options: ['dayik', 'bav', 'malbat'] },
         {
           type: 'intro',
           word: 'xwisk',
@@ -105,7 +105,7 @@ const malbat = {
           scene: scene('bira', '👦'),
           lines: [say('ciyager', 'bira_q', 'Birayê te heye?'), say('barin', 'bira_a', 'Erê, birayekî min heye.')]
         },
-        { type: 'picture', word: 'bira', options: ['xwisk', 'bira', 'bav'] },
+        { type: 'picture', ask: 'who', word: 'bira', options: ['xwisk', 'bira', 'bav'] },
         { type: 'fill', word: 'dayik', options: ['dayik', 'bav', 'bira'] },
         { type: 'fill', word: 'bav', options: ['xwisk', 'bav', 'dayik'] },
         { type: 'fill', word: 'xwisk', options: ['bira', 'dayik', 'xwisk'] },
@@ -135,7 +135,7 @@ const malbat = {
           lines: [say('barin', 'bapir_ev', 'Ev bapîrê min e.'), say('barin', 'bapir_ki', 'Ew bavê bavê min e.')]
         },
         { type: 'translate', dir: 'ku-x', word: 'bapir', options: ['dapir', 'bapir', 'bav'] },
-        { type: 'picture', word: 'dapir', options: ['dapir', 'bapir', 'dayik'] },
+        { type: 'picture', ask: 'who', word: 'dapir', options: ['dapir', 'bapir', 'dayik'] },
         {
           type: 'intro',
           word: 'kur',
@@ -148,7 +148,7 @@ const malbat = {
           scene: scene('kec', '👧'),
           lines: [say('ciyager', 'ew_ji_kur', 'Ew jî kur e?'), say('barin', 'ew_kec', 'Na, ew keç e.')]
         },
-        { type: 'picture', word: 'kec', options: ['kur', 'kec', 'dapir'] },
+        { type: 'picture', ask: 'who', word: 'kec', options: ['kur', 'kec', 'dapir'] },
         { type: 'fill', word: 'dapir', options: ['dapir', 'bapir', 'dayik'] },
         { type: 'fill', word: 'bapir', options: ['bav', 'bapir', 'dapir'] },
         { type: 'fill', word: 'kur', options: ['kur', 'kec', 'bira'] },
@@ -189,7 +189,7 @@ const malbat = {
           lines: [say('barin', 'met_ev', 'Ev meta min e. Ew xwişka bavê min e.')]
         },
         { type: 'translate', dir: 'ku-x', word: 'ap', options: ['xal', 'ap', 'bav'] },
-        { type: 'picture', word: 'met', options: ['met', 'xalti', 'dayik'] },
+        { type: 'picture', ask: 'who', word: 'met', options: ['met', 'xalti', 'dayik'] },
         {
           type: 'intro',
           word: 'xal',
@@ -202,7 +202,7 @@ const malbat = {
           scene: scene('xalti', '👩'),
           lines: [say('barin', 'xalti_ev', 'Ev xaltiya min e. Ew xwişka diya min e.')]
         },
-        { type: 'picture', word: 'xal', options: ['ap', 'xal', 'bapir'] },
+        { type: 'picture', ask: 'who', word: 'xal', options: ['ap', 'xal', 'bapir'] },
         { type: 'fill', word: 'ap', options: ['ap', 'xal', 'met'] },
         { type: 'fill', word: 'met', options: ['xalti', 'met', 'ap'] },
         { type: 'fill', word: 'xal', options: ['xal', 'ap', 'bav'] },
@@ -249,7 +249,7 @@ const malbat = {
           lines: [say('barin', 'dotmam_ev', 'Ev dotmama min e. Ew keça apê min e.'), say('barin', 'dotmam_nav', 'Navê wê Roza ye.')]
         },
         { type: 'translate', dir: 'ku-x', word: 'pismam', options: ['pismam', 'dotmam', 'bira'] },
-        { type: 'picture', word: 'dotmam', options: ['dotmam', 'pismam', 'xwisk'] },
+        { type: 'picture', ask: 'who', word: 'dotmam', options: ['dotmam', 'pismam', 'xwisk'] },
         { type: 'fill', word: 'pismam', options: ['pismam', 'dotmam', 'ap'] },
         { type: 'fill', word: 'dotmam', options: ['met', 'pismam', 'dotmam'] },
         {
@@ -299,7 +299,7 @@ const malbat = {
           scene: scene('res', '⚫'),
           lines: [say('ciyager', 'res_q', 'Porê wê reş e?'), say('barin', 'res_a', 'Erê, porê wê reş e.')]
         },
-        { type: 'picture', word: 'res', options: ['res', 'sin', 'kurt'] },
+        { type: 'picture', ask: 'hair_color', word: 'res', options: ['res', 'sin', 'kurt'] },
         {
           type: 'intro',
           word: 'direj',
@@ -312,7 +312,7 @@ const malbat = {
           scene: scene('kurt', '📐'),
           lines: [say('barin', 'kurt_le', 'Lê xwişka min kurt e.')]
         },
-        { type: 'picture', word: 'kurt', options: ['direj', 'kurt', 'sin'] },
+        { type: 'picture', ask: 'tall_short', word: 'kurt', options: ['direj', 'kurt', 'sin'] },
         { type: 'fill', word: 'cav', options: ['cav', 'por', 'sin'] },
         { type: 'fill', word: 'res', options: ['sin', 'res', 'kurt'] },
         { type: 'fill', word: 'direj', options: ['direj', 'kurt', 'res'] },
@@ -352,6 +352,8 @@ const malbat = {
         {
           type: 'dialogue',
           ask: 'reply',
+          // Pirs li ser diya Barînê ye: wêneyê wê.
+          scene: { icon: '👩', picture: pic('dayik'), tone: 'day' },
           lines: [say('ciyager', 's3', 'Navê wê çi ye?'), { who: 'barin', blank: true }],
           answer: 'Navê wê Xecê ye.',
           choices: ['Navê wê Xecê ye.', 'Ev diya min e.', 'Ev bavê min e.']
@@ -376,6 +378,8 @@ const malbat = {
         {
           type: 'dialogue',
           ask: 'reply',
+          // Pirs li ser Rojînê (xwişka Barînê) ye: wêneyê wê yê ku Seyit Ahmet şandiye.
+          scene: { icon: '👧', picture: pic('res'), tone: 'day' },
           lines: [say('ciyager', 's9', 'Ew keseke çawa ye?'), { who: 'barin', blank: true }],
           answer: 'Porê wê reş e û çavên wê şîn in. Ew yeka gelekî xweşik û baş e.',
           choices: [
@@ -397,7 +401,7 @@ const malbat = {
         { type: 'match', words: ['dayik', 'bav', 'dapir', 'bapir', 'malbat'] },
         { type: 'fill', word: 'xwisk', options: ['xwisk', 'bira', 'met'] },
         { type: 'translate', dir: 'x-ku', word: 'xal', options: ['ap', 'xal', 'bapir', 'pismam'] },
-        { type: 'picture', word: 'met', options: ['met', 'xalti', 'dotmam'] },
+        { type: 'picture', ask: 'who', word: 'met', options: ['met', 'xalti', 'dotmam'] },
         { type: 'fill', word: 'cav', options: ['cav', 'por', 'res'] },
         { type: 'order', word: 'ap', text: 'Ew birayê bavê min e.', t: 'ap_ki', extra: ['diya', 'meta'] },
         { type: 'translate', dir: 'x-ku', word: 'xalti', options: ['met', 'dapir', 'xalti', 'dayik'] },

@@ -111,7 +111,7 @@ const karupise = {
             { who: 'ciyager', text: 'Li vir du pirtûk hene.', s: 'du' }
           ]
         },
-        { type: 'picture', word: 'du', options: ['yek', 'du', 'se'] },
+        { type: 'picture', ask: 'count', word: 'du', options: ['yek', 'du', 'se'] },
         {
           type: 'intro',
           word: 'se',
@@ -136,13 +136,13 @@ const karupise = {
         { type: 'intro', word: 'car', scene: scene('car', '🔢'), lines: [{ who: 'barin', text: 'Yek, du, sê, çar.', t: 'jimar4' }] },
         { type: 'intro', word: 'penc', scene: scene('penc', '🔢'), lines: [] },
         { type: 'translate', dir: 'ku-x', word: 'car', options: ['car', 'penc', 'se'] },
-        { type: 'picture', word: 'penc', options: ['car', 'penc', 'ses'] },
+        { type: 'picture', ask: 'count', word: 'penc', options: ['car', 'penc', 'ses'] },
         { type: 'intro', word: 'ses', scene: scene('ses', '🔢'), lines: [] },
         { type: 'intro', word: 'heft', scene: scene('heft', '🔢'), lines: [] },
         { type: 'match', words: ['car', 'penc', 'ses', 'heft'] },
         { type: 'intro', word: 'hest', scene: scene('hest', '🔢'), lines: [] },
         { type: 'intro', word: 'neh', scene: scene('neh', '🔢'), lines: [] },
-        { type: 'picture', word: 'neh', options: ['hest', 'neh', 'heft'] },
+        { type: 'picture', ask: 'count', word: 'neh', options: ['hest', 'neh', 'heft'] },
         { type: 'intro', word: 'deh', scene: scene('deh', '🔢'), lines: [{ who: 'ciyager', text: 'Deh mamoste hene.', t: 's7' }] },
         { type: 'translate', dir: 'x-ku', word: 'hest', options: ['hest', 'ses', 'neh', 'car'] },
         {
@@ -177,11 +177,12 @@ const karupise = {
         { type: 'intro', word: 'hejdeh', scene: scene('hejdeh', '🔢'), lines: [] },
         { type: 'intro', word: 'nozdeh', scene: scene('nozdeh', '🔢'), lines: [] },
         { type: 'match', words: ['sanzdeh', 'hivdeh', 'hejdeh', 'nozdeh'] },
-        { type: 'intro', word: 'bist', scene: scene('bist', '🔢'), lines: [{ who: 'ciyager', text: 'Li vir bîst kursî hene.', t: 'bist_kursi' }] },
+        // Rêza "bîst kursî": wêne 20 kursiyan nîşan dide (ji wêneyê 5 kursiyên Seyit Ahmet).
+        { type: 'intro', word: 'bist', scene: { ...scene('bist', '🔢'), picture: '/karupise/bist-kursi.webp' }, lines: [{ who: 'ciyager', text: 'Li vir bîst kursî hene.', t: 'bist_kursi' }] },
         { type: 'intro', word: 'si', scene: scene('si', '🔢'), lines: [] },
         { type: 'intro', word: 'cil', scene: scene('cil', '🔢'), lines: [] },
         { type: 'intro', word: 'penci', scene: scene('penci', '🔢'), lines: [] },
-        { type: 'picture', word: 'cil', options: ['cil', 'car', 'cardeh'] },
+        { type: 'picture', ask: 'count', word: 'cil', options: ['cil', 'car', 'cardeh'] },
         { type: 'intro', word: 'sest', scene: scene('sest', '🔢'), lines: [] },
         { type: 'intro', word: 'hefte', scene: scene('hefte', '🔢'), lines: [] },
         { type: 'intro', word: 'heste', scene: scene('heste', '🔢'), lines: [] },
@@ -189,8 +190,9 @@ const karupise = {
         { type: 'intro', word: 'sed', scene: scene('sed', '🔢'), lines: [] },
         { type: 'match', words: ['bist', 'si', 'cil', 'penci', 'sest'] },
         { type: 'match', words: ['hefte', 'heste', 'nod', 'sed', 'deh'] },
-        { type: 'order', word: 'bist', text: 'Li vir bîst kursî hene.', t: 'bist_kursi', extra: ['sî', 'heye'] },
-        { type: 'order', word: 'si', text: 'Li dibistana me sî mamoste hene.', t: 'si_mamoste', extra: ['çil', 'heye'] },
+        { type: 'order', word: 'bist', picture: '/karupise/bist-kursi.webp', text: 'Li vir bîst kursî hene.', t: 'bist_kursi', extra: ['sî', 'heye'] },
+        // "sî mamoste": wêne 30 mamosteyan nîşan dide (ji wêneyê 10 mamosteyên Seyit Ahmet).
+        { type: 'order', word: 'si', picture: '/karupise/si-mamoste.webp', text: 'Li dibistana me sî mamoste hene.', t: 'si_mamoste', extra: ['çil', 'heye'] },
         { type: 'translate', dir: 'x-ku', word: 'sed', options: ['sed', 'deh', 'nod', 'hest'] }
       ]
     },
@@ -220,7 +222,7 @@ const karupise = {
             { who: 'barin', text: 'Bavê min endazyar e.', s: 'endazyar' }
           ]
         },
-        { type: 'picture', word: 'endazyar', options: ['endazyar', 'bijisk', 'karker'] },
+        { type: 'picture', ask: 'job', word: 'endazyar', options: ['endazyar', 'bijisk', 'karker'] },
         {
           type: 'intro',
           word: 'karker',
@@ -434,7 +436,7 @@ const karupise = {
         { type: 'match', words: ['yek', 'bijisk', 'dibistan', 'heye'] },
         { type: 'fill', word: 'karker', options: ['karker', 'dikan', 'du'] },
         { type: 'translate', dir: 'x-ku', word: 'nexwesxane', options: ['dibistan', 'nexwesxane', 'dikan', 'karker'] },
-        { type: 'picture', word: 'se', options: ['yek', 'du', 'se'] },
+        { type: 'picture', ask: 'count', word: 'se', options: ['yek', 'du', 'se'] },
         { type: 'fill', word: 'tune', options: ['tune', 'heye', 'hene'] },
         { type: 'order', word: 'bijisk', text: 'Ew bijîşk e.', s: 'bijisk', extra: ['im', 'karker'] },
         { type: 'translate', dir: 'x-ku', word: 'endazyar', options: ['endazyar', 'karker', 'bijisk', 'yek'] },

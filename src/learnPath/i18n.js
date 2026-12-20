@@ -763,7 +763,13 @@ const PROMPTS = {
     q_type_word: '“{m}” bi Kurmancî binivîse.',
     q_type_image: 'Navê vê wêneyê binivîse.',
     q_type_blank: 'Peyva kêm binivîse.',
-    q_type_sentence: 'Vê hevokê bi Kurmancî binivîse.'
+    q_type_sentence: 'Vê hevokê bi Kurmancî binivîse.',
+    q_who: 'Ev kî ye?',
+    q_count: 'Çend hene?',
+    q_hair_color: 'Porê wê çi rengî ye?',
+    q_tall_short: 'Bejna wê dirêj e yan kurt e?',
+    q_says: '{name} çi dibêje?',
+    q_job: 'Ew çi karî dike?'
   },
   ZZA: {
     q_meaning: '“{w}” yanî çi?',
@@ -783,7 +789,13 @@ const PROMPTS = {
     q_type_word: '“{m}” bi Kurmancî binuse.',
     q_type_image: 'Nameyê na resimî binuse.',
     q_type_blank: 'Çekuya kêmi binuse.',
-    q_type_sentence: 'Na cumle bi Kurmancî binuse.'
+    q_type_sentence: 'Na cumle bi Kurmancî binuse.',
+    q_who: 'No kam o?',
+    q_count: 'Çend tene estê?',
+    q_hair_color: 'Porê aye çi reng o?',
+    q_tall_short: 'Bejna aye derg a yan kilm a?',
+    q_says: '{name} çi vano?',
+    q_job: 'O çi kar keno?'
   },
   CKB: {
     q_meaning: '«{w}» واتای چییە؟',
@@ -803,7 +815,13 @@ const PROMPTS = {
     q_type_word: '«{m}» بە کوردیی کورمانجی بنووسە.',
     q_type_image: 'ناوی ئەم وێنەیە بە کورمانجی بنووسە.',
     q_type_blank: 'وشە ونبووەکە بنووسە.',
-    q_type_sentence: 'ئەم ڕستەیە بە کوردیی کورمانجی بنووسە.'
+    q_type_sentence: 'ئەم ڕستەیە بە کوردیی کورمانجی بنووسە.',
+    q_who: 'ئەمە کێیە؟',
+    q_count: 'چەند دانە هەیە؟',
+    q_hair_color: 'قژی چ ڕەنگێکە؟',
+    q_tall_short: 'بەژنی درێژە یان کورتە؟',
+    q_says: '{name} چی دەڵێت؟',
+    q_job: 'ئەو چ کارێک دەکات؟'
   },
   TR: {
     q_meaning: '“{w}” ne demek?',
@@ -823,7 +841,13 @@ const PROMPTS = {
     q_type_word: '“{m}” Kurmancî olarak yaz.',
     q_type_image: 'Bu resmin adını Kurmancî yaz.',
     q_type_blank: 'Eksik kelimeyi yaz.',
-    q_type_sentence: 'Bu cümleyi Kurmancî yaz.'
+    q_type_sentence: 'Bu cümleyi Kurmancî yaz.',
+    q_who: 'Bu kim?',
+    q_count: 'Kaç tane var?',
+    q_hair_color: 'Saçı ne renk?',
+    q_tall_short: 'Boyu uzun mu, kısa mı?',
+    q_says: '{name} ne diyor?',
+    q_job: 'Ne iş yapıyor?'
   },
   EN: {
     q_meaning: 'What does “{w}” mean?',
@@ -843,7 +867,13 @@ const PROMPTS = {
     q_type_word: 'Write “{m}” in Kurmanji.',
     q_type_image: 'Write the name of this picture.',
     q_type_blank: 'Type the missing word.',
-    q_type_sentence: 'Write this sentence in Kurmanji.'
+    q_type_sentence: 'Write this sentence in Kurmanji.',
+    q_who: 'Who is this?',
+    q_count: 'How many are there?',
+    q_hair_color: 'What colour is her hair?',
+    q_tall_short: 'Is she tall or short?',
+    q_says: 'What is {name} saying?',
+    q_job: 'What is his job?'
   },
   DE: {
     q_meaning: 'Was bedeutet „{w}“?',
@@ -863,7 +893,13 @@ const PROMPTS = {
     q_type_word: 'Schreibe „{m}“ auf Kurmandschi.',
     q_type_image: 'Schreibe den Namen dieses Bildes.',
     q_type_blank: 'Schreibe das fehlende Wort.',
-    q_type_sentence: 'Schreibe diesen Satz auf Kurmandschi.'
+    q_type_sentence: 'Schreibe diesen Satz auf Kurmandschi.',
+    q_who: 'Wer ist das?',
+    q_count: 'Wie viele sind es?',
+    q_hair_color: 'Welche Farbe hat ihr Haar?',
+    q_tall_short: 'Ist sie groß oder klein?',
+    q_says: 'Was sagt {name}?',
+    q_job: 'Was ist er von Beruf?'
   },
   FR: {
     q_meaning: 'Que veut dire « {w} » ?',
@@ -883,7 +919,13 @@ const PROMPTS = {
     q_type_word: 'Écris « {m} » en kurmandji.',
     q_type_image: 'Écris le nom de cette image.',
     q_type_blank: 'Écris le mot manquant.',
-    q_type_sentence: 'Écris cette phrase en kurmandji.'
+    q_type_sentence: 'Écris cette phrase en kurmandji.',
+    q_who: 'Qui est-ce ?',
+    q_count: 'Il y en a combien ?',
+    q_hair_color: 'De quelle couleur sont ses cheveux ?',
+    q_tall_short: 'Est-elle grande ou petite ?',
+    q_says: 'Que dit {name} ?',
+    q_job: 'Quel est son métier ?'
   },
   IT: {
     q_meaning: 'Che cosa significa «{w}»?',
@@ -903,7 +945,13 @@ const PROMPTS = {
     q_type_word: 'Scrivi «{m}» in curmangi.',
     q_type_image: 'Scrivi il nome di questa immagine.',
     q_type_blank: 'Scrivi la parola mancante.',
-    q_type_sentence: 'Scrivi questa frase in curmangi.'
+    q_type_sentence: 'Scrivi questa frase in curmangi.',
+    q_who: 'Chi è?',
+    q_count: 'Quanti sono?',
+    q_hair_color: 'Di che colore sono i suoi capelli?',
+    q_tall_short: 'È alta o bassa?',
+    q_says: 'Che cosa dice {name}?',
+    q_job: 'Che lavoro fa?'
   },
   AR: {
     q_meaning: 'ما معنى «{w}»؟',
@@ -923,7 +971,13 @@ const PROMPTS = {
     q_type_word: 'اكتب «{m}» بالكرمانجية.',
     q_type_image: 'اكتب اسم هذه الصورة بالكرمانجية.',
     q_type_blank: 'اكتب الكلمة الناقصة.',
-    q_type_sentence: 'اكتب هذه الجملة بالكرمانجية.'
+    q_type_sentence: 'اكتب هذه الجملة بالكرمانجية.',
+    q_who: 'من هذا؟',
+    q_count: 'كم عددها؟',
+    q_hair_color: 'ما لون شعرها؟',
+    q_tall_short: 'هل هي طويلة أم قصيرة؟',
+    q_says: 'ماذا تقول {name}؟',
+    q_job: 'ما عمله؟'
   },
   FA: {
     q_meaning: '«{w}» یعنی چه؟',
@@ -943,7 +997,13 @@ const PROMPTS = {
     q_type_word: '«{m}» را به کرمانجی بنویس.',
     q_type_image: 'نام این تصویر را به کرمانجی بنویس.',
     q_type_blank: 'واژهٔ جاافتاده را بنویس.',
-    q_type_sentence: 'این جمله را به کرمانجی بنویس.'
+    q_type_sentence: 'این جمله را به کرمانجی بنویس.',
+    q_who: 'این کیست؟',
+    q_count: 'چند تا هست؟',
+    q_hair_color: 'موهایش چه رنگی است؟',
+    q_tall_short: 'قدش بلند است یا کوتاه؟',
+    q_says: '{name} چه می‌گوید؟',
+    q_job: 'شغلش چیست؟'
   }
 };
 
@@ -1175,7 +1235,8 @@ export function localizeUnit(unit, lang) {
         if (!ex.scene && byId.get(ex.word).icon) {
           return {
             type: 'picture',
-            prompt: P.q_image,
+            // `ask`: pirsa taybet a vê wêneyê (mînak "Ev kî ye?" ji bo kesan, "Çend hene?" ji bo hejmaran).
+            prompt: (ex.ask && fill(P[`q_${ex.ask}`] || '', { name: name(ex.who) })) || P.q_image,
             icon: byId.get(ex.word).icon,
             picture: byId.get(ex.word).picture,
             answer: ku(ex.word),

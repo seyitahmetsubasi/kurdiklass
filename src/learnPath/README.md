@@ -28,7 +28,7 @@ Soru cümleleri `i18n.js` içindeki şablonlardan otomatik oluşur.
 | type | Alanlar |
 | --- | --- |
 | `intro` | `word`, `scene`, `lines` (kalp harcamaz; anlam ve not `.text.js`'ten gelir) |
-| `picture` | `word` (doğru cevap), `scene`, `options` (kelime id'leri) |
+| `picture` | `word` (doğru cevap), `scene`, `options` (kelime id'leri), isteğe bağlı `ask` (`who` "Ev kî ye?", `count` "Çend hene?", `job`, `hair_color`, `tall_short`, `says` + `who`) — soru resme uysun diye |
 | `translate` | `dir` (`ku-x`: Kurmancî → anlam, `x-ku`: anlam → Kurmancî), `word`, `options` |
 | `build` | `word` (parçaları `words[].parts`), `tiles` (doğru parçalar + çeldiriciler) |
 | `match` | `words` (eşleşecek kelime id'leri) |

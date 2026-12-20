@@ -58,11 +58,12 @@ const WORDS = [
 ];
 
 // Kurt-rê ji bo rahênanan.
-const intro = (word, ask, answer, say) => ({
+// Ji bo kesan pirs "Ev kî ye?" e (mînak Endazyar), ji bo tiştan "Ev çi ye?".
+const intro = (word, ask, answer, say, question = 'Ev çi ye?') => ({
   type: 'intro',
   word,
   lines: [
-    { who: ask, text: 'Ev çi ye?' },
+    { who: ask, text: question },
     { who: answer, text: say }
   ]
 });
@@ -126,7 +127,7 @@ const alfabe = {
       title: 'E · Ê · F · G · H',
       icon: '🐎',
       exercises: [
-        intro('e', 'barin', 'ciyager', 'Ev endazyar e.'),
+        intro('e', 'barin', 'ciyager', 'Ev endazyar e.', 'Ev kî ye?'),
         intro('ee', 'ciyager', 'barin', 'Ev êlek e.'),
         letter('e', ['Ê', 'A', 'E']),
         letter('ee', ['E', 'Ê', 'Î']),

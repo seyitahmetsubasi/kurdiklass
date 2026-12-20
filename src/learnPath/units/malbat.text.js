@@ -63,7 +63,7 @@ const text = {
       cav: 'Çavên şîn.',
       por: 'Porê dirêj.',
       res: 'Porê reş.',
-      sin: 'Rengê şîn.',
+      sin: 'Çavên şîn ên Rojînê, xwişka Barînê.',
       direj: 'Kesekî dirêj.',
       kurt: 'Keseke kurt.',
       story: 'Barîn wêneyê malbata xwe nîşanî hevalê xwe Çiyager dide.'
@@ -124,7 +124,7 @@ const text = {
       cav: 'Çimê kewî.',
       por: 'Porro derg.',
       res: 'Porro sîya.',
-      sin: 'Rengê kewe.',
+      sin: 'Çimê kewe yê Rojîne, waya Barîne.',
       direj: 'Yew merdimo derg.',
       kurt: 'Yew merdimo kilm.',
       story: 'Barîn resimê keyeyê xo mojneno embazê xo Çiyagerî.'
@@ -257,7 +257,7 @@ const text = {
       cav: 'چاوی شین.',
       por: 'قژی درێژ.',
       res: 'قژی ڕەش.',
-      sin: 'ڕەنگی شین.',
+      sin: 'چاوە شینەکانی ڕۆژین، خوشکی بارین.',
       direj: 'کەسێکی درێژ.',
       kurt: 'کەسێکی کورت.',
       story: 'بارین وێنەی خێزانەکەی نیشانی هاوڕێکەی چیاگەر دەدات.'
@@ -390,7 +390,7 @@ const text = {
       cav: 'Mavi gözler.',
       por: 'Uzun saç.',
       res: 'Siyah saç.',
-      sin: 'Mavi renk.',
+      sin: 'Barîn’in kız kardeşi Rojîn’in mavi gözleri.',
       direj: 'Uzun boylu biri.',
       kurt: 'Kısa boylu biri.',
       story: 'Barîn, arkadaşı Çiyager’e aile fotoğrafını gösteriyor.'
@@ -523,7 +523,7 @@ const text = {
       cav: 'Blue eyes.',
       por: 'Long hair.',
       res: 'Black hair.',
-      sin: 'The colour blue.',
+      sin: 'The blue eyes of Rojîn, Barîn’s sister.',
       direj: 'A tall person.',
       kurt: 'A short person.',
       story: 'Barîn shows her friend Çiyager a photo of her family.'
@@ -656,7 +656,7 @@ const text = {
       cav: 'Blaue Augen.',
       por: 'Langes Haar.',
       res: 'Schwarzes Haar.',
-      sin: 'Die Farbe Blau.',
+      sin: 'Die blauen Augen von Rojîn, Barîns Schwester.',
       direj: 'Eine große Person.',
       kurt: 'Eine kleine Person.',
       story: 'Barîn zeigt ihrem Freund Çiyager ein Foto ihrer Familie.'
@@ -789,7 +789,7 @@ const text = {
       cav: 'Des yeux bleus.',
       por: 'Des cheveux longs.',
       res: 'Des cheveux noirs.',
-      sin: 'La couleur bleue.',
+      sin: 'Les yeux bleus de Rojîn, la sœur de Barîn.',
       direj: 'Une personne grande.',
       kurt: 'Une personne petite.',
       story: 'Barîn montre une photo de sa famille à son ami Çiyager.'
@@ -922,7 +922,7 @@ const text = {
       cav: 'Occhi azzurri.',
       por: 'Capelli lunghi.',
       res: 'Capelli neri.',
-      sin: 'Il colore blu.',
+      sin: 'Gli occhi azzurri di Rojîn, la sorella di Barîn.',
       direj: 'Una persona alta.',
       kurt: 'Una persona bassa.',
       story: 'Barîn mostra al suo amico Çiyager una foto della sua famiglia.'
@@ -1054,7 +1054,7 @@ const text = {
       cav: 'عيون زرقاء.',
       por: 'شعر طويل.',
       res: 'شعر أسود.',
-      sin: 'اللون الأزرق.',
+      sin: 'عينا روجين الزرقاوان، أخت بارين.',
       direj: 'شخص طويل.',
       kurt: 'شخص قصير.',
       story: 'بارين تُري صديقها چياگر صورة عائلتها.'
@@ -1186,7 +1186,7 @@ const text = {
       cav: 'چشم‌های آبی.',
       por: 'موی بلند.',
       res: 'موی سیاه.',
-      sin: 'رنگ آبی.',
+      sin: 'چشم‌های آبی روژین، خواهر بارین.',
       direj: 'یک آدم قدبلند.',
       kurt: 'یک آدم قدکوتاه.',
       story: 'بارین عکس خانواده‌اش را به دوستش چیاگر نشان می‌دهد.'

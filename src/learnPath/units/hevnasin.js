@@ -137,7 +137,7 @@ const hevnasin = {
           scene: scene('kefxwes', '😄'),
           lines: [{ who: 'ciyager', text: 'Ez îro kêfxweş im.', s: 'kefxwes' }]
         },
-        { type: 'picture', word: 'spas', options: ['spas', 'kefxwes', 'bas'] },
+        { type: 'picture', ask: 'says', who: 'barin', word: 'spas', options: ['spas', 'kefxwes', 'bas'] },
         { type: 'fill', word: 'bas', options: ['bas', 'bajar', 'spas'] },
         { type: 'fill', word: 'spas', options: ['nav', 'spas', 'bajar'] },
         { type: 'fill', word: 'kefxwes', options: ['heval', 'spas', 'kefxwes'] },
