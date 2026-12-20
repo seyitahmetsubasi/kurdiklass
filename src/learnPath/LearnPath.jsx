@@ -1155,7 +1155,7 @@ function MarkedLetter({ word, index, className }) {
 function WrongFeedback({ ex, value, t, speak = null }) {
   const fb = wrongFeedback(ex, value);
   return (
-    <div data-wrong-feedback className="text-rose-800 space-y-1.5 max-h-[38vh] overflow-y-auto">
+    <div data-wrong-feedback className="text-rose-800 space-y-1.5">
       <div>
         <span>{t.wrong_prefix}</span>{' '}
         <span className="font-black">
@@ -1223,7 +1223,7 @@ function WrongFeedback({ ex, value, t, speak = null }) {
             {': '}
             <GuideText text={fb.tip.title} />
           </summary>
-          <div className="pt-1 space-y-1 text-xs sm:text-sm font-semibold leading-relaxed text-slate-700">
+          <div className="pt-1 space-y-1 max-h-[30vh] overflow-y-auto text-xs sm:text-sm font-semibold leading-relaxed text-slate-700">
             {String(fb.tip.body)
               .split('\n')
               .map((line, li) => (
