@@ -17,6 +17,7 @@ import {
 import { characterName, getLearnTexts, localizeUnit } from './i18n';
 import { currentLessonIdsFor, focusAfterLesson } from './pathNav';
 import { streakText } from '../plural';
+import { wrongFeedback } from './explain';
 import {
   MAX_HEARTS,
   XP_LESSON,
@@ -1097,14 +1098,7 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, daily = 
               {t.correct}
             </span>
           )}
-          {status === 'wrong' && (
-            <span className="text-rose-800">
-              {t.wrong_prefix}{' '}
-              <span className="font-black">
-                <bdi>{answerText(ex)}</bdi>
-              </span>
-            </span>
-          )}
+          {status === 'wrong' && <WrongFeedback ex={ex} value={value} t={t} />}
           {speech && <SpeakButton text={speech.text} letter={!!speech.letter} label={t.listen} className="ms-2" />}
         </div>
         {PASSIVE_TYPES.has(ex?.type) || status !== 'answering' ? (
@@ -1131,6 +1125,105 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, daily = 
         )}
         </div>
       </div>
+    </div>
+  );
+}
+
+// Tîpek di peyvê de bi rengekî din (ji bo ravekirina tîpa şaş/rast).
+function MarkedLetter({ word, index, className }) {
+  const w = String(word || '');
+  return (
+    <>
+      {w.slice(0, index)}
+      <span className={`rounded px-0.5 ${className}`}>{w.charAt(index)}</span>
+      {w.slice(index + 1)}
+    </>
+  );
+}
+
+// Ravekirina bersiva şaş (wek Busuu / Babbel): bersiva rast bi wateya wê,
+// bersiva şagirt bi wateya wê, cihê şaş di hevokê de û nota Rêberê.
+function WrongFeedback({ ex, value, t }) {
+  const fb = wrongFeedback(ex, value);
+  return (
+    <div data-wrong-feedback className="text-rose-800 space-y-1.5 max-h-[38vh] overflow-y-auto">
+      <div>
+        <span>{t.wrong_prefix}</span>{' '}
+        <span className="font-black">
+          <bdi>{answerText(ex)}</bdi>
+        </span>
+        {fb?.answerGloss ? (
+          <span className="font-bold text-rose-700">
+            {' = '}
+            <bdi>{fb.answerGloss}</bdi>
+          </span>
+        ) : null}
+        {fb?.letter ? (
+          <span className="font-bold text-rose-700">
+            {' · '}
+            <bdi dir="ltr" lang="ku" className="font-black">
+              <MarkedLetter word={fb.letter.right} index={fb.letter.index} className="bg-emerald-100 text-emerald-800" />
+            </bdi>
+          </span>
+        ) : null}
+      </div>
+      {fb?.mine ? (
+        <div data-your-answer className="font-bold text-slate-700">
+          <span>{t.your_answer}</span>{' '}
+          <bdi className="font-black text-rose-700">{fb.mine.text}</bdi>
+          {fb.mine.gloss ? (
+            <>
+              {' = '}
+              <bdi>{fb.mine.gloss}</bdi>
+            </>
+          ) : null}
+        </div>
+      ) : null}
+      {fb?.letter ? (
+        <div data-your-answer className="font-bold text-slate-700">
+          <span>{t.your_answer}</span>{' '}
+          <bdi dir="ltr" lang="ku" className="font-black">
+            <MarkedLetter word={fb.letter.mine} index={fb.letter.index} className="bg-rose-200 text-rose-800" />
+          </bdi>
+        </div>
+      ) : null}
+      {fb?.tokens ? (
+        <div data-your-answer className="font-bold text-slate-700">
+          <span>{t.your_answer}</span>{' '}
+          <bdi dir="ltr" lang="ku" className="font-black">
+            {fb.tokens.map((tok, i) => (
+              <React.Fragment key={i}>
+                {i > 0 ? fb.joiner : null}
+                <span
+                  data-misplaced={tok.ok ? undefined : 'true'}
+                  className={tok.ok ? 'text-slate-800' : 'rounded px-0.5 bg-rose-200 text-rose-800 underline decoration-wavy'}
+                >
+                  {tok.text}
+                </span>
+              </React.Fragment>
+            ))}
+          </bdi>
+        </div>
+      ) : null}
+      {fb?.tip ? (
+        <details data-wrong-tip className="rounded-xl bg-white/80 border border-sun-300 px-2.5 py-1.5 text-slate-800">
+          <summary className="cursor-pointer font-extrabold text-slate-900">
+            <span aria-hidden>💡 </span>
+            <span>{t.guide_btn}</span>
+            {': '}
+            <GuideText text={fb.tip.title} />
+          </summary>
+          <div className="pt-1 space-y-1 text-xs sm:text-sm font-semibold leading-relaxed text-slate-700">
+            {String(fb.tip.body)
+              .split('\n')
+              .map((line, li) => (
+                <p key={li}>
+                  <GuideText text={line} />
+                </p>
+              ))}
+          </div>
+        </details>
+      ) : null}
     </div>
   );
 }

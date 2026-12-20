@@ -91,3 +91,14 @@ Kar û pîşe'den sonra gelen ünite (UNÎTE 3), 7 ders. Tablodaki "UNÎTE 3 –
 Resimler `public/malbat/*.svg`: akrabalık kelimeleri Barîn'in gerçek resmiyle küçük bir aile ağacı olarak çizildi, öğretilen kişi sarı çerçevede. Diyalog sahnesi (`wene.svg`) Barîn ve Çiyager'in kendi resimlerini kullanır. Hiçbir resimde kalp yok. Dilbilgisi notları: "-ê / -a" (bavê min, diya min), ap/met ve xal/xaltî, pismam/dotmam ve "kurê xalê min", kişi tarif etme (wê / wî, çavên … in).
 
 Seyit Ahmet'in gönderdiği resimler (2026-12-19): aile ağaçlarındaki 12 akraba (dayik, bav, xwişk, bira, dapîr, bapîr, ap, met, xal, xaltî, pismam, dotmam) artık onun portrelerinden kırpılmış yuvarlak resimlerle; aile fotoğrafı `malbat.webp` onun gönderdiği beş kişilik aile resmi (bav, dayik, Barîn, bira, Rojîn); 6. dersin diyalog sahnesi `wene.webp` onun gönderdiği resim (Barîn duvardaki aile fotoğrafını Çiyager'e gösteriyor). çav, por, reş, şîn, dirêj, kurt (dirêj ile aynı resim, erkek kardeş soluk, Rojîn öne çıkıyor), keç, kur için `public/malbat/<id>.webp`; Kar û pîşe'de bijîşk, karker, dibistan, nexweşxane, dikan, yek, du ve sê ("1", "2", "3" rozetleri kodla eklendi), heye (masa), hene (iki kalem, "2" rozeti kodla eklendi), tune (boş şişe) ve D7 sokak sahnesi kolan ve Hevnasîn'de mamoste, bajar, pirtûk, pênûs, nav (isim kartına "Çiyager" kodla yazıldı), heval, baş, kêfxweş, spas ve kurs (tahtaya "Kurdî" kodla yazıldı) için de `.webp` kullanılır (`pic()` içindeki `PHOTO` listesi). Kar û pîşe'deki endazyar resmi (`endazyar.svg`) Seyit Ahmet'in isteğiyle Malbat'taki bav: "Bavê min endazyar e". Rojîn (xwişk) Seyit Ahmet'in isteğiyle (2026-12-20) her resimde aynı görünüşte: uzun dalgalı siyah saç, mavi göz, kot ceket, krem tişört (`yeni-resimler/rojin-cavsin-yeni.png`); xwişk ağacı, reş ve çav (yüzün yakın planı) bu resimden. Kaynak dosyalar proje klasöründe `kurdiklass/yeni-resimler/`.
+
+## Bersiva şaş: ravekirin (`explain.js`)
+
+Wek Busuu / Babbel: gava şagirt şaş bersiv dide, li jêr "Bersiva rast" ev jî xuya dibin (bixweber, bê naveroka nû):
+
+- **Wate:** bersiva rast û bijartina şagirt bi wateya wan (`Av = su`). Di wergera `ku-x` de peyva Kurmancî ya bijartinê.
+- **Tîp (Alfabe):** peyv bi tîpa şagirt û bi tîpa rast (`Tîvir` / `Tivir`).
+- **build / order:** perçe/peyvên şagirt; yên ku ne li cihê xwe ne bi sor in (rêza herî dirêj a hevpar, LCS).
+- **Nota Rêberê:** heke not behsa peyvê dike (mînakên `{ word }`, mînakên `{ ku }` an `[peyv]` di nivîsê de). Ji bo wêne/werger/tîp tenê gava not her du peyvan (bijartin û bersiv) dide ber hev.
+
+`localizeUnit` ji her rahênanê re `explain: { gloss, ids, answerId }` û `tips` zêde dike. Nivîs: `learn.your_answer` (10 ziman, di moda guherandinê de tê guhertin).

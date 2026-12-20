@@ -7,6 +7,7 @@
 
 import { getOverride, getOverrideAll, withOverrides } from '../textOverrides';
 import { exerciseWordIds } from './review';
+import { tipWordIds } from './explain';
 
 export const LEARN_LANGS = ['KU', 'ZZA', 'CKB', 'TR', 'EN', 'DE', 'FR', 'IT', 'AR', 'FA'];
 
@@ -51,6 +52,7 @@ const UI = {
     check: 'Kontrol Bike',
     correct: 'Bijî! Bersiva te rast e.',
     wrong_prefix: 'Bersiva rast:',
+    your_answer: 'Bersiva te:',
     lesson_count: 'ders',
     review_lesson: 'Dubarekirin',
     review_title: 'Dubarekirina peyvan',
@@ -118,6 +120,7 @@ const UI = {
     check: 'Kontrol Bike',
     correct: 'Zaf weş! Cewabê to raşt o.',
     wrong_prefix: 'Cewabê raştî:',
+    your_answer: 'Cewabê to:',
     lesson_count: 'dersî',
     review_lesson: 'Tekrar',
     review_title: 'Dubarekerdişê vateyan',
@@ -185,6 +188,7 @@ const UI = {
     check: 'پشکنین',
     correct: 'نایابە! وەڵامەکەت ڕاستە.',
     wrong_prefix: 'وەڵامی ڕاست:',
+    your_answer: 'وەڵامی تۆ:',
     lesson_count: 'وانە',
     review_lesson: 'پێداچوونەوە',
     review_title: 'دووبارەکردنەوەی وشەکان',
@@ -252,6 +256,7 @@ const UI = {
     check: 'Kontrol Et',
     correct: 'Harika! Cevabın doğru.',
     wrong_prefix: 'Doğru cevap:',
+    your_answer: 'Senin cevabın:',
     lesson_count: 'ders',
     review_lesson: 'Tekrar',
     review_title: 'Kelime tekrarı',
@@ -318,6 +323,7 @@ const UI = {
     check: 'Check',
     correct: 'Great! Your answer is correct.',
     wrong_prefix: 'Correct answer:',
+    your_answer: 'Your answer:',
     lesson_count: 'lessons',
     review_lesson: 'Review',
     review_title: 'Word review',
@@ -385,6 +391,7 @@ const UI = {
     check: 'Prüfen',
     correct: 'Super! Deine Antwort ist richtig.',
     wrong_prefix: 'Richtige Antwort:',
+    your_answer: 'Deine Antwort:',
     lesson_count: 'Lektionen',
     review_lesson: 'Wiederholung',
     review_title: 'Wörter wiederholen',
@@ -452,6 +459,7 @@ const UI = {
     check: 'Vérifier',
     correct: 'Bravo ! Ta réponse est correcte.',
     wrong_prefix: 'Bonne réponse :',
+    your_answer: 'Ta réponse :',
     lesson_count: 'leçons',
     review_lesson: 'Révision',
     review_title: 'Révision des mots',
@@ -519,6 +527,7 @@ const UI = {
     check: 'Controlla',
     correct: 'Ottimo! La tua risposta è giusta.',
     wrong_prefix: 'Risposta giusta:',
+    your_answer: 'La tua risposta:',
     lesson_count: 'lezioni',
     review_lesson: 'Ripasso',
     review_title: 'Ripasso parole',
@@ -585,6 +594,7 @@ const UI = {
     check: 'تحقّق',
     correct: 'رائع! إجابتك صحيحة.',
     wrong_prefix: 'الإجابة الصحيحة:',
+    your_answer: 'إجابتك:',
     lesson_count: 'دروس',
     review_lesson: 'مراجعة',
     review_title: 'مراجعة الكلمات',
@@ -652,6 +662,7 @@ const UI = {
     check: 'بررسی',
     correct: 'عالی! پاسخت درست است.',
     wrong_prefix: 'پاسخ درست:',
+    your_answer: 'پاسخ تو:',
     lesson_count: 'درس',
     review_lesson: 'مرور',
     review_title: 'مرور واژه‌ها',
@@ -960,6 +971,74 @@ export function localizeUnit(unit, lang) {
   const name = (who) => characterName(who, lang);
   const scene = (s) => (s ? { ...s, caption: T.captions[s.caption] || '' } : s);
 
+  // Rêber: notên kurt ên rêzimanê (wek "Guidebook"). Tenê notên bi sernav.
+  // wordIds: peyvên yekîneyê yên ku not behsa wan dike (ji bo ravekirina bersiva şaş).
+  const guideTips = ((unit.guide && unit.guide.tips) || [])
+    .map((tip) => {
+      const title = T.guide[`${tip.id}.title`] || '';
+      const body = T.guide[`${tip.id}.body`] || '';
+      return {
+        id: tip.id,
+        title,
+        body,
+        wordIds: tipWordIds(tip, { title, body }, unit.words),
+        examples: (tip.examples || []).map((ex) =>
+          ex.word
+            ? {
+                ku: ku(ex.word),
+                letter: byId.get(ex.word).letter || '',
+                letterIndex: letterInfo(ex.word).letterIndex,
+                gloss: byId.get(ex.word).letter ? shownMeaning(ex.word) : meaning(ex.word),
+                // Nota tîpê ("bi sor") li vir nayê dubarekirin; tîp bi xwe sor e.
+                note: byId.get(ex.word).letter ? '' : T.notes[ex.word] || ''
+              }
+            : { ku: ex.ku, gloss: (ex.gloss && T.guide[`${tip.id}.${ex.gloss}`]) || '', note: '' }
+        )
+      };
+    })
+    .filter((tip) => tip.title && tip.body);
+
+  // Ji bo bersiva şaş: wateya her vebijêrkê (gloss) û peyva wê (ids).
+  const letterWordId = (letter) => {
+    const w = unit.words.find((x) => x.letter === letter);
+    return w ? w.id : undefined;
+  };
+  const explainFor = (ex, loc) => {
+    if (['intro', 'story', 'match'].includes(ex.type)) return loc;
+    const gloss = {};
+    const ids = {};
+    const answerId = ex.word || undefined;
+    if (ex.type === 'letter') {
+      (ex.options || []).forEach((l) => {
+        const id = letterWordId(l);
+        if (id) ids[l] = id;
+      });
+    } else if (ex.type === 'translate' && ex.dir === 'ku-x') {
+      (ex.options || []).forEach((id) => {
+        if (!byId.has(id)) return;
+        const m = meaning(id);
+        if (m.toLowerCase() !== ku(id).toLowerCase()) gloss[m] = ku(id);
+        ids[m] = id;
+      });
+    } else if (
+      ['translate', 'picture', 'fill'].includes(ex.type) ||
+      (ex.type === 'dialogue' && !Array.isArray(ex.choices))
+    ) {
+      (ex.options || []).forEach((id) => {
+        if (!byId.has(id)) return;
+        const m = shownMeaning(id);
+        if (m && m.toLowerCase() !== ku(id).toLowerCase()) gloss[ku(id)] = m;
+        ids[ku(id)] = id;
+      });
+    }
+    const tips = answerId
+      ? guideTips
+          .filter((tip) => tip.wordIds.includes(answerId))
+          .map(({ title, body, wordIds }) => ({ title, body, wordIds }))
+      : [];
+    return { ...loc, explain: { gloss, ids, answerId }, tips };
+  };
+
   const localizeExercise = (lessonId) => (ex, exIdx) => {
     switch (ex.type) {
       case 'intro':
@@ -1128,25 +1207,7 @@ export function localizeUnit(unit, lang) {
     // Du karakterên li kêleka rêyê (standard: Barîn û Çiyager).
     cast: unit.cast || ['barin', 'ciyager'],
     // Rêber: notên kurt ên rêzimanê (wek "Guidebook"). Tenê notên bi sernav.
-    guide: ((unit.guide && unit.guide.tips) || [])
-      .map((tip) => ({
-        id: tip.id,
-        title: T.guide[`${tip.id}.title`] || '',
-        body: T.guide[`${tip.id}.body`] || '',
-        examples: (tip.examples || []).map((ex) =>
-          ex.word
-            ? {
-                ku: ku(ex.word),
-                letter: byId.get(ex.word).letter || '',
-                letterIndex: letterInfo(ex.word).letterIndex,
-                gloss: byId.get(ex.word).letter ? shownMeaning(ex.word) : meaning(ex.word),
-                // Nota tîpê ("bi sor") li vir nayê dubarekirin; tîp bi xwe sor e.
-                note: byId.get(ex.word).letter ? '' : T.notes[ex.word] || ''
-              }
-            : { ku: ex.ku, gloss: (ex.gloss && T.guide[`${tip.id}.${ex.gloss}`]) || '', note: '' }
-        )
-      }))
-      .filter((tip) => tip.title && tip.body),
+    guide: guideTips.map(({ wordIds, ...tip }) => tip),
     words: unit.words.map((w) => ({
       id: w.id,
       ku: w.ku,
@@ -1166,7 +1227,7 @@ export function localizeUnit(unit, lang) {
       subtitle: T.lessons[l.id] || '',
       // unitId û wordIds ji bo dubarekirina peyvan (bkz. ./review.js).
       exercises: l.exercises.map((ex, i) => ({
-        ...localizeExercise(l.id)(ex, i),
+        ...explainFor(ex, localizeExercise(l.id)(ex, i)),
         unitId: unit.id,
         wordIds: exerciseWordIds(ex)
       }))
