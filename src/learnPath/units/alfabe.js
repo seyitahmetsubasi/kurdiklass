@@ -29,7 +29,7 @@ const WORDS = [
   W('c', 'C', 'Cemed', 'cemed'),
   W('ch', 'Ç', 'Çay', 'cay'),
   W('d', 'D', 'Dar', 'dar'),
-  W('e', 'E', 'Endezyar', 'endezyar', ['En', 'dez', 'yar']),
+  W('e', 'E', 'Endazyar', 'endezyar', ['En', 'daz', 'yar']),
   W('ee', 'Ê', 'Êlek', 'elek'),
   W('f', 'F', 'Ferheng', 'ferheng', ['Fer', 'heng']),
   W('g', 'G', 'Gore', 'gore'),
@@ -126,7 +126,7 @@ const alfabe = {
       title: 'E · Ê · F · G · H',
       icon: '🐎',
       exercises: [
-        intro('e', 'barin', 'ciyager', 'Ev endezyar e.'),
+        intro('e', 'barin', 'ciyager', 'Ev endazyar e.'),
         intro('ee', 'ciyager', 'barin', 'Ev êlek e.'),
         letter('e', ['Ê', 'A', 'E']),
         letter('ee', ['E', 'Ê', 'Î']),
