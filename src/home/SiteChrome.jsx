@@ -15,7 +15,8 @@ import { KilimBand } from './HomePage';
 
 // Rêza beşan: di menuya sereke, menuya telefonê û binê rûpelê de wek hev e.
 // E-Pirtûk hîn vala ye, loma ne di barika jêrîn a telefonê de ye (tab: null);
-// heta pirtûka yekem, li menuyê bi nîşana "Di demek nêzîk de" xuya dibe.
+// heta pirtûka yekem, li menuya telefonê û binê rûpelê bi nîşana "Di demek nêzîk de" xuya dibe
+// (li menuya serî ya komputerê na, da ku rêz nebe du rêz).
 export const SITE_SECTIONS = [
   { view: 'home', label: 'nav_home', tab: 'tab_home', icon: Home },
   { view: 'learn', label: 'nav_learn', tab: 'tab_learn', icon: GraduationCap },
@@ -88,7 +89,7 @@ export function SiteHeader({
   paths,
   ebookSoon = false
 }) {
-  const link = (s, cls) => {
+  const link = (s, cls, badge = false) => {
     const active = activeView === s.view;
     return (
       <a
@@ -101,7 +102,7 @@ export function SiteHeader({
         className={`${cls} ${active ? 'bg-brand-50 text-brand-700' : 'text-ink hover:bg-[#F4F0EA]'}`}
       >
         {t[s.label]}
-        {s.view === 'ebook' && ebookSoon && <SoonBadge t={t} />}
+        {badge && s.view === 'ebook' && ebookSoon && <SoonBadge t={t} />}
       </a>
     );
   };
@@ -160,7 +161,7 @@ export function SiteHeader({
           <nav aria-label={t.main_nav} className="max-w-7xl mx-auto px-4 pt-2 pb-5 flex flex-col gap-1">
             {SITE_SECTIONS.map((s) => (
               <React.Fragment key={s.view}>
-                {link(s, 'flex items-center gap-3 min-h-[52px] px-3.5 rounded-xl font-bold text-[17px]')}
+                {link(s, 'flex items-center gap-3 min-h-[52px] px-3.5 rounded-xl font-bold text-[17px]', true)}
               </React.Fragment>
             ))}
             <label className="mt-3 flex flex-col gap-1.5 text-sm font-semibold text-muted">
