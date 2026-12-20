@@ -13,7 +13,7 @@ export function HeroArt({ label, className = '' }) {
     <img
       src={HERO_SRC}
       srcSet={HERO_SRCSET}
-      sizes="(min-width: 900px) 420px, 340px"
+      sizes="(min-width: 900px) 480px, 360px"
       width="1260"
       height="945"
       alt={label}
@@ -194,8 +194,8 @@ export default function HomePage({
               ))}
             </div>
           </div>
-          <div className="flex-[1_1_280px] min-w-0 flex justify-center">
-            <HeroArt label={t.art_label} className="w-full max-w-[340px] nav:max-w-[420px] h-auto" />
+          <div className="flex-[1_1_300px] nav:flex-[1_1_460px] min-w-0 flex justify-center">
+            <HeroArt label={t.art_label} className="w-full max-w-[360px] nav:max-w-[480px] h-auto" />
           </div>
         </div>
         <KilimBand />
