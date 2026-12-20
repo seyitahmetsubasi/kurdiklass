@@ -9,7 +9,7 @@ import { findTextMatches } from '../../src/admin/textCatalog';
 const VOWELS = new Set(Array.from('aeêiîouû'));
 const tokens = (s) => (String(s).toLocaleLowerCase('ku').match(/\p{L}+/gu) || []);
 
-// Hemû peyvên Kurmancî yên ku yekîne hîn dike: peyv, perçe û rêzên axaftinê.
+// Hemû peyvên Kurmancî yên ku yekîne hîn dike: peyv, perçe, rêzên axaftinê û hevokên rêzkirinê.
 function vocabulary(unit) {
   const v = new Set();
   unit.words.forEach((w) => {
@@ -17,9 +17,11 @@ function vocabulary(unit) {
     (w.parts || []).forEach((p) => tokens(p).forEach((x) => v.add(x)));
   });
   unit.lessons.forEach((l) =>
-    l.exercises.forEach((ex) =>
-      (ex.lines || []).forEach((line) => line.text && tokens(line.text).forEach((x) => v.add(x)))
-    )
+    l.exercises.forEach((ex) => {
+      (ex.lines || []).forEach((line) => line.text && tokens(line.text).forEach((x) => v.add(x)));
+      // Hevoka rêzkirinê (order) jî tê hînkirin: xwendekar wê bi xwe ava dike.
+      if (ex.type === 'order' && ex.text) tokens(ex.text).forEach((x) => v.add(x));
+    })
   );
   return v;
 }
