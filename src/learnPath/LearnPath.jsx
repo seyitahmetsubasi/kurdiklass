@@ -507,7 +507,11 @@ function TypeExercise({ ex, value, setValue, locked, onSubmit, t }) {
         <div className="space-y-3">
           <IconCard icon={ex.icon} src={ex.picture} />
           <div dir="ltr" className="text-center text-2xl sm:text-3xl font-black text-slate-900 leading-relaxed">
-            <BlankText text={ex.sentence} value={text.trim() || null} />
+            {/* Piştî bersiva rast (bê kumik jî) valahî bi nivîsa rast tê dagirtin. */}
+            <BlankText
+              text={ex.sentence}
+              value={locked && checkTyped(ex, text).ok ? ex.answer : text.trim() || null}
+            />
           </div>
           {locked && ex.translation && (
             <p className="text-center text-sm font-bold text-slate-500">{ex.translation}</p>
