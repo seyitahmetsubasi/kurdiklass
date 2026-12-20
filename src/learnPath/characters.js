@@ -27,6 +27,14 @@ const CHARACTERS = {
     photo: '/karakter/mamoste.webp',
     look: { skin: '#eac09a', hair: '#7a5232', shirt: '#6b7a3a', longHair: true, glasses: true }
   },
+  // Roza: dotmama Barînê (keça apê wê), heman kesa wêneyê dotmamê yê Malbatê (Seyit Ahmet, 2026-12-20).
+  roza: {
+    name: 'Roza',
+    side: 'right',
+    bg: '#fdeee3',
+    photo: '/karakter/roza.webp',
+    look: { skin: '#eebd96', hair: '#3a2418', shirt: '#efe6d6', longHair: true }
+  },
   nine: {
     name: 'Dapîr',
     side: 'left',

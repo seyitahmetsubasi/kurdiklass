@@ -719,17 +719,17 @@ const PROMPTS = {
 const NAMES = {
   KU: { ogretmen: 'Mamoste', nine: 'Dapîr' },
   ZZA: { ogretmen: 'Mamoste', nine: 'Dapîre' },
-  CKB: { barin: 'بارین', ciyager: 'چیاگەر', ogretmen: 'مامۆستا', nine: 'داپیرە' },
+  CKB: { barin: 'بارین', ciyager: 'چیاگەر', ogretmen: 'مامۆستا', nine: 'داپیرە', roza: 'ڕۆزا' },
   TR: { ogretmen: 'Öğretmen', nine: 'Nine' },
   EN: { ogretmen: 'Teacher', nine: 'Grandma' },
-  DE: { ogretmen: 'Lehrer', nine: 'Oma' },
-  FR: { ogretmen: 'Professeur', nine: 'Mamie' },
+  DE: { ogretmen: 'Lehrerin', nine: 'Oma' },
+  FR: { ogretmen: 'Professeure', nine: 'Mamie' },
   IT: { ogretmen: 'Insegnante', nine: 'Nonna' },
-  AR: { barin: 'بارين', ciyager: 'چياگر', ogretmen: 'المعلم', nine: 'الجدة' },
-  FA: { barin: 'بارین', ciyager: 'چیاگر', ogretmen: 'معلم', nine: 'مادربزرگ' }
+  AR: { barin: 'بارين', ciyager: 'چياگر', ogretmen: 'المعلمة', nine: 'الجدة', roza: 'روزا' },
+  FA: { barin: 'بارین', ciyager: 'چیاگر', ogretmen: 'معلم', nine: 'مادربزرگ', roza: 'روزا' }
 };
 
-const DEFAULT_NAMES = { barin: 'Barîn', ciyager: 'Çiyager' };
+const DEFAULT_NAMES = { barin: 'Barîn', ciyager: 'Çiyager', roza: 'Roza' };
 
 const fill = (tpl, vars) =>
   String(tpl || '').replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? vars[k] : ''));

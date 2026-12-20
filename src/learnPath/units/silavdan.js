@@ -126,7 +126,7 @@ const silavdan = {
           ask: 'reply',
           scene: scene('night', '21:45', 'c10', 'telefon-sev'),
           lines: [
-            { who: 'ciyager', text: 'Şevbaş!' },
+            { who: 'roza', text: 'Şevbaş!' },
             { who: 'barin', blank: true }
           ],
           word: 'night',

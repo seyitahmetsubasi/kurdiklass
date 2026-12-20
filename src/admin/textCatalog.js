@@ -20,7 +20,7 @@ export const TEXT_SECTIONS = [
   { id: 'game', label: 'Lîstik: nivîsên Kurmancî (ji bo hemû zimanan)' }
 ];
 
-const CHARACTER_IDS = ['barin', 'ciyager', 'ogretmen', 'nine'];
+const CHARACTER_IDS = ['barin', 'ciyager', 'ogretmen', 'nine', 'roza'];
 
 function unitLabel(unit) {
   const n = unitNumber(unit.id);
