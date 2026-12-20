@@ -23,7 +23,9 @@ const CHARACTERS = {
     name: 'Mamoste',
     side: 'left',
     bg: '#dbeafe',
-    look: { skin: '#eac09a', hair: '#6b6b6b', shirt: '#2563eb', longHair: false, glasses: true }
+    // Heman mamosteya wêneyên Hevnasîn û Silavdanê (wêneyê Seyit Ahmet, 2026-12-20).
+    photo: '/karakter/mamoste.webp',
+    look: { skin: '#eac09a', hair: '#7a5232', shirt: '#6b7a3a', longHair: true, glasses: true }
   },
   nine: {
     name: 'Dapîr',

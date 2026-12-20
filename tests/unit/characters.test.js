@@ -7,7 +7,7 @@ const PUBLIC = path.resolve(__dirname, '../../public');
 
 describe('karakter wêne', () => {
   it('Barîn û Çiyager wêneyên xwe hene', () => {
-    for (const id of ['barin', 'ciyager']) {
+    for (const id of ['barin', 'ciyager', 'ogretmen']) {
       const photo = CHARACTERS[id].photo;
       expect(photo).toMatch(/^\/karakter\/.+\.webp$/);
       expect(fs.existsSync(path.join(PUBLIC, photo))).toBe(true);
@@ -36,7 +36,7 @@ describe('Silavdan: wêneyên demên rojê', () => {
     const { default: units } = await import('../../src/learnPath/units/index.js');
     const unit = units.find((u) => u.id === 'silavdan');
     const scenes = unit.lessons.flatMap((l) => l.exercises).map((e) => e.scene).filter((s) => s?.picture);
-    expect(scenes.length).toBeGreaterThanOrEqual(12);
+    expect(scenes.length).toBe(unit.lessons.flatMap((l) => l.exercises).filter((e) => e.scene).length);
     for (const s of scenes) {
       expect(s.picture).toMatch(/^\/silavdan\/[a-z-]+\.webp$/);
       expect(fs.existsSync(path.join(PUBLIC, s.picture))).toBe(true);

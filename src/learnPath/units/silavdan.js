@@ -224,7 +224,7 @@ const silavdan = {
         {
           type: 'dialogue',
           ask: 'reply',
-          scene: scene('evening', '19:30', 'c21'),
+          scene: scene('evening', '19:30', 'c21', 'kurs-evar'),
           lines: [
             { who: 'ogretmen', text: 'Êvarbaş!' },
             { who: 'ciyager', blank: true }
