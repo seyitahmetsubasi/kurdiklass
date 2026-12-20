@@ -240,7 +240,7 @@ const malbat = {
           type: 'intro',
           word: 'dotmam',
           scene: scene('dotmam', '👧'),
-          lines: [say('barin', 'dotmam_ev', 'Ev dotmama min e. Ew keça apê min e.')]
+          lines: [say('barin', 'dotmam_ev', 'Ev dotmama min e. Ew keça apê min e.'), say('barin', 'dotmam_nav', 'Navê wê Roza ye.')]
         },
         { type: 'translate', dir: 'ku-x', word: 'pismam', options: ['pismam', 'dotmam', 'bira'] },
         { type: 'picture', word: 'dotmam', options: ['dotmam', 'pismam', 'xwisk'] },
