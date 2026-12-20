@@ -84,7 +84,8 @@ test('vegera rêyê bê kişandina ji serî ye û balona "Dest pê bike" li ser 
   expect(end).toBeGreaterThan(before);
   // Rê yekser li ber dersê ye: tu cihekî navîn ê ber bi jêr nîn e.
   expect(scrolls.filter((y) => y > before + 5 && y < end - 50)).toEqual([]);
-  // Balon li ser dersê ye û pê dersê vedike.
+  // Balon li ser dersê ye û pê dersê vedike (bê lerizandin, da ku Playwright bikare lê bixe).
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await node.locator('[data-start-bubble]').click();
   await expect(page.getByText('Peyva nû')).toBeVisible();
 });
