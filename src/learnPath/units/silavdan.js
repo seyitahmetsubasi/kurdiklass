@@ -83,7 +83,7 @@ const silavdan = {
         {
           type: 'dialogue',
           ask: 'reply',
-          scene: scene('morning', '08:00', 'c5'),
+          scene: scene('morning', '08:00', 'c5', 'pol-sibe'),
           lines: [
             { who: 'ogretmen', text: 'Beyanîbaş!' },
             { who: 'barin', blank: true }
