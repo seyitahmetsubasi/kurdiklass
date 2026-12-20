@@ -189,7 +189,7 @@ const silavdan = {
         {
           type: 'dialogue',
           ask: 'reply',
-          scene: scene('evening', '18:45', 'c18'),
+          scene: scene('evening', '18:45', 'c18', 'park-evar'),
           lines: [
             { who: 'ciyager', text: 'Êvarbaş!' },
             { who: 'barin', blank: true }
