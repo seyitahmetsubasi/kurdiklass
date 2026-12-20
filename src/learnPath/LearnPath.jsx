@@ -1098,8 +1098,17 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, daily = 
               {t.correct}
             </span>
           )}
-          {status === 'wrong' && <WrongFeedback ex={ex} value={value} t={t} />}
-          {speech && <SpeakButton text={speech.text} letter={!!speech.letter} label={t.listen} className="ms-2" />}
+          {status === 'wrong' && (
+            <WrongFeedback
+              ex={ex}
+              value={value}
+              t={t}
+              speak={speech && <SpeakButton text={speech.text} letter={!!speech.letter} label={t.listen} className="ms-2" />}
+            />
+          )}
+          {speech && status !== 'wrong' && (
+            <SpeakButton text={speech.text} letter={!!speech.letter} label={t.listen} className="ms-2" />
+          )}
         </div>
         {PASSIVE_TYPES.has(ex?.type) || status !== 'answering' ? (
           <button
@@ -1143,7 +1152,7 @@ function MarkedLetter({ word, index, className }) {
 
 // Ravekirina bersiva şaş (wek Busuu / Babbel): bersiva rast bi wateya wê,
 // bersiva şagirt bi wateya wê, cihê şaş di hevokê de û nota Rêberê.
-function WrongFeedback({ ex, value, t }) {
+function WrongFeedback({ ex, value, t, speak = null }) {
   const fb = wrongFeedback(ex, value);
   return (
     <div data-wrong-feedback className="text-rose-800 space-y-1.5 max-h-[38vh] overflow-y-auto">
@@ -1166,6 +1175,7 @@ function WrongFeedback({ ex, value, t }) {
             </bdi>
           </span>
         ) : null}
+        {speak}
       </div>
       {fb?.mine ? (
         <div data-your-answer className="font-bold text-slate-700">
