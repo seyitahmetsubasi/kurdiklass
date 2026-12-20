@@ -68,8 +68,8 @@ const malbat = {
     { id: 'xalti', picture: pic('xalti'), ku: 'xaltî', parts: ['xal', 'tî'], icon: '👩', sentence: '___ya min xwişka diya min e.' },
     { id: 'pismam', picture: pic('pismam'), ku: 'pismam', parts: ['pis', 'mam'], icon: '🧒', sentence: '___ê min kurê apê min e.' },
     { id: 'dotmam', picture: pic('dotmam'), ku: 'dotmam', parts: ['dot', 'mam'], icon: '👧', sentence: '___a min keça apê min e.' },
-    { id: 'por', picture: pic('por'), ku: 'por', parts: ['por'], icon: '💇', sentence: '___ê wî kurt e.' },
-    { id: 'sin', picture: pic('sin'), ku: 'şîn', parts: ['şîn'], icon: '🔵', sentence: 'Çavên bavê min ___ in.' },
+    { id: 'por', picture: pic('por'), ku: 'por', parts: ['por'], icon: '💇', sentence: '___ê wê dirêj e.' },
+    { id: 'sin', picture: pic('sin'), ku: 'şîn', parts: ['şîn'], icon: '🔵', sentence: 'Çavên xwişka min ___ in.' },
     { id: 'kurt', picture: pic('kurt'), ku: 'kurt', parts: ['kurt'], icon: '📐', sentence: 'Xwişka min ___ e.' }
   ],
   lessons: [
@@ -276,7 +276,7 @@ const malbat = {
           type: 'intro',
           word: 'sin',
           scene: scene('sin', '🔵'),
-          lines: [{ who: 'barin', text: 'Çavên bavê min şîn in.', s: 'sin' }]
+          lines: [{ who: 'barin', text: 'Çavên xwişka min şîn in.', s: 'sin' }]
         },
         { type: 'translate', dir: 'ku-x', word: 'cav', options: ['cav', 'por', 'sin'] },
         {
@@ -315,11 +315,11 @@ const malbat = {
           type: 'dialogue',
           ask: 'reply',
           scene: { icon: '📐', picture: pic('kurt'), tone: 'day' },
-          lines: [say('ciyager', 'por_wi_q', 'Porê birayê te çawa ye?'), { who: 'barin', blank: true, text: 'Porê wî ___ e.' }],
+          lines: [say('ciyager', 'xwisk_cawa', 'Xwişka te keseke çawa ye?'), { who: 'barin', blank: true, text: 'Xwişka min ___ e.' }],
           word: 'kurt',
           options: ['sin', 'kurt', 'cav']
         },
-        { type: 'order', word: 'por', text: 'Porê wî kurt e.', s: 'por', extra: ['wê', 'dirêj'] },
+        { type: 'order', word: 'por', text: 'Porê wê dirêj e.', s: 'por', extra: ['wî', 'kurt'] },
         { type: 'order', word: 'res', text: 'Porê wê reş e û çavên wê şîn in.', t: 'res_sin', extra: ['kurt', 'im'] },
         { type: 'build', word: 'direj', tiles: ['rêj', 'di', 'kurt'] },
         { type: 'match', words: ['cav', 'por', 'res', 'sin', 'direj'] }

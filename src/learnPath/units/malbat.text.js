@@ -148,8 +148,8 @@ const text = {
       xalti: 'Xaleta mi waya maya mi ya.',
       pismam: 'Pismamê mi lajê apê mi yo.',
       dotmam: 'Dotmama mi kêna apê mi ya.',
-      por: 'Porrê ey kilm o.',
-      sin: 'Çimê pîyê mi kewe yê.',
+      por: 'Porrê aye derg o.',
+      sin: 'Çimê waya mi kewe yê.',
       kurt: 'Waya mi kilm a.'
     },
     lines: {
@@ -196,7 +196,7 @@ const text = {
       kurt_le: 'La waya mi kilm a.',
       res_sin: 'Porrê aye sîya yo û çimê aye kewe yê.',
       ap_ki: 'O birayê pîyê mi yo.',
-      por_wi_q: 'Porrê birayê to senî yo?',
+      xwisk_cawa: 'Waya to senî ya?',
       dotmam_ev1: 'A dotmama mi ya.'
     }
   },
@@ -279,8 +279,8 @@ const text = {
       xalti: 'پوورم خوشکی دایکمە.',
       pismam: 'ئامۆزاکەم کوڕی ماممە.',
       dotmam: 'ئامۆزاکەم کچی ماممە.',
-      por: 'قژی کورتە.',
-      sin: 'چاوەکانی باوکم شینن.',
+      por: 'قژی درێژە.',
+      sin: 'چاوەکانی خوشکەکەم شینن.',
       kurt: 'خوشکەکەم کورتە.'
     },
     lines: {
@@ -327,7 +327,7 @@ const text = {
       kurt_le: 'بەڵام خوشکەکەم کورتە.',
       res_sin: 'قژی ڕەشە و چاوەکانی شینن.',
       ap_ki: 'ئەو برای باوکمە.',
-      por_wi_q: 'قژی براکەت چۆنە؟',
+      xwisk_cawa: 'خوشکەکەت چۆن کەسێکە؟',
       dotmam_ev1: 'ئەمە ئامۆزامە.'
     }
   },
@@ -410,8 +410,8 @@ const text = {
       xalti: 'Teyzem annemin kız kardeşi.',
       pismam: 'Pismamım (amca oğlum) amcamın oğlu.',
       dotmam: 'Dotmamım (amca kızım) amcamın kızı.',
-      por: 'Onun saçı kısa.',
-      sin: 'Babamın gözleri mavi.',
+      por: 'Onun saçı uzun.',
+      sin: 'Kız kardeşimin gözleri mavi.',
       kurt: 'Kız kardeşim kısa boylu.'
     },
     lines: {
@@ -458,7 +458,7 @@ const text = {
       kurt_le: 'Ama kız kardeşim kısa boylu.',
       res_sin: 'Saçı siyah ve gözleri mavi.',
       ap_ki: 'O babamın erkek kardeşi.',
-      por_wi_q: 'Erkek kardeşinin saçı nasıl?',
+      xwisk_cawa: 'Kız kardeşin nasıl biri?',
       dotmam_ev1: 'Bu benim amca kızım.'
     }
   },
@@ -541,8 +541,8 @@ const text = {
       xalti: 'My aunt (xaltî) is my mother’s sister.',
       pismam: 'My cousin (pismam) is my paternal uncle’s son.',
       dotmam: 'My cousin (dotmam) is my paternal uncle’s daughter.',
-      por: 'His hair is short.',
-      sin: 'My father’s eyes are blue.',
+      por: 'Her hair is long.',
+      sin: 'My sister’s eyes are blue.',
       kurt: 'My sister is short.'
     },
     lines: {
@@ -589,7 +589,7 @@ const text = {
       kurt_le: 'But my sister is short.',
       res_sin: 'Her hair is black and her eyes are blue.',
       ap_ki: 'He is my father’s brother.',
-      por_wi_q: 'What is your brother’s hair like?',
+      xwisk_cawa: 'What is your sister like?',
       dotmam_ev1: 'This is my cousin.'
     }
   },
@@ -672,8 +672,8 @@ const text = {
       xalti: 'Meine Tante (xaltî) ist die Schwester meiner Mutter.',
       pismam: 'Mein Cousin (pismam) ist der Sohn meines Onkels väterlicherseits.',
       dotmam: 'Meine Cousine (dotmam) ist die Tochter meines Onkels väterlicherseits.',
-      por: 'Sein Haar ist kurz.',
-      sin: 'Die Augen meines Vaters sind blau.',
+      por: 'Ihr Haar ist lang.',
+      sin: 'Die Augen meiner Schwester sind blau.',
       kurt: 'Meine Schwester ist klein.'
     },
     lines: {
@@ -720,7 +720,7 @@ const text = {
       kurt_le: 'Aber meine Schwester ist klein.',
       res_sin: 'Ihr Haar ist schwarz und ihre Augen sind blau.',
       ap_ki: 'Er ist der Bruder meines Vaters.',
-      por_wi_q: 'Wie ist das Haar deines Bruders?',
+      xwisk_cawa: 'Wie ist deine Schwester?',
       dotmam_ev1: 'Das ist meine Cousine.'
     }
   },
@@ -803,8 +803,8 @@ const text = {
       xalti: 'Ma tante (xaltî) est la sœur de ma mère.',
       pismam: 'Mon cousin (pismam) est le fils de mon oncle paternel.',
       dotmam: 'Ma cousine (dotmam) est la fille de mon oncle paternel.',
-      por: 'Il a les cheveux courts.',
-      sin: 'Les yeux de mon père sont bleus.',
+      por: 'Elle a les cheveux longs.',
+      sin: 'Les yeux de ma sœur sont bleus.',
       kurt: 'Ma sœur est petite.'
     },
     lines: {
@@ -851,7 +851,7 @@ const text = {
       kurt_le: 'Mais ma sœur est petite.',
       res_sin: 'Elle a les cheveux noirs et les yeux bleus.',
       ap_ki: 'C’est le frère de mon père.',
-      por_wi_q: 'Comment sont les cheveux de ton frère ?',
+      xwisk_cawa: 'Comment est ta sœur ?',
       dotmam_ev1: 'C’est ma cousine.'
     }
   },
@@ -934,8 +934,8 @@ const text = {
       xalti: 'Mia zia (xaltî) è la sorella di mia madre.',
       pismam: 'Mio cugino (pismam) è il figlio di mio zio paterno.',
       dotmam: 'Mia cugina (dotmam) è la figlia di mio zio paterno.',
-      por: 'Ha i capelli corti.',
-      sin: 'Gli occhi di mio padre sono azzurri.',
+      por: 'Ha i capelli lunghi.',
+      sin: 'Gli occhi di mia sorella sono azzurri.',
       kurt: 'Mia sorella è bassa.'
     },
     lines: {
@@ -982,7 +982,7 @@ const text = {
       kurt_le: 'Ma mia sorella è bassa.',
       res_sin: 'Ha i capelli neri e gli occhi azzurri.',
       ap_ki: 'È il fratello di mio padre.',
-      por_wi_q: 'Come sono i capelli di tuo fratello?',
+      xwisk_cawa: 'Com’è tua sorella?',
       dotmam_ev1: 'Questa è mia cugina.'
     }
   },
@@ -1064,8 +1064,8 @@ const text = {
       xalti: 'خالتي هي أخت أمي.',
       pismam: 'ابن عمي (pismam) هو ولد عمي.',
       dotmam: 'ابنة عمي (dotmam) هي بنت عمي.',
-      por: 'شعره قصير.',
-      sin: 'عينا أبي زرقاوان.',
+      por: 'شعرها طويل.',
+      sin: 'عينا أختي زرقاوان.',
       kurt: 'أختي قصيرة.'
     },
     lines: {
@@ -1112,7 +1112,7 @@ const text = {
       kurt_le: 'لكن أختي قصيرة.',
       res_sin: 'شعرها أسود وعيناها زرقاوان.',
       ap_ki: 'هو أخو أبي.',
-      por_wi_q: 'كيف شعر أخيك؟',
+      xwisk_cawa: 'كيف هي أختك؟',
       dotmam_ev1: 'هذه ابنة عمي.'
     }
   },
@@ -1194,8 +1194,8 @@ const text = {
       xalti: 'خاله‌ام خواهر مادرم است.',
       pismam: 'پسرعمویم (pismam) پسرِ عمویم است.',
       dotmam: 'دخترعمویم (dotmam) دخترِ عمویم است.',
-      por: 'مویش کوتاه است.',
-      sin: 'چشم‌های پدرم آبی است.',
+      por: 'مویش بلند است.',
+      sin: 'چشم‌های خواهرم آبی است.',
       kurt: 'خواهرم قدکوتاه است.'
     },
     lines: {
@@ -1242,7 +1242,7 @@ const text = {
       kurt_le: 'اما خواهرم قدکوتاه است.',
       res_sin: 'مویش سیاه است و چشم‌هایش آبی.',
       ap_ki: 'او برادر پدرم است.',
-      por_wi_q: 'موی برادرت چطور است؟',
+      xwisk_cawa: 'خواهرت چه شکلی است؟',
       dotmam_ev1: 'این دخترعموی من است.'
     }
   }

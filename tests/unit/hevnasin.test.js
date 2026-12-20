@@ -16,8 +16,8 @@ const SHEET = [
   ['spas', 'Zor ___!'],
   ['kêfxweş', 'Ez îro ___ im.'],
   ['mamoste', 'Ew ___ ye.'],
-  ['pirtûk', 'Ev ___ nû ye.'],
-  ['pênûs', 'Ev ___ şîn e.']
+  ['pirtûk', 'Ev ___ kevn e.'],
+  ['pênûs', 'Ev ___ sor e.']
 ];
 
 const DIALOGUE = [
@@ -25,7 +25,7 @@ const DIALOGUE = [
   'Navê min Çiyager e. Navê te çi ye?',
   'Navê min Barîn e.',
   'Tu ji ku derê yî?',
-  'Ez ji Amedê me. Tu çawa yî?',
+  'Ez ji Semsûrê me. Tu çawa yî?',
   'Ez baş im, spas.',
   'Ev kî ye?',
   'Ew mamosteya me ye.',

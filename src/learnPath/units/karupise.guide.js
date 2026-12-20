@@ -5,7 +5,7 @@
 const tips = [
   {
     id: 'hejmar',
-    examples: [{ ku: 'Li vir du pirtûk hene.' }, { ku: 'Li vir bîst û yek kursî hene.' }, { ku: 'Deh mamoste hene.' }]
+    examples: [{ ku: 'Li vir du pirtûk hene.' }, { ku: 'Li vir bîst kursî hene.' }, { ku: 'Deh mamoste hene.' }]
   },
   {
     id: 'kar',

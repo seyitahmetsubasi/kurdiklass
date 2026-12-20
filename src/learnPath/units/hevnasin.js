@@ -32,7 +32,7 @@ const STORY = [
   { who: 'ciyager', text: 'Navê min Çiyager e. Navê te çi ye?', t: 'd2' },
   { who: 'barin', text: 'Navê min Barîn e.', t: 'd3' },
   { who: 'ciyager', text: 'Tu ji ku derê yî?', t: 'd4' },
-  { who: 'barin', text: 'Ez ji Amedê me. Tu çawa yî?', t: 'd5' },
+  { who: 'barin', text: 'Ez ji Semsûrê me. Tu çawa yî?', t: 'd5' },
   { who: 'ciyager', text: 'Ez baş im, spas.', t: 'd6' },
   { who: 'barin', text: 'Ev kî ye?', t: 'd7' },
   { who: 'ciyager', text: 'Ew mamosteya me ye.', t: 'd8' },
@@ -54,8 +54,8 @@ const hevnasin = {
     { id: 'spas', picture: pic('spas'), ku: 'spas', parts: ['spas'], icon: '🙏', sentence: 'Zor ___!' },
     { id: 'kefxwes', picture: pic('kefxwes'), ku: 'kêfxweş', parts: ['kêf', 'xweş'], icon: '😄', sentence: 'Ez îro ___ im.' },
     { id: 'mamoste', picture: pic('mamoste'), ku: 'mamoste', parts: ['ma', 'mos', 'te'], icon: '🧑‍🏫', sentence: 'Ew ___ ye.' },
-    { id: 'pirtuk', picture: pic('pirtuk'), ku: 'pirtûk', parts: ['pir', 'tûk'], icon: '📖', sentence: 'Ev ___ nû ye.' },
-    { id: 'penus', picture: pic('penus'), ku: 'pênûs', parts: ['pê', 'nûs'], icon: '🖊️', sentence: 'Ev ___ şîn e.' }
+    { id: 'pirtuk', picture: pic('pirtuk'), ku: 'pirtûk', parts: ['pir', 'tûk'], icon: '📖', sentence: 'Ev ___ kevn e.' },
+    { id: 'penus', picture: pic('penus'), ku: 'pênûs', parts: ['pê', 'nûs'], icon: '🖊️', sentence: 'Ev ___ sor e.' }
   ],
   lessons: [
     {
@@ -87,7 +87,7 @@ const hevnasin = {
           scene: scene('bajar', '🏙️'),
           lines: [
             { who: 'ciyager', text: 'Tu ji ku derê yî?', t: 'd4' },
-            { who: 'barin', text: 'Ez ji Amedê me.', t: 'amed' },
+            { who: 'barin', text: 'Ez ji Semsûrê me.', t: 'amed' },
             { who: 'ciyager', text: 'Ev bajar mezin e.', s: 'bajar' }
           ]
         },
@@ -117,7 +117,7 @@ const hevnasin = {
           type: 'intro',
           word: 'spas',
           scene: scene('spas', '🙏'),
-          lines: [{ who: 'ciyager', text: 'Zor spas!', s: 'spas' }]
+          lines: [{ who: 'barin', text: 'Zor spas!', s: 'spas' }]
         },
         {
           type: 'dialogue',
@@ -133,7 +133,7 @@ const hevnasin = {
           type: 'intro',
           word: 'kefxwes',
           scene: scene('kefxwes', '😄'),
-          lines: [{ who: 'barin', text: 'Ez îro kêfxweş im.', s: 'kefxwes' }]
+          lines: [{ who: 'ciyager', text: 'Ez îro kêfxweş im.', s: 'kefxwes' }]
         },
         { type: 'picture', word: 'spas', options: ['spas', 'kefxwes', 'bas'] },
         { type: 'fill', word: 'bas', options: ['bas', 'bajar', 'spas'] },
@@ -173,7 +173,7 @@ const hevnasin = {
           scene: scene('pirtuk', '📖'),
           lines: [
             { who: 'barin', text: 'Ev çi ye?', t: 'd9' },
-            { who: 'ciyager', text: 'Ev pirtûk nû ye.', s: 'pirtuk' }
+            { who: 'ciyager', text: 'Ev pirtûk kevn e.', s: 'pirtuk' }
           ]
         },
         { type: 'picture', word: 'pirtuk', options: ['pirtuk', 'penus', 'mamoste'] },
@@ -181,7 +181,7 @@ const hevnasin = {
           type: 'intro',
           word: 'penus',
           scene: scene('penus', '🖊️'),
-          lines: [{ who: 'ciyager', text: 'Ev pênûs şîn e.', s: 'penus' }]
+          lines: [{ who: 'ciyager', text: 'Ev pênûs sor e.', s: 'penus' }]
         },
         { type: 'fill', word: 'mamoste', options: ['penus', 'mamoste', 'bajar'] },
         { type: 'fill', word: 'pirtuk', options: ['pirtuk', 'penus', 'bajar'] },
@@ -203,7 +203,7 @@ const hevnasin = {
           scene: { icon: '📖', picture: pic('pirtuk'), tone: 'day' },
           lines: [
             { who: 'barin', text: 'Ev çi ye?', t: 'd9' },
-            { who: 'ciyager', blank: true, text: 'Ev ___ nû ye.' }
+            { who: 'ciyager', blank: true, text: 'Ev ___ kevn e.' }
           ],
           word: 'pirtuk',
           options: ['penus', 'pirtuk', 'heval']
@@ -237,7 +237,7 @@ const hevnasin = {
             { who: 'ciyager', blank: true }
           ],
           answer: 'Navê min Çiyager e. Navê te çi ye?',
-          choices: ['Navê min Çiyager e. Navê te çi ye?', 'Ez ji Amedê me. Tu çawa yî?', 'Ev pirtûka me ye.']
+          choices: ['Navê min Çiyager e. Navê te çi ye?', 'Ez ji Semsûrê me. Tu çawa yî?', 'Ev pirtûka me ye.']
         },
         {
           type: 'dialogue',
@@ -246,14 +246,14 @@ const hevnasin = {
             { who: 'ciyager', text: 'Tu ji ku derê yî?', t: 'd4' },
             { who: 'barin', blank: true }
           ],
-          answer: 'Ez ji Amedê me. Tu çawa yî?',
-          choices: ['Navê min Barîn e.', 'Ez ji Amedê me. Tu çawa yî?', 'Ew mamosteya me ye.']
+          answer: 'Ez ji Semsûrê me. Tu çawa yî?',
+          choices: ['Navê min Barîn e.', 'Ez ji Semsûrê me. Tu çawa yî?', 'Ew mamosteya me ye.']
         },
         {
           type: 'dialogue',
           ask: 'reply',
           lines: [
-            { who: 'barin', text: 'Ez ji Amedê me. Tu çawa yî?', t: 'd5' },
+            { who: 'barin', text: 'Ez ji Semsûrê me. Tu çawa yî?', t: 'd5' },
             { who: 'ciyager', blank: true }
           ],
           answer: 'Ez baş im, spas.',

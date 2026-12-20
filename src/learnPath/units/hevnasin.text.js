@@ -38,7 +38,7 @@ const text = {
       kefxwes: 'Kesek kêfxweş.',
       mamoste: 'Mamosteyek.',
       pirtuk: 'Pirtûkek.',
-      penus: 'Pênûseke şîn.',
+      penus: 'Pênûseke sor.',
       story: 'Du xwendekar di roja yekem ya kursa kurdî de hev nas dikin.'
     }
   },
@@ -73,7 +73,7 @@ const text = {
       kefxwes: 'Yew merdimo keyfweş.',
       mamoste: 'Yew malim.',
       pirtuk: 'Yew kitab.',
-      penus: 'Yew qelemo kewe.',
+      penus: 'Yew qelemo sûr.',
       story: 'Di wendekarî roja verêne ya kursê kurdkî de yewbînan nas kenê.'
     },
     sentences: {
@@ -84,22 +84,22 @@ const text = {
       spas: 'Zaf sipas!',
       kefxwes: 'Ez ewro keyfweş a.',
       mamoste: 'O malim o.',
-      pirtuk: 'No kitab newe yo.',
-      penus: 'No qelem kewe yo.'
+      pirtuk: 'No kitab kan o.',
+      penus: 'No qelem sûr o.'
     },
     lines: {
       d1: 'Silam! Nameyê to çi yo?',
       d2: 'Nameyê mi Çiyager o. Nameyê to çi yo?',
       d3: 'Nameyê mi Barîn o.',
       d4: 'Ti kotî ra yê?',
-      d5: 'Ez Amed ra ya. Ti senî yê?',
+      d5: 'Ez Semsur ra ya. Ti senî yê?',
       d6: 'Ez weş a, sipas.',
       d7: 'No kam o?',
       d8: 'A malima ma ya.',
       d9: 'No çi yo?',
       d10: 'No kitabê ma yo.',
       cawa: 'Ti senî yê?',
-      amed: 'Ez Amed ra ya.'
+      amed: 'Ez Semsur ra ya.'
     }
   },
   CKB: {
@@ -133,7 +133,7 @@ const text = {
       kefxwes: 'کەسێکی دڵخۆش.',
       mamoste: 'مامۆستایەک.',
       pirtuk: 'کتێبێک.',
-      penus: 'پێنووسێکی شین.',
+      penus: 'پێنووسێکی سوور.',
       story: 'دوو خوێندکار لە یەکەم ڕۆژی خولی کوردیدا یەکتر دەناسن.'
     },
     sentences: {
@@ -144,22 +144,22 @@ const text = {
       spas: 'زۆر سوپاس!',
       kefxwes: 'من ئەمڕۆ دڵخۆشم.',
       mamoste: 'ئەو مامۆستایە.',
-      pirtuk: 'ئەم کتێبە نوێیە.',
-      penus: 'ئەم پێنووسە شینە.'
+      pirtuk: 'ئەم کتێبە کۆنە.',
+      penus: 'ئەم پێنووسە سوورە.'
     },
     lines: {
       d1: 'سڵاو! ناوت چییە؟',
       d2: 'ناوی من چیاگەرە. ناوی تۆ چییە؟',
       d3: 'ناوی من بارینە.',
       d4: 'خەڵکی کوێیت؟',
-      d5: 'من خەڵکی ئامەدم. چۆنی؟',
+      d5: 'من خەڵکی سەمسوورم. چۆنی؟',
       d6: 'باشم، سوپاس.',
       d7: 'ئەمە کێیە؟',
       d8: 'ئەوە مامۆستاکەمانە.',
       d9: 'ئەمە چییە؟',
       d10: 'ئەمە کتێبەکەمانە.',
       cawa: 'چۆنی؟',
-      amed: 'من خەڵکی ئامەدم.'
+      amed: 'من خەڵکی سەمسوورم.'
     }
   },
   TR: {
@@ -192,7 +192,7 @@ const text = {
       kefxwes: 'Mutlu biri.',
       mamoste: 'Bir öğretmen.',
       pirtuk: 'Bir kitap.',
-      penus: 'Mavi bir kalem.',
+      penus: 'Kırmızı bir kalem.',
       story: 'İki öğrenci Kürtçe kursunun ilk gününde tanışır.'
     },
     sentences: {
@@ -203,22 +203,22 @@ const text = {
       spas: 'Çok teşekkürler!',
       kefxwes: 'Bugün mutluyum.',
       mamoste: 'O öğretmen.',
-      pirtuk: 'Bu kitap yeni.',
-      penus: 'Bu kalem mavi.'
+      pirtuk: 'Bu kitap eski.',
+      penus: 'Bu kalem kırmızı.'
     },
     lines: {
       d1: 'Selam! Adın ne?',
       d2: 'Benim adım Çiyager. Senin adın ne?',
       d3: 'Benim adım Barîn.',
       d4: 'Nerelisin?',
-      d5: 'Amed’denim. Nasılsın?',
+      d5: 'Semsûr’danım. Nasılsın?',
       d6: 'İyiyim, teşekkürler.',
       d7: 'Bu kim?',
       d8: 'O bizim öğretmenimiz.',
       d9: 'Bu ne?',
       d10: 'Bu bizim kitabımız.',
       cawa: 'Nasılsın?',
-      amed: 'Amed’denim.'
+      amed: 'Semsûr’danım.'
     }
   },
   EN: {
@@ -252,7 +252,7 @@ const text = {
       kefxwes: 'A happy person.',
       mamoste: 'A teacher.',
       pirtuk: 'A book.',
-      penus: 'A blue pen.',
+      penus: 'A red pen.',
       story: 'Two students meet on the first day of a Kurdish course.'
     },
     sentences: {
@@ -263,22 +263,22 @@ const text = {
       spas: 'Thank you very much!',
       kefxwes: 'I am happy today.',
       mamoste: 'He/She is a teacher.',
-      pirtuk: 'This book is new.',
-      penus: 'This pen is blue.'
+      pirtuk: 'This book is old.',
+      penus: 'This pen is red.'
     },
     lines: {
       d1: 'Hi! What’s your name?',
       d2: 'My name is Çiyager. What’s your name?',
       d3: 'My name is Barîn.',
       d4: 'Where are you from?',
-      d5: 'I’m from Amed. How are you?',
+      d5: 'I’m from Semsûr. How are you?',
       d6: 'I’m fine, thanks.',
       d7: 'Who is this?',
       d8: 'That’s our teacher.',
       d9: 'What is this?',
       d10: 'This is our book.',
       cawa: 'How are you?',
-      amed: 'I’m from Amed.'
+      amed: 'I’m from Semsûr.'
     }
   },
   DE: {
@@ -312,7 +312,7 @@ const text = {
       kefxwes: 'Ein fröhlicher Mensch.',
       mamoste: 'Eine Lehrkraft.',
       pirtuk: 'Ein Buch.',
-      penus: 'Ein blauer Stift.',
+      penus: 'Ein roter Stift.',
       story: 'Zwei Lernende lernen sich am ersten Tag eines Kurdischkurses kennen.'
     },
     sentences: {
@@ -323,22 +323,22 @@ const text = {
       spas: 'Vielen Dank!',
       kefxwes: 'Ich bin heute froh.',
       mamoste: 'Er/Sie ist Lehrer/in.',
-      pirtuk: 'Dieses Buch ist neu.',
-      penus: 'Dieser Stift ist blau.'
+      pirtuk: 'Dieses Buch ist alt.',
+      penus: 'Dieser Stift ist rot.'
     },
     lines: {
       d1: 'Hallo! Wie heißt du?',
       d2: 'Ich heiße Çiyager. Wie heißt du?',
       d3: 'Ich heiße Barîn.',
       d4: 'Woher kommst du?',
-      d5: 'Ich komme aus Amed. Wie geht es dir?',
+      d5: 'Ich komme aus Semsûr. Wie geht es dir?',
       d6: 'Mir geht es gut, danke.',
       d7: 'Wer ist das?',
       d8: 'Das ist unsere Lehrerin.',
       d9: 'Was ist das?',
       d10: 'Das ist unser Buch.',
       cawa: 'Wie geht es dir?',
-      amed: 'Ich komme aus Amed.'
+      amed: 'Ich komme aus Semsûr.'
     }
   },
   FR: {
@@ -372,7 +372,7 @@ const text = {
       kefxwes: 'Une personne heureuse.',
       mamoste: 'Un professeur.',
       pirtuk: 'Un livre.',
-      penus: 'Un stylo bleu.',
+      penus: 'Un stylo rouge.',
       story: 'Deux élèves se rencontrent le premier jour d’un cours de kurde.'
     },
     sentences: {
@@ -383,22 +383,22 @@ const text = {
       spas: 'Merci beaucoup !',
       kefxwes: 'Je suis content aujourd’hui.',
       mamoste: 'Il/Elle est professeur.',
-      pirtuk: 'Ce livre est neuf.',
-      penus: 'Ce stylo est bleu.'
+      pirtuk: 'Ce livre est vieux.',
+      penus: 'Ce stylo est rouge.'
     },
     lines: {
       d1: 'Salut ! Comment tu t’appelles ?',
       d2: 'Je m’appelle Çiyager. Comment tu t’appelles ?',
       d3: 'Je m’appelle Barîn.',
       d4: 'Tu viens d’où ?',
-      d5: 'Je viens d’Amed. Comment vas-tu ?',
+      d5: 'Je viens de Semsûr. Comment vas-tu ?',
       d6: 'Je vais bien, merci.',
       d7: 'Qui est-ce ?',
       d8: 'C’est notre professeure.',
       d9: 'Qu’est-ce que c’est ?',
       d10: 'C’est notre livre.',
       cawa: 'Comment vas-tu ?',
-      amed: 'Je viens d’Amed.'
+      amed: 'Je viens de Semsûr.'
     }
   },
   IT: {
@@ -432,7 +432,7 @@ const text = {
       kefxwes: 'Una persona felice.',
       mamoste: 'Un insegnante.',
       pirtuk: 'Un libro.',
-      penus: 'Una penna blu.',
+      penus: 'Una penna rossa.',
       story: 'Due studenti si conoscono il primo giorno di un corso di curdo.'
     },
     sentences: {
@@ -443,22 +443,22 @@ const text = {
       spas: 'Grazie mille!',
       kefxwes: 'Oggi sono felice.',
       mamoste: 'Lui/Lei è insegnante.',
-      pirtuk: 'Questo libro è nuovo.',
-      penus: 'Questa penna è blu.'
+      pirtuk: 'Questo libro è vecchio.',
+      penus: 'Questa penna è rossa.'
     },
     lines: {
       d1: 'Ciao! Come ti chiami?',
       d2: 'Mi chiamo Çiyager. Come ti chiami?',
       d3: 'Mi chiamo Barîn.',
       d4: 'Di dove sei?',
-      d5: 'Sono di Amed. Come stai?',
+      d5: 'Sono di Semsûr. Come stai?',
       d6: 'Sto bene, grazie.',
       d7: 'Chi è?',
       d8: 'È la nostra insegnante.',
       d9: 'Che cos’è?',
       d10: 'Questo è il nostro libro.',
       cawa: 'Come stai?',
-      amed: 'Sono di Amed.'
+      amed: 'Sono di Semsûr.'
     }
   },
   AR: {
@@ -491,7 +491,7 @@ const text = {
       kefxwes: 'شخص سعيد.',
       mamoste: 'معلّم.',
       pirtuk: 'كتاب.',
-      penus: 'قلم أزرق.',
+      penus: 'قلم أحمر.',
       story: 'طالبان يتعارفان في اليوم الأول من دورة اللغة الكردية.'
     },
     sentences: {
@@ -502,22 +502,22 @@ const text = {
       spas: 'شكرًا جزيلًا!',
       kefxwes: 'أنا سعيد اليوم.',
       mamoste: 'هو/هي معلّم.',
-      pirtuk: 'هذا الكتاب جديد.',
-      penus: 'هذا القلم أزرق.'
+      pirtuk: 'هذا الكتاب قديم.',
+      penus: 'هذا القلم أحمر.'
     },
     lines: {
       d1: 'مرحبًا! ما اسمك؟',
       d2: 'اسمي چياگر. ما اسمكِ؟',
       d3: 'اسمي بارين.',
       d4: 'من أين أنت؟',
-      d5: 'أنا من آمد. كيف حالك؟',
+      d5: 'أنا من سمسور. كيف حالك؟',
       d6: 'أنا بخير، شكرًا.',
       d7: 'من هذه؟',
       d8: 'هذه معلّمتنا.',
       d9: 'ما هذا؟',
       d10: 'هذا كتابنا.',
       cawa: 'كيف حالك؟',
-      amed: 'أنا من آمد.'
+      amed: 'أنا من سمسور.'
     }
   },
   FA: {
@@ -550,7 +550,7 @@ const text = {
       kefxwes: 'آدمی خوشحال.',
       mamoste: 'یک معلم.',
       pirtuk: 'یک کتاب.',
-      penus: 'یک خودکار آبی.',
+      penus: 'یک خودکار قرمز.',
       story: 'دو دانشجو در روز اول کلاس زبان کردی با هم آشنا می‌شوند.'
     },
     sentences: {
@@ -561,22 +561,22 @@ const text = {
       spas: 'خیلی ممنون!',
       kefxwes: 'امروز خوشحالم.',
       mamoste: 'او معلم است.',
-      pirtuk: 'این کتاب نو است.',
-      penus: 'این خودکار آبی است.'
+      pirtuk: 'این کتاب کهنه است.',
+      penus: 'این خودکار قرمز است.'
     },
     lines: {
       d1: 'سلام! اسمت چیست؟',
       d2: 'اسم من چیاگر است. اسم تو چیست؟',
       d3: 'اسم من بارین است.',
       d4: 'اهل کجایی؟',
-      d5: 'من اهل آمد هستم. حالت چطور است؟',
+      d5: 'من اهل سمسور هستم. حالت چطور است؟',
       d6: 'خوبم، ممنون.',
       d7: 'این کیست؟',
       d8: 'او معلم ماست.',
       d9: 'این چیست؟',
       d10: 'این کتاب ماست.',
       cawa: 'حالت چطور است؟',
-      amed: 'من اهل آمد هستم.'
+      amed: 'من اهل سمسور هستم.'
     }
   }
 };

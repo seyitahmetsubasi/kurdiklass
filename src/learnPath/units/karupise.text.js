@@ -174,6 +174,7 @@ const text = {
       cend_kursi: 'Çend kursî estê?',
       bav_kar: 'Pîyê to çi kar keno?',
       ew_kar: 'O çi kar keno?',
+      ew_bijisk: 'A doktore ya.',
       ew_karker: 'O karker o.',
       dib_kar: 'Ez mekteb de xebitîyena.',
       nex_kar: 'Ez nêweşxane de xebitîyena.',
@@ -185,8 +186,8 @@ const text = {
       av_tune: 'Nê, tîya awe çin a.',
       jimar4: 'Yew, di, hîrê, çar.',
       penc_kursi: 'Tîya panc kursî estê.',
-      bist_kursi: 'Tîya vîst û yew kursî estê.',
-      si_mamoste: 'Mektebê ma de hîris û panc malimî estê.'
+      bist_kursi: 'Tîya vîst kursî estê.',
+      si_mamoste: 'Mektebê ma de hîris malimî estê.'
     }
   },
   CKB: {
@@ -286,6 +287,7 @@ const text = {
       cend_kursi: 'چەند کورسی هەن؟',
       bav_kar: 'باوکت چ کارێک دەکات؟',
       ew_kar: 'ئەو چ کارێک دەکات؟',
+      ew_bijisk: 'ئەو پزیشکە.',
       ew_karker: 'ئەو کرێکارە.',
       dib_kar: 'لە قوتابخانە کار دەکەم.',
       nex_kar: 'لە نەخۆشخانە کار دەکەم.',
@@ -297,8 +299,8 @@ const text = {
       av_tune: 'نەخێر، لێرە ئاو نییە.',
       jimar4: 'یەک، دوو، سێ، چوار.',
       penc_kursi: 'لێرە پێنج کورسی هەن.',
-      bist_kursi: 'لێرە بیست و یەک کورسی هەن.',
-      si_mamoste: 'لە قوتابخانەکەمان سی و پێنج مامۆستا هەن.'
+      bist_kursi: 'لێرە بیست کورسی هەن.',
+      si_mamoste: 'لە قوتابخانەکەمان سی مامۆستا هەن.'
     }
   },
   TR: {
@@ -398,6 +400,7 @@ const text = {
       cend_kursi: 'Kaç sandalye var?',
       bav_kar: 'Baban ne iş yapıyor?',
       ew_kar: 'O ne iş yapıyor?',
+      ew_bijisk: 'O doktor.',
       ew_karker: 'O işçi.',
       dib_kar: 'Okulda çalışıyorum.',
       nex_kar: 'Hastanede çalışıyorum.',
@@ -409,8 +412,8 @@ const text = {
       av_tune: 'Hayır, burada su yok.',
       jimar4: 'Bir, iki, üç, dört.',
       penc_kursi: 'Burada beş sandalye var.',
-      bist_kursi: 'Burada yirmi bir sandalye var.',
-      si_mamoste: 'Okulumuzda otuz beş öğretmen var.'
+      bist_kursi: 'Burada yirmi sandalye var.',
+      si_mamoste: 'Okulumuzda otuz öğretmen var.'
     }
   },
   EN: {
@@ -535,6 +538,7 @@ const text = {
       cend_kursi: 'How many chairs are there?',
       bav_kar: 'What does your father do?',
       ew_kar: 'What does he/she do?',
+      ew_bijisk: 'She is a doctor.',
       ew_karker: 'He/She is a worker.',
       dib_kar: 'I work at the school.',
       nex_kar: 'I work at the hospital.',
@@ -546,8 +550,8 @@ const text = {
       av_tune: 'No, there is no water here.',
       jimar4: 'One, two, three, four.',
       penc_kursi: 'There are five chairs here.',
-      bist_kursi: 'There are twenty-one chairs here.',
-      si_mamoste: 'There are thirty-five teachers at our school.'
+      bist_kursi: 'There are twenty chairs here.',
+      si_mamoste: 'There are thirty teachers at our school.'
     }
   },
   DE: {
@@ -647,6 +651,7 @@ const text = {
       cend_kursi: 'Wie viele Stühle gibt es?',
       bav_kar: 'Was macht dein Vater beruflich?',
       ew_kar: 'Was macht er/sie beruflich?',
+      ew_bijisk: 'Sie ist Ärztin.',
       ew_karker: 'Er/Sie ist Arbeiter/in.',
       dib_kar: 'Ich arbeite in der Schule.',
       nex_kar: 'Ich arbeite im Krankenhaus.',
@@ -658,8 +663,8 @@ const text = {
       av_tune: 'Nein, hier gibt es kein Wasser.',
       jimar4: 'Eins, zwei, drei, vier.',
       penc_kursi: 'Hier gibt es fünf Stühle.',
-      bist_kursi: 'Hier gibt es einundzwanzig Stühle.',
-      si_mamoste: 'An unserer Schule gibt es fünfunddreißig Lehrer.'
+      bist_kursi: 'Hier gibt es zwanzig Stühle.',
+      si_mamoste: 'An unserer Schule gibt es dreißig Lehrer.'
     }
   },
   FR: {
@@ -759,6 +764,7 @@ const text = {
       cend_kursi: 'Combien de chaises y a-t-il ?',
       bav_kar: 'Que fait ton père comme travail ?',
       ew_kar: 'Que fait-il/elle comme travail ?',
+      ew_bijisk: 'Elle est médecin.',
       ew_karker: 'Il/Elle est ouvrier/ouvrière.',
       dib_kar: 'Je travaille à l’école.',
       nex_kar: 'Je travaille à l’hôpital.',
@@ -770,8 +776,8 @@ const text = {
       av_tune: 'Non, il n’y a pas d’eau ici.',
       jimar4: 'Un, deux, trois, quatre.',
       penc_kursi: 'Il y a cinq chaises ici.',
-      bist_kursi: 'Il y a vingt et une chaises ici.',
-      si_mamoste: 'Il y a trente-cinq professeurs dans notre école.'
+      bist_kursi: 'Il y a vingt chaises ici.',
+      si_mamoste: 'Il y a trente professeurs dans notre école.'
     }
   },
   IT: {
@@ -871,6 +877,7 @@ const text = {
       cend_kursi: 'Quante sedie ci sono?',
       bav_kar: 'Che lavoro fa tuo padre?',
       ew_kar: 'Che lavoro fa?',
+      ew_bijisk: 'È medico.',
       ew_karker: 'È operaio/operaia.',
       dib_kar: 'Lavoro a scuola.',
       nex_kar: 'Lavoro in ospedale.',
@@ -882,8 +889,8 @@ const text = {
       av_tune: 'No, qui non c’è acqua.',
       jimar4: 'Uno, due, tre, quattro.',
       penc_kursi: 'Qui ci sono cinque sedie.',
-      bist_kursi: 'Qui ci sono ventuno sedie.',
-      si_mamoste: 'Nella nostra scuola ci sono trentacinque insegnanti.'
+      bist_kursi: 'Qui ci sono venti sedie.',
+      si_mamoste: 'Nella nostra scuola ci sono trenta insegnanti.'
     }
   },
   AR: {
@@ -983,6 +990,7 @@ const text = {
       cend_kursi: 'كم كرسيًا يوجد؟',
       bav_kar: 'ما عمل أبيك؟',
       ew_kar: 'ما عمله؟',
+      ew_bijisk: 'هي طبيبة.',
       ew_karker: 'هو عامل.',
       dib_kar: 'أعمل في المدرسة.',
       nex_kar: 'أعمل في المستشفى.',
@@ -994,8 +1002,8 @@ const text = {
       av_tune: 'لا، لا يوجد ماء هنا.',
       jimar4: 'واحد، اثنان، ثلاثة، أربعة.',
       penc_kursi: 'توجد هنا خمسة كراسٍ.',
-      bist_kursi: 'يوجد هنا واحد وعشرون كرسيًا.',
-      si_mamoste: 'في مدرستنا خمسة وثلاثون معلّمًا.'
+      bist_kursi: 'يوجد هنا عشرون كرسيًا.',
+      si_mamoste: 'في مدرستنا ثلاثون معلّمًا.'
     }
   },
   FA: {
@@ -1095,6 +1103,7 @@ const text = {
       cend_kursi: 'چند صندلی هست؟',
       bav_kar: 'پدرت چه کار می‌کند؟',
       ew_kar: 'او چه کار می‌کند؟',
+      ew_bijisk: 'او پزشک است.',
       ew_karker: 'او کارگر است.',
       dib_kar: 'در مدرسه کار می‌کنم.',
       nex_kar: 'در بیمارستان کار می‌کنم.',
@@ -1106,8 +1115,8 @@ const text = {
       av_tune: 'نه، اینجا آب نیست.',
       jimar4: 'یک، دو، سه، چهار.',
       penc_kursi: 'اینجا پنج صندلی هست.',
-      bist_kursi: 'اینجا بیست و یک صندلی هست.',
-      si_mamoste: 'در مدرسهٔ ما سی و پنج معلم هست.'
+      bist_kursi: 'اینجا بیست صندلی هست.',
+      si_mamoste: 'در مدرسهٔ ما سی معلم هست.'
     }
   }
 };
