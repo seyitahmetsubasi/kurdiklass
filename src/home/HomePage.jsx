@@ -4,42 +4,23 @@ import { fillText } from './siteText';
 
 const SPECIAL_KEYS = ['ê', 'î', 'û', 'ç', 'ş'];
 
-// Wêneya Barîn û Çiyager li ber çiyayan (xêzkirina orîjînal a KurdiKlass).
+// Wêneya Barîn û Çiyager ku silav didin (wêneyê xwediyê malperê, public/destpek/).
+const HERO_SRC = '/destpek/silav-840.webp';
+const HERO_SRCSET = '/destpek/silav-480.webp 480w, /destpek/silav-840.webp 840w, /destpek/silav-1260.webp 1260w';
+
 export function HeroArt({ label, className = '' }) {
   return (
-    <svg role="img" aria-label={label} viewBox="0 0 400 340" className={className}>
-      <circle cx="290" cy="90" r="58" fill="#F2B630" />
-      <path d="M0 260 L90 150 L150 210 L230 110 L320 220 L400 160 L400 340 L0 340 Z" fill="#2E7558" />
-      <path d="M0 290 L70 230 L140 280 L220 210 L300 270 L400 230 L400 340 L0 340 Z" fill="#3E8E6A" />
-      <path d="M230 110 L210 135 L222 132 L230 142 L240 130 L252 134 Z" fill="#FFFFFF" opacity="0.9" />
-      <path d="M120 200 q-28 4 -30 40 l-4 70 h68 l-4 -70 q-2 -36 -30 -40z" fill="#C8102E" />
-      <rect x="106" y="300" width="12" height="30" rx="5" fill="#5B3A2A" />
-      <rect x="130" y="300" width="12" height="30" rx="5" fill="#5B3A2A" />
-      <circle cx="124" cy="170" r="30" fill="#E3A97E" />
-      <path d="M94 168 q2 -34 32 -34 q30 2 30 32 q-12 -16 -34 -14 q-16 2 -28 16z" fill="#2B1B14" />
-      <path d="M150 170 q14 30 4 64 q-6 -2 -8 -8 q8 -28 -2 -52z" fill="#2B1B14" />
-      <circle cx="114" cy="174" r="3" fill="#2B1B14" />
-      <circle cx="134" cy="174" r="3" fill="#2B1B14" />
-      <path d="M116 186 q8 6 16 0" stroke="#7A3B2A" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-      <path d="M98 240 l-16 30" stroke="#E3A97E" strokeWidth="10" strokeLinecap="round" />
-      <path d="M150 240 l20 -26" stroke="#E3A97E" strokeWidth="10" strokeLinecap="round" />
-      <path d="M258 206 q-28 4 -30 38 l-2 46 h68 l-2 -46 q-2 -34 -34 -38z" fill="#F2B630" />
-      <rect x="232" y="288" width="56" height="16" fill="#1E3A5F" />
-      <rect x="236" y="300" width="14" height="30" rx="5" fill="#1E3A5F" />
-      <rect x="270" y="300" width="14" height="30" rx="5" fill="#1E3A5F" />
-      <circle cx="260" cy="176" r="30" fill="#C98E64" />
-      <path d="M230 172 q0 -34 32 -34 q28 0 30 30 q-10 -10 -24 -10 q-4 10 -18 8 q-10 0 -20 6z" fill="#3A2418" />
-      <circle cx="250" cy="180" r="3" fill="#2B1B14" />
-      <circle cx="270" cy="180" r="3" fill="#2B1B14" />
-      <path d="M251 192 q9 7 18 0" stroke="#6E3424" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-      <path d="M232 244 l-22 -24" stroke="#C98E64" strokeWidth="10" strokeLinecap="round" />
-      <path d="M290 244 l10 30" stroke="#C98E64" strokeWidth="10" strokeLinecap="round" />
-      <rect x="166" y="112" width="70" height="40" rx="12" fill="#FFFFFF" />
-      <path d="M190 150 l-8 14 l18 -12z" fill="#FFFFFF" />
-      <text x="201" y="138" textAnchor="middle" fontFamily="Nunito, sans-serif" fontWeight="900" fontSize="18" fill="#1F5A45">
-        Silav!
-      </text>
-    </svg>
+    <img
+      src={HERO_SRC}
+      srcSet={HERO_SRCSET}
+      sizes="(min-width: 900px) 420px, 340px"
+      width="1260"
+      height="945"
+      alt={label}
+      fetchPriority="high"
+      decoding="async"
+      className={`rounded-[22px] shadow-[0_12px_32px_rgba(0,0,0,0.22)] ${className}`}
+    />
   );
 }
 
@@ -214,7 +195,7 @@ export default function HomePage({
             </div>
           </div>
           <div className="flex-[1_1_280px] min-w-0 flex justify-center">
-            <HeroArt label={t.art_label} className="w-full max-w-[260px] nav:max-w-[420px] h-auto" />
+            <HeroArt label={t.art_label} className="w-full max-w-[340px] nav:max-w-[420px] h-auto" />
           </div>
         </div>
         <KilimBand />
