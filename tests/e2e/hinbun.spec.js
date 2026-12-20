@@ -91,3 +91,20 @@ test('bi Tirkî "Önceki oyun" bişkok heye', async ({ page }) => {
   await page.getByRole('button', { name: 'Önceki oyun' }).click();
   await expect(page.getByText('Önceki bir oyuna döndün. Burada yanlışlar kalp götürmez ve sayılmaz.')).toBeVisible();
 });
+
+test('li ser komputerê ders ekrana tevahî ye û bişkoka Kontrolê azad e', async ({ page }) => {
+  await page.goto('/hin-bibe?lang=ku');
+  await page.getByRole('button', { name: 'Ders 1: A · B · C · Ç · D' }).click();
+  await expect(page.locator('[data-lesson-screen]')).toBeVisible();
+  await expect(page.locator('header[data-kk-chrome]')).toBeHidden();
+  await expect(page.locator('[data-kk-chat]')).toBeHidden();
+  const footerBtn = page.locator('[data-lesson-footer] button');
+  await expect(footerBtn).toBeInViewport({ ratio: 1 });
+  const free = await footerBtn.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+  });
+  expect(free).toBe(true);
+  await page.getByRole('button', { name: 'Derkeve' }).click();
+  await expect(page.locator('header[data-kk-chrome]')).toBeVisible();
+});

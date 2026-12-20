@@ -95,7 +95,7 @@ export function SiteHeader({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-sand">
+    <header data-kk-chrome className="sticky top-0 z-40 bg-white border-b border-sand">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-3 nav:gap-6">
         <Logo onClick={() => onNavigate('home')} />
 
@@ -176,6 +176,7 @@ export function SiteHeader({
 export function BottomBar({ t, activeView, onNavigate, paths }) {
   return (
     <nav
+      data-kk-chrome
       aria-label={t.bottom_nav}
       className="nav:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-sand shadow-[0_-4px_16px_rgba(43,38,34,0.08)] kk-safe-bottom"
     >

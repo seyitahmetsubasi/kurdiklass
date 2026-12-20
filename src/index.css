@@ -69,3 +69,19 @@ body.kk-edit-mode :not([data-kk-editor]):not([data-kk-editor] *):hover:not(:has(
     animation: none;
   }
 }
+
+/* Ders li ser ekrana tevahî: bişkoka guherandina nivîsan (tenê rêveber)
+   li ser barika kontrolê ya dersê nakeve. */
+body.kk-lesson-open [data-kk-editor] {
+  bottom: calc(7.5rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 640px) {
+  body.kk-lesson-open [data-kk-editor] {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+}
+/* Di dersê de serî, barika jêrîn û peyam veşartî ne (bi Tab jî nayên gihîştin). */
+body.kk-lesson-open [data-kk-chrome],
+body.kk-lesson-open [data-kk-chat] {
+  visibility: hidden;
+}

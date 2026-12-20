@@ -31,3 +31,36 @@ test('li ser telefonê derketina ji dersê rê li ber heman dersê vedike, bi ba
   await expect(lesson1).toBeInViewport();
   await expect(page.locator('[data-lesson-id="alfabe-1"] [data-start-bubble]')).toBeInViewport();
 });
+
+// Bişkoka li ser xala navendê ya hêmanê ya herî jor e (tiştek li ser wê nîne)?
+const onTop = (locator) =>
+  locator.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+    return el.contains(top);
+  });
+
+for (const lang of ['ku', 'ar']) {
+  test(`li ser telefonê ders ekrana tevahî ye, tiştek li ser bişkoka jêrîn nîne (${lang})`, async ({ page }) => {
+    await page.goto(`/hin-bibe?lang=${lang}`);
+    await page.locator('[data-lesson-id="alfabe-1"] button').first().click();
+    const screen = page.locator('[data-lesson-screen]');
+    await expect(screen).toBeVisible();
+    // Serî, barika jêrîn û bişkoka peyamê di dersê de nayên dîtin.
+    await expect(page.locator('header[data-kk-chrome]')).toBeHidden();
+    await expect(page.locator('nav[data-kk-chrome]')).toBeHidden();
+    await expect(page.locator('[data-kk-chat]')).toHaveCount(1);
+    await expect(page.locator('[data-kk-chat]')).toBeHidden();
+    const footerBtn = page.locator('[data-lesson-footer] button');
+    await expect(footerBtn).toBeInViewport({ ratio: 1 });
+    expect(await onTop(footerBtn)).toBe(true);
+    // Rûpel li pişt dersê nakişe.
+    expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).toBe('hidden');
+    // Derketin: her tişt vedigere.
+    await screen.getByRole('button').first().click();
+    await expect(screen).toHaveCount(0);
+    await expect(page.locator('nav[data-kk-chrome]')).toBeVisible();
+    await expect(page.locator('[data-kk-chat]')).toBeVisible();
+    expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe('hidden');
+  });
+}

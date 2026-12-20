@@ -159,6 +159,7 @@ export default function ChatWidget({ t, lang, isAdmin, adminUnread = 0, activeVi
         type="button"
         onClick={onOpenAdmin}
         style={bottomStyle}
+        data-kk-chat
         className="fixed z-[45] right-4 nav:!bottom-5 inline-flex items-center gap-2 min-h-[48px] px-4 rounded-full bg-sun-400 text-ink font-extrabold shadow-lg hover:bg-sun-300"
       >
         <MessageCircle aria-hidden="true" className="w-5 h-5" />
@@ -207,7 +208,8 @@ export default function ChatWidget({ t, lang, isAdmin, adminUnread = 0, activeVi
           onClick={() => setOpen(true)}
           style={bottomStyle}
           aria-label={unread ? `${t.chat_open} (${unread} ${t.chat_unread})` : t.chat_open}
-          className="fixed z-[45] right-4 nav:!bottom-5 inline-flex items-center gap-2 min-h-[52px] px-4 rounded-full bg-kilim text-white font-extrabold shadow-lg hover:bg-[#A30D25] focus:outline-none focus-visible:ring-4 focus-visible:ring-sun-400"
+          data-kk-chat
+        className="fixed z-[45] right-4 nav:!bottom-5 inline-flex items-center gap-2 min-h-[52px] px-4 rounded-full bg-kilim text-white font-extrabold shadow-lg hover:bg-[#A30D25] focus:outline-none focus-visible:ring-4 focus-visible:ring-sun-400"
         >
           <MessageCircle aria-hidden="true" className="w-6 h-6" />
           <span className="hidden sm:inline">{t.chat_open}</span>
@@ -224,7 +226,8 @@ export default function ChatWidget({ t, lang, isAdmin, adminUnread = 0, activeVi
           role="dialog"
           aria-label={t.chat_title}
           style={bottomStyle}
-          className="fixed z-[45] left-2 right-2 sm:left-auto sm:right-4 nav:!bottom-5 sm:w-[370px] max-h-[min(560px,calc(100vh-120px))] flex flex-col rounded-2xl bg-cream border border-sand shadow-2xl overflow-hidden"
+          data-kk-chat
+        className="fixed z-[45] left-2 right-2 sm:left-auto sm:right-4 nav:!bottom-5 sm:w-[370px] max-h-[min(560px,calc(100vh-120px))] flex flex-col rounded-2xl bg-cream border border-sand shadow-2xl overflow-hidden"
         >
           <header className="flex items-center justify-between gap-2 px-4 py-3 bg-brand-700 text-white">
             <h2 className="font-display font-black text-lg">{t.chat_title}</h2>

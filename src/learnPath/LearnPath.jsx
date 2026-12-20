@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowLeft, Check, Heart, Lock, RotateCcw, Star, X } from 'lucide-react';
 import LEARN_PATH_UNITS, { unitLabel, unitNumber } from './units/index.js';
 import CHARACTERS from './characters';
@@ -808,6 +809,7 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLos
 
   if (result?.failed) {
     return (
+      <LessonCentered>
       <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-4">
         <div className="text-4xl">💔</div>
         <div className="text-xl font-black text-slate-900">{t.fail_title}</div>
@@ -820,12 +822,14 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLos
           {t.continue}
         </button>
       </div>
+      </LessonCentered>
     );
   }
 
   if (result?.done) {
     const xp = practice ? XP_PRACTICE : XP_LESSON + (mistakes === 0 ? XP_PERFECT_BONUS : 0);
     return (
+      <LessonCentered>
       <div className="p-6 rounded-2xl bg-gradient-to-br from-sun-50 via-white to-emerald-50 border border-slate-200 text-center space-y-4">
         <div className="flex items-end justify-center gap-3">
           <Avatar who="barin" size={72} />
@@ -867,12 +871,16 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLos
           {t.continue}
         </button>
       </div>
+      </LessonCentered>
     );
   }
 
+  // Ekrana tevahî (wek Duolingo): li jor rêz (derketin, paş, pêşketin, dil),
+  // di navê de rahênan (tenê ew dikişe), li jêr barika kontrolê ya sabît.
   return (
-    <div className="space-y-5">
-      <div className="flex items-center gap-3">
+    <div className="h-full flex flex-col">
+      <div className="shrink-0 bg-white">
+      <div className="max-w-3xl mx-auto w-full px-3 sm:px-6 pt-3 sm:pt-5 pb-2 flex items-center gap-3">
         <button
           type="button"
           onClick={onExit}
@@ -909,7 +917,10 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLos
           </span>
         )}
       </div>
+      </div>
 
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain" data-lesson-body>
+      <div className="max-w-2xl mx-auto w-full px-4 sm:px-6 pt-3 pb-16 sm:pb-8 space-y-5">
       <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
         <bdi>{review ? t.review_title : `${unit.title} · ${lesson.title}`}</bdi>
       </div>
@@ -940,16 +951,21 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLos
         />
       )}
 
+      </div>
+      </div>
+
       <div
-        className={`rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 ${
+        data-lesson-footer
+        className={`shrink-0 border-t-2 kk-safe-bottom ${
           status === 'correct'
-            ? 'bg-emerald-50 border border-emerald-200'
+            ? 'bg-emerald-50 border-emerald-200'
             : status === 'wrong'
-            ? 'bg-rose-50 border border-rose-200'
-            : 'bg-slate-50 border border-slate-200'
+            ? 'bg-rose-50 border-rose-200'
+            : 'bg-white border-slate-200'
         }`}
       >
-        <div className="text-sm font-extrabold">
+        <div className="max-w-2xl mx-auto w-full px-4 sm:px-6 py-3 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
+        <div className="text-sm font-extrabold empty:hidden sm:empty:block">
           {status === 'correct' && !PASSIVE_TYPES.has(ex?.type) && (
             <span className="text-emerald-800">
               <Check className="inline w-4 h-4 me-1" />
@@ -969,7 +985,7 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLos
           <button
             type="button"
             onClick={handleContinue}
-            className={`px-6 py-3 rounded-xl text-white text-sm font-extrabold border-b-4 ${
+            className={`w-full sm:w-auto sm:min-w-[160px] px-6 py-3 rounded-xl text-white text-sm font-extrabold border-b-4 ${
               status === 'wrong'
                 ? 'bg-rose-600 hover:bg-rose-700 border-rose-800'
                 : 'bg-emerald-600 hover:bg-emerald-700 border-emerald-800'
@@ -982,13 +998,50 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLos
             type="button"
             onClick={handleCheck}
             disabled={!canCheck}
-            className="px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 disabled:bg-slate-300 disabled:border-slate-400 text-white text-sm font-extrabold border-b-4 border-brand-900"
+            className="w-full sm:w-auto sm:min-w-[160px] px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 disabled:bg-slate-300 disabled:border-slate-400 text-white text-sm font-extrabold border-b-4 border-brand-900"
           >
             {t.check}
           </button>
         )}
+        </div>
       </div>
     </div>
+  );
+}
+
+// Encamên dersê (qedandin / dil neman) di navenda ekrana tevahî de.
+function LessonCentered({ children }) {
+  return (
+    <div className="h-full overflow-y-auto flex">
+      <div className="m-auto w-full max-w-lg p-4 sm:p-6">{children}</div>
+    </div>
+  );
+}
+
+// Ders li ser ekrana tevahî vedibe: serî, barika jêrîn û bişkoka peyamê
+// li binê wê dimînin, rûpel li pişt wê nakişe. Derketin (X) wek berê ye.
+function LessonScreen({ label, children }) {
+  useLayoutEffect(() => {
+    const { body } = document;
+    const prevOverflow = body.style.overflow;
+    body.style.overflow = 'hidden';
+    body.classList.add('kk-lesson-open');
+    return () => {
+      body.style.overflow = prevOverflow;
+      body.classList.remove('kk-lesson-open');
+    };
+  }, []);
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={label}
+      data-lesson-screen
+      className="fixed inset-0 z-[60] bg-white text-slate-900"
+    >
+      {children}
+    </div>,
+    document.body
   );
 }
 
@@ -1273,7 +1326,9 @@ export default function LearnPath({
     if (!boxRef.current) return undefined;
     const focusId = focusLessonRef.current;
     focusLessonRef.current = null;
-    if (!active && focusId) {
+    // Ders li ser ekrana tevahî vedibe: rûpela li pişt wê nayê kişandin.
+    if (active) return undefined;
+    if (focusId) {
       const box = boxRef.current;
       const find = () => box.querySelector(`[data-lesson-id="${focusId}"]`);
       const node = find();
@@ -1439,6 +1494,7 @@ export default function LearnPath({
       </div>
 
       {active?.review && reviewLesson && reviewLesson.exercises.length ? (
+        <LessonScreen label={t.review_title}>
         <LessonPlayer
           key={`${REVIEW_LESSON_ID}-${selectedLang}`}
           unit={{ id: REVIEW_LESSON_ID, title: t.review_title }}
@@ -1451,7 +1507,9 @@ export default function LearnPath({
           onExit={() => setActive(null)}
           onFinish={handleFinish}
         />
+        </LessonScreen>
       ) : active && activeUnit && activeLesson ? (
+        <LessonScreen label={`${activeUnit.title} · ${activeLesson.title}`}>
         <LessonPlayer
           key={`${active.lessonId}-${active.practice}-${selectedLang}`}
           unit={activeUnit}
@@ -1463,6 +1521,7 @@ export default function LearnPath({
           onExit={exitLesson}
           onFinish={handleFinish}
         />
+        </LessonScreen>
       ) : (
         <div className="space-y-8">
           {progress.hearts <= 0 && (
