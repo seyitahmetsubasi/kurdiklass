@@ -28,11 +28,12 @@ const SCENES = {
 
 // Wêneyên Seyit Ahmet (2026-12-20): her dem wêneyek (public/silavdan/<dem>.webp).
 // Tenê li sahneyên ku binnavîsa wan bi wêneyê re li hev dike tê nîşandan (photo: true).
+// Sahneyên din wêneyê xwe yê taybet digirin (photo: '<nav>' → public/silavdan/<nav>.webp).
 const scene = (part, time, caption, photo = false) => ({
   ...SCENES[part],
   time,
   caption,
-  ...(photo ? { picture: `/silavdan/${part}.webp` } : {})
+  ...(photo ? { picture: `/silavdan/${photo === true ? part : photo}.webp` } : {})
 });
 
 const silavdan = {
@@ -69,7 +70,7 @@ const silavdan = {
         {
           type: 'intro',
           word: 'day',
-          scene: scene('day', '12:30', 'c2'),
+          scene: scene('day', '12:30', 'c2', 'park-niro'),
           lines: [
             { who: 'ciyager', text: 'Rojbaş!' },
             { who: 'barin', text: 'Rojbaş!' }

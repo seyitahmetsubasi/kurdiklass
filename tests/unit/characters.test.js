@@ -38,11 +38,13 @@ describe('Silavdan: wêneyên demên rojê', () => {
     const scenes = unit.lessons.flatMap((l) => l.exercises).map((e) => e.scene).filter((s) => s?.picture);
     expect(scenes.length).toBeGreaterThanOrEqual(12);
     for (const s of scenes) {
-      expect(s.picture).toBe(`/silavdan/${s.tone}.webp`);
+      expect(s.picture).toMatch(/^\/silavdan\/[a-z-]+\.webp$/);
       expect(fs.existsSync(path.join(PUBLIC, s.picture))).toBe(true);
     }
     for (const tone of ['morning', 'day', 'evening', 'night']) {
-      expect(scenes.some((s) => s.tone === tone), tone).toBe(true);
+      expect(scenes.some((s) => s.picture === `/silavdan/${tone}.webp` && s.tone === tone), tone).toBe(true);
+      // Wêneyê demekê tenê li sahneya wê demê ye.
+      scenes.filter((s) => s.picture === `/silavdan/${tone}.webp`).forEach((s) => expect(s.tone).toBe(tone));
     }
   });
 });
