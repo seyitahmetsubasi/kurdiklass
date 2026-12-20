@@ -1293,16 +1293,16 @@ function DailyGoalCard({ progress, today, t, onPick }) {
       }`}
     >
       <GoalRing value={todayXp} goal={goal} />
-      <div className="min-w-0 flex-1 space-y-0.5">
+      <div className="min-w-[9rem] flex-1 space-y-0.5">
         <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500">{t.goal_title}</div>
-        <div className="text-lg font-black text-slate-900" data-daily-xp>
+        <div className="text-lg font-black text-slate-900 whitespace-nowrap" data-daily-xp>
           <bdi>{todayXp} / {goal} XP</bdi>
         </div>
         <div className={`text-sm font-extrabold ${met ? 'text-brand-700' : 'text-slate-600'}`}>
           {met ? t.goal_done : fillText(t.goal_left, { n: goal - todayXp })}
         </div>
       </div>
-      <div className="flex items-end gap-1.5" data-daily-week>
+      <div className="order-last sm:order-none w-full sm:w-auto flex items-end justify-between sm:justify-start gap-1.5" data-daily-week>
         {days.map((d) => {
           const xp = dailyXp(progress, d);
           const dayMet = xp >= goal;
