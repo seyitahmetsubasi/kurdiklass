@@ -26,7 +26,14 @@ const SCENES = {
   night: { icon: '🌙', tone: 'night' }
 };
 
-const scene = (part, time, caption) => ({ ...SCENES[part], time, caption });
+// Wêneyên Seyit Ahmet (2026-12-20): her dem wêneyek (public/silavdan/<dem>.webp).
+// Tenê li sahneyên ku binnavîsa wan bi wêneyê re li hev dike tê nîşandan (photo: true).
+const scene = (part, time, caption, photo = false) => ({
+  ...SCENES[part],
+  time,
+  caption,
+  ...(photo ? { picture: `/silavdan/${part}.webp` } : {})
+});
 
 const silavdan = {
   id: 'silavdan',
@@ -52,7 +59,7 @@ const silavdan = {
         {
           type: 'intro',
           word: 'morning',
-          scene: scene('morning', '07:30', 'c1'),
+          scene: scene('morning', '07:30', 'c1', true),
           lines: [
             { who: 'barin', text: 'Beyanîbaş!' },
             { who: 'ciyager', text: 'Beyanîbaş!' }
@@ -68,8 +75,8 @@ const silavdan = {
             { who: 'barin', text: 'Rojbaş!' }
           ]
         },
-        { type: 'picture', word: 'morning', scene: scene('morning', '07:00', 'c3'), options: ['day', 'morning'] },
-        { type: 'picture', word: 'day', scene: scene('day', '13:00', 'c4'), options: ['morning', 'day'] },
+        { type: 'picture', word: 'morning', scene: scene('morning', '07:00', 'c3', true), options: ['day', 'morning'] },
+        { type: 'picture', word: 'day', scene: scene('day', '13:00', 'c4', true), options: ['morning', 'day'] },
         { type: 'translate', dir: 'x-ku', word: 'day', options: ['morning', 'day'] },
         { type: 'build', word: 'morning', tiles: ['baş', 'Roj', 'Beyanî'] },
         {
@@ -93,7 +100,7 @@ const silavdan = {
         {
           type: 'intro',
           word: 'evening',
-          scene: scene('evening', '19:00', 'c6'),
+          scene: scene('evening', '19:00', 'c6', true),
           lines: [
             { who: 'barin', text: 'Êvarbaş!' },
             { who: 'ciyager', text: 'Êvarbaş!' }
@@ -103,14 +110,14 @@ const silavdan = {
         {
           type: 'intro',
           word: 'night',
-          scene: scene('night', '22:00', 'c7'),
+          scene: scene('night', '22:00', 'c7', true),
           lines: [
             { who: 'barin', text: 'Şevbaş!' },
             { who: 'nine', text: 'Şevbaş!' }
           ]
         },
-        { type: 'picture', word: 'night', scene: scene('night', '22:30', 'c8'), options: ['evening', 'night', 'morning'] },
-        { type: 'picture', word: 'evening', scene: scene('evening', '19:00', 'c9'), options: ['night', 'day', 'evening'] },
+        { type: 'picture', word: 'night', scene: scene('night', '22:30', 'c8', true), options: ['evening', 'night', 'morning'] },
+        { type: 'picture', word: 'evening', scene: scene('evening', '19:00', 'c9', true), options: ['night', 'day', 'evening'] },
         { type: 'translate', dir: 'x-ku', word: 'night', options: ['night', 'evening', 'day'] },
         { type: 'build', word: 'evening', tiles: ['Şev', 'baş', 'Êvar', 'Roj'] },
         {
@@ -133,9 +140,9 @@ const silavdan = {
       exercises: [
         { type: 'match', words: [...ALL] },
         { type: 'picture', word: 'morning', scene: scene('morning', '06:45', 'c11'), options: [...ALL] },
-        { type: 'picture', word: 'day', scene: scene('day', '14:00', 'c12'), options: ['night', 'day', 'evening', 'morning'] },
-        { type: 'picture', word: 'evening', scene: scene('evening', '18:30', 'c13'), options: ['morning', 'evening', 'day', 'night'] },
-        { type: 'picture', word: 'night', scene: scene('night', '23:00', 'c14'), options: ['day', 'morning', 'night', 'evening'] },
+        { type: 'picture', word: 'day', scene: scene('day', '14:00', 'c12', true), options: ['night', 'day', 'evening', 'morning'] },
+        { type: 'picture', word: 'evening', scene: scene('evening', '18:30', 'c13', true), options: ['morning', 'evening', 'day', 'night'] },
+        { type: 'picture', word: 'night', scene: scene('night', '23:00', 'c14', true), options: ['day', 'morning', 'night', 'evening'] },
         { type: 'translate', dir: 'ku-x', word: 'day', options: ['night', 'day', 'morning', 'evening'] },
         { type: 'build', word: 'night', tiles: ['Êvar', 'baş', 'Beyanî', 'Şev'] }
       ]
@@ -159,7 +166,7 @@ const silavdan = {
         {
           type: 'dialogue',
           ask: 'first',
-          scene: scene('morning', '08:00', 'c16'),
+          scene: scene('morning', '08:00', 'c16', true),
           lines: [
             { who: 'barin', blank: true },
             { who: 'ciyager', text: 'Beyanîbaş!' }
@@ -192,7 +199,7 @@ const silavdan = {
         {
           type: 'dialogue',
           ask: 'bedtime',
-          scene: scene('night', '22:00', 'c19'),
+          scene: scene('night', '22:00', 'c19', true),
           lines: [
             { who: 'barin', blank: true },
             { who: 'nine', text: 'Şevbaş!' }

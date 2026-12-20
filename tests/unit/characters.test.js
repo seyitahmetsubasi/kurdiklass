@@ -30,3 +30,19 @@ describe('karakter wêne', () => {
     }
   });
 });
+
+describe('Silavdan: wêneyên demên rojê', () => {
+  it('her wêne heye û tenê li sahneya dema xwe ye', async () => {
+    const { default: units } = await import('../../src/learnPath/units/index.js');
+    const unit = units.find((u) => u.id === 'silavdan');
+    const scenes = unit.lessons.flatMap((l) => l.exercises).map((e) => e.scene).filter((s) => s?.picture);
+    expect(scenes.length).toBeGreaterThanOrEqual(12);
+    for (const s of scenes) {
+      expect(s.picture).toBe(`/silavdan/${s.tone}.webp`);
+      expect(fs.existsSync(path.join(PUBLIC, s.picture))).toBe(true);
+    }
+    for (const tone of ['morning', 'day', 'evening', 'night']) {
+      expect(scenes.some((s) => s.tone === tone), tone).toBe(true);
+    }
+  });
+});
