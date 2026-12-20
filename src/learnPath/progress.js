@@ -104,3 +104,55 @@ export function previousDay(dayStr) {
   date.setDate(date.getDate() - 1);
   return localDay(date);
 }
+
+// ---------- Armanca rojane (wek Duolingo) ----------
+// progress.goal: XP ya rojane ya ku xwendekar hilbijartiye (tune = hîn nehatiye hilbijartin).
+// progress.daily: { 'YYYY-MM-DD': xp } ji bo 14 rojên dawî.
+export const DAILY_GOALS = [
+  { id: 'casual', xp: 10, minutes: 5 },
+  { id: 'regular', xp: 20, minutes: 10 },
+  { id: 'serious', xp: 30, minutes: 15 },
+  { id: 'intense', xp: 50, minutes: 20 }
+];
+const DAILY_KEEP = 14;
+
+export function dailyGoal(progress) {
+  const xp = Number(progress && progress.goal);
+  return DAILY_GOALS.some((g) => g.xp === xp) ? xp : null;
+}
+
+export function setDailyGoal(progress, xp) {
+  if (!DAILY_GOALS.some((g) => g.xp === xp)) return progress;
+  return { ...progress, goal: xp };
+}
+
+export function dailyXp(progress, day = localDay()) {
+  const daily = progress && progress.daily && typeof progress.daily === 'object' ? progress.daily : {};
+  return Math.max(0, Number(daily[day]) || 0);
+}
+
+export function addDailyXp(progress, xp, day = localDay()) {
+  const gain = Math.max(0, Number(xp) || 0);
+  if (!gain) return progress;
+  const daily = progress.daily && typeof progress.daily === 'object' ? progress.daily : {};
+  const next = { ...daily, [day]: dailyXp(progress, day) + gain };
+  // Tenê rojên dawî tên parastin.
+  const keep = Object.keys(next)
+    .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))
+    .sort()
+    .slice(-DAILY_KEEP);
+  return { ...progress, daily: Object.fromEntries(keep.map((d) => [d, next[d]])) };
+}
+
+// 7 rojên dawî, ji ya herî kevn heta îro.
+export function lastDays(today = localDay(), n = 7) {
+  const days = [today];
+  while (days.length < n) days.unshift(previousDay(days[0]));
+  return days;
+}
+
+// 0 = Duşem … 6 = Yekşem.
+export function weekdayIndex(dayStr) {
+  const [y, m, d] = dayStr.split('-').map(Number);
+  return (new Date(y, m - 1, d).getDay() + 6) % 7;
+}

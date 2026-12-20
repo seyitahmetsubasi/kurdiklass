@@ -4331,7 +4331,7 @@ export default function App() {
   const [activeMatchLeft, setActiveMatchLeft] = useState('');
   const [hearts, setHearts] = useState(5);
   const [xp, setXp] = useState(() => Number(localStorage.getItem('kurdiklass_xp') || 0));
-  const [streak, setStreak] = useState(() => Number(localStorage.getItem('kurdiklass_streak') || 1));
+  const [streak, setStreak] = useState(() => Number(localStorage.getItem('kurdiklass_streak') || 0));
   const [completedUnits, setCompletedUnits] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem('kurdiklass_completed_units') || '[]');

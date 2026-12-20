@@ -64,7 +64,19 @@ const UI = {
     story_replay: 'Dîsa nîşan bide',
     listen: 'Guhdarî bike',
     admin_note: 'Tu wek rêveber têketî yî: hemû unîte û ders ji te re vekirî ne. Mêvan rêza asayî dibînin.',
-    admin_open: 'Ji rêveber re vekirî'
+    admin_open: 'Ji rêveber re vekirî',
+    goal_title: "Armanca rojane",
+    goal_pick: "Armanca xwe ya rojane hilbijêre",
+    goal_hint: "Tu dikarî her dem biguherînî.",
+    goal_left: "Ji bo armancê {n} XP maye",
+    goal_done: "Armanca îro pêk hat!",
+    goal_change: "Biguherîne",
+    goal_minutes: "rojê ≈ {n} deqîqe",
+    goal_casual: "Rehet",
+    goal_regular: "Asayî",
+    goal_serious: "Cidî",
+    goal_intense: "Bi coş",
+    week_days: "Dş,Sş,Çş,Pş,În,Şm,Yş"
   },
   ZZA: {
     path_title: 'Rayîra Musayîşî',
@@ -119,7 +131,19 @@ const UI = {
     story_replay: 'Reyna bimocne',
     listen: 'Goştarî bike',
     admin_note: 'Ti sey rayber kewtî yê: hemû yewîyî û dersî to rê akerdeyî yê. Mêmanî rêzê normalî vînenê.',
-    admin_open: 'Rayber rê akerde'
+    admin_open: 'Rayber rê akerde',
+    goal_title: "Hedefê rocane",
+    goal_pick: "Hedefê xo yê rocane weçine",
+    goal_hint: "Ti şenê her wext bıvurnê.",
+    goal_left: "Hedef rê {n} XP mend",
+    goal_done: "Hedefê ewroyi biyo temam!",
+    goal_change: "Bıvurne",
+    goal_minutes: "rocê ≈ {n} deqîqe",
+    goal_casual: "Rehet",
+    goal_regular: "Normal",
+    goal_serious: "Cidî",
+    goal_intense: "Xeyle",
+    week_days: "Dş,Sş,Çş,Pş,Ên,Şm,Kr"
   },
   CKB: {
     path_title: 'ڕێگای فێربوون',
@@ -174,7 +198,19 @@ const UI = {
     story_replay: 'دووبارە نیشانی بدە',
     listen: 'گوێ بگرە',
     admin_note: 'تۆ وەک بەڕێوەبەر چوویتە ژوورەوە: هەموو یەکە و وانەکان بۆت کراوەن. میوانەکان ڕیزبەندی ئاسایی دەبینن.',
-    admin_open: 'بۆ بەڕێوەبەر کراوەیە'
+    admin_open: 'بۆ بەڕێوەبەر کراوەیە',
+    goal_title: "ئامانجی ڕۆژانە",
+    goal_pick: "ئامانجی ڕۆژانەت هەڵبژێرە",
+    goal_hint: "هەر کاتێک بتەوێت دەتوانیت بیگۆڕیت.",
+    goal_left: "{n} XP ماوە بۆ ئامانج",
+    goal_done: "ئامانجی ئەمڕۆ هاتە دی!",
+    goal_change: "گۆڕین",
+    goal_minutes: "ڕۆژانە ≈ {n} خولەک",
+    goal_casual: "ئاسان",
+    goal_regular: "ئاسایی",
+    goal_serious: "جددی",
+    goal_intense: "چڕ",
+    week_days: "د,س,چ,پ,ه,ش,ی"
   },
   TR: {
     path_title: 'Öğrenme Yolu',
@@ -229,7 +265,19 @@ const UI = {
     story_replay: 'Yeniden oynat',
     listen: 'Dinle',
     admin_note: 'Yönetici olarak girdin: tüm üniteler ve dersler sana açık. Ziyaretçiler normal sırayı görür.',
-    admin_open: 'Yöneticiye açık'
+    admin_open: 'Yöneticiye açık',
+    goal_title: "Günlük hedef",
+    goal_pick: "Günlük hedefini seç",
+    goal_hint: "İstediğin zaman değiştirebilirsin.",
+    goal_left: "Hedefe {n} XP kaldı",
+    goal_done: "Bugünkü hedef tamam!",
+    goal_change: "Değiştir",
+    goal_minutes: "günde ≈ {n} dk",
+    goal_casual: "Rahat",
+    goal_regular: "Normal",
+    goal_serious: "Ciddi",
+    goal_intense: "Yoğun",
+    week_days: "Pt,Sa,Ça,Pe,Cu,Ct,Pz"
   },
   EN: {
     path_title: 'Learning Path',
@@ -283,7 +331,19 @@ const UI = {
     story_replay: 'Play again',
     listen: 'Listen',
     admin_note: 'You are signed in as admin: every unit and lesson is open to you. Visitors see the normal order.',
-    admin_open: 'Open for admin'
+    admin_open: 'Open for admin',
+    goal_title: "Daily goal",
+    goal_pick: "Choose your daily goal",
+    goal_hint: "You can change it any time.",
+    goal_left: "{n} XP to go",
+    goal_done: "Today's goal is done!",
+    goal_change: "Change",
+    goal_minutes: "≈ {n} min a day",
+    goal_casual: "Casual",
+    goal_regular: "Regular",
+    goal_serious: "Serious",
+    goal_intense: "Intense",
+    week_days: "Mo,Tu,We,Th,Fr,Sa,Su"
   },
   DE: {
     path_title: 'Lernpfad',
@@ -338,7 +398,19 @@ const UI = {
     story_replay: 'Noch einmal abspielen',
     listen: 'Anhören',
     admin_note: 'Du bist als Admin angemeldet: Alle Einheiten und Lektionen sind für dich offen. Besucher sehen die normale Reihenfolge.',
-    admin_open: 'Für Admin offen'
+    admin_open: 'Für Admin offen',
+    goal_title: "Tagesziel",
+    goal_pick: "Wähle dein Tagesziel",
+    goal_hint: "Du kannst es jederzeit ändern.",
+    goal_left: "Noch {n} XP bis zum Ziel",
+    goal_done: "Tagesziel geschafft!",
+    goal_change: "Ändern",
+    goal_minutes: "≈ {n} Min. am Tag",
+    goal_casual: "Locker",
+    goal_regular: "Normal",
+    goal_serious: "Ernsthaft",
+    goal_intense: "Intensiv",
+    week_days: "Mo,Di,Mi,Do,Fr,Sa,So"
   },
   FR: {
     path_title: 'Parcours',
@@ -393,7 +465,19 @@ const UI = {
     story_replay: 'Rejouer',
     listen: 'Écouter',
     admin_note: 'Tu es connecté en tant qu’admin : toutes les unités et leçons te sont ouvertes. Les visiteurs voient l’ordre normal.',
-    admin_open: 'Ouvert pour l’admin'
+    admin_open: 'Ouvert pour l’admin',
+    goal_title: "Objectif du jour",
+    goal_pick: "Choisis ton objectif du jour",
+    goal_hint: "Tu peux le changer à tout moment.",
+    goal_left: "Encore {n} XP",
+    goal_done: "Objectif du jour atteint !",
+    goal_change: "Modifier",
+    goal_minutes: "≈ {n} min par jour",
+    goal_casual: "Détente",
+    goal_regular: "Régulier",
+    goal_serious: "Sérieux",
+    goal_intense: "Intense",
+    week_days: "Lu,Ma,Me,Je,Ve,Sa,Di"
   },
   IT: {
     path_title: 'Percorso',
@@ -448,7 +532,19 @@ const UI = {
     story_replay: 'Riproduci di nuovo',
     listen: 'Ascolta',
     admin_note: 'Hai effettuato l’accesso come amministratore: tutte le unità e le lezioni sono aperte per te. I visitatori vedono l’ordine normale.',
-    admin_open: 'Aperto per l’admin'
+    admin_open: 'Aperto per l’admin',
+    goal_title: "Obiettivo giornaliero",
+    goal_pick: "Scegli il tuo obiettivo giornaliero",
+    goal_hint: "Puoi cambiarlo quando vuoi.",
+    goal_left: "Mancano {n} XP",
+    goal_done: "Obiettivo di oggi raggiunto!",
+    goal_change: "Cambia",
+    goal_minutes: "≈ {n} min al giorno",
+    goal_casual: "Rilassato",
+    goal_regular: "Normale",
+    goal_serious: "Serio",
+    goal_intense: "Intenso",
+    week_days: "Lu,Ma,Me,Gi,Ve,Sa,Do"
   },
   AR: {
     path_title: 'مسار التعلّم',
@@ -502,7 +598,19 @@ const UI = {
     story_replay: 'أعد العرض',
     listen: 'استمع',
     admin_note: 'دخلت بصفتك مشرفًا: كل الوحدات والدروس مفتوحة لك. يرى الزوار الترتيب العادي.',
-    admin_open: 'مفتوح للمشرف'
+    admin_open: 'مفتوح للمشرف',
+    goal_title: "الهدف اليومي",
+    goal_pick: "اختر هدفك اليومي",
+    goal_hint: "يمكنك تغييره في أي وقت.",
+    goal_left: "بقي {n} XP",
+    goal_done: "تحقق هدف اليوم!",
+    goal_change: "تغيير",
+    goal_minutes: "≈ {n} دقيقة يوميًا",
+    goal_casual: "خفيف",
+    goal_regular: "عادي",
+    goal_serious: "جاد",
+    goal_intense: "مكثف",
+    week_days: "ن,ث,ر,خ,ج,س,ح"
   },
   FA: {
     path_title: 'مسیر یادگیری',
@@ -557,7 +665,19 @@ const UI = {
     story_replay: 'دوباره پخش کن',
     listen: 'گوش کن',
     admin_note: 'به‌عنوان مدیر وارد شده‌ای: همهٔ واحدها و درس‌ها برایت باز است. بازدیدکنندگان ترتیب عادی را می‌بینند.',
-    admin_open: 'برای مدیر باز است'
+    admin_open: 'برای مدیر باز است',
+    goal_title: "هدف روزانه",
+    goal_pick: "هدف روزانه‌ات را انتخاب کن",
+    goal_hint: "هر وقت خواستی می‌توانی آن را تغییر دهی.",
+    goal_left: "{n} XP مانده",
+    goal_done: "هدف امروز انجام شد!",
+    goal_change: "تغییر",
+    goal_minutes: "روزانه ≈ {n} دقیقه",
+    goal_casual: "آسان",
+    goal_regular: "معمولی",
+    goal_serious: "جدی",
+    goal_intense: "فشرده",
+    week_days: "د,س,چ,پ,ج,ش,ی"
   }
 };
 

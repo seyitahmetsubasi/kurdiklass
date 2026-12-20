@@ -21,7 +21,14 @@ import {
   XP_LESSON,
   XP_PERFECT_BONUS,
   XP_PRACTICE,
+  DAILY_GOALS,
+  addDailyXp,
+  dailyGoal,
+  dailyXp,
   gainHeart,
+  lastDays,
+  setDailyGoal,
+  weekdayIndex,
   loadProgress,
   localDay,
   loseHeart,
@@ -846,7 +853,7 @@ function StartBubble({ label, onStart, disabled }) {
   );
 }
 
-function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLoseHeart, onExit, onFinish }) {
+function LessonPlayer({ unit, lesson, practice, review = false, hearts, daily = null, t, onLoseHeart, onExit, onFinish }) {
   const [nav, setNav] = useState(() => createLessonNav(lesson.exercises.length));
   const [value, setValue] = useState(null);
   const [status, setStatus] = useState('answering'); // answering | correct | wrong
@@ -977,6 +984,9 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLos
             </span>
           )}
         </div>
+        {daily && daily.goal ? (
+          <DailyGoalLine before={daily.before} gain={xp} goal={daily.goal} t={t} />
+        ) : null}
         <button
           type="button"
           onClick={() => onFinish({ mistakes, xp, missed })}
@@ -1157,6 +1167,176 @@ function LessonScreen({ label, children }) {
       {children}
     </div>,
     document.body
+  );
+}
+
+// ---------- Armanca rojane ----------
+// Xeleka pêşveçûnê (wek Duolingo): XP ya îro li hember armancê.
+function GoalRing({ value, goal, size = 64 }) {
+  const r = (size - 10) / 2;
+  const c = 2 * Math.PI * r;
+  const pct = goal ? Math.min(1, value / goal) : 0;
+  const met = goal && value >= goal;
+  return (
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden className="shrink-0">
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth="8" className="stroke-slate-100" />
+      <circle
+        cx={size / 2}
+        cy={size / 2}
+        r={r}
+        fill="none"
+        strokeWidth="8"
+        strokeLinecap="round"
+        strokeDasharray={c}
+        strokeDashoffset={c * (1 - pct)}
+        transform={`rotate(-90 ${size / 2} ${size / 2})`}
+        className={`transition-all duration-700 ${met ? 'stroke-sun-400' : 'stroke-brand-600'}`}
+      />
+      <text
+        x="50%"
+        y="50%"
+        dominantBaseline="central"
+        textAnchor="middle"
+        className="fill-slate-900"
+        style={{ fontSize: met ? 22 : 13, fontWeight: 900 }}
+      >
+        {met ? '✓' : `${Math.round(pct * 100)}%`}
+      </text>
+    </svg>
+  );
+}
+
+// Li ser ekrana dawiya dersê: XP ya îro piştî vê dersê.
+function DailyGoalLine({ before, gain, goal, t }) {
+  const after = before + gain;
+  const met = after >= goal;
+  const justMet = met && before < goal;
+  return (
+    <div
+      data-daily-line
+      className={`mx-auto max-w-xs rounded-xl border px-3 py-2 text-sm font-extrabold ${
+        met ? 'bg-sun-50 border-sun-300 text-slate-900' : 'bg-white border-slate-200 text-slate-700'
+      }`}
+    >
+      🎯 {t.goal_title}: <bdi>{after} / {goal} XP</bdi>
+      {justMet && <div className="text-brand-700">{t.goal_done}</div>}
+    </div>
+  );
+}
+
+function GoalPicker({ current, t, onPick }) {
+  return (
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" role="radiogroup" aria-label={t.goal_pick}>
+      {DAILY_GOALS.map((g) => {
+        const selected = current === g.xp;
+        return (
+          <button
+            key={g.id}
+            type="button"
+            role="radio"
+            aria-checked={selected}
+            data-goal={g.xp}
+            onClick={() => onPick(g.xp)}
+            className={`rounded-xl border-2 px-3 py-2.5 text-start transition ${
+              selected
+                ? 'border-brand-600 bg-brand-50'
+                : 'border-slate-200 bg-white hover:border-brand-300 hover:bg-brand-50/40'
+            }`}
+          >
+            <div className="text-sm font-black text-slate-900">{t[`goal_${g.id}`]}</div>
+            <div className="text-xs font-extrabold text-brand-700">
+              <bdi>{g.xp} XP</bdi>
+            </div>
+            <div className="text-[11px] font-bold text-slate-500">{fillText(t.goal_minutes, { n: g.minutes })}</div>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function DailyGoalCard({ progress, today, t, onPick }) {
+  const goal = dailyGoal(progress);
+  const [editing, setEditing] = useState(false);
+  const todayXp = dailyXp(progress, today);
+  const dayNames = String(t.week_days || '').split(',');
+  const days = lastDays(today, 7);
+
+  if (!goal || editing) {
+    return (
+      <div data-daily-goal="pick" className="rounded-2xl border-2 border-brand-200 bg-brand-50/50 p-4 sm:p-5 space-y-3">
+        <div className="flex items-start gap-3">
+          <div className="text-3xl leading-none" aria-hidden>🎯</div>
+          <div className="min-w-0">
+            <div className="text-lg font-black text-slate-900">{t.goal_pick}</div>
+            <div className="text-xs font-bold text-slate-600">{t.goal_hint}</div>
+          </div>
+        </div>
+        <GoalPicker
+          current={goal}
+          t={t}
+          onPick={(xp) => {
+            onPick(xp);
+            setEditing(false);
+          }}
+        />
+      </div>
+    );
+  }
+
+  const met = todayXp >= goal;
+  return (
+    <div
+      data-daily-goal="ring"
+      className={`rounded-2xl border-2 p-4 sm:p-5 flex flex-wrap items-center gap-4 ${
+        met ? 'border-sun-300 bg-sun-50' : 'border-slate-200 bg-white'
+      }`}
+    >
+      <GoalRing value={todayXp} goal={goal} />
+      <div className="min-w-0 flex-1 space-y-0.5">
+        <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500">{t.goal_title}</div>
+        <div className="text-lg font-black text-slate-900" data-daily-xp>
+          <bdi>{todayXp} / {goal} XP</bdi>
+        </div>
+        <div className={`text-sm font-extrabold ${met ? 'text-brand-700' : 'text-slate-600'}`}>
+          {met ? t.goal_done : fillText(t.goal_left, { n: goal - todayXp })}
+        </div>
+      </div>
+      <div className="flex items-end gap-1.5" data-daily-week>
+        {days.map((d) => {
+          const xp = dailyXp(progress, d);
+          const dayMet = xp >= goal;
+          const isToday = d === today;
+          const name = dayNames[weekdayIndex(d)] || '';
+          return (
+            <div key={d} className="flex flex-col items-center gap-1" title={`${name}: ${xp} XP`}>
+              <span
+                className={`w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-black border-2 ${
+                  dayMet
+                    ? 'bg-sun-400 border-sun-500 text-ink'
+                    : xp > 0
+                    ? 'bg-brand-100 border-brand-300 text-brand-800'
+                    : 'bg-slate-50 border-slate-200 text-slate-300'
+                } ${isToday ? 'ring-2 ring-brand-600 ring-offset-1' : ''}`}
+                aria-label={`${name}: ${xp} XP`}
+              >
+                {dayMet ? '✓' : ''}
+              </span>
+              <span className={`text-[10px] font-extrabold ${isToday ? 'text-brand-700' : 'text-slate-500'}`}>
+                {name}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+      <button
+        type="button"
+        onClick={() => setEditing(true)}
+        className="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-extrabold text-slate-700"
+      >
+        {t.goal_change}
+      </button>
+    </div>
   );
 }
 
@@ -1548,6 +1728,7 @@ export default function LearnPath({
     const update = (p) => {
       let next = active.review ? p : markLessonDone(p, active.lessonId, mistakes);
       if (active.practice) next = gainHeart(next);
+      next = addDailyXp(next, xp, day);
       return {
         ...next,
         srs: applyWordResults(next.srs, results, day, { review: Boolean(active.review) })
@@ -1627,6 +1808,7 @@ export default function LearnPath({
           practice
           review
           hearts={progress.hearts}
+          daily={{ before: dailyXp(progress, today), goal: dailyGoal(progress) }}
           t={t}
           onLoseHeart={handleLoseHeart}
           onExit={() => setActive(null)}
@@ -1641,6 +1823,7 @@ export default function LearnPath({
           lesson={activeLesson}
           practice={active.practice}
           hearts={progress.hearts}
+          daily={{ before: dailyXp(progress, today), goal: dailyGoal(progress) }}
           t={t}
           onLoseHeart={handleLoseHeart}
           onExit={exitLesson}
@@ -1654,6 +1837,12 @@ export default function LearnPath({
               {t.no_hearts}
             </div>
           )}
+          <DailyGoalCard
+            progress={progress}
+            today={today}
+            t={t}
+            onPick={(xp) => setProgress((p) => setDailyGoal(p, xp))}
+          />
           {learnedCount > 0 && (
             <div className="rounded-2xl border-2 border-sun-300 bg-sun-50 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-start gap-3 min-w-0 flex-1">
