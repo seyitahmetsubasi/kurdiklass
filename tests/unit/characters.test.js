@@ -7,7 +7,7 @@ const PUBLIC = path.resolve(__dirname, '../../public');
 
 describe('karakter wêne', () => {
   it('Barîn û Çiyager wêneyên xwe hene', () => {
-    for (const id of ['barin', 'ciyager', 'ogretmen', 'roza']) {
+    for (const id of ['barin', 'ciyager', 'ogretmen', 'roza', 'nine']) {
       const photo = CHARACTERS[id].photo;
       expect(photo).toMatch(/^\/karakter\/.+\.webp$/);
       expect(fs.existsSync(path.join(PUBLIC, photo))).toBe(true);

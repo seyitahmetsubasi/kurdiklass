@@ -39,6 +39,8 @@ const CHARACTERS = {
     name: 'Dapîr',
     side: 'left',
     bg: '#f3e8ff',
+    // Heman dapîra wêneya Malbatê (Seyit Ahmet, 2026-12-20).
+    photo: '/karakter/dapir.webp',
     look: { skin: '#efc6a3', hair: '#d4d4d8', shirt: '#9333ea', longHair: false, scarf: true }
   }
 };
