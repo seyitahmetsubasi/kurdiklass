@@ -159,4 +159,12 @@ describe('UNÎTE Malbat', () => {
     expect(story.scene.picture).toBe('/malbat/wene.webp');
     expect(existsSync(file(story.scene.picture))).toBe(true);
   });
+
+  test('"Ew kurê xalê min e" wêneyê xal û kurê wî nîşan dide, ne tenê xal', () => {
+    const ex = localizeUnit(unit, 'KU')
+      .lessons.flatMap((l) => l.exercises)
+      .find((e) => e.type === 'order' && e.full === 'Ew kurê xalê min e.');
+    expect(ex.picture).toBe('/malbat/kurxal.webp');
+    expect(existsSync(file(ex.picture))).toBe(true);
+  });
 });

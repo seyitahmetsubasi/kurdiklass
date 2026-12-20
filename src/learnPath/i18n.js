@@ -968,7 +968,8 @@ export function localizeUnit(unit, lang) {
           type: 'order',
           prompt: P.q_order,
           icon: w.icon,
-          picture: w.picture,
+          // Rahênan dikare wêneyê xwe bide (mînak "kurê xalê" ne wêneyê xal e).
+          picture: ex.picture || w.picture,
           translation: trOf(ex),
           full: ex.text,
           answer,
