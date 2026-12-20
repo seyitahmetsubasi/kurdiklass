@@ -178,7 +178,7 @@ const silavdan = {
         {
           type: 'dialogue',
           ask: 'reply',
-          scene: scene('day', '12:30', 'c17'),
+          scene: scene('day', '12:30', 'c17', 'hewse-niro'),
           lines: [
             { who: 'ogretmen', text: 'Rojbaş!' },
             { who: 'ciyager', blank: true }
