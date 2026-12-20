@@ -140,7 +140,7 @@ const silavdan = {
       icon: '🕖',
       exercises: [
         { type: 'match', words: [...ALL] },
-        { type: 'picture', word: 'morning', scene: scene('morning', '06:45', 'c11'), options: [...ALL] },
+        { type: 'picture', word: 'morning', scene: scene('morning', '06:45', 'c11', 'taste'), options: [...ALL] },
         { type: 'picture', word: 'day', scene: scene('day', '14:00', 'c12', true), options: ['night', 'day', 'evening', 'morning'] },
         { type: 'picture', word: 'evening', scene: scene('evening', '18:30', 'c13', true), options: ['morning', 'evening', 'day', 'night'] },
         { type: 'picture', word: 'night', scene: scene('night', '23:00', 'c14', true), options: ['day', 'morning', 'night', 'evening'] },
@@ -156,7 +156,7 @@ const silavdan = {
         {
           type: 'dialogue',
           ask: 'reply',
-          scene: scene('morning', '07:15', 'c15'),
+          scene: scene('morning', '07:15', 'c15', 'taste'),
           lines: [
             { who: 'nine', text: 'Beyanîbaş!' },
             { who: 'barin', blank: true }
