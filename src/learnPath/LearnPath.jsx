@@ -880,7 +880,7 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLos
   return (
     <div className="h-full flex flex-col">
       <div className="shrink-0 bg-white">
-      <div className="max-w-3xl mx-auto w-full px-3 sm:px-6 pt-3 sm:pt-5 pb-2 flex items-center gap-3">
+      <div className="max-w-2xl mx-auto w-full px-3 sm:px-6 pt-3 sm:pt-5 pb-2 flex items-center gap-3">
         <button
           type="button"
           onClick={onExit}
