@@ -220,7 +220,7 @@ const silavdan = {
         { type: 'translate', dir: 'x-ku', word: 'evening', options: [...ALL] },
         { type: 'translate', dir: 'ku-x', word: 'night', options: ['morning', 'evening', 'night', 'day'] },
         { type: 'build', word: 'day', tiles: ['baş', 'Şev', 'Roj', 'Beyanî'] },
-        { type: 'picture', word: 'night', scene: scene('night', '21:30', 'c20'), options: ['evening', 'night', 'day', 'morning'] },
+        { type: 'picture', word: 'night', scene: scene('night', '21:30', 'c20', 'xatir-sev'), options: ['evening', 'night', 'day', 'morning'] },
         {
           type: 'dialogue',
           ask: 'reply',
