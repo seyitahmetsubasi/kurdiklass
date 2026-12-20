@@ -411,7 +411,7 @@ const karupise = {
           answer: 'Belê, heye, dibe.',
           choices: ['Belê, heye, dibe.', 'Deh mamoste hene.', 'Tu li ku dixebitî?']
         },
-        { type: 'order', word: 'hene', text: 'Deh mamoste hene.', t: 's7', extra: ['heye', 'yek'] }
+        { type: 'order', word: 'hene', text: 'Li vir du pênûs hene.', s: 'hene', extra: ['heye', 'yek'] }
       ]
     },
     {
