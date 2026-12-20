@@ -874,8 +874,9 @@ function MatchExercise({ ex, setValue, locked, onMistake, t }) {
                 const url = audioUrlFor(w);
                 if (url) playAudioUrl(url);
               }}
-              className={cls(matched.includes(w), selLeft === w, wrongFlash?.[0] === w)}
+              className={`relative ${cls(matched.includes(w), selLeft === w, wrongFlash?.[0] === w)}`}
             >
+              <KbdHint n={(i + 1) % 10} corner />
               <bdi>{w}</bdi>
             </button>
           ))}
@@ -888,10 +889,11 @@ function MatchExercise({ ex, setValue, locked, onMistake, t }) {
               data-kbd={left.length + i + 1}
               disabled={locked || matchedRight.includes(w)}
               onClick={() => setSelRight(w)}
-              className={`${cls(matchedRight.includes(w), selRight === w, wrongFlash?.[1] === w)} ${
+              className={`relative ${cls(matchedRight.includes(w), selRight === w, wrongFlash?.[1] === w)} ${
                 ex.images ? 'h-[52px] !p-1 flex items-center justify-center' : ''
               }`}
             >
+              <KbdHint n={(left.length + i + 1) % 10} corner />
               {ex.images ? (
                 <img src={w} alt="" className="h-full w-auto object-contain" draggable="false" />
               ) : (
@@ -2395,7 +2397,9 @@ export default function LearnPath({
   );
 
   // ---------- Telefon û ekrana teng: wek berê ----------
-  if (!wide) {
+  // Ders vekirî ye: heman avahî di her du firehiyan de, da ku zivirandina tabletê
+  // an guhertina pencereyê (li ser 1024 px) dersê ji nû ve dest pê neke.
+  if (!wide || lessonView) {
     return (
       <div
         ref={boxRef}

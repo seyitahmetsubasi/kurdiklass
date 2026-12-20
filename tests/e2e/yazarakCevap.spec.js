@@ -135,3 +135,21 @@ test("Ferheng: tuşên ê î û ç ş qada lêgerînê tijî dikin û nivîsa g�
     page.getByRole("button", { name: "Harf harf göz at" }),
   ).toBeVisible();
 });
+
+test("guhertina firehiya pencereyê dersê ji nû ve dest pê nake", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/hin-bibe?lang=tr");
+  await page
+    .getByRole("button", { name: /^Ders 1: / })
+    .first()
+    .click();
+  await page.keyboard.press("Enter");
+  const back = page.getByRole("button", { name: "Önceki oyun" });
+  await expect(back).toBeEnabled();
+  await page.setViewportSize({ width: 800, height: 800 });
+  await expect(back).toBeEnabled();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(back).toBeEnabled();
+});
