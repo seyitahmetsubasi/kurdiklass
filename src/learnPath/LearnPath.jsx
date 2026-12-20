@@ -1422,12 +1422,12 @@ function DailyGoalCard({ progress, today, t, onPick, compact = false }) {
   return (
     <div
       data-daily-goal="ring"
-      className={`rounded-2xl border-2 p-4 sm:p-5 flex flex-wrap items-center gap-4 ${
-        met ? 'border-sun-300 bg-sun-50' : 'border-slate-200 bg-white'
-      }`}
+      className={`rounded-2xl border-2 p-4 flex flex-wrap items-center gap-4 ${
+        compact ? 'relative' : 'sm:p-5'
+      } ${met ? 'border-sun-300 bg-sun-50' : 'border-slate-200 bg-white'}`}
     >
       <GoalRing value={todayXp} goal={goal} />
-      <div className="min-w-[9rem] flex-1 space-y-0.5">
+      <div className={`flex-1 space-y-0.5 ${compact ? 'min-w-0 pe-16' : 'min-w-[9rem]'}`}>
         <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500">{t.goal_title}</div>
         <div className="text-lg font-black text-slate-900 whitespace-nowrap" data-daily-xp>
           <bdi>{todayXp} / {goal} XP</bdi>
@@ -1471,7 +1471,9 @@ function DailyGoalCard({ progress, today, t, onPick, compact = false }) {
       <button
         type="button"
         onClick={() => setEditing(true)}
-        className="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-extrabold text-slate-700"
+        className={`px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-extrabold text-slate-700 ${
+          compact ? 'absolute top-3 end-3' : ''
+        }`}
       >
         {t.goal_change}
       </button>
