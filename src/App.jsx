@@ -6563,10 +6563,11 @@ export default function App() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold">
-                <span className="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200">
+                {/* Li ser komputerê (≥ 1024 px) XP û rêzik di panela alî ya rêyê de ne. */}
+                <span data-learn-head-xp className="lg:hidden px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200">
                   {xp} {ui.learn_xp_label}
                 </span>
-                <span className="px-3 py-1.5 rounded-xl bg-sun-50 text-sun-700 border border-sun-200">
+                <span className="lg:hidden px-3 py-1.5 rounded-xl bg-sun-50 text-sun-700 border border-sun-200">
                   🔥 {streakText(selectedLang, streak)}
                 </span>
                 <span className="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">
@@ -6581,6 +6582,7 @@ export default function App() {
                 textVersion={textVersion}
                 ui={ui}
                 streak={streak}
+                xp={xp}
                 onAwardXp={handleAwardXp}
                 onDailyActivity={handleDailyActivity}
                 isAdmin={isAdmin}

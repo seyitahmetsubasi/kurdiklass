@@ -1274,6 +1274,31 @@ function LessonScreen({ label, children }) {
   );
 }
 
+// ---------- Dirêjahiya ekranê ----------
+// Li ser komputer û tableta li ber (≥ 1024 px, wek `lg` ya Tailwind) rê
+// li navê û panela alî li kêlekê ye (wek Duolingo). Li ser telefonê tiştek naguhere.
+export const WIDE_QUERY = '(min-width: 1024px)';
+function useWideLayout() {
+  const read = () =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia(WIDE_QUERY).matches
+      : false;
+  const [wide, setWide] = useState(read);
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined;
+    const mq = window.matchMedia(WIDE_QUERY);
+    const on = () => setWide(mq.matches);
+    on();
+    if (mq.addEventListener) mq.addEventListener('change', on);
+    else if (mq.addListener) mq.addListener(on);
+    return () => {
+      if (mq.removeEventListener) mq.removeEventListener('change', on);
+      else if (mq.removeListener) mq.removeListener(on);
+    };
+  }, []);
+  return wide;
+}
+
 // ---------- Armanca rojane ----------
 // Xeleka pêşveçûnê (wek Duolingo): XP ya îro li hember armancê.
 function GoalRing({ value, goal, size = 64 }) {
@@ -1328,9 +1353,13 @@ function DailyGoalLine({ before, gain, goal, t }) {
   );
 }
 
-function GoalPicker({ current, t, onPick }) {
+function GoalPicker({ current, t, onPick, compact = false }) {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" role="radiogroup" aria-label={t.goal_pick}>
+    <div
+      className={`grid grid-cols-2 gap-2 ${compact ? '' : 'sm:grid-cols-4'}`}
+      role="radiogroup"
+      aria-label={t.goal_pick}
+    >
       {DAILY_GOALS.map((g) => {
         const selected = current === g.xp;
         return (
@@ -1359,7 +1388,7 @@ function GoalPicker({ current, t, onPick }) {
   );
 }
 
-function DailyGoalCard({ progress, today, t, onPick }) {
+function DailyGoalCard({ progress, today, t, onPick, compact = false }) {
   const goal = dailyGoal(progress);
   const [editing, setEditing] = useState(false);
   const todayXp = dailyXp(progress, today);
@@ -1379,6 +1408,7 @@ function DailyGoalCard({ progress, today, t, onPick }) {
         <GoalPicker
           current={goal}
           t={t}
+          compact={compact}
           onPick={(xp) => {
             onPick(xp);
             setEditing(false);
@@ -1406,7 +1436,12 @@ function DailyGoalCard({ progress, today, t, onPick }) {
           {met ? t.goal_done : fillText(t.goal_left, { n: goal - todayXp })}
         </div>
       </div>
-      <div className="order-last sm:order-none w-full sm:w-auto flex items-end justify-between sm:justify-start gap-1.5" data-daily-week>
+      <div
+        className={`order-last w-full flex items-end justify-between gap-1.5 ${
+          compact ? '' : 'sm:order-none sm:w-auto sm:justify-start'
+        }`}
+        data-daily-week
+      >
         {days.map((d) => {
           const xp = dailyXp(progress, d);
           const dayMet = xp >= goal;
@@ -1681,8 +1716,11 @@ export default function LearnPath({
   onDailyActivity,
   textVersion = 0,
   // Rêveber dikare her unîte û dersê rasterast veke (mêvan rêza asayî dibînin).
-  isAdmin = false
+  isAdmin = false,
+  // XP ya giştî (ji App): tenê li panela alî ya komputerê tê nîşandan.
+  xp = null
 }) {
+  const wide = useWideLayout();
   const t = useMemo(
     () => ({ ...getLearnTexts(selectedLang, ui), lang: selectedLang }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1874,16 +1912,275 @@ export default function LearnPath({
 
   const nextHeartIn = msUntilNextHeart(progress, now);
 
-  return (
-    <div
-      ref={boxRef}
-      className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-6 shadow-sm scroll-mt-20"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
-        <div className="space-y-1">
-          <h2 className="text-xl sm:text-2xl font-black text-slate-900">{t.path_title}</h2>
-          <p className="text-xs sm:text-sm text-slate-600">{t.path_sub}</p>
+  // Kartên ku li ser telefonê di nav rêyê de ne, li ser komputerê di panela alî de.
+  const goalCard = (compact = false) => (
+    <DailyGoalCard
+      progress={progress}
+      today={today}
+      t={t}
+      compact={compact}
+      onPick={(goalXp) => setProgress((p) => setDailyGoal(p, goalXp))}
+    />
+  );
+  const reviewCard = (compact = false) =>
+    learnedCount > 0 ? (
+        <div
+          data-review-card
+          className={`rounded-2xl border-2 border-sun-300 bg-sun-50 p-4 flex flex-wrap items-center justify-between gap-3 ${
+            compact ? '' : 'sm:p-5'
+          }`}
+        >
+          <div className="flex items-start gap-3 min-w-0 flex-1">
+            <div className="w-12 h-12 shrink-0 rounded-2xl bg-brand-700 text-white flex items-center justify-center">
+              <RotateCcw className="w-6 h-6" aria-hidden />
+            </div>
+            <div className="space-y-1 min-w-0">
+              <div className="text-lg font-black text-slate-900">{t.review_title}</div>
+              <div className="text-sm font-extrabold text-slate-800">
+                {dueKeys.length > 0
+                  ? fillText(t.review_due, { n: dueKeys.length })
+                  : nextDue
+                  ? fillText(t.review_none, { date: formatDay(nextDue, selectedLang) })
+                  : ''}
+              </div>
+              {/* Her beş di span-a xwe de ye, da ku moda guherandinê her yekê cuda bibîne. */}
+              <div className="text-xs font-bold text-slate-600">
+                <span data-review-part="learned">{fillText(t.review_learned, { n: learnedCount })}</span>
+                <span aria-hidden> · </span>
+                <span data-review-part="hint">{t.review_hint}</span>
+              </div>
+            </div>
+          </div>
+          {dueKeys.length > 0 && (
+            <button
+              type="button"
+              onClick={startReview}
+              className={`px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-extrabold border-b-4 border-brand-900 ${
+              compact ? 'w-full' : ''
+            }`}
+            >
+              {t.review_start}
+            </button>
+          )}
         </div>
+    ) : null;
+
+  // UNÎTE-ya niha: ya ku dersa xwendekar a vekirî tê de ye.
+  const sideUnit = units.find((u) =>
+    u.lessons.some((l) => currentLessonIds.has(l.id) && !progress.done[l.id])
+  );
+  const openGuideFor = (unitId) => {
+    setOpenGuide(unitId);
+    requestAnimationFrame(() => {
+      const el = boxRef.current?.querySelector(`[data-unit-id="${unitId}"]`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
+
+  const lessonView =
+    active?.review && reviewLesson && reviewLesson.exercises.length ? (
+      <LessonScreen label={t.review_title}>
+      <LessonPlayer
+        key={`${REVIEW_LESSON_ID}-${selectedLang}`}
+        unit={{ id: REVIEW_LESSON_ID, title: t.review_title }}
+        lesson={reviewLesson}
+        practice
+        review
+        hearts={progress.hearts}
+        daily={{ before: dailyXp(progress, today), goal: dailyGoal(progress) }}
+        t={t}
+        onLoseHeart={handleLoseHeart}
+        onExit={() => setActive(null)}
+        onFinish={handleFinish}
+      />
+      </LessonScreen>
+    ) : active && activeUnit && activeLesson ? (
+      <LessonScreen label={`${activeUnit.title} · ${activeLesson.title}`}>
+      <LessonPlayer
+        key={`${active.lessonId}-${active.practice}-${selectedLang}`}
+        unit={activeUnit}
+        lesson={activeLesson}
+        practice={active.practice}
+        hearts={progress.hearts}
+        daily={{ before: dailyXp(progress, today), goal: dailyGoal(progress) }}
+        t={t}
+        onLoseHeart={handleLoseHeart}
+        onExit={exitLesson}
+        onFinish={handleFinish}
+      />
+      </LessonScreen>
+    ) : null;
+
+  const pathBody = (
+    <div className="space-y-8">
+      {progress.hearts <= 0 && (
+        <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold">
+          {t.no_hearts}
+        </div>
+      )}
+      {!wide && goalCard()}
+      {!wide && reviewCard()}
+      {isAdmin && (
+        <p className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs font-bold text-amber-900">
+          🔓 {t.admin_note}
+        </p>
+      )}
+      {units.map((unit, unitIdx) => {
+        const doneCount = unit.lessons.filter((l) => progress.done[l.id]).length;
+        const unitDone = doneCount === unit.lessons.length;
+        return (
+          <div key={unit.id} data-unit-id={unit.id} className="space-y-6 scroll-mt-24">
+            <div className="rounded-2xl bg-brand-700 text-white p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div className="text-[11px] font-extrabold uppercase tracking-wider text-brand-100">
+                  {unitLabel(unit.id, unit.title, t.unit)} · {doneCount}/{unit.lessons.length} {t.lesson_count}
+                  {unitDone && (unitNumber(unit.id) == null ? ' · ✓' : ` · ✓ ${t.unit_done}`)}
+                </div>
+                <div className="text-2xl font-black">{unit.title}</div>
+                <div className="text-sm font-bold text-brand-100">
+                  {unit.subtitle}
+                  {unit.description ? ` — ${unit.description}` : ''}
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {unit.guide.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setOpenGuide(openGuide === unit.id ? null : unit.id)}
+                    aria-expanded={openGuide === unit.id}
+                    className="px-3 py-2 rounded-xl bg-sun-400 hover:bg-sun-300 text-ink border border-sun-500 text-xs font-extrabold"
+                  >
+                    💡 {t.guide_btn}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setOpenWords(openWords === unit.id ? null : unit.id)}
+                  aria-expanded={openWords === unit.id}
+                  className="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-xs font-extrabold"
+                >
+                  📘 {t.words_btn}
+                </button>
+              </div>
+            </div>
+
+            {openGuide === unit.id && <UnitGuide unit={unit} t={t} />}
+            {openWords === unit.id && <UnitWords unit={unit} />}
+
+            {unit.poster && (
+              <UnitPoster
+                poster={unit.poster}
+                t={t}
+                canStart={
+                  unit.lessons.length > 0 &&
+                  lessonState(unit.lessons[0].id) === 'current' &&
+                  progress.hearts > 0
+                }
+                onStart={() => startLesson(unit, unit.lessons[0])}
+              />
+            )}
+
+            <div className="relative flex flex-col items-center gap-5 py-2">
+              <div className="hidden sm:block absolute left-2 top-6">
+                <Avatar who={unit.cast[0]} size={84} />
+                <div className="text-center text-xs font-extrabold text-slate-600 mt-1">
+                  {characterName(unit.cast[0], selectedLang)}
+                </div>
+              </div>
+              <div className="hidden sm:block absolute right-2 bottom-6">
+                <Avatar who={unit.cast[1]} size={84} />
+                <div className="text-center text-xs font-extrabold text-slate-600 mt-1">
+                  {characterName(unit.cast[1], selectedLang)}
+                </div>
+              </div>
+
+              {unit.lessons.map((lesson, i) => {
+                const state = lessonState(lesson.id);
+                const offset = NODE_OFFSETS[i % NODE_OFFSETS.length];
+                const record = progress.done[lesson.id];
+                const blockedByHearts = state === 'current' && progress.hearts <= 0 && !isAdmin;
+                const adminOpen = isAdmin && state === 'locked';
+                const highlighted = highlightId === lesson.id;
+                return (
+                  <div
+                    key={lesson.id}
+                    data-lesson-id={lesson.id}
+                    data-highlight={highlighted ? 'true' : undefined}
+                    className={`flex flex-col items-center rounded-3xl transition ${
+                      highlighted ? 'ring-4 ring-sun-300 bg-sun-50 px-4 py-2' : ''
+                    }`}
+                    style={{ transform: `translateX(${offset}px)` }}
+                  >
+                    {(state === 'current' || (highlighted && (state === 'done' || adminOpen))) && (
+                      <StartBubble
+                        label={t.start}
+                        disabled={blockedByHearts}
+                        onStart={() => startLesson(unit, lesson)}
+                      />
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => startLesson(unit, lesson)}
+                      disabled={(state === 'locked' && !isAdmin) || blockedByHearts}
+                      title={`${t.lesson} ${i + 1}: ${lesson.title}`}
+                      aria-label={`${t.lesson} ${i + 1}: ${lesson.title}`}
+                      className={`relative w-20 h-20 rounded-full flex items-center justify-center text-3xl border-b-[6px] transition ${
+                        state === 'done'
+                          ? 'bg-emerald-500 border-emerald-700 hover:bg-emerald-600'
+                          : state === 'current'
+                          ? 'bg-brand-600 border-brand-800 hover:bg-brand-700 ring-4 ring-brand-200 disabled:opacity-60'
+                          : adminOpen
+                          ? 'bg-amber-100 border-amber-300 hover:bg-amber-200'
+                          : 'bg-slate-200 border-slate-300 cursor-not-allowed'
+                      }`}
+                    >
+                      {state === 'locked' && !adminOpen ? (
+                        <Lock className="w-7 h-7 text-slate-400" />
+                      ) : (
+                        <span aria-hidden>{lesson.icon}</span>
+                      )}
+                      {state === 'done' && (
+                        <span className="absolute -top-1 -right-1 w-7 h-7 rounded-full bg-white border-2 border-emerald-500 flex items-center justify-center">
+                          {record?.best === 0 ? (
+                            <Star className="w-4 h-4 fill-amber-400 text-amber-500" />
+                          ) : (
+                            <Check className="w-4 h-4 text-emerald-600" />
+                          )}
+                        </span>
+                      )}
+                    </button>
+                    <div className="mt-1.5 text-center max-w-[11rem]">
+                      <div className="text-xs font-black text-slate-800">
+                        {t.lesson} {i + 1}: {lesson.title}
+                      </div>
+                      <div className="text-[11px] font-bold text-slate-500">
+                        {adminOpen
+                          ? `🔓 ${t.admin_open}`
+                          : state === 'locked'
+                          ? t.locked
+                          : state === 'done'
+                          ? `↻ ${t.practice}`
+                          : lesson.subtitle}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })}
+      <p className="text-[11px] font-bold text-slate-400 text-center">{t.practice_note}</p>
+    </div>
+  );
+
+  const header = (
+    <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+      <div className="space-y-1">
+        <h2 className="text-xl sm:text-2xl font-black text-slate-900">{t.path_title}</h2>
+        <p className="text-xs sm:text-sm text-slate-600">{t.path_sub}</p>
+      </div>
+      {!wide && (
         <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold">
           <span className="px-3 py-1.5 rounded-xl bg-orange-50 text-orange-800 border border-orange-200">
             🔥 {streakText(selectedLang, streak)}
@@ -1901,239 +2198,119 @@ export default function LearnPath({
             )}
           </span>
         </div>
-      </div>
+      )}
+    </div>
+  );
 
-      {active?.review && reviewLesson && reviewLesson.exercises.length ? (
-        <LessonScreen label={t.review_title}>
-        <LessonPlayer
-          key={`${REVIEW_LESSON_ID}-${selectedLang}`}
-          unit={{ id: REVIEW_LESSON_ID, title: t.review_title }}
-          lesson={reviewLesson}
-          practice
-          review
-          hearts={progress.hearts}
-          daily={{ before: dailyXp(progress, today), goal: dailyGoal(progress) }}
-          t={t}
-          onLoseHeart={handleLoseHeart}
-          onExit={() => setActive(null)}
-          onFinish={handleFinish}
-        />
-        </LessonScreen>
-      ) : active && activeUnit && activeLesson ? (
-        <LessonScreen label={`${activeUnit.title} · ${activeLesson.title}`}>
-        <LessonPlayer
-          key={`${active.lessonId}-${active.practice}-${selectedLang}`}
-          unit={activeUnit}
-          lesson={activeLesson}
-          practice={active.practice}
-          hearts={progress.hearts}
-          daily={{ before: dailyXp(progress, today), goal: dailyGoal(progress) }}
-          t={t}
-          onLoseHeart={handleLoseHeart}
-          onExit={exitLesson}
-          onFinish={handleFinish}
-        />
-        </LessonScreen>
-      ) : (
-        <div className="space-y-8">
-          {progress.hearts <= 0 && (
-            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold">
-              {t.no_hearts}
+  // ---------- Telefon û ekrana teng: wek berê ----------
+  if (!wide) {
+    return (
+      <div
+        ref={boxRef}
+        className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-6 shadow-sm scroll-mt-20"
+      >
+        {header}
+        {lessonView || pathBody}
+      </div>
+    );
+  }
+
+  // ---------- Komputer: rê li navê, panela alî li kêlekê (wek Duolingo) ----------
+  const sideLesson =
+    sideUnit && sideUnit.lessons.find((l) => currentLessonIds.has(l.id) && !progress.done[l.id]);
+  const sideDone = sideUnit ? sideUnit.lessons.filter((l) => progress.done[l.id]).length : 0;
+  const sideBlocked = progress.hearts <= 0 && !isAdmin;
+  return (
+    <div
+      ref={boxRef}
+      data-learn-layout="wide"
+      className="grid grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_22rem] gap-6 items-start scroll-mt-20"
+    >
+      <div className="min-w-0 bg-white border border-slate-200 rounded-2xl p-6 space-y-6 shadow-sm">
+        {header}
+        {lessonView || pathBody}
+      </div>
+      <aside
+        data-learn-side
+        aria-label={t.path_title}
+        className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto space-y-4 pb-2"
+      >
+        <div
+          data-learn-side="stats"
+          className="grid grid-cols-3 gap-2 rounded-2xl border border-slate-200 bg-white p-3 text-center shadow-sm"
+        >
+          <div className="rounded-xl bg-orange-50 border border-orange-200 px-2 py-2 text-orange-800">
+            <div className="text-xl leading-none" aria-hidden>🔥</div>
+            <div className="mt-1 text-xs font-black leading-tight">{streakText(selectedLang, streak)}</div>
+          </div>
+          <div className="rounded-xl bg-amber-50 border border-amber-200 px-2 py-2 text-amber-800">
+            <div className="text-xl leading-none" aria-hidden>⚡</div>
+            <div className="mt-1 text-xs font-black leading-tight">
+              <bdi>{xp ?? 0} {ui.learn_xp_label || 'XP'}</bdi>
             </div>
-          )}
-          <DailyGoalCard
-            progress={progress}
-            today={today}
-            t={t}
-            onPick={(xp) => setProgress((p) => setDailyGoal(p, xp))}
-          />
-          {learnedCount > 0 && (
-            <div className="rounded-2xl border-2 border-sun-300 bg-sun-50 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-start gap-3 min-w-0 flex-1">
-                <div className="w-12 h-12 shrink-0 rounded-2xl bg-brand-700 text-white flex items-center justify-center">
-                  <RotateCcw className="w-6 h-6" aria-hidden />
-                </div>
-                <div className="space-y-1 min-w-0">
-                  <div className="text-lg font-black text-slate-900">{t.review_title}</div>
-                  <div className="text-sm font-extrabold text-slate-800">
-                    {dueKeys.length > 0
-                      ? fillText(t.review_due, { n: dueKeys.length })
-                      : nextDue
-                      ? fillText(t.review_none, { date: formatDay(nextDue, selectedLang) })
-                      : ''}
-                  </div>
-                  {/* Her beş di span-a xwe de ye, da ku moda guherandinê her yekê cuda bibîne. */}
-                  <div className="text-xs font-bold text-slate-600">
-                    <span data-review-part="learned">{fillText(t.review_learned, { n: learnedCount })}</span>
-                    <span aria-hidden> · </span>
-                    <span data-review-part="hint">{t.review_hint}</span>
-                  </div>
-                </div>
+          </div>
+          <div
+            className="rounded-xl bg-rose-50 border border-rose-200 px-2 py-2 text-rose-700"
+            title={t.hearts}
+          >
+            <Heart className="mx-auto w-5 h-5 fill-rose-500 text-rose-500" aria-hidden />
+            <div className="mt-1 text-xs font-black leading-tight">
+              <bdi>{progress.hearts} / {MAX_HEARTS}</bdi>
+            </div>
+            {progress.hearts < MAX_HEARTS && (
+              <div className="text-[10px] font-bold text-rose-500 tabular-nums">
+                {t.next_heart} {formatMs(nextHeartIn)}
               </div>
-              {dueKeys.length > 0 && (
+            )}
+          </div>
+        </div>
+
+        {sideUnit && (
+          <div data-learn-side="unit" className="rounded-2xl bg-brand-700 text-white p-4 space-y-3 shadow-sm">
+            <div>
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-brand-100">
+                {unitLabel(sideUnit.id, sideUnit.title, t.unit)} · {sideDone}/{sideUnit.lessons.length} {t.lesson_count}
+              </div>
+              <div className="text-xl font-black leading-tight">{sideUnit.title}</div>
+              {sideLesson && (
+                <div className="mt-0.5 text-xs font-bold text-brand-100">
+                  {t.lesson} {sideUnit.lessons.indexOf(sideLesson) + 1}: {sideLesson.title}
+                </div>
+              )}
+            </div>
+            <div className="h-2.5 rounded-full bg-white/20 overflow-hidden" aria-hidden>
+              <div
+                className="h-full rounded-full bg-sun-400 transition-all"
+                style={{ width: `${Math.round((sideDone / Math.max(1, sideUnit.lessons.length)) * 100)}%` }}
+              />
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {sideLesson && (
                 <button
                   type="button"
-                  onClick={startReview}
-                  className="px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-extrabold border-b-4 border-brand-900"
+                  onClick={() => startLesson(sideUnit, sideLesson)}
+                  disabled={sideBlocked}
+                  className="flex-1 px-4 py-2.5 rounded-xl bg-sun-400 hover:bg-sun-300 text-ink border-b-4 border-sun-500 text-sm font-extrabold disabled:opacity-60"
                 >
-                  {t.review_start}
+                  {t.start}
+                </button>
+              )}
+              {sideUnit.guide.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => openGuideFor(sideUnit.id)}
+                  className="px-3 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-xs font-extrabold"
+                >
+                  💡 {t.guide_btn}
                 </button>
               )}
             </div>
-          )}
-          {isAdmin && (
-            <p className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs font-bold text-amber-900">
-              🔓 {t.admin_note}
-            </p>
-          )}
-          {units.map((unit, unitIdx) => {
-            const doneCount = unit.lessons.filter((l) => progress.done[l.id]).length;
-            const unitDone = doneCount === unit.lessons.length;
-            return (
-              <div key={unit.id} className="space-y-6">
-                <div className="rounded-2xl bg-brand-700 text-white p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-brand-100">
-                      {unitLabel(unit.id, unit.title, t.unit)} · {doneCount}/{unit.lessons.length} {t.lesson_count}
-                      {unitDone && (unitNumber(unit.id) == null ? ' · ✓' : ` · ✓ ${t.unit_done}`)}
-                    </div>
-                    <div className="text-2xl font-black">{unit.title}</div>
-                    <div className="text-sm font-bold text-brand-100">
-                      {unit.subtitle}
-                      {unit.description ? ` — ${unit.description}` : ''}
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {unit.guide.length > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => setOpenGuide(openGuide === unit.id ? null : unit.id)}
-                        aria-expanded={openGuide === unit.id}
-                        className="px-3 py-2 rounded-xl bg-sun-400 hover:bg-sun-300 text-ink border border-sun-500 text-xs font-extrabold"
-                      >
-                        💡 {t.guide_btn}
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => setOpenWords(openWords === unit.id ? null : unit.id)}
-                      aria-expanded={openWords === unit.id}
-                      className="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-xs font-extrabold"
-                    >
-                      📘 {t.words_btn}
-                    </button>
-                  </div>
-                </div>
+          </div>
+        )}
 
-                {openGuide === unit.id && <UnitGuide unit={unit} t={t} />}
-                {openWords === unit.id && <UnitWords unit={unit} />}
-
-                {unit.poster && (
-                  <UnitPoster
-                    poster={unit.poster}
-                    t={t}
-                    canStart={
-                      unit.lessons.length > 0 &&
-                      lessonState(unit.lessons[0].id) === 'current' &&
-                      progress.hearts > 0
-                    }
-                    onStart={() => startLesson(unit, unit.lessons[0])}
-                  />
-                )}
-
-                <div className="relative flex flex-col items-center gap-5 py-2">
-                  <div className="hidden sm:block absolute left-2 top-6">
-                    <Avatar who={unit.cast[0]} size={84} />
-                    <div className="text-center text-xs font-extrabold text-slate-600 mt-1">
-                      {characterName(unit.cast[0], selectedLang)}
-                    </div>
-                  </div>
-                  <div className="hidden sm:block absolute right-2 bottom-6">
-                    <Avatar who={unit.cast[1]} size={84} />
-                    <div className="text-center text-xs font-extrabold text-slate-600 mt-1">
-                      {characterName(unit.cast[1], selectedLang)}
-                    </div>
-                  </div>
-
-                  {unit.lessons.map((lesson, i) => {
-                    const state = lessonState(lesson.id);
-                    const offset = NODE_OFFSETS[i % NODE_OFFSETS.length];
-                    const record = progress.done[lesson.id];
-                    const blockedByHearts = state === 'current' && progress.hearts <= 0 && !isAdmin;
-                    const adminOpen = isAdmin && state === 'locked';
-                    const highlighted = highlightId === lesson.id;
-                    return (
-                      <div
-                        key={lesson.id}
-                        data-lesson-id={lesson.id}
-                        data-highlight={highlighted ? 'true' : undefined}
-                        className={`flex flex-col items-center rounded-3xl transition ${
-                          highlighted ? 'ring-4 ring-sun-300 bg-sun-50 px-4 py-2' : ''
-                        }`}
-                        style={{ transform: `translateX(${offset}px)` }}
-                      >
-                        {(state === 'current' || (highlighted && (state === 'done' || adminOpen))) && (
-                          <StartBubble
-                            label={t.start}
-                            disabled={blockedByHearts}
-                            onStart={() => startLesson(unit, lesson)}
-                          />
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => startLesson(unit, lesson)}
-                          disabled={(state === 'locked' && !isAdmin) || blockedByHearts}
-                          title={`${t.lesson} ${i + 1}: ${lesson.title}`}
-                          aria-label={`${t.lesson} ${i + 1}: ${lesson.title}`}
-                          className={`relative w-20 h-20 rounded-full flex items-center justify-center text-3xl border-b-[6px] transition ${
-                            state === 'done'
-                              ? 'bg-emerald-500 border-emerald-700 hover:bg-emerald-600'
-                              : state === 'current'
-                              ? 'bg-brand-600 border-brand-800 hover:bg-brand-700 ring-4 ring-brand-200 disabled:opacity-60'
-                              : adminOpen
-                              ? 'bg-amber-100 border-amber-300 hover:bg-amber-200'
-                              : 'bg-slate-200 border-slate-300 cursor-not-allowed'
-                          }`}
-                        >
-                          {state === 'locked' && !adminOpen ? (
-                            <Lock className="w-7 h-7 text-slate-400" />
-                          ) : (
-                            <span aria-hidden>{lesson.icon}</span>
-                          )}
-                          {state === 'done' && (
-                            <span className="absolute -top-1 -right-1 w-7 h-7 rounded-full bg-white border-2 border-emerald-500 flex items-center justify-center">
-                              {record?.best === 0 ? (
-                                <Star className="w-4 h-4 fill-amber-400 text-amber-500" />
-                              ) : (
-                                <Check className="w-4 h-4 text-emerald-600" />
-                              )}
-                            </span>
-                          )}
-                        </button>
-                        <div className="mt-1.5 text-center max-w-[11rem]">
-                          <div className="text-xs font-black text-slate-800">
-                            {t.lesson} {i + 1}: {lesson.title}
-                          </div>
-                          <div className="text-[11px] font-bold text-slate-500">
-                            {adminOpen
-                              ? `🔓 ${t.admin_open}`
-                              : state === 'locked'
-                              ? t.locked
-                              : state === 'done'
-                              ? `↻ ${t.practice}`
-                              : lesson.subtitle}
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          })}
-          <p className="text-[11px] font-bold text-slate-400 text-center">{t.practice_note}</p>
-        </div>
-      )}
+        {goalCard(true)}
+        {reviewCard(true)}
+      </aside>
     </div>
   );
 }
