@@ -39,6 +39,16 @@ export default {
         muted: '#5E554D',
         kilim: '#C8102E'
       },
+      keyframes: {
+        // Balona "Dest pê bike" li ser dersa din (wek Duolingo).
+        bob: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-6px)' }
+        }
+      },
+      animation: {
+        bob: 'bob 1.4s ease-in-out infinite'
+      },
       fontFamily: {
         sans: ['"Noto Sans"', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'sans-serif'],
         display: ['Nunito', '"Noto Sans"', 'system-ui', 'sans-serif']

@@ -21,3 +21,13 @@ test('rêbera yekîneyê li ser telefonê tê xwendin', async ({ page }) => {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test('li ser telefonê derketina ji dersê rê li ber heman dersê vedike, bi balonê', async ({ page }) => {
+  await page.goto('/hin-bibe?lang=ku');
+  const lesson1 = page.getByRole('button', { name: 'Ders 1: A · B · C · Ç · D' });
+  await expect(page.locator('[data-lesson-id="alfabe-1"] [data-start-bubble]')).toBeVisible();
+  await lesson1.click();
+  await page.getByRole('button', { name: 'Derkeve' }).click();
+  await expect(lesson1).toBeInViewport();
+  await expect(page.locator('[data-lesson-id="alfabe-1"] [data-start-bubble]')).toBeInViewport();
+});

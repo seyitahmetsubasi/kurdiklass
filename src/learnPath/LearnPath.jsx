@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Check, Heart, Lock, RotateCcw, Star, X } from 'lucide-react';
 import LEARN_PATH_UNITS, { unitLabel, unitNumber } from './units/index.js';
 import CHARACTERS from './characters';
@@ -691,6 +691,54 @@ function ExerciseView(props) {
 // Rahênanên ku bersiv naxwazin (tenê "Bidomîne").
 const PASSIVE_TYPES = new Set(['intro', 'story']);
 
+// Piştî vegera rêyê, heta ku wêne bar dibin (rê dirêjtir dibe), dersê
+// li navenda ekranê bihêle; gava xwendekar bi xwe dikişîne, dev jê berde.
+function keepCentered(box, find, ms = 1500) {
+  if (typeof ResizeObserver === 'undefined') return undefined;
+  let stopped = false;
+  const recenter = () => {
+    const node = find();
+    if (!node || stopped) return;
+    const r = node.getBoundingClientRect();
+    const mid = r.top + r.height / 2;
+    if (Math.abs(mid - window.innerHeight / 2) > 24) {
+      node.scrollIntoView({ behavior: 'auto', block: 'center' });
+    }
+  };
+  const ro = new ResizeObserver(recenter);
+  ro.observe(box);
+  const events = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+  const stop = () => {
+    if (stopped) return;
+    stopped = true;
+    ro.disconnect();
+    events.forEach((e) => window.removeEventListener(e, stop, true));
+    clearTimeout(timer);
+  };
+  events.forEach((e) => window.addEventListener(e, stop, true));
+  const timer = setTimeout(stop, ms);
+  return stop;
+}
+
+// Balona "Dest pê bike" li ser dersa ku divê niha dest pê bike (wek Duolingo).
+function StartBubble({ label, onStart, disabled }) {
+  return (
+    <div
+      data-start-bubble="true"
+      onClick={disabled ? undefined : onStart}
+      className={`relative mb-3 motion-safe:animate-bob ${disabled ? '' : 'cursor-pointer'}`}
+    >
+      <div className="px-4 py-2 rounded-2xl bg-white border-2 border-brand-600 text-brand-700 text-sm font-black uppercase tracking-wide shadow-md whitespace-nowrap">
+        {label}
+      </div>
+      <span
+        aria-hidden
+        className="absolute left-1/2 -bottom-[7px] w-3 h-3 -translate-x-1/2 rotate-45 bg-white border-b-2 border-r-2 border-brand-600"
+      />
+    </div>
+  );
+}
+
 function LessonPlayer({ unit, lesson, practice, review = false, hearts, t, onLoseHeart, onExit, onFinish }) {
   const [nav, setNav] = useState(() => createLessonNav(lesson.exercises.length));
   const [value, setValue] = useState(null);
@@ -1215,25 +1263,30 @@ export default function LearnPath({
   }, [highlightId]);
 
   // Dema ders dest pê dike an diqede, qutîkê bîne ber çavan.
-  useEffect(() => {
+  // Vegera rêyê: berî ku rûpel were xêzkirin (useLayoutEffect) û bê kişandin
+  // (auto, bê anîmasyon), rê rasterast li ber dersa din vedibe, ne ji serî ber bi jêr.
+  useLayoutEffect(() => {
     if (firstRenderRef.current) {
       firstRenderRef.current = false;
-      return;
+      return undefined;
     }
-    if (!boxRef.current) return;
+    if (!boxRef.current) return undefined;
     const focusId = focusLessonRef.current;
     focusLessonRef.current = null;
     if (!active && focusId) {
-      const node = boxRef.current.querySelector(`[data-lesson-id="${focusId}"]`);
+      const box = boxRef.current;
+      const find = () => box.querySelector(`[data-lesson-id="${focusId}"]`);
+      const node = find();
       if (node) {
-        node.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
+        node.scrollIntoView({ behavior: 'auto', block: 'center' });
+        return keepCentered(box, find);
       }
     }
     const top = boxRef.current.getBoundingClientRect().top;
     if (top < 0 || top > window.innerHeight * 0.4) {
       boxRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    return undefined;
   }, [active]);
 
   useEffect(() => {
@@ -1538,14 +1591,16 @@ export default function LearnPath({
                         data-lesson-id={lesson.id}
                         data-highlight={highlighted ? 'true' : undefined}
                         className={`flex flex-col items-center rounded-3xl transition ${
-                          highlighted ? 'ring-4 ring-sun-300 bg-sun-50 px-4 py-2 motion-safe:animate-pulse' : ''
+                          highlighted ? 'ring-4 ring-sun-300 bg-sun-50 px-4 py-2' : ''
                         }`}
                         style={{ transform: `translateX(${offset}px)` }}
                       >
-                        {state === 'current' && (
-                          <div className="mb-2 px-3 py-1 rounded-xl bg-white border-2 border-brand-600 text-brand-700 text-xs font-black shadow-sm">
-                            {t.start}
-                          </div>
+                        {(state === 'current' || (highlighted && (state === 'done' || adminOpen))) && (
+                          <StartBubble
+                            label={t.start}
+                            disabled={blockedByHearts}
+                            onStart={() => startLesson(unit, lesson)}
+                          />
                         )}
                         <button
                           type="button"
