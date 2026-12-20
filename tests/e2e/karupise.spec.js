@@ -25,7 +25,7 @@ function seed(page, extraDone = []) {
 test('Kar û pîşe UNÎTE 2 e û dersa 1ê piştî Hevnasîn vedibe', async ({ page }) => {
   await seed(page);
   await page.goto('/hin-bibe?lang=ku');
-  await expect(page.getByText(/UNÎTE 2 · 0\/8/)).toBeVisible();
+  await expect(page.locator('[data-unit-id]').getByText(/UNÎTE 2 · 0\/8/)).toBeVisible();
   const lesson1 = page.getByRole('button', { name: 'Ders 1: Yek · Du · Sê' });
   await expect(lesson1).toBeEnabled();
   await lesson1.click();

@@ -29,7 +29,7 @@ function seed(page, extraDone = []) {
 test('Malbat UNÎTE 3 e û dersa 1ê piştî Kar û pîşe vedibe', async ({ page }) => {
   await seed(page);
   await page.goto('/hin-bibe?lang=ku');
-  await expect(page.getByText(/UNÎTE 3 · 0\/7/)).toBeVisible();
+  await expect(page.locator('[data-unit-id]').getByText(/UNÎTE 3 · 0\/7/)).toBeVisible();
   const lesson1 = page.getByRole('button', { name: 'Ders 1: Dayik · Bav · Xwişk · Bira' });
   await expect(lesson1).toBeEnabled();
   await lesson1.click();
