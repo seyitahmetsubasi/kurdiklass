@@ -14,6 +14,8 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:4173',
     locale: 'ku',
+    // Service worker di testan de girtî ye, da ku page.route() bixebite; testa sepanê (pwa.spec.js) wê vedike.
+    serviceWorkers: 'block',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure'
   },

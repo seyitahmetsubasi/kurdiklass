@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ku" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1F5A45" />
+    <meta name="robots" content="noindex" />
+    <title>KurdiKlass</title>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <style>
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        box-sizing: border-box;
+        background: #FAF7F2;
+        color: #2B2622;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Arabic', sans-serif;
+      }
+      .card {
+        width: 100%;
+        max-width: 420px;
+        background: #fff;
+        border: 1px solid #E8DFD2;
+        border-radius: 24px;
+        padding: 32px 24px;
+        text-align: center;
+        box-shadow: 0 2px 10px rgba(43, 38, 34, 0.06);
+      }
+      img { width: 96px; height: 96px; }
+      h1 { font-size: 22px; margin: 16px 0 8px; color: #1F5A45; }
+      p { font-size: 16px; line-height: 1.5; margin: 0 0 24px; }
+      button {
+        min-height: 48px;
+        padding: 0 24px;
+        border: 0;
+        border-radius: 14px;
+        background: #1F5A45;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      button:focus-visible { outline: 4px solid #F2B630; outline-offset: 2px; }
+    </style>
+  </head>
+  <body>
+    <main class="card" role="alert">
+      <img src="/icon-192.png" alt="KurdiKlass" />
+      <h1 id="t">Înternet tune ye</h1>
+      <p id="x">Ji bo vekirina KurdiKlassê girêdana înternetê lazim e. Dema ku înternet hat, dîsa biceribîne.</p>
+      <button id="b" type="button">Dîsa biceribîne</button>
+    </main>
+    <script>
+      (function () {
+        var T = {
+          KU: ['Înternet tune ye', 'Ji bo vekirina KurdiKlassê girêdana înternetê lazim e. Dema ku înternet hat, dîsa biceribîne.', 'Dîsa biceribîne'],
+          ZZA: ['Înternet çin o', 'Seba akerdişê KurdiKlassî grêdayîşê înternetî lazim o. Wexto ke înternet ame, reyna biceribne.', 'Reyna biceribne'],
+          CKB: ['ئینتەرنێت نییە', 'بۆ کردنەوەی KurdiKlass پەیوەندی ئینتەرنێت پێویستە. کاتێک ئینتەرنێت هاتەوە، دووبارە هەوڵ بدەوە.', 'دووبارە هەوڵ بدەوە'],
+          TR: ['İnternet bağlantısı yok', 'KurdiKlass’ı açmak için internet bağlantısı gerekiyor. İnternet gelince tekrar dene.', 'Tekrar dene'],
+          EN: ['You’re offline', 'KurdiKlass needs an internet connection to open. Try again once you’re back online.', 'Try again'],
+          DE: ['Keine Internetverbindung', 'KurdiKlass braucht eine Internetverbindung. Versuch es noch einmal, sobald du wieder online bist.', 'Noch einmal versuchen'],
+          FR: ['Pas de connexion Internet', 'KurdiKlass a besoin d’une connexion Internet. Réessaie dès que tu es de nouveau en ligne.', 'Réessayer'],
+          IT: ['Nessuna connessione a Internet', 'KurdiKlass ha bisogno di una connessione a Internet. Riprova quando sei di nuovo online.', 'Riprova'],
+          AR: ['لا يوجد اتصال بالإنترنت', 'يحتاج KurdiKlass إلى اتصال بالإنترنت ليفتح. حاول مرة أخرى عند عودة الاتصال.', 'حاول مرة أخرى'],
+          FA: ['اینترنت وصل نیست', 'برای باز کردن KurdiKlass اتصال اینترنت لازم است. وقتی اینترنت وصل شد، دوباره امتحان کن.', 'دوباره امتحان کن']
+        };
+        var lang = 'KU';
+        try { lang = (localStorage.getItem('kurdiklass_lang') || 'KU').toUpperCase(); } catch (e) {}
+        var s = T[lang] || T.KU;
+        document.getElementById('t').textContent = s[0];
+        document.getElementById('x').textContent = s[1];
+        document.getElementById('b').textContent = s[2];
+        document.documentElement.lang = lang === 'CKB' ? 'ckb' : lang.toLowerCase();
+        if (lang === 'AR' || lang === 'FA' || lang === 'CKB') document.documentElement.dir = 'rtl';
+        function retry() { window.location.reload(); }
+        document.getElementById('b').addEventListener('click', retry);
+        window.addEventListener('online', retry);
+      })();
+    </script>
+  </body>
+</html>

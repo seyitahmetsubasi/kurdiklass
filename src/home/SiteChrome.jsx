@@ -12,6 +12,7 @@ import {
   X
 } from 'lucide-react';
 import { KilimBand } from './HomePage';
+import { InstallFooterButton } from './InstallPrompt';
 
 // Rêza beşan: di menuya sereke, menuya telefonê û binê rûpelê de wek hev e.
 // E-Pirtûk hîn vala ye, loma ne di barika jêrîn a telefonê de ye (tab: null);
@@ -234,6 +235,7 @@ export function SiteFooter({ t, onNavigate, paths, languageOptions, onLang, isAd
               KurdiKlass
             </p>
             <p className="text-[15px] leading-relaxed">{t.tagline}</p>
+            <InstallFooterButton t={t} />
           </div>
           <nav aria-label={t.foot_sections} className="flex-[1_1_180px]">
             <p className="mb-2 font-bold text-white">{t.foot_sections}</p>

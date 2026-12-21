@@ -48,6 +48,7 @@ import LEARN_PATH_UNITS, { unitNumber } from './learnPath/units';
 import { localizeUnit } from './learnPath/i18n';
 import HomePage from './home/HomePage';
 import LangWelcome from './home/LangWelcome';
+import { InstallBanner } from './home/InstallPrompt';
 import { BottomBar, PageHeader, SiteFooter, SiteHeader } from './home/SiteChrome';
 import { EbookPage, TeacherPage } from './home/SectionPages';
 import { getSiteText } from './home/siteText';
@@ -6140,6 +6141,12 @@ export default function App() {
           onLang={setSelectedLang}
           onClose={closeLangWelcome}
         />
+      )}
+
+      {activeView !== 'admin' && !isPasswordRecovery && (
+        <ErrorBoundary variant="silent">
+          <InstallBanner t={siteText} isAdmin={isAdmin} otherBanner={showLangWelcome} />
+        </ErrorBoundary>
       )}
 
       <main

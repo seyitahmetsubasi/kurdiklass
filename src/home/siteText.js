@@ -4,6 +4,7 @@
 
 import CHAT_TEXT from '../chat/chatText';
 import ERROR_TEXT from '../errorText';
+import INSTALL_TEXT from '../installText';
 import CIVAT_TEXT from '../civat/civatText';
 
 const SITE_TEXT = {
@@ -303,6 +304,7 @@ const SITE_TEXT = {
 Object.keys(SITE_TEXT).forEach((lang) => {
   Object.assign(SITE_TEXT[lang], CHAT_TEXT[lang] || CHAT_TEXT.EN);
   Object.assign(SITE_TEXT[lang], ERROR_TEXT[lang] || ERROR_TEXT.EN);
+  Object.assign(SITE_TEXT[lang], INSTALL_TEXT[lang] || INSTALL_TEXT.EN);
   Object.assign(SITE_TEXT[lang], CIVAT_TEXT[lang] || CIVAT_TEXT.EN);
 });
 
