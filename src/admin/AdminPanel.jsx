@@ -3,6 +3,7 @@ import { Edit3, LayoutDashboard, Lock, LogOut, Trash2, Upload } from 'lucide-rea
 import AdminInbox from '../chat/AdminInbox';
 import AdminCivat from '../civat/AdminCivat';
 import LessonAudioAdmin from './LessonAudioAdmin';
+import { MfaCodeStep, MfaEnrollStep, MfaSecurityCard } from './AdminMfa';
 import { TextEditorPanel } from './TextEditing';
 import {
   ACCEPTED_CONTENT_TYPES,
@@ -71,6 +72,8 @@ export default function AdminPanel(props) {
     handleThumbFileUpload,
     isAdmin,
     isPasswordRecovery,
+    adminMfa,
+    refreshAdminState,
     level,
     loadMigrationInfo,
     materials,
@@ -146,7 +149,21 @@ export default function AdminPanel(props) {
 
   return (
     <section className="space-y-6">
-      {!isAdmin ? (
+      {!isAdmin && adminMfa?.step === 'code' ? (
+        <div className="max-w-md mx-auto bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
+          <MfaCodeStep
+            lang={selectedLang}
+            factors={adminMfa.factors}
+            recovery={isPasswordRecovery}
+            onVerified={refreshAdminState}
+            onCancel={handleAdminLogout}
+          />
+        </div>
+      ) : !isAdmin && adminMfa?.step === 'enroll' && !isPasswordRecovery ? (
+        <div className="max-w-md mx-auto bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
+          <MfaEnrollStep lang={selectedLang} onDone={refreshAdminState} onCancel={handleAdminLogout} />
+        </div>
+      ) : !isAdmin ? (
         <div className="max-w-md mx-auto bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-xs">
           <div className="flex items-center gap-2 text-lg font-black text-slate-900">
             <Lock className="w-5 h-5 text-brand-700" />
@@ -943,6 +960,8 @@ export default function AdminPanel(props) {
             onSave={handleSaveSiteText}
             onReset={handleResetSiteText}
           />
+
+          <MfaSecurityCard lang={selectedLang} />
         </>
       )}
     </section>

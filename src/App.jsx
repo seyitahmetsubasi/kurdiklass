@@ -56,6 +56,7 @@ import KurdishKeys from './KurdishKeys';
 import { insertAt } from './learnPath/typed';
 import { setOverrideStore, withOverrides, getOverrideAll } from './textOverrides';
 import { buildTextCatalog } from './admin/textCatalog';
+import { adminStep, jwtClaims, verifiedTotp } from './admin/mfa';
 import ChatWidget, { useAdminChatUnread } from './chat/ChatWidget';
 import { ErrorBoundary } from './ErrorScreens';
 import { materialsCountText, streakText } from './plural';
@@ -4306,6 +4307,8 @@ export default function App() {
   const [activeMaterialTab, setActiveMaterialTab] = useState('content');
 
   const [isAdmin, setIsAdmin] = useState(false);
+  // Piştrastkirina du-gavî: null | { step: 'code', factors } | { step: 'enroll' }
+  const [adminMfa, setAdminMfa] = useState(null);
   const [adminEmail, setAdminEmail] = useState('');
   const [adminPassword, setAdminPassword] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
@@ -4450,31 +4453,65 @@ export default function App() {
   // Nivîsên ku rêveber guherandine ji bo beşên din (sêwirana nû, Ferheng, Rêya Hînbûnê).
   const textVersion = useMemo(() => setOverrideStore(customTranslations), [customTranslations]);
 
+  // Rewşa rêveberiyê ji danişînê: rol admin + piştrastkirina du-gavî (aal2).
+  // Panel tenê piştî koda telefonê vedibe; heke hîn amûr tune, pêşî sazkirin tê.
+  const adminStateSeq = useRef(0);
+  const refreshAdminState = useCallback(async () => {
+    const seq = ++adminStateSeq.current;
+    const stale = () => seq !== adminStateSeq.current;
+    const { data: { user } } = await supabase.auth.getUser();
+    if (stale()) return;
+    if (user?.app_metadata?.role !== 'admin') {
+      setIsAdmin(false);
+      setAdminMfa(null);
+      return;
+    }
+    // Asta niha ji tokenê danişînê; amûrên piştrastkirî ji bikarhênerê teze (getUser), ne ji kopiya kevn.
+    const { data: { session } } = await supabase.auth.getSession();
+    if (stale()) return;
+    const factors = verifiedTotp(user.factors);
+    const step = adminStep({
+      currentLevel: jwtClaims(session?.access_token)?.aal || null,
+      nextLevel: factors.length ? 'aal2' : 'aal1'
+    });
+    if (step === 'ok') {
+      setAdminMfa(null);
+      setIsAdmin(!passwordRecoveryRef.current);
+      return;
+    }
+    setIsAdmin(false);
+    if (step === 'code') {
+      setAdminMfa({ step: 'code', factors });
+    } else {
+      // Di dema nûkirina şîfreyê de sazkirin paşê tê, piştî şîfreya nû.
+      setAdminMfa(passwordRecoveryRef.current ? null : { step: 'enroll' });
+    }
+  }, []);
+
   useEffect(() => {
     let active = true;
-    const syncAdminSession = (user) => {
-      if (!active || passwordRecoveryRef.current) return;
-      setIsAdmin(user?.app_metadata?.role === 'admin');
-    };
-    supabase.auth.getUser().then(({ data: { user } }) => syncAdminSession(user));
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+    refreshAdminState();
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+      if (!active) return;
       if (event === 'PASSWORD_RECOVERY') {
-        // Lock the UI into recovery mode so a late getUser() result cannot
+        // Lock the UI into recovery mode so a late result cannot
         // switch to the admin dashboard before the new password is saved.
         passwordRecoveryRef.current = true;
         setIsAdmin(false);
         setIsPasswordRecovery(true);
         setActiveView('admin');
         setPasscodeError('');
-        return;
       }
-      syncAdminSession(session?.user || null);
+      // Supabase banga xwe ya din di hundirê vê callbackê de qedexe dike: piştî wê dibe.
+      setTimeout(() => {
+        if (active) refreshAdminState();
+      }, 0);
     });
     return () => {
       active = false;
       subscription.unsubscribe();
     };
-  }, []);
+  }, [refreshAdminState]);
 
   useEffect(() => {
     try {
@@ -5943,8 +5980,9 @@ export default function App() {
         await supabase.auth.signOut();
         throw new Error('Bu hesapta yönetici yetkisi bulunmuyor.');
       }
-      setIsAdmin(true);
       setAdminPassword('');
+      // Panel hîn venabe: pêşî koda telefonê (an sazkirina wê).
+      await refreshAdminState();
     } catch (error) {
       setPasscodeError(error?.message || 'Giriş yapılamadı.');
     } finally {
@@ -5957,6 +5995,7 @@ export default function App() {
     passwordRecoveryRef.current = false;
     setIsPasswordRecovery(false);
     setIsAdmin(false);
+    setAdminMfa(null);
     setAdminEmail('');
     setAdminPassword('');
   };
@@ -5996,11 +6035,11 @@ export default function App() {
     }
     setAuthLoading(true);
     try {
-      const { data, error } = await supabase.auth.updateUser({ password: newAdminPassword });
+      const { error } = await supabase.auth.updateUser({ password: newAdminPassword });
       if (error) throw error;
       passwordRecoveryRef.current = false;
-      setIsAdmin(data.user?.app_metadata?.role === 'admin');
       setIsPasswordRecovery(false);
+      await refreshAdminState();
       setNewAdminPassword('');
       setConfirmAdminPassword('');
       setAdminPassword('');
@@ -7435,6 +7474,8 @@ export default function App() {
               handleThumbFileUpload={handleThumbFileUpload}
               isAdmin={isAdmin}
               isPasswordRecovery={isPasswordRecovery}
+              adminMfa={adminMfa}
+              refreshAdminState={refreshAdminState}
               level={level}
               loadMigrationInfo={loadMigrationInfo}
               materials={materials}

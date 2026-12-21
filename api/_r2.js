@@ -1,6 +1,7 @@
 // Cloudflare R2 helpers for the server functions.
 // The R2 keys stay on the server; the browser only ever gets a short-lived signed URL.
 import { createHash, createHmac } from 'node:crypto';
+import { serverAalOk } from '../src/admin/mfa.js';
 
 const SUPABASE_URL =
   process.env.VITE_SUPABASE_URL || 'https://mzsxryxuvyllljvbrzul.supabase.co';
@@ -68,6 +69,10 @@ export async function requireAdmin(request) {
   const user = await res.json();
   if (user?.app_metadata?.role !== 'admin') {
     return { error: json({ error: 'not_admin' }, 403) };
+  }
+  // Piştrastkirina du-gavî: heke rêveber amûrek saz kiriye, divê kod jî hatibe nivîsîn (aal2).
+  if (!serverAalOk(user, token)) {
+    return { error: json({ error: 'mfa_required' }, 403) };
   }
   return { user, token };
 }
