@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pencil, X, RotateCcw, Save, Search } from 'lucide-react';
-import { TEXT_SECTIONS, effectiveText, findTextMatches, isOverridden } from './textCatalog';
+import { TEXT_SECTIONS, baseText, effectiveText, findTextMatches, inlineMatchable, isOverridden } from './textCatalog';
 import { ALL_LANG } from '../textOverrides';
 
 const RTL = ['CKB', 'AR', 'FA'];
@@ -53,6 +53,7 @@ export function TextEditDialog({
   };
 
   const changed = picked ? isOverridden(picked, overrides) : false;
+  const base = picked ? baseText(picked, overrides) : '';
 
   return (
     <div
@@ -145,14 +146,25 @@ export function TextEditDialog({
               rows={Math.min(8, Math.max(2, Math.ceil(draft.length / 45)))}
               className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
             />
-            {/\{\w+\}/.test(picked.def) && (
+            {picked.fallbackKey && (
+              <p className="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-1">
+                Ev guhertin tenê vê rahênanê diguherîne. Pirsên din ên di unîte û dersên din de wek xwe dimînin.
+              </p>
+            )}
+            {picked.sharedPrompt && (
+              <p className="text-[11px] font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1">
+                Ev şablona giştî ye: li hemû unîte û dersan diguhere, ji bilî rahênanên ku pirsa wan bi taybetî
+                hatiye guhertin. Ji bo yek rahênanê, di dersê de li ser pirsê bitikîne.
+              </p>
+            )}
+            {/\{\w+\}/.test(base) && (
               <p className="text-[11px] text-slate-500">
                 Nîşanên wek {'{n}'} an {'{name}'} bihêle; malper li şûna wan hejmar an nav dide.
               </p>
             )}
             <div className="text-[11px] text-slate-500">
               <span className="font-bold">Nivîsa bingehîn:</span>{' '}
-              <span dir="auto">{picked.def || '—'}</span>
+              <span dir="auto">{base || '—'}</span>
             </div>
 
             {msg && <div className="text-xs font-bold text-emerald-700">{msg}</div>}
@@ -165,7 +177,7 @@ export function TextEditDialog({
                   onClick={() =>
                     run(async () => {
                       await onReset(picked.lang, picked.key);
-                      setDraft(picked.def);
+                      setDraft(base);
                     }, 'Vegeriya nivîsa bingehîn.')
                   }
                   className="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold flex items-center gap-1 hover:bg-slate-50"
@@ -176,7 +188,7 @@ export function TextEditDialog({
               <button
                 type="button"
                 disabled={busy || draft.trim() === ''}
-                onClick={() => run(() => onSave(picked.lang, picked.key, draft, picked.def), 'Hate tomarkirin. Her kes niha vê nivîsê dibîne.')}
+                onClick={() => run(() => onSave(picked.lang, picked.key, draft, base), 'Hate tomarkirin. Her kes niha vê nivîsê dibîne.')}
                 className="px-4 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 disabled:opacity-50 text-white text-xs font-extrabold flex items-center gap-1"
               >
                 <Save className="w-3.5 h-3.5" /> {busy ? '...' : 'Tomar bike'}
@@ -222,7 +234,7 @@ function collectCandidates(target) {
 export function InlineTextEditor({ active, onToggle, catalog, catalogIndex, overrides, lang, langOptions, onSave, onReset }) {
   const [dialog, setDialog] = useState(null);
   const stateRef = useRef({});
-  stateRef.current = { catalog, overrides, lang };
+  stateRef.current = { catalog, catalogIndex, overrides, lang };
 
   useEffect(() => {
     if (!active) return undefined;
@@ -233,8 +245,15 @@ export function InlineTextEditor({ active, onToggle, catalog, catalogIndex, over
       if (!(t instanceof Element) || t.closest('[data-kk-editor]')) return;
       e.preventDefault();
       e.stopPropagation();
-      const { catalog: cat, overrides: ov, lang: lg } = stateRef.current;
-      const entries = cat.filter((x) => x.lang === lg || x.lang === ALL_LANG);
+      const { catalog: cat, catalogIndex: idx, overrides: ov, lang: lg } = stateRef.current;
+      // Pirsa rahênanekê: tenê mifteya wê rahênanê (ne şablona giştî).
+      const keyed = t.closest('[data-kk-text-key]');
+      const own = keyed && idx && idx.get(`${lg}|${keyed.getAttribute('data-kk-text-key')}`);
+      if (own) {
+        setDialog({ matches: [own], missText: '' });
+        return;
+      }
+      const entries = cat.filter((x) => (x.lang === lg || x.lang === ALL_LANG) && inlineMatchable(x));
       const candidates = collectCandidates(t);
       const matches = findTextMatches(candidates, entries, ov);
       setDialog({ matches, missText: candidates[0] || '' });

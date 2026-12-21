@@ -108,3 +108,15 @@ test('li ser komputerê ders ekrana tevahî ye û bişkoka Kontrolê azad e', as
   await page.getByRole('button', { name: 'Derkeve' }).click();
   await expect(page.locator('header[data-kk-chrome]')).toBeVisible();
 });
+
+test('pirsa rahênanê mifteya xwe ya taybet heye (guhertin tenê li vê rahênanê ye)', async ({ page }) => {
+  await page.goto('/hin-bibe?lang=ku');
+  await page.getByRole('button', { name: 'Ders 1: A · B · C · Ç · D' }).click();
+  await expect(page.getByText('Tîpa nû')).toBeVisible();
+  // Du tîpên nû, paşê rahênana wêneyê ya yekem (rêz 2).
+  await page.getByRole('button', { name: 'Bidomîne' }).click();
+  await page.getByRole('button', { name: 'Bidomîne' }).click();
+  const q = page.locator('h3[data-kk-text-key]');
+  await expect(q).toHaveAttribute('data-kk-text-key', 'unit.alfabe.prompt.alfabe-1.2');
+  await expect(q).toHaveText('Ev çi ye?');
+});

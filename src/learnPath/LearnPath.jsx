@@ -489,7 +489,9 @@ function TypeExercise({ ex, value, setValue, locked, onSubmit, t }) {
   const Field = sentence ? 'textarea' : 'input';
   return (
     <div className="space-y-4" data-type-exercise={ex.mode}>
-      <h3 className="text-lg sm:text-xl font-black text-slate-900">{ex.prompt}</h3>
+      <h3 className="text-lg sm:text-xl font-black text-slate-900" data-kk-text-key={ex.promptKey}>
+        {ex.prompt}
+      </h3>
       {ex.mode === 'word' &&
         (ex.image ? <PictureCard src={ex.image} big /> : <IconCard icon={ex.icon} src={ex.picture} big />)}
       {ex.mode === 'sentence' && (
@@ -617,7 +619,9 @@ function ChoiceExercise({ ex, value, setValue, locked, t }) {
   useAutoPlay(ex.text, { enabled: ex.type === 'translate' && ex.dir === 'ku-x' });
   return (
     <div className="space-y-4">
-      <h3 className="text-lg sm:text-xl font-black text-slate-900">{ex.prompt}</h3>
+      <h3 className="text-lg sm:text-xl font-black text-slate-900" data-kk-text-key={ex.promptKey}>
+        {ex.prompt}
+      </h3>
       {ex.type === 'picture' &&
         (ex.image ? (
           <PictureCard src={ex.image} big />
@@ -761,7 +765,9 @@ function BuildExercise({ ex, value, setValue, locked, t }) {
   const sentence = ex.type === 'order';
   return (
     <div className="space-y-4">
-      <h3 className="text-lg sm:text-xl font-black text-slate-900">{ex.prompt}</h3>
+      <h3 className="text-lg sm:text-xl font-black text-slate-900" data-kk-text-key={ex.promptKey}>
+        {ex.prompt}
+      </h3>
       {ex.image && <PictureCard src={ex.image} />}
       {sentence &&
         (ex.translation ? (
@@ -860,7 +866,9 @@ function MatchExercise({ ex, setValue, locked, onMistake, t }) {
 
   return (
     <div className="space-y-4">
-      <h3 className="text-lg sm:text-xl font-black text-slate-900">{ex.prompt}</h3>
+      <h3 className="text-lg sm:text-xl font-black text-slate-900" data-kk-text-key={ex.promptKey}>
+        {ex.prompt}
+      </h3>
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-2">
           {left.map((w, i) => (

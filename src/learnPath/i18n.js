@@ -1120,6 +1120,14 @@ export function localizeUnit(unit, lang) {
     return { letter: w.letter, letterIndex: idx, image: w.image };
   };
   const name = (who) => characterName(who, lang);
+  // Pirsa rahênanê: rêveber dikare wê tenê ji bo vê rahênanê biguherîne
+  // (unit.<id>.prompt.<ders>.<rahênan>, bi zimanê malperê). Heke tune be,
+  // şablona giştî (learn.prompt.<tpl>) tê bikaranîn.
+  const ask = (key, tpl, vars = {}) => ({
+    prompt: fill(getOverride(lang, key) || P[tpl] || '', vars),
+    promptKey: key,
+    promptTpl: tpl
+  });
   const scene = (s) => (s ? { ...s, caption: T.captions[s.caption] || '' } : s);
 
   // Rêber: notên kurt ên rêzimanê (wek "Guidebook"). Tenê notên bi sernav.
@@ -1191,6 +1199,7 @@ export function localizeUnit(unit, lang) {
   };
 
   const localizeExercise = (lessonId) => (ex, exIdx) => {
+    const key = exercisePromptKey(unit.id, lessonId, exIdx);
     switch (ex.type) {
       case 'intro':
         return {
@@ -1207,7 +1216,7 @@ export function localizeUnit(unit, lang) {
           return {
             type: 'translate',
             dir: 'ku-x',
-            prompt: fill(P.q_meaning, { w: ku(ex.word) }),
+            ...ask(key, 'q_meaning', { w: ku(ex.word) }),
             text: ku(ex.word),
             answer: meaning(ex.word),
             options: ex.options.map(meaning)
@@ -1216,7 +1225,7 @@ export function localizeUnit(unit, lang) {
         return {
           type: 'translate',
           dir: 'x-ku',
-          prompt: fill(P.q_say, { m: meaning(ex.word) }),
+          ...ask(key, 'q_say', { m: meaning(ex.word) }),
           text: meaning(ex.word),
           answer: ku(ex.word),
           options: ex.options.map(ku)
@@ -1225,7 +1234,7 @@ export function localizeUnit(unit, lang) {
         if (!ex.scene && byId.get(ex.word).image) {
           return {
             type: 'picture',
-            prompt: P.q_image,
+            ...ask(key, 'q_image'),
             image: byId.get(ex.word).image,
             answer: ku(ex.word),
             options: ex.options.map(ku)
@@ -1236,7 +1245,7 @@ export function localizeUnit(unit, lang) {
           return {
             type: 'picture',
             // `ask`: pirsa taybet a vê wêneyê (mînak "Ev kî ye?" ji bo kesan, "Çend hene?" ji bo hejmaran).
-            prompt: (ex.ask && fill(P[`q_${ex.ask}`] || '', { name: name(ex.who) })) || P.q_image,
+            ...ask(key, ex.ask && P[`q_${ex.ask}`] ? `q_${ex.ask}` : 'q_image', { name: name(ex.who) }),
             icon: byId.get(ex.word).icon,
             picture: byId.get(ex.word).picture,
             answer: ku(ex.word),
@@ -1245,7 +1254,7 @@ export function localizeUnit(unit, lang) {
         }
         return {
           type: 'picture',
-          prompt: P.q_picture,
+          ...ask(key, 'q_picture'),
           scene: scene(ex.scene),
           answer: ku(ex.word),
           options: ex.options.map(ku)
@@ -1256,7 +1265,7 @@ export function localizeUnit(unit, lang) {
         const i = Math.max(0, info.letterIndex);
         return {
           type: 'letter',
-          prompt: P.q_letter,
+          ...ask(key, 'q_letter'),
           image: info.image,
           masked: [w.slice(0, i), w.slice(i + 1)],
           answer: info.letter,
@@ -1267,7 +1276,7 @@ export function localizeUnit(unit, lang) {
         if (byId.get(ex.word).image) {
           return {
             type: 'build',
-            prompt: P.q_build_image,
+            ...ask(key, 'q_build_image'),
             image: byId.get(ex.word).image,
             answer: byId.get(ex.word).parts,
             tiles: ex.tiles
@@ -1275,7 +1284,7 @@ export function localizeUnit(unit, lang) {
         }
         return {
           type: 'build',
-          prompt: fill(P.q_build, { m: meaning(ex.word) }),
+          ...ask(key, 'q_build', { m: meaning(ex.word) }),
           answer: byId.get(ex.word).parts,
           tiles: ex.tiles
         };
@@ -1283,14 +1292,14 @@ export function localizeUnit(unit, lang) {
         if (ex.show === 'image') {
           return {
             type: 'match',
-            prompt: P.q_match_image,
+            ...ask(key, 'q_match_image'),
             images: true,
             pairs: ex.words.map((id) => [ku(id), byId.get(id).image])
           };
         }
         return {
           type: 'match',
-          prompt: P.q_match,
+          ...ask(key, 'q_match'),
           pairs: ex.words.map((id) => [ku(id), meaning(id)])
         };
       case 'dialogue': {
@@ -1299,7 +1308,7 @@ export function localizeUnit(unit, lang) {
         const choices = Array.isArray(ex.choices);
         return {
           type: 'dialogue',
-          prompt: fill(P[`d_${ex.ask || 'reply'}`] || P.d_reply, { name: name(blank?.who) }),
+          ...ask(key, P[`d_${ex.ask || 'reply'}`] ? `d_${ex.ask || 'reply'}` : 'd_reply', { name: name(blank?.who) }),
           scene: scene(ex.scene),
           image: ex.scene || !ex.word ? undefined : byId.get(ex.word).image,
           lines: lines(lessonId, exIdx, ex.lines),
@@ -1312,7 +1321,7 @@ export function localizeUnit(unit, lang) {
         const w = byId.get(ex.word);
         return {
           type: 'fill',
-          prompt: P.q_fill,
+          ...ask(key, 'q_fill'),
           icon: w.icon,
           picture: w.picture,
           sentence: getOverrideAll(`${pre}sentence.${ex.word}`) || w.sentence,
@@ -1328,7 +1337,7 @@ export function localizeUnit(unit, lang) {
         const answer = orderWords(ex.text);
         return {
           type: 'order',
-          prompt: P.q_order,
+          ...ask(key, 'q_order'),
           icon: w.icon,
           // Rahênan dikare wêneyê xwe bide (mînak "kurê xalê" ne wêneyê xal e).
           picture: ex.picture || w.picture,
@@ -1362,7 +1371,7 @@ export function localizeUnit(unit, lang) {
     if (m) typedGloss[normTyped(w.ku)] = m;
     typedIds[normTyped(w.ku)] = w.id;
   });
-  const typedExercise = (item) => {
+  const typedExercise = (item, key) => {
     let it = item;
     if (it.mode === 'sentence') {
       const src = (unit.lessons.find((l) => l.id === it.from) || { exercises: [] }).exercises[it.at];
@@ -1373,7 +1382,7 @@ export function localizeUnit(unit, lang) {
           type: 'type',
           mode: 'sentence',
           word: src.word,
-          prompt: P.q_type_sentence,
+          ...ask(key, 'q_type_sentence'),
           text: tr,
           icon: w.icon,
           picture: src.picture || w.picture,
@@ -1389,7 +1398,7 @@ export function localizeUnit(unit, lang) {
         type: 'type',
         mode: 'blank',
         word: w.id,
-        prompt: P.q_type_blank,
+        ...ask(key, 'q_type_blank'),
         icon: w.icon,
         picture: w.picture,
         sentence: getOverrideAll(`${pre}sentence.${w.id}`) || w.sentence,
@@ -1403,7 +1412,7 @@ export function localizeUnit(unit, lang) {
       type: 'type',
       mode: 'word',
       word: w.id,
-      prompt: m ? fill(P.q_type_word, { m }) : P.q_type_image,
+      ...ask(key, m ? 'q_type_word' : 'q_type_image', { m }),
       text: m,
       image: w.image,
       icon: w.icon,
@@ -1430,10 +1439,10 @@ export function localizeUnit(unit, lang) {
     const items = Array.isArray(lesson.typed) ? lesson.typed : [];
     if (!items.length) return list;
     const byAfter = new Map();
-    items.forEach((item) => {
+    items.forEach((item, k) => {
       const at = Math.min(Math.max(0, item.after ?? list.length - 1), list.length - 1);
       if (!byAfter.has(at)) byAfter.set(at, []);
-      byAfter.get(at).push(typedFor(typedExercise(item)));
+      byAfter.get(at).push(typedFor(typedExercise(item, typedPromptKey(unit.id, lesson.id, k))));
     });
     const out = [];
     list.forEach((ex, i) => {
@@ -1482,6 +1491,11 @@ export function localizeUnit(unit, lang) {
     }))
   };
 }
+
+// Mifteya pirsa yek rahênanê (rêza rahênanê di dersê de, berî rahênanên nivîskî).
+export const exercisePromptKey = (unitId, lessonId, exIdx) => `unit.${unitId}.prompt.${lessonId}.${exIdx}`;
+// Rahênana nivîskî: rêza wê di lîsteya `typed` a dersê de.
+export const typedPromptKey = (unitId, lessonId, k) => `unit.${unitId}.prompt.${lessonId}.t${k}`;
 
 // Ji bo rûpela rêveberiyê: nivîsên bingehîn (bê guhertin).
 export const LEARN_TEXT_SOURCES = { UI, PROMPTS, NAMES, DEFAULT_NAMES };

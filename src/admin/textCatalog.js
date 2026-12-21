@@ -7,7 +7,8 @@ import LEARN_PATH_UNITS, { unitNumber } from '../learnPath/units/index.js';
 import {
   LEARN_TEXT_SOURCES,
   baseCharacterName,
-  baseUnitText
+  baseUnitText,
+  localizeUnit
 } from '../learnPath/i18n';
 import { ALL_LANG } from '../textOverrides';
 
@@ -15,7 +16,8 @@ export const TEXT_SECTIONS = [
   { id: 'site', label: 'Menû, Destpêk û beşên sêwirana nû' },
   { id: 'ui', label: 'Nivîsên giştî yên malperê (bişkok, parzûn, rêveberî)' },
   { id: 'ferheng', label: 'Ferheng' },
-  { id: 'learn', label: 'Rêya Hînbûnê: bişkok, rêber û pirs' },
+  { id: 'learn', label: 'Rêya Hînbûnê: bişkok, rêber û şablonên pirsan (li hemû dersan)' },
+  { id: 'lessonq', label: 'Rêya Hînbûnê: pirsa her rahênanê (tenê ew rahênan)' },
   { id: 'unit', label: 'Rêya Hînbûnê: wate, not, sahne, binnavên dersan û rêber' },
   { id: 'game', label: 'Lîstik: nivîsên Kurmancî (ji bo hemû zimanan)' }
 ];
@@ -32,9 +34,9 @@ function unitLabel(unit) {
 // ferheng: { keys: [...], get: (lang) => objekt }
 export function buildTextCatalog({ langs, ui, ferheng }) {
   const out = [];
-  const add = (section, lang, key, def, label) => {
+  const add = (section, lang, key, def, label, extra) => {
     if (typeof def !== 'string') def = def == null ? '' : String(def);
-    out.push({ id: `${lang}|${key}`, section, lang, key, def, label: label || key });
+    out.push({ id: `${lang}|${key}`, section, lang, key, def, label: label || key, ...(extra || {}) });
   };
 
   const uiLabels = new Map((ui.labels || []).map((l) => [l.key, l.label]));
@@ -60,10 +62,26 @@ export function buildTextCatalog({ langs, ui, ferheng }) {
     const lu = UI[lang] || UI.EN;
     learnKeys.forEach((k) => add('learn', lang, `learn.${k}`, lu[k], k));
     const lp = PROMPTS[lang] || PROMPTS.EN;
-    promptKeys.forEach((k) => add('learn', lang, `learn.prompt.${k}`, lp[k], `Pirs: ${k}`));
+    promptKeys.forEach((k) =>
+      add('learn', lang, `learn.prompt.${k}`, lp[k], `Şablona pirsê (hemû ders): ${k}`, { sharedPrompt: true })
+    );
     CHARACTER_IDS.forEach((who) =>
       add('learn', lang, `learn.name.${who}`, baseCharacterName(who, lang), `Navê karakterê: ${who}`)
     );
+
+    // Pirsa her rahênanê: guhertin tenê li wê rahênanê ye. Heke tune be,
+    // şablona giştî (learn.prompt.<tpl>) tê nîşandan (fallbackKey).
+    LEARN_PATH_UNITS.forEach((unit) => {
+      const ul = unitLabel(unit);
+      localizeUnit(unit, lang).lessons.forEach((lesson, li) => {
+        lesson.exercises.forEach((ex, pos) => {
+          if (!ex.promptKey || !ex.promptTpl) return;
+          add('lessonq', lang, ex.promptKey, lp[ex.promptTpl], `${ul} · Ders ${li + 1} · rahênan ${pos + 1} · pirs`, {
+            fallbackKey: `learn.prompt.${ex.promptTpl}`
+          });
+        });
+      });
+    });
 
     LEARN_PATH_UNITS.forEach((unit) => {
       const T = baseUnitText(unit, lang);
@@ -109,14 +127,31 @@ export function buildTextCatalog({ langs, ui, ferheng }) {
   return out;
 }
 
+const ownValue = (overrides, lang, key) => {
+  const v = key && overrides && overrides[lang] && overrides[lang][key];
+  return typeof v === 'string' && v !== '' ? v : undefined;
+};
+
+// Nivîsa ku bê guhertina vê nivîsê tê nîşandan. Pirsa rahênanekê (fallbackKey)
+// şablona giştî nîşan dide, bi guhertina wê ya giştî re heke hebe.
+export function baseText(entry, overrides) {
+  return (entry.fallbackKey && ownValue(overrides, entry.lang, entry.fallbackKey)) || entry.def;
+}
+
 export function effectiveText(entry, overrides) {
-  const v = overrides && overrides[entry.lang] && overrides[entry.lang][entry.key];
-  return typeof v === 'string' && v !== '' ? v : entry.def;
+  return ownValue(overrides, entry.lang, entry.key) || baseText(entry, overrides);
 }
 
 export function isOverridden(entry, overrides) {
-  const v = overrides && overrides[entry.lang] && overrides[entry.lang][entry.key];
-  return typeof v === 'string' && v !== '' && v !== entry.def;
+  const v = ownValue(overrides, entry.lang, entry.key);
+  return v !== undefined && v !== baseText(entry, overrides);
+}
+
+// Moda guherandinê ya li ser rûpelê: şablonên giştî yên pirsan û pirsên
+// rahênanan bi lihevhatina nivîsê nayên dîtin. Pirsa rahênanekê tenê bi
+// data-kk-text-key tê vekirin, da ku guhertin neçe hemû dersan.
+export function inlineMatchable(entry) {
+  return !entry.sharedPrompt && !entry.fallbackKey;
 }
 
 // [ ] di nivîsên rêberê de nîşana Kurmancî ye û li ser malperê nayê nîşandan.
