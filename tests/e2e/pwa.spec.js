@@ -44,10 +44,12 @@ test.describe('malper dikare wek sepanê were danîn', () => {
       ({ installabilityErrors: errors } = await cdp.send('Page.getInstallabilityErrors'));
     } catch (err) {
       test.info().annotations.push({ type: 'not', description: `getInstallabilityErrors tune: ${err.message}` });
+      console.log(`[sepan] getInstallabilityErrors tune: ${err.message}`);
       return;
     }
     // Paceyên testê yên Playwright wek "incognito" têne hesibandin; ew ne kêmasiya malperê ye.
     const real = errors.filter((e) => e.errorId !== 'in-incognito');
+    console.log(`[sepan] kontrola danînê ya Chrome: ${JSON.stringify(errors.map((e) => e.errorId))}`);
     expect(real).toEqual([]);
   });
 
