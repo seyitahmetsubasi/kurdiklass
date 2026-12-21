@@ -23,8 +23,10 @@ import {
   loadLessonAudio,
   playAudioUrl,
   setAudioMap,
+  spotVoice,
   stopAudio
 } from '../learnPath/audio';
+import AudioSpotDialog from './AudioSpotDialog';
 import { audioFileSlug, extForMime, pickRecorderMime } from './audioFile';
 import CHARACTERS from '../learnPath/characters';
 
@@ -49,8 +51,8 @@ function voiceNote(v) {
   return names;
 }
 
-function VoiceMark({ item, compact = false }) {
-  const v = itemVoice(item);
+function VoiceMark({ item, compact = false, voice = null }) {
+  const v = voice || itemVoice(item);
   const st = VOICE_STYLE[v.voice];
   return (
     <span
@@ -98,7 +100,74 @@ function useLessonAudioRows() {
 }
 
 // ---------- Ekrana tomarkirinê (ekrana tevahî) ----------
-function Recorder({ unit, items, rows, onSaved, onDeleted, onClose }) {
+// Cihên nivîsê di dersan de: her yek dikare dengê xwe yê taybet hebe (ji dersê an ji vir).
+function SpotList({ unit, item, rows, lessonTitles, onOpen }) {
+  const spots = item.spots || [];
+  if (!spots.length) return null;
+  const own = spots.filter((sp) => rows[sp.key]).length;
+  return (
+    <details className="text-start rounded-xl border border-slate-200 bg-slate-50" data-audio-spots>
+      <summary className="cursor-pointer px-3 py-2 text-xs font-extrabold text-slate-700">
+        Derste geçtiği yerler: {spots.length}
+        {own ? ` · ${own} yere özel kayıt` : ''}
+      </summary>
+      <div className="px-3 pb-3 space-y-1.5">
+        <p className="text-[11px] text-slate-500">
+          Bir yere özel kayıt sadece o yerde çalar; diğer yerler yukarıdaki ortak kaydı çalar. Derste de
+          “Nivîsan biguherîne” açıkken hoparlöre tıklayıp aynısını yapabilirsin.
+        </p>
+        {spots.map((sp) => {
+          const row = rows[sp.key];
+          const v = spotVoice(sp);
+          const name = sp.who && CHARACTERS[sp.who] ? CHARACTERS[sp.who].name : '';
+          return (
+            <div
+              key={sp.key}
+              data-audio-spot-row={sp.key}
+              className="flex flex-wrap items-center gap-1.5 px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-xs"
+            >
+              <VoiceMark item={item} voice={v} compact />
+              <span className="font-bold text-slate-700">{lessonTitles.get(sp.lessonId) || sp.lessonId || unit.title}</span>
+              {name && <span className="text-slate-500">· {name}</span>}
+              <span className={`ms-auto font-extrabold ${row ? 'text-emerald-700' : 'text-slate-400'}`}>
+                {row ? '✓ Bu yere özel' : 'Ortak kayıt'}
+              </span>
+              {row && (
+                <button
+                  type="button"
+                  onClick={() => playAudioUrl(row.url)}
+                  aria-label="Dinle"
+                  className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-sky-50 text-sky-800 border border-sky-200"
+                >
+                  <Volume2 className="w-3 h-3" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() =>
+                  onOpen({
+                    key: sp.key,
+                    text: item.text,
+                    letter: item.kind === 'letter',
+                    who: sp.who,
+                    shown: sp.shown,
+                    unitId: unit.id
+                  })
+                }
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-slate-300 font-extrabold text-slate-700"
+              >
+                <Mic className="w-3 h-3" /> Bu yere kaydet
+              </button>
+            </div>
+          );
+        })}
+      </div>
+    </details>
+  );
+}
+
+function Recorder({ unit, items, rows, onSaved, onDeleted, onClose, onSpotsChanged }) {
+  const [spotOpen, setSpotOpen] = useState(null);
   const [onlyMissing, setOnlyMissing] = useState(false);
   const list = useMemo(
     () => (onlyMissing ? items.filter((i) => !rows[i.key]) : items),
@@ -269,6 +338,7 @@ function Recorder({ unit, items, rows, onSaved, onDeleted, onClose }) {
   useEffect(() => {
     const onKey = (e) => {
       if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+      if (spotOpen) return;
       if (e.code === 'Space') {
         e.preventDefault();
         if (phase === 'recording') stopRecording();
@@ -396,6 +466,7 @@ function Recorder({ unit, items, rows, onSaved, onDeleted, onClose }) {
                   {item.lessons.map((id) => lessonTitles.get(id) || id).join(' · ')}
                 </div>
               )}
+              <SpotList unit={unit} item={item} rows={rows} lessonTitles={lessonTitles} onOpen={setSpotOpen} />
 
               <div className="flex items-center justify-center gap-2 text-xs font-extrabold">
                 {existing ? (
@@ -495,6 +566,16 @@ function Recorder({ unit, items, rows, onSaved, onDeleted, onClose }) {
             </div>
           )}
 
+          {spotOpen && (
+            <AudioSpotDialog
+              spot={spotOpen}
+              onClose={() => {
+                setSpotOpen(null);
+                if (onSpotsChanged) onSpotsChanged();
+              }}
+            />
+          )}
+
           <p className="hidden sm:block text-center text-[11px] text-slate-400">
             Klavye: Boşluk = kayıt / durdur · Enter = kaydet · ← → = önceki / sonraki · Esc = kapat
           </p>
@@ -527,7 +608,7 @@ function Recorder({ unit, items, rows, onSaved, onDeleted, onClose }) {
 
 // ---------- Qutiya li /reveber ----------
 export default function LessonAudioAdmin({ textVersion = 0 }) {
-  const { rows, setRows, error } = useLessonAudioRows();
+  const { rows, setRows, load, error } = useLessonAudioRows();
   const units = useMemo(
     () =>
       LEARN_PATH_UNITS.map((u) => {
@@ -570,6 +651,11 @@ export default function LessonAudioAdmin({ textVersion = 0 }) {
         <b>-m-</b> kadın sesi, <b>-n-</b> erkek sesi, <b>-nêtar-</b> fark etmez. İşaret, satırı derste kimin
         söylediğine göre konur.
       </p>
+      <p className="text-xs text-slate-600">
+        Aynı satırı derste hem kadın hem erkek söylüyorsa, kelimenin altındaki “Derste geçtiği yerler” listesinden ya
+        da derste “Nivîsan biguherîne” açıkken hoparlöre tıklayarak <b>sadece o yere</b> ayrı ses kaydedebilirsin.
+        Diğer yerler değişmez.
+      </p>
       {!canRecord && (
         <p className="text-xs font-bold text-rose-700">
           Bu tarayıcı ses kaydını desteklemiyor. Telefonda Safari ya da Chrome, bilgisayarda Chrome, Edge ya da
@@ -581,6 +667,7 @@ export default function LessonAudioAdmin({ textVersion = 0 }) {
         {units.map(({ unit, items }) => {
           const c = countAudioItems(items);
           const have = items.filter((i) => rows[i.key]).length;
+          const ownSpots = Object.keys(rows).filter((k) => k.startsWith(`yer:${unit.id}.`)).length;
           return (
             <button
               key={unit.id}
@@ -606,6 +693,11 @@ export default function LessonAudioAdmin({ textVersion = 0 }) {
               <div className="text-[11px] font-bold text-slate-500 mt-0.5" data-audio-voice-count>
                 -m- {c.m} · -n- {c.n} · -nêtar- {c.netar}
               </div>
+              {ownSpots > 0 && (
+                <div className="text-[11px] font-bold text-amber-700 mt-0.5" data-audio-spot-count>
+                  {ownSpots} yere özel kayıt
+                </div>
+              )}
             </button>
           );
         })}
@@ -630,6 +722,7 @@ export default function LessonAudioAdmin({ textVersion = 0 }) {
               return next;
             })
           }
+          onSpotsChanged={load}
           onClose={() => {
             setOpenId(null);
             loadLessonAudio(supabase, { force: true });

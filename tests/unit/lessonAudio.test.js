@@ -10,8 +10,16 @@ import {
   fillBlank,
   itemVoice,
   letterKey,
-  setAudioMap
+  audioSource,
+  dropAudioKey,
+  isSpotKey,
+  optionPart,
+  putAudioRow,
+  setAudioMap,
+  spotKey,
+  spotVoice
 } from '../../src/learnPath/audio';
+import { exerciseSpot } from '../../src/learnPath/i18n';
 import CHARACTERS from '../../src/learnPath/characters';
 import { audioFileSlug, extForMime } from '../../src/admin/audioFile';
 
@@ -123,5 +131,72 @@ describe('pelên dengê', () => {
     expect(audioFileSlug('!!!')).toBe('deng');
     expect(extForMime('audio/mp4;codecs=mp4a.40.2')).toBe('m4a');
     expect(extForMime('audio/webm;codecs=opus')).toBe('webm');
+  });
+});
+
+describe('dengê cihekî (tenê li vî cihî)', () => {
+  const byId = Object.fromEntries(units.map((u) => [u.id, collectUnitAudioItems(localizeUnit(u, 'KU'))]));
+  const beyani = byId.silavdan.find((i) => i.key === 'beyanîbaş');
+
+  test('mifteya cihê ji yekîne, ders, rahênan û beşê ye', () => {
+    expect(exerciseSpot('silavdan', 'silavdan-1', 0)).toBe('silavdan.silavdan-1.0');
+    expect(spotKey('silavdan.silavdan-1.0', 'line1')).toBe('yer:silavdan.silavdan-1.0.line1');
+    expect(spotKey(null, 'line1')).toBeNull();
+    expect(optionPart('Beyanîbaş!')).toBe('opt:beyanîbaş');
+    expect(optionPart('A', { letter: true })).toBe(`opt:${letterKey('A')}`);
+    expect(isSpotKey('yer:a.b.0.word')).toBe(true);
+    expect(isSpotKey('beyanîbaş')).toBe(false);
+  });
+
+  test('her rahênana lokalîzekirî cihê xwe heye, bê dubare', () => {
+    for (const u of units) {
+      const local = localizeUnit(u, 'KU');
+      const seen = new Set();
+      local.lessons.forEach((l) =>
+        l.exercises.forEach((ex) => {
+          expect(ex.spot).toMatch(new RegExp(`^${u.id}\\.${l.id}\\.(t)?\\d+$`));
+          expect(seen.has(ex.spot)).toBe(false);
+          seen.add(ex.spot);
+        })
+      );
+    }
+  });
+
+  test('Beyanîbaş: rêza Barîn û ya Çiyager du cihên cuda ne', () => {
+    const barin = beyani.spots.find((sp) => sp.key === 'yer:silavdan.silavdan-1.0.line0');
+    const ciyager = beyani.spots.find((sp) => sp.key === 'yer:silavdan.silavdan-1.0.line1');
+    expect(barin.who).toBe('barin');
+    expect(ciyager.who).toBe('ciyager');
+    expect(spotVoice(barin).voice).toBe('m');
+    expect(spotVoice(ciyager).voice).toBe('n');
+    expect(new Set(beyani.spots.map((sp) => sp.key)).size).toBe(beyani.spots.length);
+  });
+
+  test('lîsteya hevpar naguhere: her nivîs carekê, Silavdan 4 peyv', () => {
+    expect(byId.silavdan.map((i) => i.text)).toEqual(['Beyanîbaş', 'Rojbaş', 'Êvarbaş', 'Şevbaş']);
+    const total = Object.values(byId).reduce((n, items) => n + items.length, 0);
+    expect(total).toBe(301);
+  });
+
+  test('dengê cihê tenê li wî cihî lê dide; cihên din dengê hevpar lê didin', () => {
+    const own = 'yer:silavdan.silavdan-1.0.line1';
+    const other = 'yer:silavdan.silavdan-1.0.line0';
+    setAudioMap([
+      { key: 'beyanîbaş', url: 'https://example.com/jin.m4a', text: 'Beyanîbaş' },
+      { key: own, url: 'https://example.com/mer.m4a', text: 'Beyanîbaş!' }
+    ]);
+    expect(audioUrlFor('Beyanîbaş!', { spot: own })).toBe('https://example.com/mer.m4a');
+    expect(audioUrlFor('Beyanîbaş!', { spot: other })).toBe('https://example.com/jin.m4a');
+    expect(audioUrlFor('Beyanîbaş')).toBe('https://example.com/jin.m4a');
+    expect(audioSource('Beyanîbaş!', { spot: own })).toBe('spot');
+    expect(audioSource('Beyanîbaş!', { spot: other })).toBe('shared');
+    expect(audioSource('Şevbaş', { spot: other })).toBeNull();
+
+    putAudioRow({ key: other, url: 'https://example.com/jin2.m4a', text: 'Beyanîbaş!' });
+    expect(audioUrlFor('Beyanîbaş!', { spot: other })).toBe('https://example.com/jin2.m4a');
+    expect(audioUrlFor('Beyanîbaş!', { spot: own })).toBe('https://example.com/mer.m4a');
+    dropAudioKey(other);
+    expect(audioUrlFor('Beyanîbaş!', { spot: other })).toBe('https://example.com/jin.m4a');
+    setAudioMap([]);
   });
 });

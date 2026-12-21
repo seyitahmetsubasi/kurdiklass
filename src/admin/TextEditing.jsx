@@ -243,6 +243,8 @@ export function InlineTextEditor({ active, onToggle, catalog, catalogIndex, over
       if (e.ctrlKey || e.metaKey) return; // Ctrl/Cmd + tikandin: wek her car.
       const t = e.target;
       if (!(t instanceof Element) || t.closest('[data-kk-editor]')) return;
+      // Bişkoka dengê di dersê de: pencereya dengê wî cihî vedike (LearnPath SpeakButton).
+      if (t.closest('[data-kk-audio-spot]')) return;
       e.preventDefault();
       e.stopPropagation();
       const { catalog: cat, catalogIndex: idx, overrides: ov, lang: lg } = stateRef.current;
@@ -271,7 +273,8 @@ export function InlineTextEditor({ active, onToggle, catalog, catalogIndex, over
         {active && (
           <div className="max-w-xs px-3 py-2 rounded-xl bg-amber-50 border border-amber-300 text-xs text-slate-800 shadow">
             Li ser nivîsekê bitikîne da ku biguherînî. Ji bo ku bişkokek wek her car bixebite, Ctrl (Mac: Cmd)
-            bigire an jî vê modê bigire.
+            bigire an jî vê modê bigire. Di dersê de li ser bişkoka dengê bitikîne da ku dengê tenê wî cihî
+            biguherînî.
           </div>
         )}
         <button

@@ -1442,7 +1442,9 @@ export function localizeUnit(unit, lang) {
     items.forEach((item, k) => {
       const at = Math.min(Math.max(0, item.after ?? list.length - 1), list.length - 1);
       if (!byAfter.has(at)) byAfter.set(at, []);
-      byAfter.get(at).push(typedFor(typedExercise(item, typedPromptKey(unit.id, lesson.id, k))));
+      byAfter
+        .get(at)
+        .push({ ...typedFor(typedExercise(item, typedPromptKey(unit.id, lesson.id, k))), spot: exerciseSpot(unit.id, lesson.id, `t${k}`) });
     });
     const out = [];
     list.forEach((ex, i) => {
@@ -1484,6 +1486,8 @@ export function localizeUnit(unit, lang) {
         l,
         l.exercises.map((ex, i) => ({
           ...explainFor(ex, localizeExercise(l.id)(ex, i)),
+          // Cihê rahênanê ji bo dengê taybet ê rêveber (bkz. audio.js spotKey).
+          spot: exerciseSpot(unit.id, l.id, i),
           unitId: unit.id,
           wordIds: exerciseWordIds(ex)
         }))
@@ -1494,6 +1498,8 @@ export function localizeUnit(unit, lang) {
 
 // Mifteya pirsa yek rahênanê (rêza rahênanê di dersê de, berî rahênanên nivîskî).
 export const exercisePromptKey = (unitId, lessonId, exIdx) => `unit.${unitId}.prompt.${lessonId}.${exIdx}`;
+// Cihê rahênanê (ji bo dengê ku tenê li vir lê dide): <yekîne>.<ders>.<rêz> (nivîskî: t<k>).
+export const exerciseSpot = (unitId, lessonId, exIdx) => `${unitId}.${lessonId}.${exIdx}`;
 // Rahênana nivîskî: rêza wê di lîsteya `typed` a dersê de.
 export const typedPromptKey = (unitId, lessonId, k) => `unit.${unitId}.prompt.${lessonId}.t${k}`;
 

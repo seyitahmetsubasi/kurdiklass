@@ -1,7 +1,17 @@
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { lazy, Suspense, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowLeft, Check, Heart, Lock, RotateCcw, Star, Volume2, X } from 'lucide-react';
-import { audioUrlFor, fillBlank, loadLessonAudio, playAudioUrl, stopAudio, subscribeAudio } from './audio';
+import { ArrowLeft, Check, Heart, Lock, Mic, RotateCcw, Star, Volume2, X } from 'lucide-react';
+import {
+  audioSource,
+  audioUrlFor,
+  fillBlank,
+  loadLessonAudio,
+  optionPart,
+  playAudioUrl,
+  spotKey,
+  stopAudio,
+  subscribeAudio
+} from './audio';
 import LEARN_PATH_UNITS, { unitLabel, unitNumber } from './units/index.js';
 import CHARACTERS from './characters';
 import {
@@ -54,39 +64,125 @@ import {
 } from './review';
 
 // ---------- Alîkar ----------
-// Bişkoka dengê: tenê gava rêveber ji bo vê nivîsê deng tomar kiribe xuya dibe.
-function SpeakButton({ text, letter = false, label = 'Listen', size = 'md', className = '' }) {
-  const url = audioUrlFor(text, { letter });
-  if (!url) return null;
+// Pencereya rêveber ji bo dengê yek cihî (tenê ji rêveber re tê barkirin).
+const AudioSpotDialog = lazy(() => import('../admin/AudioSpotDialog'));
+
+// Cihê dengê: rahênana niha (spot) û amûrên rêveber (admin, moda guherandinê, vekirina pencereyê).
+const SpotCtx = React.createContext({ spot: null, unitId: null, admin: false, editing: false, open: null });
+
+// Moda "Nivîsan biguherîne" (rêveber): laşê rûpelê çîna kk-edit-mode digire.
+function useEditMode(enabled) {
+  const read = () => typeof document !== 'undefined' && document.body.classList.contains('kk-edit-mode');
+  const [on, setOn] = useState(() => !!enabled && read());
+  useEffect(() => {
+    if (!enabled || typeof MutationObserver === 'undefined') {
+      setOn(false);
+      return undefined;
+    }
+    setOn(read());
+    const mo = new MutationObserver(() => setOn(read()));
+    mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    return () => mo.disconnect();
+  }, [enabled]);
+  return on;
+}
+
+// Mifteya cihê ji bo beşekê (part) di rahênana niha de.
+function useSpotKey(part, spotProp) {
+  const ctx = useContext(SpotCtx);
+  const base = spotProp !== undefined ? spotProp : ctx.spot;
+  return { ctx, key: part ? spotKey(base, part) : null };
+}
+
+// Bişkoka dengê: tenê gava rêveber ji bo vê nivîsê (an vî cihî) deng tomar kiribe xuya dibe.
+// Di moda guherandinê de (rêveber) her cih bişkokekê nîşan dide; tikandin pencereya
+// dengê TENÊ vî cihî vedike (cihên din ên heman nivîsê naguherin).
+function SpeakButton({
+  text,
+  letter = false,
+  part = null,
+  spot,
+  who = null,
+  shown = null,
+  label = 'Listen',
+  size = 'md',
+  className = ''
+}) {
+  const { ctx, key } = useSpotKey(part, spot);
+  const url = audioUrlFor(text, { letter, spot: key });
+  const editing = !!(ctx.admin && ctx.editing && ctx.open && key && text);
+  if (!url && !editing) return null;
   const big = size === 'lg';
+  const own = editing && audioSource(text, { letter, spot: key }) === 'spot';
   return (
     <button
       type="button"
-      data-speak
+      data-speak={url ? '' : undefined}
+      data-kk-audio-spot={editing ? key : undefined}
       onClick={(e) => {
         e.stopPropagation();
-        playAudioUrl(url);
+        // Ctrl/Cmd + tikandin: wek her car lê dide (wek moda guherandina nivîsan).
+        if (editing && !(e.ctrlKey || e.metaKey)) {
+          ctx.open({ key, text, letter, who, shown, unitId: ctx.unitId });
+          return;
+        }
+        if (url) playAudioUrl(url);
       }}
-      title={label}
-      aria-label={label}
-      className={`inline-flex items-center justify-center shrink-0 rounded-xl bg-sky-500 hover:bg-sky-600 text-white border-b-4 border-sky-700 align-middle ${
+      title={editing ? 'Bu yerin sesini değiştir' : label}
+      aria-label={editing ? 'Bu yerin sesini değiştir' : label}
+      className={`relative inline-flex items-center justify-center shrink-0 rounded-xl text-white border-b-4 align-middle ${
+        url ? 'bg-sky-500 hover:bg-sky-600 border-sky-700' : 'bg-slate-400 hover:bg-slate-500 border-slate-600'
+      } ${editing ? 'ring-2 ring-amber-400 ring-offset-1' : ''} ${
         big ? 'w-12 h-12' : 'w-8 h-8 rounded-lg border-b-2'
       } ${className}`}
     >
-      <Volume2 className={big ? 'w-6 h-6' : 'w-4 h-4'} aria-hidden />
+      {url ? (
+        <Volume2 className={big ? 'w-6 h-6' : 'w-4 h-4'} aria-hidden />
+      ) : (
+        <Mic className={big ? 'w-6 h-6' : 'w-4 h-4'} aria-hidden />
+      )}
+      {own && (
+        <span
+          aria-hidden
+          data-audio-spot-own
+          className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-amber-400 border-2 border-white"
+        />
+      )}
     </button>
   );
 }
 
+// Rêveber, moda guherandinê: dengên vebijêrkan (an peyvên hevberkirinê) yên vê rahênanê,
+// her yek ji bo vî cihî. Xwendekar vê rêzê nabînin.
+function OptionSpotRow({ items, letters = false }) {
+  const ctx = useContext(SpotCtx);
+  if (!(ctx.admin && ctx.editing && ctx.open && ctx.spot)) return null;
+  return (
+    <div
+      data-option-spots
+      className="flex flex-wrap items-center gap-1.5 p-2 rounded-xl bg-amber-50 border border-dashed border-amber-300"
+    >
+      <span className="text-[11px] font-extrabold text-amber-800">Seçenek sesleri:</span>
+      {items.map((txt) => (
+        <span key={txt} className="inline-flex items-center gap-1 text-xs font-bold text-slate-700">
+          <SpeakButton text={txt} letter={letters} part={optionPart(txt, { letter: letters })} />
+          <bdi>{txt}</bdi>
+        </span>
+      ))}
+    </div>
+  );
+}
+
 // Dengê nivîsekê carekê lê dide (gava rahênan vedibe), heke tomar hebe.
-function useAutoPlay(text, { letter = false, enabled = true } = {}) {
+function useAutoPlay(text, { letter = false, enabled = true, part = null } = {}) {
+  const { key } = useSpotKey(part);
   useEffect(() => {
     if (!enabled || !text) return undefined;
-    const url = audioUrlFor(text, { letter });
+    const url = audioUrlFor(text, { letter, spot: key });
     if (!url) return undefined;
     const id = setTimeout(() => playAudioUrl(url), 250);
     return () => clearTimeout(id);
-  }, [text, letter, enabled]);
+  }, [text, letter, enabled, key]);
 }
 
 // Nivîsa Kurmancî ya bersiva rast (ji bo dengê piştî kontrolê).
@@ -114,6 +210,14 @@ function answerSpeech(ex) {
     default:
       return null;
   }
+}
+
+// Kesê ku bersivê dibêje (rêza vala ya diyalogê, an "Ew çi dibêje?" a wêneyê).
+function answerWho(ex) {
+  if (!ex) return null;
+  if (ex.type === 'dialogue') return ((ex.lines || []).find((l) => l.blank) || {}).who || null;
+  if (ex.type === 'picture' && ex.ask === 'says') return ex.who || null;
+  return null;
 }
 
 function shuffle(list) {
@@ -393,7 +497,13 @@ function Bubbles({ lines, blankValue, lang, animate = false, talking = -1, liste
                 </bdi>
               </div>
               {!line.blank && line.text && (
-                <SpeakButton text={line.text} label={listenLabel} className={right ? 'me-1.5' : 'ms-1.5'} />
+                <SpeakButton
+                  text={line.text}
+                  part={`line${idx}`}
+                  who={line.who}
+                  label={listenLabel}
+                  className={right ? 'me-1.5' : 'ms-1.5'}
+                />
               )}
               {line.tr && <div className="text-xs font-semibold text-slate-500 max-w-[16rem]">{line.tr}</div>}
             </div>
@@ -405,14 +515,17 @@ function Bubbles({ lines, blankValue, lang, animate = false, talking = -1, liste
 }
 
 // ---------- Cureyên rahênanê ----------
-function OptionButtons({ options, value, setValue, locked, answer, letters = false }) {
+function OptionButtons({ options, value, setValue, locked, answer, letters = false, spotRow = true }) {
+  const ctx = useContext(SpotCtx);
   // Wek Duolingo: bijartina vebijêrkeke Kurmancî dengê wê lê dide (heke hebe).
+  // Dengê taybet ê vê vebijêrkê di vê rahênanê de pêşî, paşê dengê hevpar.
   const pick = (opt) => {
     setValue(opt);
-    const url = audioUrlFor(opt, { letter: letters });
+    const url = audioUrlFor(opt, { letter: letters, spot: spotKey(ctx.spot, optionPart(opt, { letter: letters })) });
     if (url) playAudioUrl(url);
   };
   return (
+    <>
     <div
       className={letters ? 'grid grid-cols-3 gap-2.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-2.5'}
     >
@@ -445,6 +558,8 @@ function OptionButtons({ options, value, setValue, locked, answer, letters = fal
         );
       })}
     </div>
+    {spotRow && <OptionSpotRow items={options} letters={letters} />}
+    </>
   );
 }
 
@@ -554,8 +669,9 @@ function TypeExercise({ ex, value, setValue, locked, onSubmit, t }) {
 
 function IntroExercise({ ex, t }) {
   // Peyva nû: deng bixwe lê dide (tîp → dengê tîpê, heke tune be dengê peyvê).
-  const letterUrl = ex.letter ? audioUrlFor(ex.letter, { letter: true }) : null;
-  useAutoPlay(letterUrl ? ex.letter : ex.word, { letter: !!letterUrl });
+  const { key: letterSpot } = useSpotKey('letter');
+  const letterUrl = ex.letter ? audioUrlFor(ex.letter, { letter: true, spot: letterSpot }) : null;
+  useAutoPlay(letterUrl ? ex.letter : ex.word, { letter: !!letterUrl, part: letterUrl ? 'letter' : 'word' });
   if (ex.letter) {
     return (
       <div className="space-y-4">
@@ -572,7 +688,7 @@ function IntroExercise({ ex, t }) {
               {ex.letter.toLowerCase()}
             </span>
           </div>
-          <SpeakButton text={ex.letter} letter label={t.listen} size="lg" />
+          <SpeakButton text={ex.letter} letter part="letter" label={t.listen} size="lg" />
           <PictureCard src={ex.image} />
         </div>
         <div className="flex flex-wrap items-baseline gap-3">
@@ -581,7 +697,7 @@ function IntroExercise({ ex, t }) {
               <LetterWord word={ex.word} index={ex.letterIndex} />
             </bdi>
           </div>
-          <SpeakButton text={ex.word} label={t.listen} className="self-center" />
+          <SpeakButton text={ex.word} part="word" label={t.listen} className="self-center" />
           {ex.meaning && (
             <div className="text-lg font-bold text-slate-500">
               = <bdi>{ex.meaning}</bdi>
@@ -599,7 +715,7 @@ function IntroExercise({ ex, t }) {
         {t.new_word}
       </div>
       <div className="flex flex-wrap items-baseline gap-3">
-        <SpeakButton text={ex.word} label={t.listen} size="lg" className="self-center" />
+        <SpeakButton text={ex.word} part="word" label={t.listen} size="lg" className="self-center" />
         <div className="text-3xl sm:text-4xl font-black text-slate-900">
           <bdi>{ex.word}</bdi>
         </div>
@@ -616,7 +732,7 @@ function IntroExercise({ ex, t }) {
 
 function ChoiceExercise({ ex, value, setValue, locked, t }) {
   const options = useMemo(() => shuffle(ex.options), [ex]);
-  useAutoPlay(ex.text, { enabled: ex.type === 'translate' && ex.dir === 'ku-x' });
+  useAutoPlay(ex.text, { enabled: ex.type === 'translate' && ex.dir === 'ku-x', part: 'text' });
   return (
     <div className="space-y-4">
       <h3 className="text-lg sm:text-xl font-black text-slate-900" data-kk-text-key={ex.promptKey}>
@@ -640,7 +756,7 @@ function ChoiceExercise({ ex, value, setValue, locked, t }) {
           </div>
           {locked && (
             <div className="flex justify-center">
-              <SpeakButton text={fillBlank(ex.sentence, ex.answer)} label={t.listen} />
+              <SpeakButton text={fillBlank(ex.sentence, ex.answer)} part="answer" label={t.listen} />
             </div>
           )}
           {locked && ex.translation && (
@@ -670,7 +786,7 @@ function ChoiceExercise({ ex, value, setValue, locked, t }) {
           <div className="px-4 py-2.5 rounded-2xl bg-white border-2 border-slate-200 text-xl font-black text-slate-900">
             <bdi>{ex.text}</bdi>
           </div>
-          {ex.dir === 'ku-x' && <SpeakButton text={ex.text} label={t.listen} />}
+          {ex.dir === 'ku-x' && <SpeakButton text={ex.text} part="text" shown="barin" label={t.listen} />}
         </div>
       )}
       {ex.type === 'dialogue' && (
@@ -686,6 +802,7 @@ function ChoiceExercise({ ex, value, setValue, locked, t }) {
         locked={locked}
         answer={ex.answer}
         letters={ex.type === 'letter'}
+        spotRow={!(ex.type === 'translate' && ex.dir === 'ku-x')}
       />
     </div>
   );
@@ -695,6 +812,7 @@ function ChoiceExercise({ ex, value, setValue, locked, t }) {
 const STORY_STEP_MS = 1500;
 
 function StoryExercise({ ex, t }) {
+  const storyCtx = useContext(SpotCtx);
   const total = ex.lines.length;
   const reduce =
     typeof window !== 'undefined' &&
@@ -705,7 +823,10 @@ function StoryExercise({ ex, t }) {
   // Rêza nû dengê xwe lê dide (heke tomar hebe); rêza din piştî dawiya dengê tê.
   useEffect(() => {
     const line = ex.lines[shown - 1];
-    const url = !reduce && line && !line.blank ? audioUrlFor(line.text) : null;
+    const url =
+      !reduce && line && !line.blank
+        ? audioUrlFor(line.text, { spot: spotKey(storyCtx.spot, `line${shown - 1}`) })
+        : null;
     let timer = null;
     let audio = null;
     const next = (ms) => {
@@ -829,6 +950,7 @@ function BuildExercise({ ex, value, setValue, locked, t }) {
 }
 
 function MatchExercise({ ex, setValue, locked, onMistake, t }) {
+  const matchCtx = useContext(SpotCtx);
   const left = useMemo(() => shuffle(ex.pairs.map((p) => p[0])), [ex]);
   const right = useMemo(() => shuffle(ex.pairs.map((p) => p[1])), [ex]);
   const pairOf = useMemo(() => new Map(ex.pairs.map(([a, b]) => [a, b])), [ex]);
@@ -879,7 +1001,7 @@ function MatchExercise({ ex, setValue, locked, onMistake, t }) {
               disabled={locked || matched.includes(w)}
               onClick={() => {
                 setSelLeft(w);
-                const url = audioUrlFor(w);
+                const url = audioUrlFor(w, { spot: spotKey(matchCtx.spot, optionPart(w)) });
                 if (url) playAudioUrl(url);
               }}
               className={`relative ${cls(matched.includes(w), selLeft === w, wrongFlash?.[0] === w)}`}
@@ -911,6 +1033,7 @@ function MatchExercise({ ex, setValue, locked, onMistake, t }) {
           ))}
         </div>
       </div>
+      <OptionSpotRow items={ex.pairs.map((p) => p[0])} />
       {matched.length === ex.pairs.length && (
         <p className="text-sm font-extrabold text-emerald-700">{t.match_done}</p>
       )}
@@ -994,9 +1117,15 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, daily = 
   const ex = lesson.exercises[exIdx];
   // Piştî kontrolê dengê bersiva rast (wek Duolingo); dema rahênan diguhere deng radiweste.
   const speech = status !== 'answering' ? answerSpeech(ex) : null;
+  // Cihê vê rahênanê: dengê ku rêveber tenê ji bo vir tomar kiriye pêşî tê.
+  const outerSpot = useContext(SpotCtx);
+  const spotValue = useMemo(
+    () => ({ ...outerSpot, spot: ex?.spot || null, unitId: ex?.unitId || unit.id }),
+    [outerSpot, ex, unit.id]
+  );
   useEffect(() => {
     if (!speech) return;
-    const url = audioUrlFor(speech.text, { letter: !!speech.letter });
+    const url = audioUrlFor(speech.text, { letter: !!speech.letter, spot: spotKey(ex?.spot, 'answer') });
     if (url) playAudioUrl(url);
   }, [status]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => stopAudio(), []);
@@ -1080,6 +1209,8 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, daily = 
       const el = e.target;
       const tag = el && el.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (el && el.isContentEditable)) return;
+      // Pencereya rêveber (deng an nivîs) vekirî ye: klavye ya wê ye.
+      if (document.querySelector('[data-audio-spot-dialog]')) return;
       const cur = keyRef.current;
       if (e.key === 'Enter') {
         if (e.repeat) return;
@@ -1191,6 +1322,7 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, daily = 
   // Ekrana tevahî (wek Duolingo): li jor rêz (derketin, paş, pêşketin, dil),
   // di navê de rahênan (tenê ew dikişe), li jêr barika kontrolê ya sabît.
   return (
+    <SpotCtx.Provider value={spotValue}>
     <div className="h-full flex flex-col">
       <div className="shrink-0 bg-white">
       <div className="max-w-2xl mx-auto w-full px-3 sm:px-6 pt-3 sm:pt-5 pb-2 flex items-center gap-3">
@@ -1303,11 +1435,29 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, daily = 
               ex={ex}
               value={value}
               t={t}
-              speak={speech && <SpeakButton text={speech.text} letter={!!speech.letter} label={t.listen} className="ms-2" />}
+              speak={
+                speech && (
+                  <SpeakButton
+                    text={speech.text}
+                    letter={!!speech.letter}
+                    part="answer"
+                    who={answerWho(ex)}
+                    label={t.listen}
+                    className="ms-2"
+                  />
+                )
+              }
             />
           )}
           {speech && status !== 'wrong' && (
-            <SpeakButton text={speech.text} letter={!!speech.letter} label={t.listen} className="ms-2" />
+            <SpeakButton
+              text={speech.text}
+              letter={!!speech.letter}
+              part="answer"
+              who={answerWho(ex)}
+              label={t.listen}
+              className="ms-2"
+            />
           )}
         </div>
         {PASSIVE_TYPES.has(ex?.type) || status !== 'answering' ? (
@@ -1335,6 +1485,7 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, daily = 
         </div>
       </div>
     </div>
+    </SpotCtx.Provider>
   );
 }
 
@@ -1941,6 +2092,17 @@ export default function LearnPath({
   const [now, setNow] = useState(Date.now());
   // Dengên dersan (tomarên rêveber): gava bar dibin, bişkokên dengê xuya dibin.
   const [, setAudioVersion] = useState(0);
+  // Rêveber: di moda "Nivîsan biguherîne" de tikandina bişkoka dengê pencereya
+  // dengê TENÊ wî cihî vedike (bkz. SpeakButton, AudioSpotDialog).
+  const [spotDialog, setSpotDialog] = useState(null);
+  const editingAudio = useEditMode(isAdmin);
+  const adminSpot = useMemo(
+    () => ({ spot: null, unitId: null, admin: !!isAdmin, editing: editingAudio, open: isAdmin ? setSpotDialog : null }),
+    [isAdmin, editingAudio]
+  );
+  useEffect(() => {
+    if (!isAdmin) setSpotDialog(null);
+  }, [isAdmin]);
   useEffect(() => {
     const off = subscribeAudio(() => setAudioVersion((v) => v + 1));
     // Supabase bi dereng tê barkirin (rê bê wê jî dixebite).
@@ -2179,7 +2341,7 @@ export default function LearnPath({
     });
   };
 
-  const lessonView =
+  const lessonPlayerView =
     active?.review && reviewLesson && reviewLesson.exercises.length ? (
       <LessonScreen label={t.review_title}>
       <LessonPlayer
@@ -2212,6 +2374,21 @@ export default function LearnPath({
       />
       </LessonScreen>
     ) : null;
+
+  const lessonView = lessonPlayerView ? (
+    <SpotCtx.Provider value={adminSpot}>
+      {lessonPlayerView}
+      {isAdmin &&
+        spotDialog &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <Suspense fallback={null}>
+            <AudioSpotDialog spot={spotDialog} onClose={() => setSpotDialog(null)} />
+          </Suspense>,
+          document.body
+        )}
+    </SpotCtx.Provider>
+  ) : null;
 
   const pathBody = (
     <div className="space-y-8">
