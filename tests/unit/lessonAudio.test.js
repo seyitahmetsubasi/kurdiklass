@@ -8,9 +8,11 @@ import {
   collectUnitAudioItems,
   countAudioItems,
   fillBlank,
+  itemVoice,
   letterKey,
   setAudioMap
 } from '../../src/learnPath/audio';
+import CHARACTERS from '../../src/learnPath/characters';
 import { audioFileSlug, extForMime } from '../../src/admin/audioFile';
 
 describe('audioKey', () => {
@@ -58,6 +60,51 @@ describe('collectUnitAudioItems', () => {
     const texts = byId.hevnasin.map((i) => i.text);
     expect(texts).toContain('Ez baş im, spas.');
     expect(texts).toContain('Ev pênûs sor e.');
+  });
+});
+
+describe('dengê tomarkirinê: -m- / -n- / -nêtar-', () => {
+  const byId = Object.fromEntries(units.map((u) => [u.id, collectUnitAudioItems(localizeUnit(u, 'KU'))]));
+  const find = (unitId, text) => byId[unitId].find((i) => i.text === text);
+
+  test('her karakter zayendek heye', () => {
+    expect(CHARACTERS.barin.gender).toBe('f');
+    expect(CHARACTERS.ciyager.gender).toBe('m');
+    expect(CHARACTERS.ogretmen.gender).toBe('f');
+    expect(CHARACTERS.roza.gender).toBe('f');
+    expect(CHARACTERS.nine.gender).toBe('f');
+  });
+
+  test('rêza jinê -m-, rêza mêr -n-', () => {
+    expect(itemVoice(find('hevnasin', 'Navê min Barîn e.'))).toMatchObject({ voice: 'm', mark: '-m-' });
+    expect(itemVoice(find('hevnasin', 'Ez baş im, spas.'))).toMatchObject({ voice: 'n', mark: '-n-' });
+    expect(itemVoice(find('alfabe', 'Ev ferheng e.')).voice).toBe('m'); // Mamoste
+  });
+
+  test('bê axêver -nêtar-', () => {
+    const tip = byId.alfabe.find((i) => i.kind === 'letter');
+    expect(itemVoice(tip)).toMatchObject({ voice: 'netar', mark: '-nêtar-', mixed: false });
+  });
+
+  test('jin û mêr heman rêzê dibêjin: -nêtar-', () => {
+    const v = itemVoice(find('silavdan', 'Beyanîbaş'));
+    expect(v.voice).toBe('netar');
+    expect(v.mixed).toBe(true);
+    // Şevbaş: Barîn û Dapîr, herdu jin.
+    expect(itemVoice(find('silavdan', 'Şevbaş')).voice).toBe('m');
+  });
+
+  test('axêverê rêzê ji avatara kêlekê girîngtir e', () => {
+    expect(itemVoice({ speakers: ['ciyager'], shown: ['barin'] }).voice).toBe('n');
+    expect(itemVoice({ speakers: [], shown: ['barin'] }).voice).toBe('m');
+    expect(itemVoice({ speakers: ['kesek'], shown: [] }).voice).toBe('netar');
+  });
+
+  test('hejmar li hev dikin', () => {
+    for (const items of Object.values(byId)) {
+      const c = countAudioItems(items);
+      expect(c.m + c.n + c.netar).toBe(c.total);
+    }
   });
 });
 

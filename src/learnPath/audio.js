@@ -5,6 +5,8 @@
 // Nivîseke ku deng jê re tune be bişkoka dengê nîşan nade (dengê gerokê
 // Kurmancî nizane, ji ber vê yekê nayê bikaranîn).
 
+import CHARACTERS from './characters';
+
 // Mifte: NFC, tîpên biçûk, bê xalbendî, valahiyên yekane.
 // "Beyanîbaş!" û "Beyanîbaş" heman deng in.
 export function audioKey(text) {
@@ -30,13 +32,15 @@ const isBlankText = (t) => /_{2,}/.test(String(t || ''));
 
 // Hemû nivîsên ku dikarin bên tomarkirin, bi rêza ku di dersan de xuya dibin.
 // `unit` yekîneya amade ye (localizeUnit(unit, 'KU')), da ku guhertinên rêveber jî tê de bin.
-// Encam: [{ key, text, kind: 'letter' | 'word' | 'sentence', lessons: [lessonId…] }]
+// Encam: [{ key, text, kind: 'letter' | 'word' | 'sentence', lessons: [lessonId…],
+//          speakers: [who…] (kesên ku rêzê dibêjin), shown: [who…] (avatara li kêleka nivîsê) }]
 export function collectUnitAudioItems(unit) {
   const items = [];
   const byKey = new Map();
   const wordKeys = new Set((unit.words || []).map((w) => audioKey(w.ku)));
 
-  const add = (text, lessonId, kindHint) => {
+  // who: axêverê rêzê (diyalog, çîrok, wêne "çi dibêje"); shown: avatara li kêleka nivîsê.
+  const add = (text, lessonId, kindHint, { who = null, shown = null } = {}) => {
     const t = String(text || '').trim();
     if (!t || isBlankText(t)) return;
     const key = kindHint === 'letter' ? letterKey(t) : audioKey(t);
@@ -45,11 +49,13 @@ export function collectUnitAudioItems(unit) {
     if (!item) {
       const kind =
         kindHint === 'letter' ? 'letter' : wordKeys.has(key) || !key.includes(' ') ? 'word' : 'sentence';
-      item = { key, text: t.replace(/\s+/g, ' '), kind, lessons: [] };
+      item = { key, text: t.replace(/\s+/g, ' '), kind, lessons: [], speakers: [], shown: [] };
       byKey.set(key, item);
       items.push(item);
     }
     if (lessonId && !item.lessons.includes(lessonId)) item.lessons.push(lessonId);
+    if (who && !item.speakers.includes(who)) item.speakers.push(who);
+    if (shown && !item.shown.includes(shown)) item.shown.push(shown);
   };
 
   const wordText = (id) => (unit.words || []).find((w) => w.id === id)?.ku;
@@ -67,24 +73,27 @@ export function collectUnitAudioItems(unit) {
         case 'intro':
           if (ex.letter) add(ex.letter, L, 'letter');
           add(ex.word, L);
-          (ex.lines || []).forEach((l) => add(l.text, L));
+          (ex.lines || []).forEach((l) => add(l.text, L, undefined, { who: l.who }));
           break;
         case 'translate':
           // ku-x: nivîsa Kurmancî text e; x-ku: bersiv Kurmancî ye (wate ne Kurmancî ye).
-          add(ex.dir === 'ku-x' ? ex.text : ex.answer, L);
+          // ku-x: Barîn li kêleka nivîsa Kurmancî xuya dike (LearnPath ChoiceExercise).
+          if (ex.dir === 'ku-x') add(ex.text, L, undefined, { shown: 'barin' });
+          else add(ex.answer, L);
           break;
         case 'picture':
-          add(ex.answer, L);
+          // "Ew çi dibêje?": bersiv gotina kesê di wêneyê de ye.
+          add(ex.answer, L, undefined, { who: ex.ask === 'says' ? ex.who : null });
           break;
         case 'dialogue':
           (ex.lines || []).forEach((l) => {
-            if (l.blank) add(l.text ? fillBlank(l.text, ex.answer) : ex.answer, L);
-            else add(l.text, L);
+            if (l.blank) add(l.text ? fillBlank(l.text, ex.answer) : ex.answer, L, undefined, { who: l.who });
+            else add(l.text, L, undefined, { who: l.who });
           });
           (ex.options || []).forEach((o) => add(o, L));
           break;
         case 'story':
-          (ex.lines || []).forEach((l) => add(l.text, L));
+          (ex.lines || []).forEach((l) => add(l.text, L, undefined, { who: l.who }));
           break;
         case 'fill':
           add(fillBlank(ex.sentence, ex.answer), L);
@@ -111,10 +120,26 @@ export function collectUnitAudioItems(unit) {
   return items;
 }
 
+// Dengê tomarkirinê ji bo rêveber: 'm' (jin, -m-), 'n' (mêr, -n-), 'netar' (ferq nake, -nêtar-).
+// Axêverên rêzê pêşî tên; heke tune bin, avatara li kêleka nivîsê; heke ew jî tune be, nêtar.
+// Heke hem jin hem mêr heman rêzê bibêjin, yek tomar ji herduyan re ye, ji ber vê yekê nêtar e.
+export const VOICE_MARK = { m: '-m-', n: '-n-', netar: '-nêtar-' };
+
+export function itemVoice(item) {
+  const pick = (ids) => (ids || []).filter((w) => CHARACTERS[w] && CHARACTERS[w].gender);
+  const speakers = pick(item && item.speakers);
+  const who = speakers.length ? speakers : pick(item && item.shown);
+  const genders = new Set(who.map((w) => CHARACTERS[w].gender));
+  const voice = genders.size === 1 ? (genders.has('f') ? 'm' : 'n') : 'netar';
+  const mixed = genders.size > 1;
+  return { voice, mark: VOICE_MARK[voice], who, mixed };
+}
+
 export function countAudioItems(items) {
-  const out = { letter: 0, word: 0, sentence: 0, total: items.length };
+  const out = { letter: 0, word: 0, sentence: 0, m: 0, n: 0, netar: 0, total: items.length };
   items.forEach((i) => {
     out[i.kind] += 1;
+    out[itemVoice(i).voice] += 1;
   });
   return out;
 }

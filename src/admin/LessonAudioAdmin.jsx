@@ -19,12 +19,14 @@ import { localizeUnit } from '../learnPath/i18n';
 import {
   collectUnitAudioItems,
   countAudioItems,
+  itemVoice,
   loadLessonAudio,
   playAudioUrl,
   setAudioMap,
   stopAudio
 } from '../learnPath/audio';
 import { audioFileSlug, extForMime, pickRecorderMime } from './audioFile';
+import CHARACTERS from '../learnPath/characters';
 
 // Qutiya "Dengên dersan" li /reveber: rêveber peyv, tîp û hevokên Rêya Hînbûnê
 // bi dengê xwe tomar dike. Deng diçe Cloudflare R2 (peldanka ses/), girêdan di
@@ -33,6 +35,36 @@ import { audioFileSlug, extForMime, pickRecorderMime } from './audioFile';
 
 const MAX_SECONDS = 15;
 const KIND_LABEL = { letter: 'Tîp · Harf', word: 'Peyv · Kelime', sentence: 'Hevok · Cümle' };
+
+// Kîjan deng: -m- jin, -n- mêr, -nêtar- ferq nake (tenê ji rêveber re, xwendekar nabînin).
+const VOICE_STYLE = {
+  m: { title: 'Kadın sesi', cls: 'bg-rose-50 text-rose-800 border-rose-200' },
+  n: { title: 'Erkek sesi', cls: 'bg-sky-50 text-sky-800 border-sky-200' },
+  netar: { title: 'Kadın ya da erkek fark etmez', cls: 'bg-slate-50 text-slate-700 border-slate-200' }
+};
+
+function voiceNote(v) {
+  const names = v.who.map((w) => CHARACTERS[w].name).join(', ');
+  if (v.voice === 'netar') return v.mixed ? `Hem kadın hem erkek söylüyor: ${names}` : 'Konuşan kişi yok';
+  return names;
+}
+
+function VoiceMark({ item, compact = false }) {
+  const v = itemVoice(item);
+  const st = VOICE_STYLE[v.voice];
+  return (
+    <span
+      data-voice={v.voice}
+      title={`${st.title}${voiceNote(v) ? ` · ${voiceNote(v)}` : ''}`}
+      className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md border font-black normal-case tracking-normal ${st.cls} ${
+        compact ? 'text-[10px]' : 'text-xs'
+      }`}
+    >
+      {v.mark}
+      {!compact && <span className="font-bold">{st.title}</span>}
+    </span>
+  );
+}
 
 const supported = () =>
   typeof window !== 'undefined' &&
@@ -327,7 +359,7 @@ function Recorder({ unit, items, rows, onSaved, onDeleted, onClose }) {
                   } ${rows[it.key] ? 'bg-emerald-50 text-emerald-800' : 'bg-white text-slate-700'}`}
                 >
                   {rows[it.key] ? '✓ ' : ''}
-                  {it.text}
+                  <VoiceMark item={it} compact /> {it.text}
                 </button>
               ))}
             </div>
@@ -344,6 +376,12 @@ function Recorder({ unit, items, rows, onSaved, onDeleted, onClose }) {
                 <span>
                   {Math.min(idx, list.length - 1) + 1} / {list.length}
                 </span>
+              </div>
+              <div className="flex flex-col items-center gap-1" data-audio-voice>
+                <VoiceMark item={item} />
+                {voiceNote(itemVoice(item)) && (
+                  <span className="text-[11px] font-semibold text-slate-500">{voiceNote(itemVoice(item))}</span>
+                )}
               </div>
               <div
                 className={`font-black text-slate-900 break-words ${
@@ -528,6 +566,10 @@ export default function LessonAudioAdmin({ textVersion = 0 }) {
         Ünite seç, her kelime ve cümleyi sırayla kendi sesinle kaydet. Kaydedilen ses derste o kelimenin ya da
         cümlenin yanında hoparlör düğmesiyle çalar; kaydı olmayan yerde düğme görünmez.
       </p>
+      <p className="text-xs text-slate-600">
+        <b>-m-</b> kadın sesi, <b>-n-</b> erkek sesi, <b>-nêtar-</b> fark etmez. İşaret, satırı derste kimin
+        söylediğine göre konur.
+      </p>
       {!canRecord && (
         <p className="text-xs font-bold text-rose-700">
           Bu tarayıcı ses kaydını desteklemiyor. Telefonda Safari ya da Chrome, bilgisayarda Chrome, Edge ya da
@@ -560,6 +602,9 @@ export default function LessonAudioAdmin({ textVersion = 0 }) {
                 {[c.letter ? `${c.letter} harf` : '', c.word ? `${c.word} kelime` : '', c.sentence ? `${c.sentence} cümle` : '']
                   .filter(Boolean)
                   .join(' · ')}
+              </div>
+              <div className="text-[11px] font-bold text-slate-500 mt-0.5" data-audio-voice-count>
+                -m- {c.m} · -n- {c.n} · -nêtar- {c.netar}
               </div>
             </button>
           );

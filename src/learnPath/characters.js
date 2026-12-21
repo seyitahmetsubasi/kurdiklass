@@ -2,9 +2,11 @@
 // Karakterên alîkar (yan karakter) dikarin li vir werin zêdekirin.
 // photo: wêneyê karakterê (avatara gilover). Heke bar nebe, avatara SVG (look) tê nîşandan.
 // look: rengê porê/kincan ji bo avatarê SVG.
+// gender: 'f' jin, 'm' mêr — ji bo lîsteya tomarkirinê ya rêveber (-m- / -n-).
 const CHARACTERS = {
   barin: {
     name: 'Barîn',
+    gender: 'f',
     main: true,
     side: 'left',
     bg: '#FDF0CF',
@@ -13,6 +15,7 @@ const CHARACTERS = {
   },
   ciyager: {
     name: 'Çiyager',
+    gender: 'm',
     main: true,
     side: 'right',
     bg: '#E8F1EC',
@@ -21,6 +24,7 @@ const CHARACTERS = {
   },
   ogretmen: {
     name: 'Mamoste',
+    gender: 'f',
     side: 'left',
     bg: '#dbeafe',
     // Heman mamosteya wêneyên Hevnasîn û Silavdanê (wêneyê Seyit Ahmet, 2026-12-20).
@@ -30,6 +34,7 @@ const CHARACTERS = {
   // Roza: dotmama Barînê (keça apê wê), heman kesa wêneyê dotmamê yê Malbatê (Seyit Ahmet, 2026-12-20).
   roza: {
     name: 'Roza',
+    gender: 'f',
     side: 'right',
     bg: '#fdeee3',
     photo: '/karakter/roza.webp',
@@ -37,6 +42,7 @@ const CHARACTERS = {
   },
   nine: {
     name: 'Dapîr',
+    gender: 'f',
     side: 'left',
     bg: '#f3e8ff',
     // Heman dapîra wêneya Malbatê (Seyit Ahmet, 2026-12-20).
