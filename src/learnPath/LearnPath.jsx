@@ -28,7 +28,7 @@ import { characterName, getLearnTexts, localizeUnit } from './i18n';
 import { currentLessonIdsFor, focusAfterLesson } from './pathNav';
 import { streakText } from '../plural';
 import { wrongFeedback } from './explain';
-import { checkTyped, insertAt } from './typed';
+import { checkTyped, deleteAt, insertAt } from './typed';
 import KurdishKeys from '../KurdishKeys';
 import {
   MAX_HEARTS,
@@ -590,15 +590,30 @@ function TypeExercise({ ex, value, setValue, locked, onSubmit, t }) {
   useEffect(() => {
     if (finePointer() && inputRef.current) inputRef.current.focus({ preventScroll: true });
   }, []);
-  const addKey = (k) => {
+  // Cihê nîşanderê: heke qad ne fokûskirî be (li ser telefonê), tuş li dawiyê an
+  // li cihê dawî yê nîşanderê dinivîse û klavyeya telefonê bixwe ranabe.
+  const selRange = () => {
     const el = inputRef.current;
-    const { value: next, caret } = insertAt(text, el?.selectionStart, el?.selectionEnd, k);
+    if (el && document.activeElement === el) return [el.selectionStart, el.selectionEnd];
+    if (el && finePointer()) return [el.selectionStart, el.selectionEnd];
+    return [undefined, undefined];
+  };
+  const applyEdit = ({ value: next, caret }) => {
     setValue(next);
+    const el = inputRef.current;
+    if (!el || !finePointer()) return;
     requestAnimationFrame(() => {
-      if (!el) return;
       el.focus();
       el.setSelectionRange(caret, caret);
     });
+  };
+  const addKey = (k) => {
+    const [a, b] = selRange();
+    applyEdit(insertAt(text, a, b, k));
+  };
+  const backKey = () => {
+    const [a, b] = selRange();
+    applyEdit(deleteAt(text, a, b));
   };
   const sentence = ex.mode === 'sentence';
   const Field = sentence ? 'textarea' : 'input';
@@ -662,7 +677,16 @@ function TypeExercise({ ex, value, setValue, locked, onSubmit, t }) {
           locked ? 'border-slate-200 bg-slate-50' : 'border-slate-300'
         }`}
       />
-      <KurdishKeys onKey={addKey} label={t.keys_label} capsLabel={t.keys_caps} disabled={locked} />
+      <KurdishKeys
+        full
+        onKey={addKey}
+        onBackspace={backKey}
+        label={t.keys_label}
+        capsLabel={t.keys_caps}
+        spaceLabel={t.keys_space}
+        backLabel={t.keys_back}
+        disabled={locked}
+      />
     </div>
   );
 }

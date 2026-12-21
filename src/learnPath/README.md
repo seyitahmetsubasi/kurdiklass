@@ -115,6 +115,6 @@ Wek Duolingo / Busuu: hin rahênan şagirt bi Kurmancî dinivîse. Naveroka nû 
 
 Kontrol (`checkTyped`): tîpên mezin/biçûk, valahî û xalbendî ne girîng in. Bê kumik (`e` ji bo `ê`, `ı` ji bo `i`) tê qebûlkirin bi nota "Bala xwe bide tîpên bi kumik"; di peyvên 6+ tîpî de şaşiyeke yek tîpî jî ("şaşiyeke biçûk") — heke nebe peyveke din a yekîneyê. Bersiva şaş bi `explain.js` tê ravekirin.
 
-Tuşên ê î û ç ş (bi "Aa" tîpên mezin) di bin qada nivîsê de û li Ferhengê. Li ser komputerê: 1–9 (0 = 10) vebijêrk / perçe / cot hildibijêre, Enter kontrol dike û didomîne, Backspace perçeya dawî vedigerîne. Jimar tenê li ser cîhazên bi mişkê xuya dibin (`.kk-kbd-hint`).
+Di bin qada nivîsê de klavyeya tevahî ya Kurmancî (`full`): hemû 31 tîpên alfabeyê (`KURMANJI_ALPHABET`, ê î û ç ş bi rengê kesk), "Aa" (tîpên mezin, i → I), valahî û ⌫, da ku her bersiv bêyî klavyeya komputerê jî bê nivîsandin (test: her bersiva nivîskî di 10 zimanan de tenê bi van tuşan tê nivîsandin). Li ser telefonê tuş qadê fokûs nakin, da ku klavyeya telefonê ranabe. Li Ferhengê tenê ê î û ç ş. Li ser komputerê: 1–9 (0 = 10) vebijêrk / perçe / cot hildibijêre, Enter kontrol dike û didomîne, Backspace perçeya dawî vedigerîne. Jimar tenê li ser cîhazên bi mişkê xuya dibin (`.kk-kbd-hint`).
 
 Hejmar: Alfabe 5, Silavdan 4, Hevnasîn 4, Kar û pîşe 6, Malbat 6.

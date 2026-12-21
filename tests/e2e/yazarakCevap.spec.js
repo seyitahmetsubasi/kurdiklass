@@ -65,6 +65,51 @@ test("bersiva nivîskî: bê kumik tê qebûlkirin û not tê nîşandan (TR)", 
   await expect(page.locator("[data-type-input]")).toHaveCount(0);
 });
 
+test("klavyeya ekranê hemû tîpan dide: bersiv bê klavyeya komputerê tê nivîsandin", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await seed(page, [...ALFABE, "silavdan-1", "silavdan-2", "silavdan-3"]);
+  await page.goto("/hin-bibe?lang=tr");
+  await page
+    .getByRole("button", { name: /: Rojek bi Barîn û Çiyager re$/ })
+    .click();
+  for (const answer of [
+    "Beyanîbaş",
+    "Beyanîbaş",
+    "Rojbaş",
+    "Êvarbaş",
+    "Şevbaş",
+    "Beyanîbaş",
+  ]) {
+    await page
+      .locator("[data-lesson-body]")
+      .getByRole("button", { name: answer, exact: true })
+      .click();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("[data-lesson-footer]")).toContainText("Harika");
+    await page.keyboard.press("Enter");
+  }
+  const input = page.locator("[data-type-input]");
+  const keys = page.locator('[data-kurdish-keys="full"]');
+  await expect(keys).toContainText("Kürtçe harfler:");
+  // 31 tîp + Aa + valahî + jêbirin
+  await expect(keys.locator("[data-kk-key]")).toHaveCount(33);
+  const tap = (name) =>
+    keys.getByRole("button", { name, exact: true }).click();
+  await tap("Büyük harf");
+  await tap("R");
+  await tap("Büyük harf");
+  for (const c of ["o", "j", "b", "a", "x"]) await tap(c);
+  await tap("Sil");
+  await tap("ş");
+  await expect(input).toHaveValue("Rojbaş");
+  await tap("Boşluk");
+  await expect(input).toHaveValue("Rojbaş ");
+  await page.getByRole("button", { name: "Kontrol Et" }).click();
+  await expect(page.locator("[data-lesson-footer]")).toContainText("Harika");
+});
+
 test("bersiva nivîskî ya şaş tê ravekirin", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await seed(page, [...ALFABE, "silavdan-1", "silavdan-2", "silavdan-3"]);

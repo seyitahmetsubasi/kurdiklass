@@ -5,6 +5,24 @@
 // Tîpên taybet ên Kurmancî (ji bo tuşên li ser ekranê).
 export const KURDISH_KEYS = ["ê", "î", "û", "ç", "ş"];
 
+// Hemû 31 tîpên alfabeya Kurmancî, bi rêza alfabeyê (ji bo klavyeya tevahî ya
+// bersiva nivîskî: şagirt dikare her bersivê tenê bi tuşên li ser ekranê binivîse).
+export const KURMANJI_ALPHABET = [
+  "a", "b", "c", "ç", "d", "e", "ê", "f", "g", "h", "i",
+  "î", "j", "k", "l", "m", "n", "o", "p", "q", "r",
+  "s", "ş", "t", "u", "û", "v", "w", "x", "y", "z",
+];
+
+// Rêzên klavyeya tevahî (11 · 10 · 10).
+export const KURMANJI_KEY_ROWS = [
+  KURMANJI_ALPHABET.slice(0, 11),
+  KURMANJI_ALPHABET.slice(11, 21),
+  KURMANJI_ALPHABET.slice(21),
+];
+
+// Tîpa mezin a Kurmancî (i → I, ne İ ya Tirkî).
+export const kuUpper = (ch) => String(ch).toUpperCase();
+
 // Tîpa bê kumik a her tîpeke taybet (ı ji klavyeya Tirkî jî tê).
 const FOLD = {
   ê: "e",
@@ -125,4 +143,18 @@ export function insertAt(value, start, end, text) {
   const s = Math.max(0, Math.min(start ?? v.length, v.length));
   const e = Math.max(s, Math.min(end ?? s, v.length));
   return { value: v.slice(0, s) + text + v.slice(e), caret: s + text.length };
+}
+
+// Tîpa berî nîşanderê (an nivîsa bijartî) jê dibe.
+// Nirx: { value, caret } — nivîsa nû û cihê nîşanderê.
+export function deleteAt(value, start, end) {
+  const v = String(value || "");
+  const s = Math.max(0, Math.min(start ?? v.length, v.length));
+  const e = Math.max(s, Math.min(end ?? s, v.length));
+  if (e > s) return { value: v.slice(0, s) + v.slice(e), caret: s };
+  if (s === 0) return { value: v, caret: 0 };
+  const chars = Array.from(v.slice(0, s));
+  chars.pop();
+  const head = chars.join("");
+  return { value: head + v.slice(s), caret: head.length };
 }
