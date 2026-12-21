@@ -4,9 +4,9 @@ import { fillText } from './siteText';
 
 const SPECIAL_KEYS = ['ê', 'î', 'û', 'ç', 'ş'];
 
-// Wêneya Barîn û Çiyager ku silav didin (wêneyê xwediyê malperê, public/destpek/).
-const HERO_SRC = '/destpek/silav-840.webp';
-const HERO_SRCSET = '/destpek/silav-480.webp 480w, /destpek/silav-840.webp 840w, /destpek/silav-1260.webp 1260w';
+// Wêneya Barîn û Çiyager ku silav didin, li pişt wan logoya KurdîKlass (wêneyê xwediyê malperê, public/destpek/).
+const HERO_SRC = '/destpek/silav-logo-840.webp';
+const HERO_SRCSET = '/destpek/silav-logo-480.webp 480w, /destpek/silav-logo-840.webp 840w, /destpek/silav-logo-1260.webp 1260w';
 
 export function HeroArt({ label, className = '' }) {
   return (
