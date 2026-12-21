@@ -43,17 +43,6 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
-      - name: Wêneyên sepana telefonê (bannera "Telefona yükle")
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: pwa-ekran
-          path: test-results/pwa-ekran/
-          if-no-files-found: ignore
-          retention-days: 7
-      - name: GEÇİCİ wêne base64
-        if: always()
-        run: for f in test-results/pwa-ekran/*.png; do echo "KKIMG_BEGIN $f"; base64 -w0 "$f"; echo; echo "KKIMG_END"; done
       - name: Rapor (tenê dema têk diçe)
         if: failure()
         uses: actions/upload-artifact@v4
