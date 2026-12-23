@@ -1717,7 +1717,7 @@ const BUILTIN_DICTIONARY = [
     meaning_ku: 'Niştecîha mezin a qelebalix',
     meaning_tr: 'şehir',
     meaning_en: 'city',
-    example_sentence: 'Stenbol bajarekî pir mezin e.',
+    example_sentence: 'Amed bajarekî pir mezin e.',
     meanings_i18n: {
       KU: 'Niştecîha mezin a qelebalix',
       TR: 'şehir',
@@ -1727,7 +1727,7 @@ const BUILTIN_DICTIONARY = [
       IT: 'città'
     },
     examples_i18n: {
-      KU: 'Stenbol bajarekî pir mezin e.'
+      KU: 'Amed bajarekî pir mezin e.'
     }
   },
   {
