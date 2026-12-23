@@ -24,10 +24,6 @@ export function HeroArt({ label, className = '' }) {
   );
 }
 
-export function KilimBand({ className = 'h-[18px]' }) {
-  return <div aria-hidden="true" className={`kk-kilim w-full ${className}`} />;
-}
-
 function Arrow() {
   return <ArrowRight aria-hidden="true" className="w-4 h-4 inline-block rtl:-scale-x-100" />;
 }
@@ -200,7 +196,6 @@ export default function HomePage({
             <HeroArt label={t.art_label} className="w-full max-w-[360px] nav:max-w-[480px] h-auto" />
           </div>
         </div>
-        <KilimBand />
       </section>
 
       {/* Tu kî yî? */}

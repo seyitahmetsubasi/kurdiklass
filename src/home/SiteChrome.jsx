@@ -11,7 +11,6 @@ import {
   Users,
   X
 } from 'lucide-react';
-import { KilimBand } from './HomePage';
 import { InstallFooterButton } from './InstallPrompt';
 
 // Rêza beşan: di menuya sereke, menuya telefonê û binê rûpelê de wek hev e.
@@ -272,7 +271,6 @@ export function SiteFooter({ t, onNavigate, paths, languageOptions, onLang, isAd
             </ul>
           </div>
         </div>
-        <KilimBand className="h-3" />
       </footer>
       <div aria-hidden="true" className="nav:hidden h-[76px] bg-brand-800" />
     </>
@@ -287,7 +285,6 @@ export function PageHeader({ title, sub, children }) {
         {sub && <p className="text-base sm:text-lg text-brand-50 max-w-3xl leading-relaxed">{sub}</p>}
         {children}
       </div>
-      <KilimBand className="h-3" />
     </section>
   );
 }
