@@ -175,7 +175,8 @@ describe('dengê cihekî (tenê li vî cihî)', () => {
   test('lîsteya hevpar naguhere: her nivîs carekê, Silavdan 4 peyv', () => {
     expect(byId.silavdan.map((i) => i.text)).toEqual(['Beyanîbaş', 'Rojbaş', 'Êvarbaş', 'Şevbaş']);
     const total = Object.values(byId).reduce((n, items) => n + items.length, 0);
-    expect(total).toBe(301);
+    // 301 heta Malbatê; Jiyana rojane (UNÎTE 4) 233 nivîsên nû zêde dike.
+    expect(total).toBe(534);
   });
 
   test('dengê cihê tenê li wî cihî lê dide; cihên din dengê hevpar lê didin', () => {

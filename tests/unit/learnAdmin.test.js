@@ -28,7 +28,7 @@ describe('Rêya Hînbûnê: rêveber', () => {
 });
 
 describe('Rêya Hînbûnê: etîketên unîteyan', () => {
-  test('ALFABE, SILAVDAN, UNÎTE 1, UNÎTE 2, UNÎTE 3', () => {
+  test('ALFABE, SILAVDAN, UNÎTE 1, UNÎTE 2, UNÎTE 3, UNÎTE 4', () => {
     const html = renderToString(React.createElement(LearnPath, { selectedLang: 'KU' }));
     expect(html).toMatch(/ALFABE<!-- --> · <!-- -->0/);
     expect(html).toMatch(/SILAVDAN<!-- --> · <!-- -->0/);
@@ -37,6 +37,8 @@ describe('Rêya Hînbûnê: etîketên unîteyan', () => {
     expect(html).toMatch(/UNÎTE 2<!-- --> · <!-- -->0/);
     // Malbat piştî Kar û pîşe UNÎTE 3 ye.
     expect(html).toMatch(/UNÎTE 3<!-- --> · <!-- -->0/);
-    expect(html).not.toMatch(/UNÎTE 4/);
+    // Jiyana rojane piştî Malbat UNÎTE 4 ye.
+    expect(html).toMatch(/UNÎTE 4<!-- --> · <!-- -->0/);
+    expect(html).not.toMatch(/UNÎTE 5/);
   });
 });

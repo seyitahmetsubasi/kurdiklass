@@ -6,8 +6,9 @@ import silavdan from './silavdan';
 import hevnasin from './hevnasin';
 import karupise from './karupise';
 import malbat from './malbat';
+import jiyana from './jiyana';
 
-const LEARN_PATH_UNITS = [alfabe, silavdan, hevnasin, karupise, malbat];
+const LEARN_PATH_UNITS = [alfabe, silavdan, hevnasin, karupise, malbat, jiyana];
 
 export default LEARN_PATH_UNITS;
 
