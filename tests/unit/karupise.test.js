@@ -16,7 +16,7 @@ const SHEET = [
   ['du', 'Li vir ___ pirtûk hene.'],
   ['sê', 'Li vir ___ kursî hene.'],
   ['bijîşk', 'Ew ___ e.'],
-  ['endazyar', 'Bavê min ___ e.'],
+  ['endazyar', 'Bapîrê min ___ e.'], // Seyit Ahmet (2026-12-23): bapîr endazyar e, bav ajokar e
   ['karker', 'Ez ___ im.'],
   ['dibistan', 'Ev ___ nû ye.'],
   ['nexweşxane', 'Ev ___ mezin e.'],

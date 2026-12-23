@@ -155,11 +155,11 @@ describe("rahênanên nivîskî di dersan de", () => {
     const kuEx = ku.exercises.find((ex) => ex.type === "type");
     expect(trEx).toMatchObject({
       mode: "sentence",
-      answer: "Bavê min endazyar e.",
+      answer: "Bapîrê min endazyar e.",
     });
     expect(trEx.text).toBeTruthy();
     expect(kuEx).toMatchObject({ mode: "blank", answer: "endazyar" });
-    expect(checkTyped(trEx, "bave min endazyar e").ok).toBe(true);
+    expect(checkTyped(trEx, "bapire min endazyar e").ok).toBe(true);
   });
 
   test("bersiva şaş tê ravekirin", () => {

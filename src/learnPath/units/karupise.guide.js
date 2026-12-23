@@ -9,7 +9,7 @@ const tips = [
   },
   {
     id: 'kar',
-    examples: [{ ku: 'Ez bijîşk im.' }, { ku: 'Bavê min endazyar e.' }, { ku: 'Ez mamoste me.' }]
+    examples: [{ ku: 'Ez bijîşk im.' }, { ku: 'Bapîrê min endazyar e.' }, { ku: 'Ez mamoste me.' }]
   },
   {
     id: 'li',

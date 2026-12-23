@@ -52,5 +52,5 @@ test('diyaloga wêneyê malbatê bi Tirkî werger nîşan dide', async ({ page }
   await page.getByRole('button', { name: /: Wêneyê malbatê$/ }).click();
   await expect(page.getByText('Barîn, ev kî ye?')).toBeVisible();
   await expect(page.getByText('Barîn, bu kim?')).toBeVisible();
-  await expect(page.getByText('Navê wê Xecê ye.')).toBeVisible();
+  await expect(page.getByText('Navê wê Esmer e.')).toBeVisible();
 });

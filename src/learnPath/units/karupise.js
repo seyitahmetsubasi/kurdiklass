@@ -28,6 +28,8 @@ const pic = (id) => `/karupise/${id}.${PHOTO.has(id) ? 'webp' : 'svg'}`;
 const scene = (word, icon) => ({ icon, picture: pic(word), tone: 'day', caption: word });
 
 // Rêzên diyaloga tabloyê (bi rêz).
+// Endazyar bapîrê Barînê ye (Xelîl), bavê wê (Emîn) ajokar e: lîsteya malbatê ya
+// Seyit Ahmet (2026-12-23). Di tabloyê de "Bavê min ___ e." bû.
 const STORY = [
   { who: 'ciyager', text: 'Barîn, tu çi karî dikî?', t: 's1' },
   { who: 'barin', text: 'Ez bijîşk im.', t: 's2' },
@@ -51,7 +53,7 @@ const karupise = {
     { id: 'du', picture: pic('du'), ku: 'du', parts: ['du'], icon: '📚', sentence: 'Li vir ___ pirtûk hene.' },
     { id: 'se', picture: pic('se'), ku: 'sê', parts: ['sê'], icon: '🪑', sentence: 'Li vir ___ kursî hene.' },
     { id: 'bijisk', picture: pic('bijisk'), ku: 'bijîşk', parts: ['bi', 'jîşk'], icon: '🩺', sentence: 'Ew ___ e.' },
-    { id: 'endazyar', picture: pic('endazyar'), ku: 'endazyar', parts: ['en', 'daz', 'yar'], icon: '📐', sentence: 'Bavê min ___ e.' },
+    { id: 'endazyar', picture: pic('endazyar'), ku: 'endazyar', parts: ['en', 'daz', 'yar'], icon: '📐', sentence: 'Bapîrê min ___ e.' },
     { id: 'karker', picture: pic('karker'), ku: 'karker', parts: ['kar', 'ker'], icon: '👷', sentence: 'Ez ___ im.' },
     { id: 'dibistan', picture: pic('dibistan'), ku: 'dibistan', parts: ['di', 'bis', 'tan'], icon: '🏫', sentence: 'Ev ___ nû ye.' },
     { id: 'nexwesxane', picture: pic('nexwesxane'), ku: 'nexweşxane', parts: ['ne', 'xweş', 'xa', 'ne'], icon: '🏥', sentence: 'Ev ___ mezin e.' },
@@ -218,8 +220,8 @@ const karupise = {
           word: 'endazyar',
           scene: scene('endazyar', '📐'),
           lines: [
-            { who: 'ciyager', text: 'Bavê te çi karî dike?', t: 'bav_kar' },
-            { who: 'barin', text: 'Bavê min endazyar e.', s: 'endazyar' }
+            { who: 'ciyager', text: 'Bapîrê te çi karî dike?', t: 'bapir_kar' },
+            { who: 'barin', text: 'Bapîrê min endazyar e.', s: 'endazyar' }
           ]
         },
         { type: 'picture', ask: 'job', word: 'endazyar', options: ['endazyar', 'bijisk', 'karker'] },
@@ -246,7 +248,7 @@ const karupise = {
           word: 'bijisk',
           options: ['bijisk', 'dibistan', 'yek']
         },
-        { type: 'order', word: 'endazyar', text: 'Bavê min endazyar e.', s: 'endazyar', extra: ['karker', 'im'] },
+        { type: 'order', word: 'endazyar', text: 'Bapîrê min endazyar e.', s: 'endazyar', extra: ['karker', 'im'] },
         { type: 'build', word: 'endazyar', tiles: ['yar', 'en', 'kar', 'daz'] },
         { type: 'match', words: ['bijisk', 'endazyar', 'karker'] }
       ]

@@ -25,12 +25,13 @@ const PHOTO = new Set(['cav', 'por', 'res', 'direj', 'kurt', 'kec', 'kur', 'sin'
 const pic = (id) => `/malbat/${id}.${PHOTO.has(id) ? 'webp' : 'svg'}`;
 const scene = (word, icon) => ({ icon, picture: pic(word), tone: 'day', caption: word });
 
-// Rêzên diyaloga tabloyê (bi rêz).
+// Rêzên diyaloga tabloyê (bi rêz). Navê diya Barînê Esmer e (di tabloyê de "Xecê"),
+// li gorî lîsteya malbatê ya Seyit Ahmet (2026-12-23).
 const STORY = [
   { who: 'ciyager', text: 'Barîn, ev kî ye?', t: 's1' },
   { who: 'barin', text: 'Ev diya min e.', t: 's2' },
   { who: 'ciyager', text: 'Navê wê çi ye?', t: 's3' },
-  { who: 'barin', text: 'Navê wê Xecê ye.', t: 's4' },
+  { who: 'barin', text: 'Navê wê Esmer e.', t: 's4' },
   { who: 'ciyager', text: 'Ev zilam kî ye?', t: 's5' },
   { who: 'barin', text: 'Ev bavê min e.', t: 's6' },
   { who: 'ciyager', text: 'Xwişka te heye?', t: 's7' },
@@ -347,7 +348,7 @@ const malbat = {
           scene: { icon: '👩', picture: pic('dayik'), tone: 'day' },
           lines: [say('ciyager', 's1', 'Barîn, ev kî ye?'), { who: 'barin', blank: true }],
           answer: 'Ev diya min e.',
-          choices: ['Ev bavê min e.', 'Ev diya min e.', 'Navê wê Xecê ye.']
+          choices: ['Ev bavê min e.', 'Ev diya min e.', 'Navê wê Esmer e.']
         },
         {
           type: 'dialogue',
@@ -355,8 +356,8 @@ const malbat = {
           // Pirs li ser diya Barînê ye: wêneyê wê.
           scene: { icon: '👩', picture: pic('dayik'), tone: 'day' },
           lines: [say('ciyager', 's3', 'Navê wê çi ye?'), { who: 'barin', blank: true }],
-          answer: 'Navê wê Xecê ye.',
-          choices: ['Navê wê Xecê ye.', 'Ev diya min e.', 'Ev bavê min e.']
+          answer: 'Navê wê Esmer e.',
+          choices: ['Navê wê Esmer e.', 'Ev diya min e.', 'Ev bavê min e.']
         },
         {
           type: 'dialogue',
@@ -364,16 +365,16 @@ const malbat = {
           scene: { icon: '👨', picture: pic('bav'), tone: 'day' },
           lines: [say('ciyager', 's5', 'Ev zilam kî ye?'), { who: 'barin', blank: true }],
           answer: 'Ev bavê min e.',
-          choices: ['Navê wê Xecê ye.', 'Ev diya min e.', 'Ev bavê min e.']
+          choices: ['Navê wê Esmer e.', 'Ev diya min e.', 'Ev bavê min e.']
         },
-        { type: 'order', word: 'dayik', text: 'Navê wê Xecê ye.', t: 's4', extra: ['Rojîn', 'min'] },
+        { type: 'order', word: 'dayik', text: 'Navê wê Esmer e.', t: 's4', extra: ['Rojîn', 'min'] },
         {
           type: 'dialogue',
           ask: 'reply',
           scene: { icon: '👭', picture: pic('xwisk'), tone: 'day' },
           lines: [say('ciyager', 's7', 'Xwişka te heye?'), { who: 'barin', blank: true }],
           answer: 'Erê, xwişkeke min heye. Navê wê Rojîn e.',
-          choices: ['Erê, xwişkeke min heye. Navê wê Rojîn e.', 'Ev bavê min e.', 'Navê wê Xecê ye.']
+          choices: ['Erê, xwişkeke min heye. Navê wê Rojîn e.', 'Ev bavê min e.', 'Navê wê Esmer e.']
         },
         {
           type: 'dialogue',

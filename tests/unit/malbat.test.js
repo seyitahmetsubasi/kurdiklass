@@ -28,7 +28,7 @@ const DIALOGUE = [
   'Barîn, ev kî ye?',
   'Ev diya min e.',
   'Navê wê çi ye?',
-  'Navê wê Xecê ye.',
+  'Navê wê Esmer e.',
   'Ev zilam kî ye?',
   'Ev bavê min e.',
   'Xwişka te heye?',
