@@ -90,6 +90,9 @@ describe("rahênanên nivîskî di dersan de", () => {
     karupise: 6,
     malbat: 6,
     jiyana: 7,
+    hobi: 5,
+    hevi: 5,
+    pedivi: 7,
   };
 
   test("hejmara her yekîneyê", () => {
