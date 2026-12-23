@@ -1,0 +1,173 @@
+// UNÎTE: Hêvî û daxwaz (ferman, daxwaz, pêşniyar, zanîn û karîn, divê) — piştî Hobî (UNÎTE 6).
+// Naverok ji tabloya Seyit Ahmet ("malper seyit ehmed", pelê "UNÎTE 6 – HÊVÎ Û DAXWAZ"):
+//   Mijar: Ferman · Ferman (neyînî) · Daxwaz · Pêşniyar · Zanîn · Divêtî
+//   Peyv + Hîndarî - Hevoksazî: ji bo her peyvê hevokek bi valahî (sentence)
+//   Ji bo anîmasyonê diyalogek (Barîn, Rojîn, Çiyager û Dayik li malê)
+// Nivîsên Kurmancî yên tabloyê wek xwe ne; guhertin li jêr bi şîroveyê hatine nîşandan.
+//
+// Lêkerên vê unîteyê di hevokan de bi hev re li hev tên (rûne / bimîne / bisekine),
+// lewma vebijarkên her hevoka valahiyê bi destan hatine hilbijartin (alt): ew bi
+// rêzimanê (kes, jimar, dem) an wateyê ne rast in.
+
+import text from './hevi.text';
+import guide from './hevi.guide';
+import { makeKit } from './unitKit';
+
+const FER = 'ferman';
+const NEY = 'neyini';
+const DAX = 'daxwaz';
+const PES = 'pesniyar';
+const ZAN = 'zanin';
+const DIV = 'divet';
+
+const RAW = [
+  // Ferman
+  { id: 'rune', ku: 'rûne', icon: '🪑', cat: FER, alt: ['dixwaze', 'dizanin'], sentence: 'Barîn, li vir ___.' },
+  { id: 'runin', ku: 'rûnin', icon: '🧑‍🏫', cat: FER, picture: '/silavdan/pol-sibe.webp', alt: ['rune', 'dixwazim'], sentence: 'Zarokno, ___!' },
+  { id: 'rabe', ku: 'rabe', icon: '⏰', cat: FER, tone: 'morning', alt: ['nizanim', 'bixwinin'], sentence: '___, dem dereng e!' },
+  { id: 'were', ku: 'were', icon: '👋', cat: FER, alt: ['dixwaze', 'nikare'], sentence: 'Rojîn, ___ vir!' },
+  { id: 'here', ku: 'here', icon: '🏪', cat: FER, alt: ['runin', 'dizanin'], sentence: 'Ji kerema xwe ___ dikanê.' },
+  { id: 'bigire', ku: 'bigire', icon: '🚪', cat: FER, alt: ['dikarim', 'bixwine'], sentence: 'Ji kerema xwe derî ___.' },
+  { id: 'veke', ku: 'veke', icon: '📖', cat: FER, alt: ['dixwaze', 'runin'], sentence: 'Pirtûka xwe ___.' },
+  { id: 'bixwine', ku: 'bixwîne', icon: '📜', cat: FER, alt: ['binere', 'neaveje'], sentence: 'Helbestê bi dengekî bilind ___.' },
+  { id: 'binivise', ku: 'binivîse', icon: '✍️', cat: FER, alt: ['runin', 'naxwazim'], sentence: 'Hevokê li ser texteyî ___.' },
+  { id: 'binere', ku: 'binêre', icon: '👀', cat: FER, picture: '/hevnasin/kurs.webp', alt: ['bigire', 'dizane'], sentence: 'Li texteyî ___.' },
+  { id: 'guhdari', ku: 'guhdarî bike', icon: '👂', cat: FER, picture: '/hevnasin/mamoste.webp', alt: ['bigire', 'dixwazim'], sentence: 'Li mamoste ___!' },
+  { id: 'bide', ku: 'bide', icon: '🖊️', cat: FER, alt: ['veke', 'nexwe'], sentence: 'Pênûsa xwe ___ min.' },
+  { id: 'bine', ku: 'bîne', icon: '🥛', cat: FER, alt: ['veke', 'rabe'], sentence: 'Avê ji min re ___.' },
+  { id: 'biso', ku: 'bişo', icon: '🍽️', cat: FER, alt: ['binivise', 'dikari'], sentence: 'Firaqan ___.' },
+  { id: 'bisekine', ku: 'bisekine', icon: '🛑', cat: FER, alt: ['naxwazim', 'dizanin'], sentence: 'Li vir ___!' },
+  { id: 'bixwinin', ku: 'bixwînin', icon: '📚', cat: FER, alt: ['bixwine', 'nizanim'], sentence: 'Hevalino, pirtûkên xwe ___.' },
+  // Ferman (neyînî)
+  { id: 'neke', ku: 'neke', icon: '🤫', cat: NEY, alt: ['nece', 'dixwazim'], sentence: 'Li polê deng ___!' },
+  { id: 'nece', ku: 'neçe', icon: '🌃', cat: NEY, tone: 'night', alt: ['neke', 'nexwe'], sentence: 'Bi şev bi tenê ___ derve!' },
+  { id: 'nexwe', ku: 'nexwe', icon: '🍬', cat: NEY, alt: ['nece', 'negiri'], sentence: 'Şîraniyê zêde ___!' },
+  { id: 'neaveje', ku: 'neavêje', icon: '🗑️', cat: NEY, alt: ['nexwe', 'negiri'], sentence: 'Çopê ___ erdê!' },
+  { id: 'negiri', ku: 'negirî', icon: '🤗', cat: NEY, alt: ['nexwe', 'neaveje'], sentence: '___, her tişt baş e.' },
+  // Daxwaz
+  // Barîn bijîşk e û Çiyager mamoste ye (lîsteya malbatê), lewma ev hevok ji devê Rojînê ye.
+  { id: 'dixwazim', ku: 'dixwazim', icon: '🩺', cat: DAX, who: 'rojin', alt: ['dixwaze', 'dizanin'], sentence: 'Ez ___ bibim bijîşk.' },
+  // Tabloyê: "Rojîn ___ bibe stranbêj." Li gorî lîsteya malbatê stranbêj Roza ye (Rojîn karker e):
+  // Roza stranbêj e û dixwaze bibe stranbêjeke navdar.
+  { id: 'dixwaze', ku: 'dixwaze', icon: '🎤', cat: DAX, alt: ['dixwazim', 'dizani'], sentence: 'Roza ___ bibe stranbêjeke navdar.' },
+  { id: 'naxwazim', ku: 'naxwazim', icon: '🛋️', cat: DAX, alt: ['dixwaze', 'nikarin'], sentence: 'Ez ___ îro bixebitim.' },
+  { id: 'bice', ku: 'biçe', icon: '🌳', cat: DAX, alt: ['here', 'bixwini'], sentence: 'Rojîn dixwaze ___ parkê.' },
+  { id: 'bixwini', ku: 'bixwînî', icon: '📚', cat: DAX, alt: ['bixwim', 'bimine'], sentence: 'Tu dixwazî kîjan pirtûkê ___?' },
+  { id: 'bibinim', ku: 'bibînim', icon: '👵', cat: DAX, who: 'barin', alt: ['bixwini', 'bice'], sentence: 'Ez dixwazim Dapîrê ___.' },
+  { id: 'bixwim', ku: 'bixwim', icon: '🍎', cat: DAX, alt: ['vexwim', 'bice'], sentence: 'Ez dixwazim sêvekê ___.' },
+  { id: 'vexwim', ku: 'vexwim', icon: '🥛', cat: DAX, alt: ['bixwim', 'bigerin'], sentence: 'Ez dixwazim avê ___.' },
+  { id: 'bikirim', ku: 'bikirim', icon: '🛍️', cat: DAX, alt: ['vexwim', 'bimine'], sentence: 'Ez dixwazim pirtûkeke nû ___.' },
+  { id: 'hinbibim', ku: 'hîn bibim', icon: '📘', cat: DAX, who: 'ciyager', alt: ['bigerin', 'bixwim'], sentence: 'Ez dixwazim kurdî baş ___.' },
+  { id: 'bimine', ku: 'bimîne', icon: '🏠', cat: DAX, alt: ['bigerin', 'bibinim'], sentence: 'Dayik dixwaze Rojîn li malê ___.' },
+  { id: 'bigerin', ku: 'bigerin', icon: '🚶‍♀️', cat: DAX, alt: ['bimine', 'bixwim'], sentence: 'Em dixwazin li bajêr ___.' },
+  // Tabloyê "Hêvî" bi tîpa mezin e; peyv bi tîpa biçûk e, destpêka hevokê mezin dimîne.
+  { id: 'hevi', ku: 'hêvî', icon: '💐', cat: DAX, alt: ['ka', 'dive'], sentence: '___ dikim tu zû baş bibî.' },
+  // Pêşniyar
+  { id: 'bicin', ku: 'biçin', icon: '☀️', cat: PES, alt: ['bice', 'here'], sentence: 'Îro hewa xweş e. Em ___ parkê?' },
+  { id: 'ka', ku: 'ka', icon: '🚪', cat: PES, alt: ['hevi', 'nabe'], sentence: '___ em biçin!' },
+  { id: 'bilizin', ku: 'bilîzin', icon: '⚽', cat: PES, alt: ['bixwin', 'bice'], sentence: 'Em futbolê ___?' },
+  { id: 'temasebikin', ku: 'temaşe bikin', icon: '📺', cat: PES, tone: 'evening', alt: ['bixwin', 'bimine'], sentence: 'Em fîlmekî ___?' },
+  { id: 'bixwin', ku: 'bixwin', icon: '🍽️', cat: PES, alt: ['vexwim', 'bice'], sentence: 'Ez birçî me. Em tiştekî ___?' },
+  { id: 'bila', ku: 'bila', icon: '🙋', cat: PES, alt: ['hevi', 'nizanim'], sentence: '___ Roza jî were.' },
+  { id: 'werin', ku: 'werin', icon: '👫', cat: PES, alt: ['were', 'bigire'], sentence: 'Bila hemû heval ___.' },
+  { id: 'bine2', ku: 'bîne', icon: '🪕', cat: PES, alt: ['bixwim', 'here'], sentence: 'Bila Çiyager tembûra xwe ___.' },
+  // Zanîn (zanîn, karîn)
+  { id: 'dizane', ku: 'dizane', icon: '🪕', cat: ZAN, alt: ['dizani', 'dizanin'], sentence: 'Çiyager ___ li tembûrê bide.' },
+  { id: 'dizani', ku: 'dizanî', icon: '📓', cat: ZAN, alt: ['dizane', 'dikarim'], sentence: 'Tu ___ bi kurdî binivîsî?' },
+  { id: 'nizanim', ku: 'nizanim', icon: '🏊', cat: ZAN, alt: ['nikare', 'dizane'], sentence: 'Ez ___ avjeniyê bikim.' },
+  { id: 'dizanin', ku: 'dizanin', icon: '🔢', cat: ZAN, alt: ['dikarim', 'nizanim'], sentence: 'Zarok ___ heta dehan bijmêrin.' },
+  { id: 'biajom', ku: 'biajom', icon: '🚗', cat: ZAN, alt: ['bixwim', 'bigerin'], sentence: 'Ez dizanim erebeyê ___.' },
+  { id: 'dikarim', ku: 'dikarim', icon: '🤝', cat: ZAN, who: 'ciyager', alt: ['dikari', 'nikare'], sentence: 'Ez ___ alîkariya te bikim.' },
+  { id: 'dikari', ku: 'dikarî', icon: '📦', cat: ZAN, alt: ['dikarim', 'nikarin'], sentence: 'Tu ___ alîkariya min bikî?' },
+  { id: 'nikare', ku: 'nikare', icon: '🦯', cat: ZAN, alt: ['nikarin', 'dikarim'], sentence: 'Dapîr ___ zû bimeşe.' },
+  { id: 'nikarin', ku: 'nikarin', icon: '☔', cat: ZAN, alt: ['nikare', 'dikari'], sentence: 'Em îro ___ werin.' },
+  // Divêtî
+  { id: 'dive', ku: 'divê', icon: '📝', cat: DIV, alt: ['pewist', 'dikari'], sentence: 'Sibê ezmûna min heye, ___ ez bixebitim.' },
+  { id: 'bixwi', ku: 'bixwî', icon: '💊', cat: DIV, alt: ['bixwim', 'bigerin'], sentence: 'Tu nexweş î, divê tu dermanê xwe ___.' },
+  { id: 'rakevi', ku: 'rakevî', icon: '🛏️', cat: DIV, tone: 'night', alt: ['bixwim', 'biaxivin'], sentence: 'Divê tu zû ___.' },
+  { id: 'biaxivin', ku: 'biaxivin', icon: '💬', cat: DIV, alt: ['bixebite', 'rakevi'], sentence: 'Divê em li polê bi kurdî ___.' },
+  { id: 'bixebite', ku: 'bixebite', icon: '📚', cat: DIV, alt: ['biaxivin', 'bixwi'], sentence: 'Divê Rojîn zêdetir ___.' },
+  { id: 'pewist', ku: 'pêwîst', icon: '🍞', cat: DIV, alt: ['dive', 'dibe'], sentence: 'Ji me re nan ___ e.' },
+  { id: 'nabe', ku: 'nabe', icon: '🚭', cat: DIV, alt: ['dive', 'hevi'], sentence: 'Li vir cixare kişandin ___.' },
+  { id: 'dibe', ku: 'dibe', icon: '🪑', cat: DIV, alt: ['pewist', 'nizanim'], sentence: '___ ez li vir rûnim?' }
+];
+
+const K = makeKit(RAW);
+export const { fullSentence } = K;
+
+// Diyaloga tabloyê: êvara înê, li mala Barînê; plana dawiya hefteyê.
+const STORY = [
+  { who: 'rojin', text: 'Barîn, sibê şemî ye. Em çi bikin?', t: 'd1' },
+  { who: 'barin', text: 'Ez dixwazim biçim gund, cem Dapîrê.', t: 'd2' },
+  { who: 'ciyager', text: 'Fikreke baş e! Em bi hev re biçin?', t: 'd3' },
+  { who: 'rojin', text: 'Belê. Bila Roza jî were.', t: 'd4' },
+  { who: 'barin', text: 'Çiyager, tu dizanî erebeyê biajoyî?', t: 'd5' },
+  { who: 'ciyager', text: 'Mixabin, ez nizanim. Lê bavê min dikare me bibe gund.', t: 'd6' },
+  { who: 'dayik', text: 'Baş e, lê divê hûn sibê zû rabin.', t: 'd7' },
+  { who: 'rojin', text: 'Baş e dayê, em zû radibin.', t: 'd8' },
+  { who: 'dayik', text: 'Rojîn, cilên germ li xwe bike û şalê xwe ji bîr neke! Li gund hewa sar e.', t: 'd9' },
+  { who: 'barin', text: 'Dayê, tu tiştekî ji Dapîrê re dişînî?', t: 'd10' },
+  { who: 'dayik', text: 'Belê, vê qutiya şîraniyê bibin. Bila Dapîr bi kêf bixwe.', t: 'd11' },
+  { who: 'ciyager', text: 'Li ser çavan! Ez êdî herim, şevbaş!', t: 'd12' }
+];
+
+const SPEAK = ['barin', 'ciyager', 'rojin'];
+const L = (o) => K.lesson({ speakers: SPEAK, ...o });
+
+const lessons = [
+  L({ id: 'hevi-1', title: 'Rûne, rabe!', icon: '🪑', ids: ['rune', 'runin', 'rabe', 'were', 'here'] }),
+  L({ id: 'hevi-2', title: 'Li polê', icon: '📖', ids: ['bigire', 'veke', 'bixwine', 'binivise', 'binere', 'guhdari'], prev: ['rune', 'were', 'here'] }),
+  L({ id: 'hevi-3', title: 'Bide, bîne', icon: '🤲', ids: ['bide', 'bine', 'biso', 'bisekine', 'bixwinin'], prev: ['veke', 'bigire', 'rabe'], typed: 'biso' }),
+  L({ id: 'hevi-4', title: 'Neke!', icon: '🤫', ids: ['neke', 'nece', 'nexwe', 'neaveje', 'negiri'], prev: ['bide', 'rune', 'veke'], typed: 'nexwe', typedMode: 'blank' }),
+  L({ id: 'hevi-5', title: 'Ez dixwazim', icon: '🙋', ids: ['dixwazim', 'dixwaze', 'naxwazim', 'bice', 'bixwini', 'bibinim'], prev: ['neke', 'here', 'were'] }),
+  L({ id: 'hevi-6', title: 'Hêviyên min', icon: '💐', ids: ['bixwim', 'vexwim', 'bikirim', 'hinbibim', 'bimine', 'bigerin', 'hevi'], prev: ['dixwazim', 'bice', 'naxwazim'], typed: 'vexwim' }),
+  L({ id: 'hevi-7', title: 'Em biçin?', icon: '☀️', ids: ['bicin', 'ka', 'bilizin', 'temasebikin', 'bixwin', 'bila', 'werin', 'bine2'], prev: ['bixwim', 'bigerin', 'hevi'] }),
+  L({ id: 'hevi-8', title: 'Ez dizanim', icon: '🧠', ids: ['dizane', 'dizani', 'nizanim', 'dizanin', 'biajom'], prev: ['bicin', 'bila', 'werin'], typed: 'nizanim' }),
+  L({ id: 'hevi-9', title: 'Ez dikarim', icon: '🤝', ids: ['dikarim', 'dikari', 'nikare', 'nikarin'], prev: ['dizane', 'nizanim', 'dizanin'] }),
+  L({ id: 'hevi-10', title: 'Divê', icon: '📝', ids: ['dive', 'bixwi', 'rakevi', 'biaxivin', 'bixebite', 'pewist', 'nabe', 'dibe'], prev: ['dikarim', 'nikare', 'dizani'] }),
+  {
+    id: 'hevi-11',
+    title: 'Plana dawiya hefteyê',
+    icon: '🎬',
+    exercises: K.storyLessons({
+      lines: STORY,
+      scene: { icon: '🏠', tone: 'evening' },
+      at: [0, 4, 6, 9],
+      orders: [
+        { type: 'order', word: 'dive', text: 'Divê hûn sibê zû rabin.', t: 'd7b', extra: ['dikarim', 'şev'] },
+        { type: 'order', word: 'bila', text: 'Bila Roza jî were.', t: 'd4b', extra: ['ka', 'biçin'] }
+      ]
+    })
+  },
+  {
+    id: 'hevi-12',
+    title: 'Dubarekirin',
+    icon: '⭐',
+    typed: [{ after: 6, mode: 'word', word: 'were' }],
+    exercises: [
+      K.match('rune', 'rabe', 'were', 'here', 'veke'),
+      K.fill('bigire', ['dikarim', 'bixwine'], 2),
+      K.fill('neaveje', ['nexwe', 'negiri'], 1),
+      K.tr('x-ku', 'bisekine', ['bigire', 'bide', 'binere'], 1),
+      K.fill('bikirim', ['vexwim', 'bimine'], 0),
+      K.match('dixwazim', 'naxwazim', 'dizane', 'dikarim', 'nikare'),
+      K.fill('bilizin', ['bixwin', 'bice'], 2),
+      K.order('dikari', ['dikarim', 'ez']),
+      K.tr('ku-x', 'nabe', ['dibe', 'dive'], 1),
+      K.match('neke', 'nece', 'bila', 'ka', 'dive'),
+      K.fill('pewist', ['dive', 'dibe'], 0),
+      K.order('bimine', ['biçe', 'bajêr'])
+    ]
+  }
+];
+
+const hevi = {
+  id: 'hevi',
+  title: 'Hêvî û daxwaz',
+  text,
+  guide,
+  words: K.words,
+  lessons
+};
+
+export default hevi;

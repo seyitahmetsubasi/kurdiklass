@@ -28,7 +28,7 @@ describe('Rêya Hînbûnê: rêveber', () => {
 });
 
 describe('Rêya Hînbûnê: etîketên unîteyan', () => {
-  test('ALFABE, SILAVDAN, UNÎTE 1, UNÎTE 2, UNÎTE 3, UNÎTE 4', () => {
+  test('ALFABE, SILAVDAN, UNÎTE 1 … UNÎTE 7', () => {
     const html = renderToString(React.createElement(LearnPath, { selectedLang: 'KU' }));
     expect(html).toMatch(/ALFABE<!-- --> · <!-- -->0/);
     expect(html).toMatch(/SILAVDAN<!-- --> · <!-- -->0/);
@@ -39,6 +39,10 @@ describe('Rêya Hînbûnê: etîketên unîteyan', () => {
     expect(html).toMatch(/UNÎTE 3<!-- --> · <!-- -->0/);
     // Jiyana rojane piştî Malbat UNÎTE 4 ye.
     expect(html).toMatch(/UNÎTE 4<!-- --> · <!-- -->0/);
-    expect(html).not.toMatch(/UNÎTE 5/);
+    // Hobî, Hêvî û daxwaz û Pêdivî piştî Jiyana rojane UNÎTE 5, 6 û 7 ne.
+    expect(html).toMatch(/UNÎTE 5<!-- --> · <!-- -->0/);
+    expect(html).toMatch(/UNÎTE 6<!-- --> · <!-- -->0/);
+    expect(html).toMatch(/UNÎTE 7<!-- --> · <!-- -->0/);
+    expect(html).not.toMatch(/UNÎTE 8/);
   });
 });

@@ -1029,19 +1029,19 @@ const PROMPTS = {
 
 // Navên karakteran li gorî ziman (navên Latînî di nivîsa Erebî de).
 const NAMES = {
-  KU: { ogretmen: 'Mamoste', nine: 'Dapîr' },
-  ZZA: { ogretmen: 'Mamoste', nine: 'Dapîre' },
-  CKB: { barin: 'بارین', ciyager: 'چیاگەر', ogretmen: 'مامۆستا', nine: 'داپیرە', roza: 'ڕۆزا' },
-  TR: { ogretmen: 'Öğretmen', nine: 'Nine' },
-  EN: { ogretmen: 'Teacher', nine: 'Grandma' },
-  DE: { ogretmen: 'Lehrerin', nine: 'Oma' },
-  FR: { ogretmen: 'Professeure', nine: 'Mamie' },
-  IT: { ogretmen: 'Insegnante', nine: 'Nonna' },
-  AR: { barin: 'بارين', ciyager: 'چياگر', ogretmen: 'المعلمة', nine: 'الجدة', roza: 'روزا' },
-  FA: { barin: 'بارین', ciyager: 'چیاگر', ogretmen: 'معلم', nine: 'مادربزرگ', roza: 'روزا' }
+  KU: { ogretmen: 'Mamoste', nine: 'Dapîr', dayik: 'Dayik', firoskar: 'Firoşkar' },
+  ZZA: { ogretmen: 'Mamoste', nine: 'Dapîre', dayik: 'Maye', firoskar: 'Rotox' },
+  CKB: { barin: 'بارین', ciyager: 'چیاگەر', ogretmen: 'مامۆستا', nine: 'داپیرە', roza: 'ڕۆزا', rojin: 'ڕۆژین', dayik: 'دایک', firoskar: 'فرۆشیار' },
+  TR: { ogretmen: 'Öğretmen', nine: 'Nine', dayik: 'Anne', firoskar: 'Satıcı' },
+  EN: { ogretmen: 'Teacher', nine: 'Grandma', dayik: 'Mom', firoskar: 'Seller' },
+  DE: { ogretmen: 'Lehrerin', nine: 'Oma', dayik: 'Mama', firoskar: 'Verkäufer' },
+  FR: { ogretmen: 'Professeure', nine: 'Mamie', dayik: 'Maman', firoskar: 'Vendeur' },
+  IT: { ogretmen: 'Insegnante', nine: 'Nonna', dayik: 'Mamma', firoskar: 'Venditore' },
+  AR: { barin: 'بارين', ciyager: 'چياگر', ogretmen: 'المعلمة', nine: 'الجدة', roza: 'روزا', rojin: 'روجين', dayik: 'الأم', firoskar: 'البائع' },
+  FA: { barin: 'بارین', ciyager: 'چیاگر', ogretmen: 'معلم', nine: 'مادربزرگ', roza: 'روزا', rojin: 'روژین', dayik: 'مادر', firoskar: 'فروشنده' }
 };
 
-const DEFAULT_NAMES = { barin: 'Barîn', ciyager: 'Çiyager', roza: 'Roza' };
+const DEFAULT_NAMES = { barin: 'Barîn', ciyager: 'Çiyager', roza: 'Roza', rojin: 'Rojîn' };
 
 const fill = (tpl, vars) =>
   String(tpl || '').replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? vars[k] : ''));

@@ -48,6 +48,32 @@ const CHARACTERS = {
     // Heman dapîra wêneya Malbatê (Seyit Ahmet, 2026-12-20).
     photo: '/karakter/dapir.webp',
     look: { skin: '#efc6a3', hair: '#d4d4d8', shirt: '#9333ea', longHair: false, scarf: true }
+  },
+  // Rojîn: xwişka Barînê (wêneyê Seyit Ahmet ê çavşîn, 2026-12-20). Di UNÎTE 6 û 7 de dipeyive.
+  rojin: {
+    name: 'Rojîn',
+    gender: 'f',
+    side: 'right',
+    bg: '#e6eef8',
+    photo: '/karakter/rojin.webp',
+    look: { skin: '#eebd96', hair: '#141414', shirt: '#4a6fa5', longHair: true }
+  },
+  // Dayik: Esmer, diya Barîn û Rojînê (wêneyê dayikê yê Seyit Ahmet). UNÎTE 6.
+  dayik: {
+    name: 'Dayik',
+    gender: 'f',
+    side: 'left',
+    bg: '#e3f0ee',
+    photo: '/karakter/dayik.webp',
+    look: { skin: '#e9b993', hair: '#3a2418', shirt: '#1f6b6b', longHair: true }
+  },
+  // Firoşkar: firoşkarê sûkê (UNÎTE 7). Wêne tune ye: avatara SVG.
+  firoskar: {
+    name: 'Firoşkar',
+    gender: 'm',
+    side: 'left',
+    bg: '#fef3c7',
+    look: { skin: '#d9a47a', hair: '#2b211b', shirt: '#7c5a2b', longHair: false }
   }
 };
 
