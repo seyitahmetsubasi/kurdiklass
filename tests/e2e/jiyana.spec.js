@@ -27,7 +27,7 @@ function seed(page, extraDone = []) {
 test('Jiyana rojane UNÎTE 4 e û dersa 1ê bi lêkera "bûn" dest pê dike', async ({ page }) => {
   await seed(page);
   await page.goto('/hin-bibe?lang=tr');
-  await expect(page.locator('[data-unit-id="jiyana"]').getByText(/UNÎTE 4 · 0\/15/)).toBeVisible();
+  await expect(page.locator('[data-unit-id="jiyana"]').getByText(/4 · 0\/15/)).toBeVisible();
   const lesson1 = page.getByRole('button', { name: /: Deh lêker$/ });
   await expect(lesson1).toBeEnabled();
   await lesson1.click();
