@@ -1,6 +1,21 @@
 // Pêşveçûna Rêya Hînbûnê di localStorage ya gerokê de tê tomarkirin.
 // Malper hesabên xwendekaran tune ne, loma her gerok pêşveçûna xwe digire.
 
+// TENÊ JI BO ÖNIZLEMEYÊ (şax jiyana-onizleme, qet neyê merge kirin): ?kk_onizleme=1
+// hemû dersên berî Jiyana rojane wek qedandî nîşan dide, da ku wêne bên kişandin.
+import LEARN_PATH_UNITS from './units';
+function previewSeed() {
+  try {
+    if (!new URLSearchParams(window.location.search).has('kk_onizleme')) return null;
+    const done = {};
+    for (const u of LEARN_PATH_UNITS) {
+      if (u.id === 'jiyana') break;
+      u.lessons.forEach((l) => { done[l.id] = { times: 1, best: 0, at: '2026-01-01T10:00:00.000Z' }; });
+    }
+    return done;
+  } catch { return null; }
+}
+
 export const PATH_STORAGE_KEY = 'kurdiklass_path_v1';
 export const MAX_HEARTS = 5;
 export const HEART_REGEN_MS = 15 * 60 * 1000; // 1 dil her 15 deqîqe
@@ -16,6 +31,8 @@ const emptyProgress = () => ({
 });
 
 export function loadProgress() {
+  const seed = previewSeed();
+  if (seed) return { ...emptyProgress(), done: seed };
   try {
     const raw = localStorage.getItem(PATH_STORAGE_KEY);
     if (!raw) return emptyProgress();
