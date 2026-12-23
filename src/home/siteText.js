@@ -9,18 +9,18 @@ import CIVAT_TEXT from '../civat/civatText';
 
 const SITE_TEXT = {
   KU: {
-    nav_home: 'Destpêk', nav_learn: 'Hîn Bibe / Lîstik', nav_ferheng: 'Ferheng', nav_ders: 'Ders / Vîdeo', nav_ebook: 'E-Pirtûk', nav_teacher: 'Mamoste',
+    nav_home: 'Destpêk', nav_learn: 'Lîstik', nav_ferheng: 'Ferheng', nav_ders: 'Ders / Vîdeo', nav_ebook: 'E-Pirtûk', nav_teacher: 'Mamoste',
     tab_home: 'Destpêk', tab_learn: 'Hîn Bibe', tab_ferheng: 'Ferheng', tab_ders: 'Ders', tab_ebook: 'E-Pirtûk',
     menu: 'Menû', menu_close: 'Bigire', main_nav: 'Menuya sereke', bottom_nav: 'Beşên sereke', skip: 'Here naverokê', lang_label: 'Ziman', admin: 'Rêveber',
     welcome_title: 'Bi xêr hatî!', welcome_text: 'Malper bi {lang} vebû. Tu dikarî zimanê malperê biguherînî:', welcome_ok: 'Baş e',
-    hero_badge: 'Ferheng · Hîn Bibe / Lîstik · Ders / Vîdeo · E-Pirtûk', h1a: 'Kurdî hîn bibe,', h1b: 'gav bi gav.',
+    hero_badge: 'Ferheng · Lîstik · Ders / Vîdeo · E-Pirtûk', h1a: 'Kurdî hîn bibe,', h1b: 'gav bi gav.',
     sub: 'Ferhengek bi zêdetirî 74.000 peyvan, dersên kurt û lîstik bi Barîn û Çiyager re, ders, vîdeo û e-pirtûk ji bo her kesî.',
     search_label: 'Di Ferhengê de bigere', placeholder: 'Peyvekê binivîse, mînak: av, dar', search_btn: 'Bigere', keys: 'Tîpên taybet:',
     art_label: 'Barîn û Çiyager li ber çiyayan dest dihejînin û dibêjin «Silav!»', who: 'Tu kî yî? Ji vir dest pê bike.',
     aud_student_t: 'Ez xwendekar im', aud_student_x: 'Ji alfabeyê dest pê bike û her roj dersek kurt bike.', aud_student_l: 'Dest pê bike',
     aud_teacher_t: 'Ez mamoste me', aud_teacher_x: 'Materyal, rêberê mamoste û çalakiyên polê li gorî ast û temenê bibîne.', aud_teacher_l: 'Here beşa Mamoste',
     aud_family_t: 'Ez dê an bav im', aud_family_x: 'Bi zarokê xwe re bi lîstik û çîrokan Kurdî hîn bibin.', aud_family_l: 'Lîstikên zarokan',
-    learn_title: 'Hîn Bibe / Lîstik', unit_label: 'UNÎTE 1', progress_label: 'Pêşveçûna unîteyê', continue_lesson: 'Dersa {n}an bidomîne', start_path: 'Dest bi dersa yekem bike', path_done: 'Te hemû ders qedandin. Dubare bike!', abc_game: 'Lîstika Alfabeyê',
+    learn_title: 'Lîstik', unit_label: 'UNÎTE 1', progress_label: 'Pêşveçûna unîteyê', continue_lesson: 'Dersa {n}an bidomîne', start_path: 'Dest bi dersa yekem bike', path_done: 'Te hemû ders qedandin. Dubare bike!', abc_game: 'Lîstika Alfabeyê',
     wod: 'PEYVA ROJÊ', wod_open: 'Di Ferhengê de veke', abc_title: 'Alfabe · 31 tîp',
     ders_title: 'Ders / Vîdeo', ders_sub: 'Ders, vîdeo, deng û belgeyên çapkirinê li gorî ast, mijar û temenê.', by_level: 'Li gorî astê', by_topic: 'Li gorî mijarê',
     lv_a: 'Destpêk', lv_b: 'Navîn', lv_c: 'Pêşketî', lv_kids: 'Zarok',
