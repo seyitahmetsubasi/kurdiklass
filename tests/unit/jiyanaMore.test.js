@@ -34,10 +34,14 @@ describe('Jiyana rojane: hevokên zêde', () => {
     expect(first.slice(24).map((e) => e.type)).toEqual(['dialogue', 'order', 'dialogue']);
   });
 
-  test('bi Tirkî û Îngilîzî werger hene', () => {
-    ['TR', 'EN'].forEach((lang) => {
+  test('bi hemû 9 zimanan werger hene (ne wergera Îngilîzî ya paşverû)', () => {
+    const en = localizeUnit(unit, 'EN').lessons[1].exercises[0].lines;
+    ['TR', 'EN', 'DE', 'FR', 'IT', 'AR', 'FA', 'CKB', 'ZZA'].forEach((lang) => {
       const lu = localizeUnit(unit, lang);
-      lu.lessons[1].exercises[0].lines.forEach((l) => expect(l.tr, `${lang} ${l.text}`).toBeTruthy());
+      lu.lessons.forEach((ls) =>
+        ls.exercises.filter((e) => e.type === 'intro').forEach((e) => e.lines.forEach((l) => expect(l.tr, `${lang} ${l.text}`).toBeTruthy()))
+      );
+      if (lang !== 'EN') expect(lu.lessons[1].exercises[0].lines[1].tr, lang).not.toBe(en[1].tr);
     });
     const tr = localizeUnit(unit, 'TR').lessons[0].exercises[0];
     expect(tr.lines[1].tr).toBe('Yorgun musun?');

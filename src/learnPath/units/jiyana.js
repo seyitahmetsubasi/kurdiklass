@@ -14,6 +14,7 @@
 import text from './jiyana.text';
 import guide from './jiyana.guide';
 import MORE from './jiyana.more';
+import MORE_I18N from './jiyana.more.i18n';
 
 // Nav û karên malbata Barînê (pelê "Karê wan" ê Seyit Ahmet, 2026-12-23): Barîn bijîşk,
 // Çiyager mamoste, Rojîn karker, Roza stranbêj … Hevokên vê unîteyê li gorî wan in.
@@ -711,6 +712,14 @@ Object.entries(LANG_COL).forEach(([lang, [qi, ni]]) => {
   Object.entries(MORE).forEach(([id, m]) => {
     T.lines[MORE_Q(id)] = m[qi];
     T.lines[MORE_N(id)] = m[ni];
+  });
+});
+Object.entries(MORE_I18N).forEach(([lang, rows]) => {
+  const T = text[lang];
+  T.lines = { ...(T.lines || {}) };
+  Object.entries(rows).forEach(([id, [q, n]]) => {
+    T.lines[MORE_Q(id)] = q;
+    T.lines[MORE_N(id)] = n;
   });
 });
 const moreWords = (s) => s.replace(/[.,!?;:"“”]/g, '').split(/\s+/).filter(Boolean);
