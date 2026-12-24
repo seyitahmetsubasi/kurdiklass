@@ -18,6 +18,9 @@
 
 import text from './hevnasin.text';
 import guide from './hevnasin.guide';
+import MORE, { EXTRA } from './hevnasin.more';
+import MORE_I18N, { EXTRA_I18N, GUIDE_I18N } from './hevnasin.more.i18n';
+import { addMoreTexts, applyMore, applyExtra } from './moreKit';
 
 // Wêne: public/hevnasin/<id>.svg (bi destan hatine xêzkirin, li gorî stûna
 // "Wêneyên ku bên bikaranîn"). Heke wêne bar nebe, îkon (emoji) tê nîşandan.
@@ -317,5 +320,11 @@ const hevnasin = {
     }
   ]
 };
+
+// Hevokên zêde û axaftinên kurt ji bo valahiyên unîteyê (2026-12-24; bkz. ./hevnasin.more.js).
+addMoreTexts(text, MORE, MORE_I18N);
+applyMore(hevnasin, MORE);
+applyExtra(hevnasin, text, EXTRA, EXTRA_I18N);
+Object.entries(GUIDE_I18N).forEach(([lang, t]) => Object.assign(guide.text[lang], t));
 
 export default hevnasin;

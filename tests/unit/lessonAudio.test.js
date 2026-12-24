@@ -22,6 +22,13 @@ import {
 import { exerciseSpot } from '../../src/learnPath/i18n';
 import CHARACTERS from '../../src/learnPath/characters';
 import { audioFileSlug, extForMime } from '../../src/admin/audioFile';
+import SILAVDAN_MORE_DATA, { EXTRA as SILAVDAN_EXTRA } from '../../src/learnPath/units/silavdan.more';
+
+// Hevokên zêde yên Silavdan (2026-12-24): pirs, neyînî û axaftinên kurt (Silav, Bi xatirê te, Oxir be).
+const SILAVDAN_MORE = new Set([
+  ...Object.values(SILAVDAN_MORE_DATA).flatMap((m) => [m[0], m[3]]),
+  ...SILAVDAN_EXTRA.flatMap((x) => [x.ask[1], x.answer, ...(x.wrong || [])])
+]);
 
 describe('audioKey', () => {
   test('xalbendî û tîpên mezin ferq nakin', () => {
@@ -61,7 +68,7 @@ describe('collectUnitAudioItems', () => {
   });
 
   test('wateyên Kurmancî (KU) nayên tomarkirin', () => {
-    expect(byId.silavdan.map((i) => i.text)).toEqual(['Beyanîbaş', 'Rojbaş', 'Êvarbaş', 'Şevbaş']);
+    expect(byId.silavdan.map((i) => i.text).filter((t) => !SILAVDAN_MORE.has(t))).toEqual(['Beyanîbaş', 'Rojbaş', 'Êvarbaş', 'Şevbaş']);
   });
 
   test('hevoka bi valahî bi bersivê tê tomarkirin', () => {
@@ -173,12 +180,13 @@ describe('dengê cihekî (tenê li vî cihî)', () => {
   });
 
   test('lîsteya hevpar naguhere: her nivîs carekê, Silavdan 4 peyv', () => {
-    expect(byId.silavdan.map((i) => i.text)).toEqual(['Beyanîbaş', 'Rojbaş', 'Êvarbaş', 'Şevbaş']);
+    expect(byId.silavdan.map((i) => i.text).filter((t) => !SILAVDAN_MORE.has(t))).toEqual(['Beyanîbaş', 'Rojbaş', 'Êvarbaş', 'Şevbaş']);
     const total = Object.values(byId).reduce((n, items) => n + items.length, 0);
     // 301 heta Malbatê; Jiyana rojane (UNÎTE 4) 451 nivîsên nû zêde dike
     // (233 + 218 hevokên zêde: pirs û neyînî ji bo her peyvê);
     // Hobî 116, Hêvî û daxwaz 130, Pêdivî 176 (UNÎTE 5–7).
-    expect(total).toBe(1174);
+    // Hevokên zêde yên unîteyên din (2026-12-24, moreKit): 442 nivîsên nû.
+    expect(total).toBe(1616);
   });
 
   test('dengê cihê tenê li wî cihî lê dide; cihên din dengê hevpar lê didin', () => {

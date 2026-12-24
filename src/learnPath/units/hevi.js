@@ -11,6 +11,9 @@
 
 import text from './hevi.text';
 import guide from './hevi.guide';
+import MORE from './hevi.more';
+import MORE_I18N from './hevi.more.i18n';
+import { addMoreTexts, applyMore } from './moreKit';
 import { makeKit } from './unitKit';
 
 const FER = 'ferman';
@@ -169,5 +172,10 @@ const hevi = {
   words: K.words,
   lessons
 };
+
+// Hevokên zêde (2026-12-24; bkz. ./hevi.more.js û ./moreKit.js): pirs û hevokeke neyînî ji bo
+// peyvan, di danasînê de û di rahênanên li dawiya dersan de.
+addMoreTexts(text, MORE, MORE_I18N);
+applyMore(hevi, MORE);
 
 export default hevi;

@@ -5,6 +5,9 @@ import { LEARN_LANGS, getLearnTexts, localizeUnit } from '../../src/learnPath/i1
 import { exerciseWordIds, reviewPool } from '../../src/learnPath/review';
 import { isAnswerCorrect } from '../../src/learnPath/LearnPath.jsx';
 
+// Rahênanên hevokên zêde (moreKit, 2026-12-24) ne ji diyaloga tabloyê ne.
+const isMore = (e) => (e.lines || []).some((l) => /^z[qnx]_/.test(l.t || ''));
+
 const unit = units.find((u) => u.id === 'hevnasin');
 
 // Peyv û hevokên tabloyê (Peyv, Hîndarî - Hevoksazî).
@@ -61,7 +64,7 @@ describe('UNÎTE Hevnasîn', () => {
   });
 
   test('bersivên diyalogê ji rêzên diyalogê ne', () => {
-    unit.lessons.flatMap((l) => l.exercises).filter((e) => e.choices).forEach((e) => {
+    unit.lessons.flatMap((l) => l.exercises).filter((e) => e.choices && !isMore(e)).forEach((e) => {
       e.choices.forEach((c) => expect(DIALOGUE).toContain(c));
     });
   });

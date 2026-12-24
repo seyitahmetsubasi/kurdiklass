@@ -14,6 +14,9 @@
 
 import text from './alfabe.text';
 import guide from './alfabe.guide';
+import SHORT from './alfabe.more';
+import SHORT_I18N from './alfabe.more.i18n';
+import { applyShort } from './moreKit';
 
 const W = (id, letter, ku, file, parts) => ({
   id,
@@ -246,5 +249,8 @@ const alfabe = {
     }
   ]
 };
+
+// Ji bo her peyva tîpê hevokeke pir kurt (2026-12-24; bkz. ./alfabe.more.js).
+applyShort(alfabe, text, SHORT, SHORT_I18N);
 
 export default alfabe;

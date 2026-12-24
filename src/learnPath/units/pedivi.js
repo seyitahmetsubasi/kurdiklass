@@ -12,6 +12,9 @@
 
 import text from './pedivi.text';
 import guide from './pedivi.guide';
+import MORE from './pedivi.more';
+import MORE_I18N from './pedivi.more.i18n';
+import { addMoreTexts, applyMore } from './moreKit';
 import { makeKit } from './unitKit';
 
 const XW = 'xwarin'; // fêkî, sebze û xwarin: di hevokên kirînê de hemû li hev tên
@@ -207,5 +210,10 @@ const pedivi = {
   words: K.words,
   lessons
 };
+
+// Hevokên zêde (2026-12-24; bkz. ./pedivi.more.js û ./moreKit.js): pirs û hevokeke neyînî ji bo
+// peyvan, di danasînê de û di rahênanên li dawiya dersan de.
+addMoreTexts(text, MORE, MORE_I18N);
+applyMore(pedivi, MORE);
 
 export default pedivi;

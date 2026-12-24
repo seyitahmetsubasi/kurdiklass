@@ -17,6 +17,9 @@
 
 import text from './malbat.text';
 import guide from './malbat.guide';
+import MORE from './malbat.more';
+import MORE_I18N from './malbat.more.i18n';
+import { addMoreTexts, applyMore } from './moreKit';
 
 // Wêne: public/malbat/<id>.svg. Dara malbatê her car ji çavê Barînê ye
 // (wêneyê wê yê rastîn); kesê ku tê nasandin bi zer tê nîşandan.
@@ -416,5 +419,10 @@ const malbat = {
     }
   ]
 };
+
+// Hevokên zêde (2026-12-24; bkz. ./malbat.more.js û ./moreKit.js): pirs û hevokeke neyînî ji bo
+// peyvan, di danasînê de û di rahênanên li dawiya dersan de.
+addMoreTexts(text, MORE, MORE_I18N);
+applyMore(malbat, MORE);
 
 export default malbat;

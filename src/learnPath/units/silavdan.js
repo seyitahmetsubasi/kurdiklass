@@ -16,6 +16,9 @@
 
 import text from './silavdan.text';
 import guide from './silavdan.guide';
+import MORE, { EXTRA } from './silavdan.more';
+import MORE_I18N, { EXTRA_I18N, GUIDE_I18N } from './silavdan.more.i18n';
+import { addMoreTexts, applyMore, applyExtra } from './moreKit';
 
 const ALL = ['morning', 'day', 'evening', 'night'];
 
@@ -243,5 +246,11 @@ const silavdan = {
     }
   ]
 };
+
+// Hevokên zêde û axaftinên kurt ji bo valahiyên unîteyê (2026-12-24; bkz. ./silavdan.more.js).
+addMoreTexts(text, MORE, MORE_I18N);
+applyMore(silavdan, MORE);
+applyExtra(silavdan, text, EXTRA, EXTRA_I18N);
+Object.entries(GUIDE_I18N).forEach(([lang, t]) => Object.assign(guide.text[lang], t));
 
 export default silavdan;

@@ -17,6 +17,9 @@
 
 import text from './karupise.text';
 import guide from './karupise.guide';
+import MORE from './karupise.more';
+import MORE_I18N from './karupise.more.i18n';
+import { addMoreTexts, applyMore } from './moreKit';
 
 // Wêne: public/karupise/<id>.svg (bi destan hatine xêzkirin, li gorî stûna
 // "Wêneyên ku bên bikaranîn"). Heke wêne bar nebe, îkon (emoji) tê nîşandan.
@@ -451,5 +454,10 @@ const karupise = {
     }
   ]
 };
+
+// Hevokên zêde (2026-12-24; bkz. ./karupise.more.js û ./moreKit.js): pirs û hevokeke neyînî ji bo
+// peyvan, di danasînê de û di rahênanên li dawiya dersan de.
+addMoreTexts(text, MORE, MORE_I18N);
+applyMore(karupise, MORE);
 
 export default karupise;

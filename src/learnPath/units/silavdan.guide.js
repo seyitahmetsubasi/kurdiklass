@@ -20,6 +20,10 @@ const tips = [
   {
     id: 'reply',
     examples: [{ ku: 'Beyanîbaş! — Beyanîbaş!' }, { ku: 'Şevbaş! — Şevbaş!' }]
+  },
+  {
+    id: 'silav',
+    examples: [{ ku: 'Silav! — Silav!' }, { ku: 'Bi xatirê te! — Oxir be!' }]
   }
 ];
 
@@ -33,7 +37,9 @@ const text = {
       'Silavê li gorî dema rojê hilbijêre. [Rojbaş] di piraniya rojê de wek “merheba” jî tê gotin. [Şevbaş] bi şev, dema mirov diçe an radikeve tê gotin.',
     'reply.title': 'Bi heman silavê bersiv bide',
     'reply.body':
-      'Ger yek ji te re bêje [Beyanîbaş!], tu jî dibêjî [Beyanîbaş!]. Barîn û Çiyager di axaftinên vê unîteyê de her tim wisa dikin.'
+      'Ger yek ji te re bêje [Beyanîbaş!], tu jî dibêjî [Beyanîbaş!]. Barîn û Çiyager di axaftinên vê unîteyê de her tim wisa dikin.',
+    'silav.title': "Silav û Bi xatirê te",
+    'silav.body': "[Silav!] di her demê rojê de tê gotin, wek “merheba”. Bersiv jî [Silav!] e.\nYê ku diçe dibêje [Bi xatirê te!]. Yê ku dimîne bersiv dide: [Oxir be!]"
   },
   ZZA: {
     'bas.title': 'Wext + baş',
@@ -66,7 +72,9 @@ const text = {
       'Selamı günün saatine göre seç. [Rojbaş] günün büyük bölümünde “merhaba” gibi de kullanılır. [Şevbaş] gece ayrılırken ya da yatmadan önce söylenir.',
     'reply.title': 'Selama aynı selamla karşılık ver',
     'reply.body':
-      'Biri sana [Beyanîbaş!] derse sen de [Beyanîbaş!] dersin. Ünitedeki konuşmalarda Barîn ve Çiyager hep böyle yapar.'
+      'Biri sana [Beyanîbaş!] derse sen de [Beyanîbaş!] dersin. Ünitedeki konuşmalarda Barîn ve Çiyager hep böyle yapar.',
+    'silav.title': "Silav ve Bi xatirê te",
+    'silav.body': "[Silav!] günün her saatinde “merhaba” demektir. Cevabı da [Silav!].\nGiden kişi [Bi xatirê te!] (Hoşça kal) der. Kalan kişi [Oxir be!] (Güle güle) diye cevap verir."
   },
   EN: {
     'bas.title': 'Time of day + baş',
@@ -77,7 +85,9 @@ const text = {
       'Pick the greeting by the time of day. [Rojbaş] is also used through most of the day, like “hello”. [Şevbaş] is said at night when you leave or go to bed.',
     'reply.title': 'Answer with the same greeting',
     'reply.body':
-      'If someone says [Beyanîbaş!] to you, you say [Beyanîbaş!] back. Barîn and Çiyager do this in every conversation in this unit.'
+      'If someone says [Beyanîbaş!] to you, you say [Beyanîbaş!] back. Barîn and Çiyager do this in every conversation in this unit.',
+    'silav.title': "Silav and Bi xatirê te",
+    'silav.body': "[Silav!] means “hello” at any time of day. The reply is [Silav!] too.\nThe person who leaves says [Bi xatirê te!] (goodbye). The person who stays replies [Oxir be!] (have a good journey)."
   },
   DE: {
     'bas.title': 'Tageszeit + baş',

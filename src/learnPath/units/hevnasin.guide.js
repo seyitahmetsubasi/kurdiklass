@@ -14,6 +14,10 @@ const tips = [
   {
     id: 'ezafe',
     examples: [{ ku: 'Navê min Çiyager e.' }, { ku: 'Ev pirtûka me ye.' }, { ku: 'Ew mamosteya me ye.' }]
+  },
+  {
+    id: 'kes',
+    examples: [{ ku: 'Hûn heval in?' }, { ku: 'Em ne heval in.' }, { ku: 'Ez ne ji Semsûrê me.' }, { ku: 'Ew ne mamoste ne.' }]
   }
 ];
 
@@ -27,7 +31,9 @@ const text = {
       '[Ev] ji bo kes an tiştê nêzîk e, [ew] ji bo yê dûr e. Ji bo kesan bi [kî], ji bo tiştan bi [çi] tê pirsîn.',
     'ezafe.title': 'Navê min, pirtûka me',
     'ezafe.body':
-      'Dema navdêrek bi peyveke din ve girê dibe, dawiya wê diguhere: [nav] → [Navê min], [pirtûk] → [pirtûka me], [mamoste] → [mamosteya me]. [min] = ya min, [te] = ya te, [me] = ya me.'
+      'Dema navdêrek bi peyveke din ve girê dibe, dawiya wê diguhere: [nav] → [Navê min], [pirtûk] → [pirtûka me], [mamoste] → [mamosteya me]. [min] = ya min, [te] = ya te, [me] = ya me.',
+    'kes.title': "“Bûn” bi hemû kesan",
+    'kes.body': "Ez … [im] · tu … [î] · ew … [e] · em … [in] · hûn … [in] · ew … [in].\nPiştî dengdêrê: [me], [yî], [ye], [ne]: [Ez tî me], [Ew mamoste ne].\nNeyînî: berî peyvê [ne] tê: [Ez ne tî me], [Em ne heval in]."
   },
   ZZA: {
     'bun.title': 'Ez … im: “Ez … a”',
@@ -60,7 +66,9 @@ const text = {
       '[Ev] “bu” (yakın), [ew] “şu, o” (uzak) demektir. Kişiler için [kî] (kim), nesneler için [çi] (ne) diye sorulur.',
     'ezafe.title': 'Navê min: “benim adım”',
     'ezafe.body':
-      'Bir isim başka bir kelimeye bağlanınca sonu değişir: [nav] → [Navê min] (benim adım), [pirtûk] → [pirtûka me] (bizim kitabımız), [mamoste] → [mamosteya me] (bizim öğretmenimiz). [min] = benim, [te] = senin, [me] = bizim.'
+      'Bir isim başka bir kelimeye bağlanınca sonu değişir: [nav] → [Navê min] (benim adım), [pirtûk] → [pirtûka me] (bizim kitabımız), [mamoste] → [mamosteya me] (bizim öğretmenimiz). [min] = benim, [te] = senin, [me] = bizim.',
+    'kes.title': "“Olmak” bütün kişilerle",
+    'kes.body': "Ez … [im] (ben) · tu … [î] (sen) · ew … [e] (o) · em … [in] (biz) · hûn … [in] (siz) · ew … [in] (onlar).\nÜnlüden sonra: [me], [yî], [ye], [ne]: [Ez tî me] (Susadım), [Ew mamoste ne] (Onlar öğretmen).\nOlumsuz: kelimeden önce [ne] gelir: [Ez ne tî me] (Susamadım), [Em ne heval in] (Arkadaş değiliz)."
   },
   EN: {
     'bun.title': 'Ez … im: “I am …”',
@@ -71,7 +79,9 @@ const text = {
       '[Ev] means “this” (near), [ew] means “that” or “he/she” (farther away). Ask [kî] (who) about people and [çi] (what) about things.',
     'ezafe.title': 'Navê min: “my name”',
     'ezafe.body':
-      'When a noun is linked to another word, its ending changes: [nav] → [Navê min] (my name), [pirtûk] → [pirtûka me] (our book), [mamoste] → [mamosteya me] (our teacher). [min] = my, [te] = your, [me] = our.'
+      'When a noun is linked to another word, its ending changes: [nav] → [Navê min] (my name), [pirtûk] → [pirtûka me] (our book), [mamoste] → [mamosteya me] (our teacher). [min] = my, [te] = your, [me] = our.',
+    'kes.title': "“To be” with every person",
+    'kes.body': "Ez … [im] (I) · tu … [î] (you) · ew … [e] (he, she) · em … [in] (we) · hûn … [in] (you all) · ew … [in] (they).\nAfter a vowel: [me], [yî], [ye], [ne]: [Ez tî me] (I am thirsty), [Ew mamoste ne] (They are teachers).\nNegative: [ne] comes before the word: [Ez ne tî me] (I am not thirsty), [Em ne heval in] (We are not friends)."
   },
   DE: {
     'bun.title': 'Ez … im: „Ich bin …“',

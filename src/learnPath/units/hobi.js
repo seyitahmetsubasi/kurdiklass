@@ -11,6 +11,9 @@
 
 import text from './hobi.text';
 import guide from './hobi.guide';
+import MORE from './hobi.more';
+import MORE_I18N from './hobi.more.i18n';
+import { addMoreTexts, applyMore } from './moreKit';
 import { makeKit } from './unitKit';
 
 const MUZ = 'muzik';
@@ -160,5 +163,10 @@ const hobi = {
   words: K.words,
   lessons
 };
+
+// Hevokên zêde (2026-12-24; bkz. ./hobi.more.js û ./moreKit.js): pirs û hevokeke neyînî ji bo
+// peyvan, di danasînê de û di rahênanên li dawiya dersan de.
+addMoreTexts(text, MORE, MORE_I18N);
+applyMore(hobi, MORE);
 
 export default hobi;
