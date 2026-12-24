@@ -175,9 +175,10 @@ describe('dengê cihekî (tenê li vî cihî)', () => {
   test('lîsteya hevpar naguhere: her nivîs carekê, Silavdan 4 peyv', () => {
     expect(byId.silavdan.map((i) => i.text)).toEqual(['Beyanîbaş', 'Rojbaş', 'Êvarbaş', 'Şevbaş']);
     const total = Object.values(byId).reduce((n, items) => n + items.length, 0);
-    // 301 heta Malbatê; Jiyana rojane (UNÎTE 4) 233 nivîsên nû zêde dike;
+    // 301 heta Malbatê; Jiyana rojane (UNÎTE 4) 451 nivîsên nû zêde dike
+    // (233 + 218 hevokên zêde: pirs û neyînî ji bo her peyvê);
     // Hobî 116, Hêvî û daxwaz 130, Pêdivî 176 (UNÎTE 5–7).
-    expect(total).toBe(956);
+    expect(total).toBe(1174);
   });
 
   test('dengê cihê tenê li wî cihî lê dide; cihên din dengê hevpar lê didin', () => {
