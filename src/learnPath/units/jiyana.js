@@ -13,6 +13,7 @@
 
 import text from './jiyana.text';
 import guide from './jiyana.guide';
+import MORE from './jiyana.more';
 
 // Nav û karên malbata Barînê (pelê "Karê wan" ê Seyit Ahmet, 2026-12-23): Barîn bijîşk,
 // Çiyager mamoste, Rojîn karker, Roza stranbêj … Hevokên vê unîteyê li gorî wan in.
@@ -694,5 +695,70 @@ const jiyana = {
     }
   ]
 };
+
+// Hevokên zêde (pêşdîtin, 2026-12-24; bkz. ./jiyana.more.js): ji bo her peyvê pirsek û
+// hevokeke neyînî. (1) Di danasîna peyvê de du rêz tên zêdekirin: axaftvanê din dipirse,
+// axaftvanê yekem bi neyînî bersiv dide. (2) Di dawiya her dersê de sê rahênan tên
+// zêdekirin (tenê li dawiyê, da ku cih û dengên heyî yên rahênanan neguherin):
+// du pirsên "bersiva rast hilbijêre" û rêzkirina hevokeke pirsê.
+const MORE_Q = (id) => `zq_${id}`;
+const MORE_N = (id) => `zn_${id}`;
+const otherWho = (who) => (who === 'barin' ? 'ciyager' : 'barin');
+const LANG_COL = { TR: [1, 4], EN: [2, 5] };
+Object.entries(LANG_COL).forEach(([lang, [qi, ni]]) => {
+  const T = text[lang];
+  T.lines = { ...(T.lines || {}) };
+  Object.entries(MORE).forEach(([id, m]) => {
+    T.lines[MORE_Q(id)] = m[qi];
+    T.lines[MORE_N(id)] = m[ni];
+  });
+});
+const moreWords = (s) => s.replace(/[.,!?;:"“”]/g, '').split(/\s+/).filter(Boolean);
+jiyana.lessons.forEach((lesson) => {
+  const ids = [];
+  const speaker = {};
+  lesson.exercises.forEach((e) => {
+    if (e.type !== 'intro' || !MORE[e.word]) return;
+    const a = e.lines[0].who;
+    const b = otherWho(a);
+    speaker[e.word] = { a, b, scene: e.scene };
+    ids.push(e.word);
+    e.lines = [
+      ...e.lines,
+      { who: b, text: MORE[e.word][0], t: MORE_Q(e.word) },
+      { who: a, text: MORE[e.word][3], t: MORE_N(e.word) }
+    ];
+  });
+  if (ids.length < 3) return;
+  const reply = (id, k) => {
+    const { a, b, scene } = speaker[id];
+    const answer = MORE[id][3];
+    const others = ids.filter((x) => x !== id).map((x) => MORE[x][3]);
+    const wrong = [others[k % others.length], others[(k + 2) % others.length]].filter((t, i, arr) => t !== answer && arr.indexOf(t) === i);
+    return {
+      type: 'dialogue',
+      ask: 'reply',
+      scene: { icon: scene.icon, tone: scene.tone, ...(scene.picture ? { picture: scene.picture } : {}) },
+      lines: [{ who: b, text: MORE[id][0], t: MORE_Q(id) }, { who: a, blank: true }],
+      answer,
+      choices: rot([answer, ...wrong], k % 3)
+    };
+  };
+  const first = ids[0];
+  const last = ids[ids.length - 1];
+  // Ji bo rêzkirinê: pirseke yek-hevokî, bê nîşana jêgirtinê, bi kêmî 3 peyvan.
+  const orderable = ids.filter((x) => x !== first && x !== last && !/["“”]/.test(MORE[x][0]) && (MORE[x][0].match(/[.!?]/g) || []).length === 1 && moreWords(MORE[x][0]).length >= 3);
+  const oid = orderable[Math.floor(orderable.length / 2)];
+  lesson.exercises.push(reply(first, 0));
+  if (oid) {
+    const own = new Set(moreWords(MORE[oid][0]).map((w) => w.toLocaleLowerCase('tr')));
+    const pool = ids
+      .filter((x) => x !== oid)
+      .flatMap((x) => moreWords(MORE[x][0]))
+      .filter((w, i, arr) => w.length > 1 && !own.has(w.toLocaleLowerCase('tr')) && arr.indexOf(w) === i);
+    lesson.exercises.push({ type: 'order', word: oid, text: MORE[oid][0], t: MORE_Q(oid), extra: [pool[0], pool[3] || pool[1]].filter(Boolean) });
+  }
+  lesson.exercises.push(reply(last, 1));
+});
 
 export default jiyana;
