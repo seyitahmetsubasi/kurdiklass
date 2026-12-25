@@ -110,7 +110,7 @@ const W = [
   // Dem û demsal (roj, hefte, meh, sal)
   ['dusem', 'duşem', ['du', 'şem'], '📅', 'Îro ___ e, sibê sêşem e.'],
   ['sesem', 'sêşem', ['sê', 'şem'], '📅', 'Piştî duşemê ___ tê.'],
-  ['carsem', 'çarşem', ['çar', 'şem'], '📅', 'Roja ___ê dersa me ya kurdî heye.'],
+  ['carsem', 'çarşem', ['çar', 'şem'], '📅', 'Roja ___ê dersa me ya anatomiyê heye.'],
   ['pencsem', 'pêncşem', ['pênc', 'şem'], '📅', 'Roja ___ê Barîn diçe sûkê.'],
   ['ini', 'înî', ['î', 'nî'], '📅', 'Piştî pêncşemê ___ tê.'],
   ['semi', 'şemî', ['şe', 'mî'], '📅', 'Roja ___yê em diçin gund.'],
@@ -209,7 +209,7 @@ const STORY = [
   { who: 'ciyager', text: 'Tu îro diçî ku derê?', t: 'd7' },
   { who: 'barin', text: 'Ez diçim zanîngehê. Dersên min heta saet pêncan in. Tu?', t: 'd8' },
   { who: 'ciyager', text: 'Ez jî diçim zanîngehê. Dersên min saet di heştan de dest pê dikin.', t: 'd9' },
-  { who: 'barin', text: 'Êvarê tu têyî kursa kurdî?', t: 'd10' },
+  { who: 'barin', text: 'Êvarê tu têyî kursa îspanyolî?', t: 'd10' },
   { who: 'ciyager', text: 'Belê, ez têm. Hewa pir sar e, ne wisa?', t: 'd11' },
   { who: 'barin', text: 'Belê, zivistan e. Va ye, otobûs tê!', t: 'd12' }
 ];
