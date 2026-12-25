@@ -5,7 +5,7 @@
 const MORE = {
   // Û, an, lê
   u: ['Welat û Roza jî xwişk û bira ne?', 'Welat ve Roza da kardeş mi?', 'Are Welat and Roza brother and sister too?', 'Na, ew ne xwişk û bira ne, ew pismam û dotmam in.', 'Hayır, kardeş değiller, amca çocukları.', "No, they aren't brother and sister, they're cousins."],
-  an: ['Tu bi otobûsê diçî zanîngehê an bi duçerxeyê?', 'Üniversiteye otobüsle mi gidiyorsun yoksa bisikletle mi?', 'Do you go to university by bus or by bike?', 'Ez ne bi otobûsê diçim, ne jî bi duçerxeyê; ez dimeşim.', 'Ne otobüsle gidiyorum ne de bisikletle; yürüyorum.', "I go neither by bus nor by bike; I walk."],
+  an: ['Tu bi otobûsê diçî zanîngehê an bi duçerxeyê?', 'Üniversiteye otobüsle mi gidiyorsun yoksa bisikletle mi?', 'Do you go to university by bus or by bike?', 'Ez ne bi duçerxeyê, bi otobûsê diçim.', 'Bisikletle değil, otobüsle gidiyorum.', "I don't go by bike, I go by bus."],
   le: ['Tu sibê dikarî werî konserê?', 'Yarın konsere gelebilir misin?', 'Can you come to the concert tomorrow?', 'Na, ez nikarim werim, lê Rojîn tê.', 'Hayır, gelemem, ama Rojîn geliyor.', "No, I can't come, but Rojîn is coming."],
   lebele: ['Tu ji tenîsê hez dikî?', 'Tenisi sever misin?', 'Do you like tennis?', 'Na, ez ji tenîsê hez nakim, lê belê ez ji futbolê hez dikim.', 'Hayır, tenisi sevmem, ama futbolu severim.', "No, I don't like tennis, but I do like football."],
   // Ji ber ku

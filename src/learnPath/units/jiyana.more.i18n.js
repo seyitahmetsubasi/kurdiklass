@@ -65,7 +65,7 @@ const MORE_I18N = {
   ],
   "te": [
    "Kommst du auch am Abend nach Hause?",
-   "Nein, ich komme nicht am Abend nach Hause, ich komme in der Nacht."
+   "Nein, ich komme nicht am Abend nach Hause, ich komme am späten Nachmittag."
   ],
   "dixebite": [
    "Arbeitest du auch am Flughafen?",
@@ -204,7 +204,7 @@ const MORE_I18N = {
    "Nein, wir sind nicht auf dem Schulhof, wir sind im Klassenzimmer."
   ],
   "xwendekar": [
-   "Sind in deiner Klasse dreißig Schüler?",
+   "Sind in unserer Klasse dreißig Schüler?",
    "Nein, es sind nicht dreißig Schüler, es sind zwanzig."
   ],
   "texte": [
@@ -503,7 +503,7 @@ const MORE_I18N = {
   ],
   "te": [
    "Toi aussi, tu rentres à la maison le soir ?",
-   "Non, je ne rentre pas le soir, je rentre la nuit."
+   "Non, je ne rentre pas le soir, je rentre en fin d’après-midi."
   ],
   "dixebite": [
    "Tu travailles aussi à l’aéroport ?",
@@ -642,7 +642,7 @@ const MORE_I18N = {
    "Non, nous ne sommes pas dans la cour, nous sommes en classe."
   ],
   "xwendekar": [
-   "Il y a trente élèves dans ta classe ?",
+   "Il y a trente élèves dans notre classe ?",
    "Non, il n’y a pas trente élèves, il y en a vingt."
   ],
   "texte": [
@@ -941,7 +941,7 @@ const MORE_I18N = {
   ],
   "te": [
    "Anche tu torni a casa la sera?",
-   "No, non torno a casa la sera, torno di notte."
+   "No, non torno a casa la sera, torno nel tardo pomeriggio."
   ],
   "dixebite": [
    "Lavori anche tu all’aeroporto?",
@@ -1080,7 +1080,7 @@ const MORE_I18N = {
    "No, non siamo nel cortile, siamo in classe."
   ],
   "xwendekar": [
-   "Nella tua classe ci sono trenta studenti?",
+   "Nella nostra classe ci sono trenta studenti?",
    "No, non ci sono trenta studenti, ce ne sono venti."
   ],
   "texte": [
@@ -1379,7 +1379,7 @@ const MORE_I18N = {
   ],
   "te": [
    "هل تأتي إلى البيت في المساء أيضًا؟",
-   "لا، لا آتي إلى البيت في المساء، آتي في الليل."
+   "لا، لا آتي إلى البيت في المساء، آتي بعد العصر."
   ],
   "dixebite": [
    "هل تعمل أنت أيضًا في المطار؟",
@@ -1518,7 +1518,7 @@ const MORE_I18N = {
    "لا، لسنا في الفناء، نحن في الصف."
   ],
   "xwendekar": [
-   "هل في صفك ثلاثون طالبًا؟",
+   "هل في صفنا ثلاثون طالبًا؟",
    "لا، ليس فيه ثلاثون طالبًا، فيه عشرون طالبًا."
   ],
   "texte": [
@@ -1816,8 +1816,8 @@ const MORE_I18N = {
    "نه، ما امروز به بازار نمی‌رویم."
   ],
   "te": [
-   "تو هم عصر به خانه می‌آیی؟",
-   "نه، عصر به خانه نمی‌آیم، شب می‌آیم."
+   "تو هم غروب به خانه می‌آیی؟",
+   "نه، غروب به خانه نمی‌آیم، بعدازظهر می‌آیم."
   ],
   "dixebite": [
    "تو هم در فرودگاه کار می‌کنی؟",
@@ -1956,7 +1956,7 @@ const MORE_I18N = {
    "نه، ما در حیاط نیستیم، در کلاس هستیم."
   ],
   "xwendekar": [
-   "در کلاست سی دانش‌آموز هست؟",
+   "در کلاس ما سی دانش‌آموز هست؟",
    "نه، سی دانش‌آموز نیست، بیست دانش‌آموز هست."
   ],
   "texte": [
@@ -2255,7 +2255,7 @@ const MORE_I18N = {
   ],
   "te": [
    "تۆش ئێواران دێیتەوە ماڵەوە؟",
-   "نا، من ئێواران نایەمەوە ماڵەوە، شەو دێمەوە."
+   "نا، من ئێواران نایەمەوە ماڵەوە، دەمەو ئێوارە دێمەوە."
   ],
   "dixebite": [
    "تۆش لە فڕۆکەخانە کار دەکەیت؟",
@@ -2394,7 +2394,7 @@ const MORE_I18N = {
    "نا، ئێمە لە حەوشە نین، لە پۆلداین."
   ],
   "xwendekar": [
-   "لە پۆلەکەتدا سی خوێندکار هەن؟",
+   "لە پۆلەکەماندا سی خوێندکار هەن؟",
    "نا، سی خوێندکار نین، بیست خوێندکار هەن."
   ],
   "texte": [
@@ -2693,7 +2693,7 @@ const MORE_I18N = {
   ],
   "te": [
    "Ti zî şan yena keye?",
-   "Nê, ez şan nêyena keye, ez şewe yena."
+   "Nê, ez şan nêyena keye, ez êre yena."
   ],
   "dixebite": [
    "Ti zî balafirgeh de xebitîyena?",
@@ -2832,7 +2832,7 @@ const MORE_I18N = {
    "Nê, ma hewş de nîyê, ma sinif de yê."
   ],
   "xwendekar": [
-   "Sinifê to de hîris wendekarî estê?",
+   "Sinifê ma de hîris wendekarî estê?",
    "Nê, hîris wendekarî çin ê, vîst wendekarî estê."
   ],
   "texte": [

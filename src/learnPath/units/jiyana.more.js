@@ -23,7 +23,7 @@ const MORE = {
   dixwe: ['Rojîn jî taştê dixwe?', 'Rojîn de kahvaltı ediyor mu?', 'Does Rojîn have breakfast too?', 'Na, Rojîn taştê naxwe, ew tenê şîr vedixwe.', 'Hayır, Rojîn kahvaltı etmiyor, sadece süt içiyor.', "No, Rojîn doesn't have breakfast, she only drinks milk."],
   vedixwe: ['Dapîr qehweyê jî vedixwe?', 'Nine kahve de içiyor mu?', 'Does Grandma drink coffee too?', 'Na, ew qehweyê venaxwe.', 'Hayır, kahve içmiyor.', "No, she doesn't drink coffee."],
   dicin: ['Hûn jî diçin sûkê?', 'Siz de çarşıya gidiyor musunuz?', 'Are you going to the market too?', 'Na, em îro naçin sûkê.', 'Hayır, bugün çarşıya gitmiyoruz.', "No, we aren't going to the market today."],
-  te: ['Tu jî êvarê têyî malê?', 'Sen de akşam mı eve geliyorsun?', 'Do you come home in the evening too?', 'Na, ez êvarê nayêm malê, ez bi şev têm.', 'Hayır, akşam eve gelmiyorum, gece geliyorum.', "No, I don't come home in the evening, I come at night."],
+  te: ['Tu jî êvarê têyî malê?', 'Sen de akşam mı eve geliyorsun?', 'Do you come home in the evening too?', 'Na, ez êvarê nayêm malê, ez berêvarê têm.', 'Hayır, akşam eve gelmiyorum, ikindi vakti geliyorum.', "No, I don't come home in the evening, I come in the late afternoon."],
   dixebite: ['Tu jî li balafirgehê dixebitî?', 'Sen de havalimanında mı çalışıyorsun?', 'Do you work at the airport too?', 'Na, ez li balafirgehê naxebitim, ez xwendekar im.', 'Hayır, havalimanında çalışmıyorum, öğrenciyim.', "No, I don't work at the airport, I'm a student."],
   // Li malê û li derve
   dixwine: ['Tu jî pirtûkê dixwînî?', 'Sen de kitap okuyor musun?', 'Are you reading a book too?', 'Na, ez niha naxwînim.', 'Hayır, şimdi okumuyorum.', "No, I'm not reading now."],
@@ -63,7 +63,7 @@ const MORE = {
   maqes: ['Maqes li ser maseyê ye?', 'Makas masanın üstünde mi?', 'Are the scissors on the table?', 'Na, maqes ne li ser maseyê ye.', 'Hayır, makas masanın üstünde değil.', "No, the scissors aren't on the table."],
   // Li polê
   pol: ['Hûn li hewşê ne?', 'Bahçede misiniz?', 'Are you in the schoolyard?', 'Na, em ne li hewşê ne, em li polê ne.', 'Hayır, bahçede değiliz, sınıftayız.', "No, we aren't in the schoolyard, we're in the classroom."],
-  xwendekar: ['Di pola te de sî xwendekar hene?', 'Sınıfında otuz öğrenci var mı?', 'Are there thirty students in your class?', 'Na, sî xwendekar tune ne, bîst xwendekar hene.', 'Hayır, otuz öğrenci yok, yirmi öğrenci var.', 'No, there aren\'t thirty students, there are twenty.'],
+  xwendekar: ['Di pola me de sî xwendekar hene?', 'Sınıfımızda otuz öğrenci var mı?', 'Are there thirty students in our class?', 'Na, sî xwendekar tune ne, bîst xwendekar hene.', 'Hayır, otuz öğrenci yok, yirmi öğrenci var.', 'No, there aren\'t thirty students, there are twenty.'],
   texte: ['Xwendekar jî li ser texteyê dinivîsin?', 'Öğrenciler de tahtaya mı yazıyor?', 'Do the students write on the board too?', 'Na, ew li ser texteyê nanivîsin, ew li ser lênûskan dinivîsin.', 'Hayır, tahtaya yazmıyorlar, defterlere yazıyorlar.', "No, they don't write on the board, they write in notebooks."],
   tebesir: ['Tebeşîr sor e?', 'Tebeşir kırmızı mı?', 'Is the chalk red?', 'Na, tebeşîr ne sor e, spî ye.', 'Hayır, tebeşir kırmızı değil, beyaz.', "No, the chalk isn't red, it's white."],
   nexse: ['Nexşe li ser maseyê ye?', 'Harita masanın üstünde mi?', 'Is the map on the table?', 'Na, nexşe ne li ser maseyê ye, li dîwarê polê ye.', 'Hayır, harita masanın üstünde değil, sınıfın duvarında.', "No, the map isn't on the table, it's on the classroom wall."],

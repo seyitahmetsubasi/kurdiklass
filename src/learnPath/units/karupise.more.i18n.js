@@ -41,12 +41,12 @@ const MORE_I18N = {
    "Nein, nicht zehn, es gibt neun Orangen."
   ],
   "deh": [
-   "Gibt es an der Schule elf Lehrer?",
+   "Gibt es in unserem Fachbereich elf Lehrer?",
    "Nein, nicht elf, es gibt zehn Lehrer."
   ],
   "yazdeh": [
    "Gibt es in der Klasse elf Schüler?",
-   "Nein, nicht elf, es gibt einundzwanzig Schüler."
+   "Nein, nicht elf, es gibt zwanzig Schüler."
   ],
   "dozdeh": [
    "Ist es zwölf Uhr?",
@@ -155,12 +155,12 @@ const MORE_I18N = {
    "Non, pas dix, il y a neuf oranges."
   ],
   "deh": [
-   "Il y a onze professeurs à l’école ?",
+   "Il y a onze professeurs dans notre département ?",
    "Non, pas onze, il y a dix professeurs."
   ],
   "yazdeh": [
    "Il y a onze élèves dans la classe ?",
-   "Non, pas onze, il y a vingt et un élèves."
+   "Non, pas onze, il y a vingt élèves."
   ],
   "dozdeh": [
    "Il est douze heures ?",
@@ -269,12 +269,12 @@ const MORE_I18N = {
    "No, non dieci, ci sono nove arance."
   ],
   "deh": [
-   "Ci sono undici insegnanti a scuola?",
+   "Nel nostro dipartimento ci sono undici insegnanti?",
    "No, non undici, ci sono dieci insegnanti."
   ],
   "yazdeh": [
    "Ci sono undici studenti in classe?",
-   "No, non undici, ci sono ventuno studenti."
+   "No, non undici, ci sono venti studenti."
   ],
   "dozdeh": [
    "Sono le dodici?",
@@ -383,12 +383,12 @@ const MORE_I18N = {
    "لا، ليست عشرًا، هنا تسع برتقالات."
   ],
   "deh": [
-   "هل في المدرسة أحد عشر معلمًا؟",
+   "هل في قسمنا أحد عشر معلمًا؟",
    "لا، ليسوا أحد عشر، هناك عشرة معلمين."
   ],
   "yazdeh": [
    "هل في الصف أحد عشر طالبًا؟",
-   "لا، ليسوا أحد عشر، هناك واحد وعشرون طالبًا."
+   "لا، ليسوا أحد عشر، هناك عشرون طالبًا."
   ],
   "dozdeh": [
    "هل الساعة الثانية عشرة؟",
@@ -497,12 +497,12 @@ const MORE_I18N = {
    "نه، ده تا نیست، نُه پرتقال هست."
   ],
   "deh": [
-   "در مدرسه یازده معلم هست؟",
+   "در رشتهٔ ما یازده استاد هست؟",
    "نه، یازده نفر نیستند، ده معلم هست."
   ],
   "yazdeh": [
    "در کلاس یازده دانش‌آموز هست؟",
-   "نه، یازده نفر نیستند، بیست و یک دانش‌آموز هست."
+   "نه، یازده نفر نیستند، بیست دانش‌آموز هست."
   ],
   "dozdeh": [
    "ساعت دوازده است؟",
@@ -611,12 +611,12 @@ const MORE_I18N = {
    "نا، دە نین، نۆ پرتەقاڵ هەن."
   ],
   "deh": [
-   "لە قوتابخانەکە یازدە مامۆستا هەن؟",
+   "لە بەشەکەماندا یازدە مامۆستا هەن؟",
    "نا، یازدە نین، دە مامۆستا هەن."
   ],
   "yazdeh": [
    "لە پۆلەکەدا یازدە خوێندکار هەن؟",
-   "نا، یازدە نین، بیست و یەک خوێندکار هەن."
+   "نا، یازدە نین، بیست خوێندکار هەن."
   ],
   "dozdeh": [
    "کاتژمێر دوازدەیە؟",
@@ -725,12 +725,12 @@ const MORE_I18N = {
    "Nê, des nîyê, new portaqalî estê."
   ],
   "deh": [
-   "Mekteb de yewendes malimî estê?",
+   "Beşê ma de yewendes malimî estê?",
    "Nê, yewendes nîyê, des malimî estê."
   ],
   "yazdeh": [
    "Sinif de yewendes wendekarî estê?",
-   "Nê, yewendes nîyê, vîst û yew wendekarî estê."
+   "Nê, yewendes nîyê, vîst wendekarî estê."
   ],
   "dozdeh": [
    "Saet diwês a?",

@@ -10,7 +10,7 @@ const MORE_I18N = {
   ],
   "an": [
    "Fährst du mit dem Bus oder mit dem Fahrrad zur Uni?",
-   "Ich fahre weder mit dem Bus noch mit dem Fahrrad; ich gehe zu Fuß."
+   "Ich fahre nicht mit dem Fahrrad, ich fahre mit dem Bus."
   ],
   "le": [
    "Kannst du morgen zum Konzert kommen?",
@@ -44,7 +44,7 @@ const MORE_I18N = {
   ],
   "an": [
    "Tu vas à l’université en bus ou à vélo ?",
-   "Je n’y vais ni en bus ni à vélo ; j’y vais à pied."
+   "Je n’y vais pas à vélo, j’y vais en bus."
   ],
   "le": [
    "Tu peux venir au concert demain ?",
@@ -78,7 +78,7 @@ const MORE_I18N = {
   ],
   "an": [
    "Vai all’università in autobus o in bici?",
-   "Non ci vado né in autobus né in bici; vado a piedi."
+   "Non ci vado in bici, ci vado in autobus."
   ],
   "le": [
    "Puoi venire al concerto domani?",
@@ -112,7 +112,7 @@ const MORE_I18N = {
   ],
   "an": [
    "هل تذهب إلى الجامعة بالحافلة أم بالدراجة؟",
-   "لا أذهب بالحافلة ولا بالدراجة؛ أذهب ماشيًا."
+   "لا أذهب بالدراجة، أذهب بالحافلة."
   ],
   "le": [
    "هل تستطيع أن تأتي إلى الحفلة الموسيقية غدًا؟",
@@ -146,7 +146,7 @@ const MORE_I18N = {
   ],
   "an": [
    "با اتوبوس به دانشگاه می‌روی یا با دوچرخه؟",
-   "نه با اتوبوس می‌روم، نه با دوچرخه؛ پیاده می‌روم."
+   "با دوچرخه نمی‌روم، با اتوبوس می‌روم."
   ],
   "le": [
    "فردا می‌توانی به کنسرت بیایی؟",
@@ -180,7 +180,7 @@ const MORE_I18N = {
   ],
   "an": [
    "بە پاس دەچیتە زانکۆ یان بە پاسکیل؟",
-   "نە بە پاس دەچم، نە بە پاسکیل؛ بە پێ دەڕۆم."
+   "بە پاسکیل ناچم، بە پاس دەچم."
   ],
   "le": [
    "سبەینێ دەتوانیت بێیتە کۆنسێرتەکە؟",
@@ -214,7 +214,7 @@ const MORE_I18N = {
   ],
   "an": [
    "Ti bi otobus şina zanîngeh yan bi bîsiklete?",
-   "Ez ne bi otobus şina, ne zî bi bîsiklete; ez peyatî şina."
+   "Ez bi bîsiklete nêşina, bi otobus şina."
   ],
   "le": [
    "Ti eşkena meşte bêrê konser?",
