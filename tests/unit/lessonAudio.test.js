@@ -186,8 +186,8 @@ describe('dengê cihekî (tenê li vî cihî)', () => {
     // (233 + 218 hevokên zêde: pirs û neyînî ji bo her peyvê);
     // Hobî 116, Hêvî û daxwaz 130, Pêdivî 176 (UNÎTE 5–7).
     // Hevokên zêde yên unîteyên din (2026-12-24, moreKit): 442 nivîsên nû.
-    // Hevnasîn ders 4 (2026-12-25): Delal rêza «Navê min Delal e. Navê te çi ye?» zêde dike.
-    expect(total).toBe(1617);
+    // Hevnasîn (2026-12-25): rêza Çiyager a naskirinê bû ya Delalê, hejmar wek xwe ye.
+    expect(total).toBe(1616);
   });
 
   test('dengê cihê tenê li wî cihî lê dide; cihên din dengê hevpar lê didin', () => {

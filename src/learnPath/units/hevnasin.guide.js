@@ -13,7 +13,7 @@ const tips = [
   },
   {
     id: 'ezafe',
-    examples: [{ ku: 'Navê min Çiyager e.' }, { ku: 'Ev pirtûka me ye.' }, { ku: 'Ew mamosteya me ye.' }]
+    examples: [{ ku: 'Navê min Delal e.' }, { ku: 'Ev pirtûka me ye.' }, { ku: 'Ew mamosteya me ye.' }]
   },
   {
     id: 'kes',
