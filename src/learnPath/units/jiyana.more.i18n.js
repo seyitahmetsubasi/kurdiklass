@@ -52,8 +52,8 @@ const MORE_I18N = {
    "Nein, morgens wasche ich es nicht, ich wasche es abends."
   ],
   "dixwe": [
-   "Frühstückt Rojîn auch?",
-   "Nein, Rojîn frühstückt nicht, sie trinkt nur Milch."
+   "Frühstückst du auch?",
+   "Nein, ich frühstücke nicht, ich trinke nur Tee."
   ],
   "vedixwe": [
    "Trinkt Oma auch Kaffee?",
@@ -490,8 +490,8 @@ const MORE_I18N = {
    "Non, je ne le lave pas le matin, je le lave le soir."
   ],
   "dixwe": [
-   "Rojîn prend aussi son petit-déjeuner ?",
-   "Non, Rojîn ne prend pas de petit-déjeuner, elle boit seulement du lait."
+   "Tu prends aussi un petit-déjeuner ?",
+   "Non, je ne prends pas de petit-déjeuner, je bois seulement du thé."
   ],
   "vedixwe": [
    "Mamie boit aussi du café ?",
@@ -928,8 +928,8 @@ const MORE_I18N = {
    "No, non me lo lavo la mattina, me lo lavo la sera."
   ],
   "dixwe": [
-   "Anche Rojîn fa colazione?",
-   "No, Rojîn non fa colazione, beve solo il latte."
+   "Anche tu fai colazione?",
+   "No, non faccio colazione, bevo solo il tè."
   ],
   "vedixwe": [
    "Anche la nonna beve il caffè?",
@@ -1366,8 +1366,8 @@ const MORE_I18N = {
    "لا، لا أغسله في الصباح، أغسله في المساء."
   ],
   "dixwe": [
-   "هل تتناول روجين الفطور أيضًا؟",
-   "لا، روجين لا تتناول الفطور، تشرب الحليب فقط."
+   "هل تتناول الفطور أنت أيضًا؟",
+   "لا، لا أتناول الفطور، أشرب الشاي فقط."
   ],
   "vedixwe": [
    "هل تشرب الجدة القهوة أيضًا؟",
@@ -1804,8 +1804,8 @@ const MORE_I18N = {
    "نه، صبح نمی‌شویم، عصر می‌شویم."
   ],
   "dixwe": [
-   "روژین هم صبحانه می‌خورد؟",
-   "نه، روژین صبحانه نمی‌خورد، فقط شیر می‌نوشد."
+   "تو هم صبحانه می‌خوری؟",
+   "نه، صبحانه نمی‌خورم، فقط چای می‌نوشم."
   ],
   "vedixwe": [
    "مادربزرگ قهوه هم می‌نوشد؟",
@@ -2242,8 +2242,8 @@ const MORE_I18N = {
    "نا، بەیانیان نایشۆم، ئێواران دەیشۆم."
   ],
   "dixwe": [
-   "ڕۆژینیش نانی بەیانی دەخوات؟",
-   "نا، ڕۆژین نانی بەیانی ناخوات، تەنها شیر دەخواتەوە."
+   "تۆش نانی بەیانی دەخۆیت؟",
+   "نا، نانی بەیانی ناخۆم، تەنها چا دەخۆمەوە."
   ],
   "vedixwe": [
    "داپیرە قاوەش دەخواتەوە؟",
@@ -2680,8 +2680,8 @@ const MORE_I18N = {
    "Nê, ez sodir nêşuwena, ez şan şuwena."
   ],
   "dixwe": [
-   "Rojîne zî taştê wena?",
-   "Nê, Rojîne taştê nêwena, a tena şit şimena."
+   "Ti zî taştê wena?",
+   "Nê, ez taştê nêwena, tena çay şimena."
   ],
   "vedixwe": [
    "Dapîre qehwe zî şimena?",

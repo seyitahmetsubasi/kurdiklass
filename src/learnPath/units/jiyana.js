@@ -271,7 +271,7 @@ const jiyana = {
         intro('radibim', 'barin', 'morning'),
         intro('diso', 'ciyager', 'morning'),
         tr('ku-x', 'radibim', ['diso', 'dixwe'], 1),
-        intro('dixwe', 'barin', 'morning'),
+        intro('dixwe', 'ciyager', 'morning'),
         intro('vedixwe', 'barin', 'morning'),
         fill('radibim', ['dixwe', 'diso'], 0),
         fill('diso', ['vedixwe', 'radibim'], 2),
@@ -326,7 +326,7 @@ const jiyana = {
       title: 'Karên rojane',
       icon: '🧺',
       exercises: [
-        intro('dikire', 'barin'),
+        intro('dikire', 'ciyager'),
         intro('dide', 'ciyager'),
         intro('vedike', 'barin'),
         tr('ku-x', 'vedike', ['dikire', 'dide'], 1),

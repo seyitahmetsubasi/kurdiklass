@@ -20,7 +20,7 @@ const MORE = {
   // Sibeha min
   radibim: ['Tu roja yekşemê jî zû radibî?', 'Pazar günü de erken mi kalkıyorsun?', 'Do you get up early on Sunday too?', 'Na, roja yekşemê ez zû ranabim.', 'Hayır, pazar günü erken kalkmıyorum.', "No, I don't get up early on Sunday."],
   diso: ['Tu jî sibehê serçavên xwe dişoyî?', 'Sen de sabah yüzünü yıkıyor musun?', 'Do you wash your face in the morning too?', 'Na, ez sibehê naşom, ez êvarê dişom.', 'Hayır, sabah yıkamıyorum, akşam yıkıyorum.', "No, I don't wash it in the morning, I wash it in the evening."],
-  dixwe: ['Rojîn jî taştê dixwe?', 'Rojîn de kahvaltı ediyor mu?', 'Does Rojîn have breakfast too?', 'Na, Rojîn taştê naxwe, ew tenê şîr vedixwe.', 'Hayır, Rojîn kahvaltı etmiyor, sadece süt içiyor.', "No, Rojîn doesn't have breakfast, she only drinks milk."],
+  dixwe: ['Tu jî taştê dixwî?', 'Sen de kahvaltı ediyor musun?', 'Do you have breakfast too?', 'Na, ez taştê naxwim, tenê çayê vedixwim.', 'Hayır, kahvaltı etmiyorum, sadece çay içiyorum.', "No, I don't have breakfast, I only drink tea."],
   vedixwe: ['Dapîr qehweyê jî vedixwe?', 'Nine kahve de içiyor mu?', 'Does Grandma drink coffee too?', 'Na, ew qehweyê venaxwe.', 'Hayır, kahve içmiyor.', "No, she doesn't drink coffee."],
   dicin: ['Hûn jî diçin sûkê?', 'Siz de çarşıya gidiyor musunuz?', 'Are you going to the market too?', 'Na, em îro naçin sûkê.', 'Hayır, bugün çarşıya gitmiyoruz.', "No, we aren't going to the market today."],
   te: ['Tu jî êvarê têyî malê?', 'Sen de akşam mı eve geliyorsun?', 'Do you come home in the evening too?', 'Na, ez êvarê nayêm malê, ez berêvarê têm.', 'Hayır, akşam eve gelmiyorum, ikindi vakti geliyorum.', "No, I don't come home in the evening, I come in the late afternoon."],
