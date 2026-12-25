@@ -72,9 +72,9 @@ const hevnasin = {
           word: 'nav',
           scene: scene('nav', '🪪'),
           lines: [
-            { who: 'ciyager', text: 'Navê min Çiyager e. Navê te çi ye?', t: 'd2' },
+            { who: 'delal', text: 'Navê min Delal e. Navê te çi ye?', t: 'd2d' },
             { who: 'barin', text: 'Navê min Barîn e.', t: 'd3' },
-            { who: 'ciyager', text: 'Ev nav pir xweş e.', s: 'nav' }
+            { who: 'delal', text: 'Ev nav pir xweş e.', s: 'nav' }
           ]
         },
         { type: 'translate', dir: 'ku-x', word: 'nav', options: ['bajar', 'nav', 'heval'] },
@@ -90,9 +90,9 @@ const hevnasin = {
           word: 'bajar',
           scene: scene('bajar', '🏙️'),
           lines: [
-            { who: 'ciyager', text: 'Tu ji ku derê yî?', t: 'd4' },
+            { who: 'delal', text: 'Tu ji ku derê yî?', t: 'd4' },
             { who: 'barin', text: 'Ez ji Semsûrê me.', t: 'amed' },
-            { who: 'ciyager', text: 'Ev bajar mezin e.', s: 'bajar' }
+            { who: 'delal', text: 'Ev bajar mezin e.', s: 'bajar' }
           ]
         },
         { type: 'fill', word: 'nav', options: ['nav', 'bajar', 'heval'] },
@@ -307,7 +307,7 @@ const hevnasin = {
           type: 'dialogue',
           ask: 'reply',
           lines: [
-            { who: 'ciyager', text: 'Navê min Çiyager e. Navê te çi ye?', t: 'd2' },
+            { who: 'delal', text: 'Navê min Delal e. Navê te çi ye?', t: 'd2d' },
             { who: 'barin', blank: true }
           ],
           answer: 'Navê min Barîn e.',
