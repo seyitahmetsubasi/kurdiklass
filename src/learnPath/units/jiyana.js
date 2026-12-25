@@ -92,7 +92,7 @@ const W = [
   ['kaxez', 'kaxez', ['ka', 'xez'], '📄', 'Ji kerema xwe pelek ___ bide min.'],
   ['maqes', 'maqes', ['ma', 'qes'], '✂️', 'Barîn kaxezê bi ___ê dibire.'],
   ['zeliqok', 'zeliqok', ['ze', 'li', 'qok'], '🧴', '___ li ser maseyê ye.'],
-  ['texte', 'texte', ['tex', 'te'], '🟩', 'Mamoste li ser ___yê dinivîse.'],
+  ['texte', 'texte', ['tex', 'te'], '🟩', 'Mamoste li ser ___yî dinivîse.'],
   ['tebesir', 'tebeşîr', ['te', 'be', 'şîr'], '🖍️', 'Di destê mamoste de ___ heye.'],
   ['nexse', 'nexşe', ['nex', 'şe'], '🗺️', 'Li dîwarê polê ___ya cîhanê heye.'],
   ['mase', 'mase', ['ma', 'se'], '🪵', 'Pirtûk li ser ___yê ye.'],

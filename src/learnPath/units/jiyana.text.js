@@ -64,7 +64,7 @@ const text = {
       maqes: 'Amûra ku kaxez an qumaş pê tê birîn',
       zeliqok: 'Tiştê ku kaxezan bi hev ve dizeliqîne',
       texte: 'Tabloya polê ya ku mamoste li ser dinivîse',
-      tebesir: 'Tiştê spî yê ku pê li ser texteyê tê nivîsandin',
+      tebesir: 'Tiştê spî yê ku pê li ser texteyî tê nivîsandin',
       nexse: 'Wêneyê welat û deryayan li ser kaxezê',
       mase: 'Tiştê ku mirov li ber rûdine û li ser dinivîse',
       kursi: 'Tiştê ku mirov li ser rûdine',
