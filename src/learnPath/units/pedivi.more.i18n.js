@@ -206,7 +206,7 @@ const MORE_I18N = {
   ],
   "kurtek": [
    "Kauft Papa seine Hemden auf dem Markt?",
-   "Nein, Papa kauft keine Hemden auf dem Markt, Mama näht sie für ihn."
+   "Nein, Papa kauft keine Hemden auf dem Markt, Oma näht sie für ihn."
   ],
   "pantol": [
    "Ist dir diese Hose zu groß?",
@@ -524,7 +524,7 @@ const MORE_I18N = {
   ],
   "kurtek": [
    "Papa achète ses chemises au marché ?",
-   "Non, papa n’achète pas de chemises au marché, maman les coud pour lui."
+   "Non, papa n’achète pas de chemises au marché, mamie les coud pour lui."
   ],
   "pantol": [
    "Ce pantalon est trop grand pour toi ?",
@@ -842,7 +842,7 @@ const MORE_I18N = {
   ],
   "kurtek": [
    "Papà compra le sue camicie al mercato?",
-   "No, papà non compra le camicie al mercato, gliele cuce la mamma."
+   "No, papà non compra le camicie al mercato, gliele cuce la nonna."
   ],
   "pantol": [
    "Questi pantaloni ti stanno grandi?",
@@ -1160,7 +1160,7 @@ const MORE_I18N = {
   ],
   "kurtek": [
    "هل يشتري الأب قمصانه من السوق؟",
-   "لا، الأب لا يشتري القمصان من السوق، الأم تخيطها له."
+   "لا، الأب لا يشتري القمصان من السوق، الجدة تخيطها له."
   ],
   "pantol": [
    "هل هذا البنطال كبير عليك؟",
@@ -1478,7 +1478,7 @@ const MORE_I18N = {
   ],
   "kurtek": [
    "پدر پیراهن‌هایش را از بازار می‌خرد؟",
-   "نه، پدر پیراهن از بازار نمی‌خرد، مادر برایش می‌دوزد."
+   "نه، پدر پیراهن از بازار نمی‌خرد، مادربزرگ برایش می‌دوزد."
   ],
   "pantol": [
    "این شلوار برایت بزرگ است؟",
@@ -1796,7 +1796,7 @@ const MORE_I18N = {
   ],
   "kurtek": [
    "باوک کراسەکانی لە بازاڕ دەکڕێت؟",
-   "نا، باوک کراس لە بازاڕ ناکڕێت، دایک بۆی دروست دەکات."
+   "نا، باوک کراس لە بازاڕ ناکڕێت، داپیرە بۆی دەدوورێت."
   ],
   "pantol": [
    "ئەم پانتۆڵە بۆ تۆ گەورەیە؟",
@@ -2114,7 +2114,7 @@ const MORE_I18N = {
   ],
   "kurtek": [
    "Pî işliganê xo çarşî ra herîneno?",
-   "Nê, pî işligan çarşî ra nêherîneno, maye ey rê virazena."
+   "Nê, pî işligan çarşî ra nêherîneno, dapîre ey rê dirûna."
   ],
   "pantol": [
    "No pantol to rê gird o?",

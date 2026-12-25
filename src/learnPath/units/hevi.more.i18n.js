@@ -169,7 +169,7 @@ const MORE_I18N = {
    "Nein, sie sollen nicht kommen, das Haus ist klein."
   ],
   "bine2": [
-   "Soll Roza auch ihre Gitarre mitbringen?",
+   "Soll Avesta auch ihre Gitarre mitbringen?",
    "Nein, das ist nicht nötig, sie singt nur."
   ],
   "dizane": [
@@ -407,7 +407,7 @@ const MORE_I18N = {
    "Non, ils ne doivent pas venir, la maison est petite."
   ],
   "bine2": [
-   "Roza doit apporter sa guitare aussi ?",
+   "Avesta doit apporter sa guitare aussi ?",
    "Non, ce n’est pas la peine, elle chante seulement."
   ],
   "dizane": [
@@ -645,7 +645,7 @@ const MORE_I18N = {
    "No, non devono venire, la casa è piccola."
   ],
   "bine2": [
-   "Anche Roza deve portare la sua chitarra?",
+   "Anche Avesta deve portare la sua chitarra?",
    "No, non serve, lei canta soltanto."
   ],
   "dizane": [
@@ -883,7 +883,7 @@ const MORE_I18N = {
    "لا، لا ينبغي أن يأتوا، البيت صغير."
   ],
   "bine2": [
-   "هل تُحضر روزا غيتارها أيضًا؟",
+   "هل تُحضر آفستا غيتارها أيضًا؟",
    "لا، لا حاجة لذلك، هي تغني فقط."
   ],
   "dizane": [
@@ -1121,7 +1121,7 @@ const MORE_I18N = {
    "نه، نیایند، خانه کوچک است."
   ],
   "bine2": [
-   "روزا هم گیتارش را بیاورد؟",
+   "آوستا هم گیتارش را بیاورد؟",
    "نه، لازم نیست، او فقط آواز می‌خواند."
   ],
   "dizane": [
@@ -1359,7 +1359,7 @@ const MORE_I18N = {
    "نا، با نەیەن، ماڵەکە بچووکە."
   ],
   "bine2": [
-   "با ڕۆزاش گیتارەکەی بهێنێت؟",
+   "با ئاڤێستاش گیتارەکەی بهێنێت؟",
    "نا، پێویست ناکات، ئەو تەنها گۆرانی دەڵێت."
   ],
   "dizane": [
@@ -1597,7 +1597,7 @@ const MORE_I18N = {
    "Nê, wa ê meyê, keye qij o."
   ],
   "bine2": [
-   "Wa Roza zî gîtara xo biyaro?",
+   "Wa Avesta zî gîtara xo biyaro?",
    "Nê, lazim nîyo, a tenya deyîran vana."
   ],
   "dizane": [

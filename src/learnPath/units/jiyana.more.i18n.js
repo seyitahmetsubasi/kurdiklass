@@ -88,8 +88,8 @@ const MORE_I18N = {
    "Nein, morgens sehen wir nicht fern."
   ],
   "diaxive": [
-   "Sprichst du Englisch?",
-   "Nein, ich spreche kein Englisch."
+   "Sprichst du Französisch?",
+   "Nein, ich spreche kein Französisch."
   ],
   "dilizin": [
    "Spielen die Kinder auch zu Hause?",
@@ -317,7 +317,7 @@ const MORE_I18N = {
   ],
   "berbang": [
    "Stehst du in der Morgendämmerung auf?",
-   "Nein, ich stehe nicht in der Morgendämmerung auf, ich stehe um sieben Uhr auf."
+   "Nein, ich stehe nicht in der Morgendämmerung auf, ich stehe um sechs Uhr auf."
   ],
   "beyani": [
    "Gehst du jeden Morgen spazieren?",
@@ -420,8 +420,8 @@ const MORE_I18N = {
    "Nein, es ist nicht Viertel vor sechs, es ist Viertel vor fünf."
   ],
   "heftan": [
-   "Stehst du um acht Uhr auf?",
-   "Nein, ich stehe nicht um acht Uhr auf, ich stehe um sieben Uhr auf."
+   "Stehst du um sieben Uhr auf?",
+   "Nein, ich stehe nicht um sieben Uhr auf, ich stehe um sechs Uhr auf."
   ],
   "dozdehan": [
    "Isst du um ein Uhr zu Mittag?",
@@ -526,8 +526,8 @@ const MORE_I18N = {
    "Non, le matin, nous ne la regardons pas."
   ],
   "diaxive": [
-   "Tu parles anglais ?",
-   "Non, je ne parle pas anglais."
+   "Tu parles français ?",
+   "Non, je ne parle pas français."
   ],
   "dilizin": [
    "Les enfants jouent aussi à la maison ?",
@@ -755,7 +755,7 @@ const MORE_I18N = {
   ],
   "berbang": [
    "Tu te lèves à l’aube ?",
-   "Non, je ne me lève pas à l’aube, je me lève à sept heures."
+   "Non, je ne me lève pas à l’aube, je me lève à six heures."
   ],
   "beyani": [
    "Tu marches tous les matins ?",
@@ -858,8 +858,8 @@ const MORE_I18N = {
    "Non, il n’est pas six heures moins le quart, il est cinq heures moins le quart."
   ],
   "heftan": [
-   "Tu te lèves à huit heures ?",
-   "Non, je ne me lève pas à huit heures, je me lève à sept heures."
+   "Tu te lèves à sept heures ?",
+   "Non, je ne me lève pas à sept heures, je me lève à six heures."
   ],
   "dozdehan": [
    "Tu déjeunes à une heure ?",
@@ -964,8 +964,8 @@ const MORE_I18N = {
    "No, la mattina non la guardiamo."
   ],
   "diaxive": [
-   "Parli inglese?",
-   "No, non parlo inglese."
+   "Parli francese?",
+   "No, non parlo francese."
   ],
   "dilizin": [
    "I bambini giocano anche a casa?",
@@ -1193,7 +1193,7 @@ const MORE_I18N = {
   ],
   "berbang": [
    "Ti alzi all’alba?",
-   "No, non mi alzo all’alba, mi alzo alle sette."
+   "No, non mi alzo all’alba, mi alzo alle sei."
   ],
   "beyani": [
    "Cammini ogni mattina?",
@@ -1296,8 +1296,8 @@ const MORE_I18N = {
    "No, non sono le sei meno un quarto, sono le cinque meno un quarto."
   ],
   "heftan": [
-   "Ti alzi alle otto?",
-   "No, non mi alzo alle otto, mi alzo alle sette."
+   "Ti alzi alle sette?",
+   "No, non mi alzo alle sette, mi alzo alle sei."
   ],
   "dozdehan": [
    "Pranzi all’una?",
@@ -1402,8 +1402,8 @@ const MORE_I18N = {
    "لا، لا نشاهده في الصباح."
   ],
   "diaxive": [
-   "هل تتكلم الإنجليزية؟",
-   "لا، لا أتكلم الإنجليزية."
+   "هل تتكلم الفرنسية؟",
+   "لا، لا أتكلم الفرنسية."
   ],
   "dilizin": [
    "هل يلعب الأطفال في البيت أيضًا؟",
@@ -1631,7 +1631,7 @@ const MORE_I18N = {
   ],
   "berbang": [
    "هل تستيقظ عند الفجر؟",
-   "لا، لا أستيقظ عند الفجر، أستيقظ في الساعة السابعة."
+   "لا، لا أستيقظ عند الفجر، أستيقظ في الساعة السادسة."
   ],
   "beyani": [
    "هل تمشي كل صباح؟",
@@ -1734,8 +1734,8 @@ const MORE_I18N = {
    "لا، ليست السادسة إلا ربعًا، إنها الخامسة إلا ربعًا."
   ],
   "heftan": [
-   "هل تستيقظ في الساعة الثامنة؟",
-   "لا، لا أستيقظ في الساعة الثامنة، أستيقظ في الساعة السابعة."
+   "هل تستيقظ في الساعة السابعة؟",
+   "لا، لا أستيقظ في الساعة السابعة، أستيقظ في الساعة السادسة."
   ],
   "dozdehan": [
    "هل تتناول الغداء في الساعة الواحدة؟",
@@ -1840,8 +1840,8 @@ const MORE_I18N = {
    "نه، ما صبح‌ها تماشا نمی‌کنیم."
   ],
   "diaxive": [
-   "انگلیسی حرف می‌زنی؟",
-   "نه، انگلیسی حرف نمی‌زنم."
+   "فرانسوی حرف می‌زنی؟",
+   "نه، فرانسوی حرف نمی‌زنم."
   ],
   "dilizin": [
    "بچه‌ها در خانه هم بازی می‌کنند؟",
@@ -2069,7 +2069,7 @@ const MORE_I18N = {
   ],
   "berbang": [
    "سپیده‌دم بیدار می‌شوی؟",
-   "نه، سپیده‌دم بیدار نمی‌شوم، ساعت هفت بیدار می‌شوم."
+   "نه، سپیده‌دم بیدار نمی‌شوم، ساعت شش بیدار می‌شوم."
   ],
   "beyani": [
    "هر صبح قدم می‌زنی؟",
@@ -2172,8 +2172,8 @@ const MORE_I18N = {
    "نه، ساعت یک ربع به شش نیست، یک ربع به پنج است."
   ],
   "heftan": [
-   "ساعت هشت بیدار می‌شوی؟",
-   "نه، ساعت هشت بیدار نمی‌شوم، ساعت هفت بیدار می‌شوم."
+   "ساعت هفت بیدار می‌شوی؟",
+   "نه، ساعت هفت بیدار نمی‌شوم، ساعت شش بیدار می‌شوم."
   ],
   "dozdehan": [
    "ساعت یک ناهار می‌خوری؟",
@@ -2278,8 +2278,8 @@ const MORE_I18N = {
    "نا، ئێمە بەیانیان سەیر ناکەین."
   ],
   "diaxive": [
-   "تۆ بە ئینگلیزی قسە دەکەیت؟",
-   "نا، من بە ئینگلیزی قسە ناکەم."
+   "تۆ بە فەرەنسی قسە دەکەیت؟",
+   "نا، من بە فەرەنسی قسە ناکەم."
   ],
   "dilizin": [
    "منداڵەکان لە ماڵەوەش یاری دەکەن؟",
@@ -2507,7 +2507,7 @@ const MORE_I18N = {
   ],
   "berbang": [
    "تۆ لە بەرەبەیاندا هەڵدەستیت؟",
-   "نا، من لە بەرەبەیاندا هەڵناستم، کاتژمێر حەوت هەڵدەستم."
+   "نا، من لە بەرەبەیاندا هەڵناستم، کاتژمێر شەش هەڵدەستم."
   ],
   "beyani": [
    "تۆ هەموو بەیانییەک پیاسە دەکەیت؟",
@@ -2610,8 +2610,8 @@ const MORE_I18N = {
    "نا، کاتژمێر شەش چارەک کەم نییە، پێنج چارەک کەمە."
   ],
   "heftan": [
-   "تۆ کاتژمێر هەشت هەڵدەستیت؟",
-   "نا، من کاتژمێر هەشت هەڵناستم، کاتژمێر حەوت هەڵدەستم."
+   "تۆ کاتژمێر حەوت هەڵدەستیت؟",
+   "نا، من کاتژمێر حەوت هەڵناستم، کاتژمێر شەش هەڵدەستم."
   ],
   "dozdehan": [
    "تۆ کاتژمێر یەک نانی نیوەڕۆ دەخۆیت؟",
@@ -2716,8 +2716,8 @@ const MORE_I18N = {
    "Nê, ma sodir temaşe nêkenê."
   ],
   "diaxive": [
-   "Ti bi îngilîzkî qisey kena?",
-   "Nê, ez bi îngilîzkî qisey nêkena."
+   "Ti bi fransizkî qisey kena?",
+   "Nê, ez bi fransizkî qisey nêkena."
   ],
   "dilizin": [
    "Domanî keye de zî kay kenê?",
@@ -2945,7 +2945,7 @@ const MORE_I18N = {
   ],
   "berbang": [
    "Ti şefeq de wirzena?",
-   "Nê, ez şefeq de nêwirzena, ez saet hewtan de wirzena."
+   "Nê, ez şefeq de nêwirzena, ez saet şeşan de wirzena."
   ],
   "beyani": [
    "Ti her sodir raşina?",
@@ -3048,8 +3048,8 @@ const MORE_I18N = {
    "Nê, saet şeş kêm çeyrek nîya, panc kêm çeyrek a."
   ],
   "heftan": [
-   "Ti saet heştan de wirzena?",
-   "Nê, ez saet heştan de nêwirzena, hewtan de wirzena."
+   "Ti saet hewtan de wirzena?",
+   "Nê, ez saet hewtan de nêwirzena, şeşan de wirzena."
   ],
   "dozdehan": [
    "Ti saet yewe de şiwane wena?",
