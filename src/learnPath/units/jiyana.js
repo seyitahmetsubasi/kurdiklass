@@ -17,8 +17,8 @@ import MORE from './jiyana.more';
 import MORE_I18N from './jiyana.more.i18n';
 import { addMoreTexts, applyMore } from './moreKit';
 
-// Nav û karên malbata Barînê (pelê "Karê wan" ê Seyit Ahmet, 2026-12-23): Barîn bijîşk,
-// Çiyager mamoste, Rojîn karker, Roza stranbêj … Hevokên vê unîteyê li gorî wan in.
+// Nav û karên malbata Barînê (pelê "Karê wan" ê Seyit Ahmet, 2026-12-25): Barîn û Çiyager
+// xwendekarên zanîngeha Amedê ne, Esmer pîlot, Rojîn karker, Roza nivîskar … Hevokên vê unîteyê li gorî wan in.
 
 // Wêneyên heyî yên malperê ku bi peyvê re li hev tên.
 const PICTURE = {
@@ -55,8 +55,8 @@ const W = [
   ['dicin', 'diçin', ['di', 'çin'], '🛍️', 'Barîn û Rojîn bi hev re ___ sûkê.'],
   ['te', 'tê', ['tê'], '🏠', 'Çiyager êvarê ji kar ___ malê.'],
   // Tabloyê: "Bavê min li nexweşxaneyê ___." Li gorî karên malbatê yên Seyit Ahmet
-  // (2026-12-23: bav Emîn ajokar e, Barîn bijîşk e) bû "Barîn".
-  ['dixebite', 'dixebite', ['di', 'xe', 'bi', 'te'], '🩺', 'Barîn li nexweşxaneyê ___.'],
+  // (2026-12-25: Barîn xwendekar e, diya wê Esmer pîlot e) bû "Diya Barînê li balafirgehê".
+  ['dixebite', 'dixebite', ['di', 'xe', 'bi', 'te'], '🩺', 'Diya Barînê li balafirgehê ___.'],
   ['dixwine', 'dixwîne', ['di', 'xwî', 'ne'], '📖', 'Rojîn pirtûkê ___.'],
   ['dinivise', 'dinivîse', ['di', 'ni', 'vî', 'se'], '✍️', 'Roza nameyekê ___.'],
   ['dinere', 'dinêre', ['di', 'nê', 're'], '👀', 'Rojîn li wêneyan ___.'],
@@ -207,8 +207,8 @@ const STORY = [
   { who: 'ciyager', text: 'Ez zû ranabim, saet di heftan de radibim. Ez taştê naxwim, tenê çayê vedixwim.', t: 'd5' },
   { who: 'barin', text: 'Rojîn jî taştê naxwe. Ew tenê şîr vedixwe.', t: 'd6' },
   { who: 'ciyager', text: 'Tu îro diçî ku derê?', t: 'd7' },
-  { who: 'barin', text: 'Ez diçim nexweşxaneyê. Ez heta saet pêncan dixebitim. Tu?', t: 'd8' },
-  { who: 'ciyager', text: 'Ez diçim dibistanê. Dersên min saet di heştan de dest pê dikin.', t: 'd9' },
+  { who: 'barin', text: 'Ez diçim zanîngehê. Dersên min heta saet pêncan in. Tu?', t: 'd8' },
+  { who: 'ciyager', text: 'Ez jî diçim zanîngehê. Dersên min saet di heştan de dest pê dikin.', t: 'd9' },
   { who: 'barin', text: 'Êvarê tu têyî kursa kurdî?', t: 'd10' },
   { who: 'ciyager', text: 'Belê, ez têm. Hewa pir sar e, ne wisa?', t: 'd11' },
   { who: 'barin', text: 'Belê, zivistan e. Va ye, otobûs tê!', t: 'd12' }
@@ -645,7 +645,7 @@ const jiyana = {
         // Pirsên têgihiştinê: bersiva rast rêzeke diyalogê ye.
         ask(0, 'Beyanîbaş! Saet heft û nîv e.', [
           'Beyanîbaş! Saet heft û nîv e.',
-          'Ez diçim dibistanê. Dersên min saet di heştan de dest pê dikin.',
+          'Ez jî diçim zanîngehê. Dersên min saet di heştan de dest pê dikin.',
           'Belê, ez têm. Hewa pir sar e, ne wisa?'
         ]),
         ask(2, 'Ez saet di şeşan de radibim. Serçavên xwe dişom û taştê dixwim. Lê tu?', [
@@ -653,21 +653,21 @@ const jiyana = {
           'Ez saet di şeşan de radibim. Serçavên xwe dişom û taştê dixwim. Lê tu?',
           'Beyanîbaş! Saet heft û nîv e.'
         ]),
-        ask(6, 'Ez diçim nexweşxaneyê. Ez heta saet pêncan dixebitim. Tu?', [
+        ask(6, 'Ez diçim zanîngehê. Dersên min heta saet pêncan in. Tu?', [
           'Rojîn jî taştê naxwe. Ew tenê şîr vedixwe.',
           'Beyanîbaş! Saet heft û nîv e.',
-          'Ez diçim nexweşxaneyê. Ez heta saet pêncan dixebitim. Tu?'
+          'Ez diçim zanîngehê. Dersên min heta saet pêncan in. Tu?'
         ]),
         { type: 'order', word: 'nacim', text: 'Ez taştê naxwim, tenê çayê vedixwim.', t: 'd5b', extra: ['dixwim', 'şîr'] },
         ask(9, 'Belê, ez têm. Hewa pir sar e, ne wisa?', [
           'Belê, ez têm. Hewa pir sar e, ne wisa?',
-          'Ez diçim nexweşxaneyê. Ez heta saet pêncan dixebitim. Tu?',
+          'Ez diçim zanîngehê. Dersên min heta saet pêncan in. Tu?',
           'Rojîn jî taştê naxwe. Ew tenê şîr vedixwe.'
         ]),
         ask(10, 'Belê, zivistan e. Va ye, otobûs tê!', [
           'Ez saet di şeşan de radibim. Serçavên xwe dişom û taştê dixwim. Lê tu?',
           'Belê, zivistan e. Va ye, otobûs tê!',
-          'Ez diçim nexweşxaneyê. Ez heta saet pêncan dixebitim. Tu?'
+          'Ez diçim zanîngehê. Dersên min heta saet pêncan in. Tu?'
         ]),
         { type: 'order', word: 'niv', text: 'Saet heft û nîv e.', t: 'd2b', extra: ['çaryek', 'şeşan'] }
       ]

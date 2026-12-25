@@ -68,8 +68,8 @@ const MORE_I18N = {
    "Nein, ich komme nicht am Abend nach Hause, ich komme in der Nacht."
   ],
   "dixebite": [
-   "Arbeitest du auch im Krankenhaus?",
-   "Nein, ich arbeite nicht im Krankenhaus, ich bin Lehrer."
+   "Arbeitest du auch am Flughafen?",
+   "Nein, ich arbeite nicht am Flughafen, ich studiere."
   ],
   "dixwine": [
    "Liest du auch ein Buch?",
@@ -121,7 +121,7 @@ const MORE_I18N = {
   ],
   "cedike": [
    "Machst du auch Hausaufgaben?",
-   "Nein, ich mache keine Hausaufgaben, ich bin Ärztin."
+   "Nein, ich mache jetzt keine Hausaufgaben, ich bin müde."
   ],
   "rudine": [
    "Sitzt du auf dem Stuhl?",
@@ -506,8 +506,8 @@ const MORE_I18N = {
    "Non, je ne rentre pas le soir, je rentre la nuit."
   ],
   "dixebite": [
-   "Toi aussi, tu travailles à l’hôpital ?",
-   "Non, je ne travaille pas à l’hôpital, je suis enseignant."
+   "Tu travailles aussi à l’aéroport ?",
+   "Non, je ne travaille pas à l’aéroport, je fais des études."
   ],
   "dixwine": [
    "Toi aussi, tu lis un livre ?",
@@ -559,7 +559,7 @@ const MORE_I18N = {
   ],
   "cedike": [
    "Toi aussi, tu fais des devoirs ?",
-   "Non, je ne fais pas de devoirs, je suis médecin."
+   "Non, je ne fais pas mes devoirs maintenant, j’ai sommeil."
   ],
   "rudine": [
    "Tu t’assois sur la chaise ?",
@@ -944,8 +944,8 @@ const MORE_I18N = {
    "No, non torno a casa la sera, torno di notte."
   ],
   "dixebite": [
-   "Anche tu lavori in ospedale?",
-   "No, non lavoro in ospedale, sono insegnante."
+   "Lavori anche tu all’aeroporto?",
+   "No, non lavoro all’aeroporto, studio."
   ],
   "dixwine": [
    "Anche tu leggi un libro?",
@@ -997,7 +997,7 @@ const MORE_I18N = {
   ],
   "cedike": [
    "Anche tu fai i compiti?",
-   "No, non faccio i compiti, sono medico."
+   "No, adesso non faccio i compiti, ho sonno."
   ],
   "rudine": [
    "Ti siedi sulla sedia?",
@@ -1382,8 +1382,8 @@ const MORE_I18N = {
    "لا، لا آتي إلى البيت في المساء، آتي في الليل."
   ],
   "dixebite": [
-   "هل تعمل في المستشفى أيضًا؟",
-   "لا، لا أعمل في المستشفى، أنا معلم."
+   "هل تعمل أنت أيضًا في المطار؟",
+   "لا، لا أعمل في المطار، أنا أدرس."
   ],
   "dixwine": [
    "هل تقرأ كتابًا أيضًا؟",
@@ -1435,7 +1435,7 @@ const MORE_I18N = {
   ],
   "cedike": [
    "هل تحل الواجبات أيضًا؟",
-   "لا، لا أحل الواجبات، أنا طبيبة."
+   "لا، لا أكتب واجباتي الآن، أشعر بالتعب."
   ],
   "rudine": [
    "هل تجلس على الكرسي؟",
@@ -1820,8 +1820,8 @@ const MORE_I18N = {
    "نه، عصر به خانه نمی‌آیم، شب می‌آیم."
   ],
   "dixebite": [
-   "تو هم در بیمارستان کار می‌کنی؟",
-   "نه، در بیمارستان کار نمی‌کنم، معلم هستم."
+   "تو هم در فرودگاه کار می‌کنی؟",
+   "نه، در فرودگاه کار نمی‌کنم، دانشجو هستم."
   ],
   "dixwine": [
    "تو هم کتاب می‌خوانی؟",
@@ -1873,7 +1873,7 @@ const MORE_I18N = {
   ],
   "cedike": [
    "تو هم تکالیف را انجام می‌دهی؟",
-   "نه، تکالیف انجام نمی‌دهم، من پزشک هستم."
+   "نه، الان تکلیف انجام نمی‌دهم، خسته‌ام."
   ],
   "rudine": [
    "روی صندلی می‌نشینی؟",
@@ -2258,8 +2258,8 @@ const MORE_I18N = {
    "نا، من ئێواران نایەمەوە ماڵەوە، شەو دێمەوە."
   ],
   "dixebite": [
-   "تۆش لە نەخۆشخانە کار دەکەیت؟",
-   "نا، من لە نەخۆشخانە کار ناکەم، من مامۆستام."
+   "تۆش لە فڕۆکەخانە کار دەکەیت؟",
+   "نا، لە فڕۆکەخانە کار ناکەم، خوێندکارم."
   ],
   "dixwine": [
    "تۆش کتێب دەخوێنیتەوە؟",
@@ -2311,7 +2311,7 @@ const MORE_I18N = {
   ],
   "cedike": [
    "تۆش ئەرکەکانی ماڵەوە دەکەیت؟",
-   "نا، من ئەرکی ماڵەوە ناکەم، من پزیشکم."
+   "نا، ئێستا ئەرک ناکەم، ماندووم."
   ],
   "rudine": [
    "تۆ لەسەر کورسییەکە دادەنیشیت؟",
@@ -2696,8 +2696,8 @@ const MORE_I18N = {
    "Nê, ez şan nêyena keye, ez şewe yena."
   ],
   "dixebite": [
-   "Ti zî nêweşxane de xebitîna?",
-   "Nê, ez nêweşxane de nêxebitîna, ez malim a."
+   "Ti zî balafirgeh de xebitîyena?",
+   "Nê, ez balafirgeh de nêxebitîyena, ez wendekar a."
   ],
   "dixwine": [
    "Ti zî kitab wanena?",
@@ -2749,7 +2749,7 @@ const MORE_I18N = {
   ],
   "cedike": [
    "Ti zî karê xo yê keye virazena?",
-   "Nê, ez karê keye nêvirazena, ez doktor a."
+   "Nê, ez nika karê keye nêkena, ez betilîyaya."
   ],
   "rudine": [
    "Ti kursî ser roşena?",

@@ -24,7 +24,7 @@ const MORE = {
   vedixwe: ['Dapîr qehweyê jî vedixwe?', 'Nine kahve de içiyor mu?', 'Does Grandma drink coffee too?', 'Na, ew qehweyê venaxwe.', 'Hayır, kahve içmiyor.', "No, she doesn't drink coffee."],
   dicin: ['Hûn jî diçin sûkê?', 'Siz de çarşıya gidiyor musunuz?', 'Are you going to the market too?', 'Na, em îro naçin sûkê.', 'Hayır, bugün çarşıya gitmiyoruz.', "No, we aren't going to the market today."],
   te: ['Tu jî êvarê têyî malê?', 'Sen de akşam mı eve geliyorsun?', 'Do you come home in the evening too?', 'Na, ez êvarê nayêm malê, ez bi şev têm.', 'Hayır, akşam eve gelmiyorum, gece geliyorum.', "No, I don't come home in the evening, I come at night."],
-  dixebite: ['Tu jî li nexweşxaneyê dixebitî?', 'Sen de hastanede mi çalışıyorsun?', 'Do you work at the hospital too?', 'Na, ez li nexweşxaneyê naxebitim, ez mamoste me.', 'Hayır, hastanede çalışmıyorum, öğretmenim.', "No, I don't work at the hospital, I'm a teacher."],
+  dixebite: ['Tu jî li balafirgehê dixebitî?', 'Sen de havalimanında mı çalışıyorsun?', 'Do you work at the airport too?', 'Na, ez li balafirgehê naxebitim, ez xwendekar im.', 'Hayır, havalimanında çalışmıyorum, öğrenciyim.', "No, I don't work at the airport, I'm a student."],
   // Li malê û li derve
   dixwine: ['Tu jî pirtûkê dixwînî?', 'Sen de kitap okuyor musun?', 'Are you reading a book too?', 'Na, ez niha naxwînim.', 'Hayır, şimdi okumuyorum.', "No, I'm not reading now."],
   dinivise: ['Tu jî nameyekê dinivîsî?', 'Sen de bir mektup mu yazıyorsun?', 'Are you writing a letter too?', 'Na, ez name nanivîsim.', 'Hayır, mektup yazmıyorum.', "No, I'm not writing a letter."],
@@ -39,7 +39,7 @@ const MORE = {
   vedike: ['Tu jî pencereyê vedikî?', 'Sen de pencereyi açıyor musun?', 'Are you opening the window too?', 'Na, ez pencereyê venakim, hewa sar e.', 'Hayır, pencereyi açmıyorum, hava soğuk.', "No, I'm not opening the window, it's cold."],
   dimese: ['Dapîr her roj dimeşe?', 'Nine her gün yürüyor mu?', 'Does Grandma walk every day?', 'Na, ew roja yekşemê nameşe.', 'Hayır, pazar günü yürümüyor.', "No, she doesn't walk on Sunday."],
   dibeje: ['Tu jî "şevbaş" dibêjî?', 'Sen de "iyi geceler" diyor musun?', 'Do you say "good night" too?', 'Na, ez niha "şevbaş" nabêjim, hîn zû ye.', 'Hayır, şimdi "iyi geceler" demiyorum, daha erken.', 'No, I\'m not saying "good night" now, it\'s still early.'],
-  cedike: ['Tu jî spartekan çêdikî?', 'Sen de ödev yapıyor musun?', 'Do you do homework too?', 'Na, ez spartekan çênakim, ez bijîşk im.', 'Hayır, ödev yapmıyorum, ben doktorum.', "No, I don't do homework, I'm a doctor."],
+  cedike: ['Tu jî spartekan çêdikî?', 'Sen de ödev yapıyor musun?', 'Do you do homework too?', 'Na, ez niha spartekan çênakim, ez westiyayî me.', 'Hayır, şimdi ödev yapmıyorum, yorgunum.', "No, I'm not doing homework now, I'm tired."],
   rudine: ['Tu li ser kursiyê rûdinî?', 'Sandalyeye mi oturuyorsun?', 'Are you sitting on the chair?', 'Na, li vir kursî tune ye.', 'Hayır, burada sandalye yok.', "No, there's no chair here."],
   radikevim: ['Tu nîvro jî radikevî?', 'Öğlen de uyuyor musun?', 'Do you sleep at noon too?', 'Na, ez nîvro ranakevim.', 'Hayır, öğlen uyumuyorum.', "No, I don't sleep at noon."],
   // Na, ez naçim

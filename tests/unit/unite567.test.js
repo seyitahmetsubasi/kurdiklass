@@ -164,7 +164,7 @@ describe('daxwazên Seyit Ahmet', () => {
     expect(t).not.toMatch(/Bapîrê min (___|dengbêj)/);
     expect(t).not.toMatch(/Barîn (___|wênesaz)eke jêhatî/);
     expect(t).not.toMatch(/Çiyager (___|werzişvan) e/);
-    expect(heviFull('dixwaze')).toBe('Roza dixwaze bibe stranbêjeke navdar.');
+    expect(heviFull('dixwaze')).toBe('Roza dixwaze bibe nivîskareke navdar.');
     expect(hobiFull('dengbej')).toBe('Kalê gundê me dengbêj e.');
     // Barîn di diyalogê de dibêje ku ji werzişê zêde hez nake: tenîs birayê wê Welat dilîze.
     expect(hobiFull('tenis')).toBe('Welat her yekşem tenîsê dilîze.');

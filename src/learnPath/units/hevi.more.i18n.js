@@ -93,8 +93,8 @@ const MORE_I18N = {
    "Nein, ich möchte nicht in Amed arbeiten, ich möchte in Wan arbeiten."
   ],
   "dixwaze": [
-   "Möchte Mazlûm auch Sänger werden?",
-   "Nein, er möchte nicht Sänger werden, er ist Koch."
+   "Möchte Mazlûm auch Schriftsteller werden?",
+   "Nein, er möchte nicht Schriftsteller werden, er ist Koch."
   ],
   "naxwazim": [
    "Möchtest du morgen arbeiten?",
@@ -331,8 +331,8 @@ const MORE_I18N = {
    "Non, je ne veux pas travailler à Amed, je veux travailler à Wan."
   ],
   "dixwaze": [
-   "Mazlûm veut devenir chanteur aussi ?",
-   "Non, il ne veut pas devenir chanteur, il est cuisinier."
+   "Mazlûm veut devenir écrivain aussi ?",
+   "Non, il ne veut pas devenir écrivain, il est cuisinier."
   ],
   "naxwazim": [
    "Tu veux travailler demain ?",
@@ -569,8 +569,8 @@ const MORE_I18N = {
    "No, non voglio lavorare ad Amed, voglio lavorare a Wan."
   ],
   "dixwaze": [
-   "Anche Mazlûm vuole diventare cantante?",
-   "No, non vuole diventare cantante, fa il cuoco."
+   "Anche Mazlûm vuole diventare scrittore?",
+   "No, non vuole diventare scrittore, fa il cuoco."
   ],
   "naxwazim": [
    "Vuoi lavorare domani?",
@@ -807,8 +807,8 @@ const MORE_I18N = {
    "لا، لا أريد أن أعمل في آمد، أريد أن أعمل في وان."
   ],
   "dixwaze": [
-   "هل يريد مزلوم أيضًا أن يصبح مغنيًا؟",
-   "لا، لا يريد أن يصبح مغنيًا، إنه طبّاخ."
+   "هل يريد مزلوم أيضًا أن يصبح كاتبًا؟",
+   "لا، لا يريد أن يصبح كاتبًا، إنه طبّاخ."
   ],
   "naxwazim": [
    "هل تريد أن تعمل غدًا؟",
@@ -1045,8 +1045,8 @@ const MORE_I18N = {
    "نه، نمی‌خواهم در آمِد کار کنم، می‌خواهم در وان کار کنم."
   ],
   "dixwaze": [
-   "مزلوم هم می‌خواهد خواننده شود؟",
-   "نه، نمی‌خواهد خواننده شود، آشپز است."
+   "مزلوم هم می‌خواهد نویسنده شود؟",
+   "نه، نمی‌خواهد نویسنده شود، آشپز است."
   ],
   "naxwazim": [
    "می‌خواهی فردا کار کنی؟",
@@ -1283,8 +1283,8 @@ const MORE_I18N = {
    "نا، نامەوێت لە ئامەد کار بکەم، دەمەوێت لە وان کار بکەم."
   ],
   "dixwaze": [
-   "مەزلوومیش دەیەوێت ببێت بە گۆرانیبێژ؟",
-   "نا، نایەوێت ببێت بە گۆرانیبێژ، ئەو چێشتلێنەرە."
+   "مەزلوومیش دەیەوێت ببێت بە نووسەر؟",
+   "نا، نایەوێت ببێت بە نووسەر، ئەو چێشتلێنەرە."
   ],
   "naxwazim": [
    "دەتەوێت سبەینێ کار بکەیت؟",
@@ -1521,8 +1521,8 @@ const MORE_I18N = {
    "Nê, ez nêwazena Amed de bixebitî, ez wazena Wan de bixebitî."
   ],
   "dixwaze": [
-   "Mazlûm zî wazeno bibo deyîrbaz?",
-   "Nê, o nêwazeno bibo deyîrbaz, o aşçî yo."
+   "Mazlûm zî wazeno bibo nuştox?",
+   "Nê, o nêwazeno bibo nuştox, o aşçî yo."
   ],
   "naxwazim": [
    "Ti wazena meşte bixebitê?",

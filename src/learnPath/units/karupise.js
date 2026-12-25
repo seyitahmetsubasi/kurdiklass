@@ -31,15 +31,15 @@ const pic = (id) => `/karupise/${id}.${PHOTO.has(id) ? 'webp' : 'svg'}`;
 const scene = (word, icon) => ({ icon, picture: pic(word), tone: 'day', caption: word });
 
 // Rêzên diyaloga tabloyê (bi rêz).
-// Endazyar bapîrê Barînê ye (Xelîl), bavê wê (Emîn) ajokar e: lîsteya malbatê ya
-// Seyit Ahmet (2026-12-23). Di tabloyê de "Bavê min ___ e." bû.
+// Lîsteya Seyit Ahmet (2026-12-25): Barîn û Çiyager xwendekarên zanîngeha Amedê ne
+// (Barîn bijîşkiyê, Çiyager mamostetiyê dixwîne); endazyar bavê Barînê Emîn e.
 const STORY = [
   { who: 'ciyager', text: 'Barîn, tu çi karî dikî?', t: 's1' },
-  { who: 'barin', text: 'Ez bijîşk im.', t: 's2' },
-  { who: 'ciyager', text: 'Tu li ku dixebitî?', t: 's3' },
-  { who: 'barin', text: 'Ez li nexweşxaneyê dixebitim. Lê tu?', t: 's4' },
-  { who: 'ciyager', text: 'Ez mamoste me. Ez li dibistanê dixebitim.', t: 's5' },
-  { who: 'barin', text: 'Li dibistana we çend mamoste hene?', t: 's6' },
+  { who: 'barin', text: 'Ez xwendekar im. Ez ê bibim bijîşk.', t: 's2' },
+  { who: 'ciyager', text: 'Tu li ku dixwînî?', t: 's3' },
+  { who: 'barin', text: 'Ez li zanîngehê dixwînim. Lê tu?', t: 's4' },
+  { who: 'ciyager', text: 'Ez jî xwendekar im. Ez ê bibim mamoste.', t: 's5' },
+  { who: 'barin', text: 'Li beşa te çend mamoste hene?', t: 's6' },
   { who: 'ciyager', text: 'Deh mamoste hene.', t: 's7' },
   { who: 'barin', text: 'Li vir cihek heye, em rûnin?', t: 's8' },
   { who: 'ciyager', text: 'Belê, heye, dibe.', t: 's9' }
@@ -56,7 +56,7 @@ const karupise = {
     { id: 'du', picture: pic('du'), ku: 'du', parts: ['du'], icon: '📚', sentence: 'Li vir ___ pirtûk hene.' },
     { id: 'se', picture: pic('se'), ku: 'sê', parts: ['sê'], icon: '🪑', sentence: 'Li vir ___ kursî hene.' },
     { id: 'bijisk', picture: pic('bijisk'), ku: 'bijîşk', parts: ['bi', 'jîşk'], icon: '🩺', sentence: 'Ew ___ e.' },
-    { id: 'endazyar', picture: pic('endazyar'), ku: 'endazyar', parts: ['en', 'daz', 'yar'], icon: '📐', sentence: 'Bapîrê min ___ e.' },
+    { id: 'endazyar', picture: pic('endazyar'), ku: 'endazyar', parts: ['en', 'daz', 'yar'], icon: '📐', sentence: 'Bavê min ___ e.' },
     { id: 'karker', picture: pic('karker'), ku: 'karker', parts: ['kar', 'ker'], icon: '👷', sentence: 'Ez ___ im.' },
     { id: 'dibistan', picture: pic('dibistan'), ku: 'dibistan', parts: ['di', 'bis', 'tan'], icon: '🏫', sentence: 'Ev ___ nû ye.' },
     { id: 'nexwesxane', picture: pic('nexwesxane'), ku: 'nexweşxane', parts: ['ne', 'xweş', 'xa', 'ne'], icon: '🏥', sentence: 'Ev ___ mezin e.' },
@@ -223,8 +223,8 @@ const karupise = {
           word: 'endazyar',
           scene: scene('endazyar', '📐'),
           lines: [
-            { who: 'ciyager', text: 'Bapîrê te çi karî dike?', t: 'bapir_kar' },
-            { who: 'barin', text: 'Bapîrê min endazyar e.', s: 'endazyar' }
+            { who: 'ciyager', text: 'Bavê te çi karî dike?', t: 'bav_kar' },
+            { who: 'barin', text: 'Bavê min endazyar e.', s: 'endazyar' }
           ]
         },
         { type: 'picture', ask: 'job', word: 'endazyar', options: ['endazyar', 'bijisk', 'karker'] },
@@ -251,7 +251,7 @@ const karupise = {
           word: 'bijisk',
           options: ['bijisk', 'dibistan', 'yek']
         },
-        { type: 'order', word: 'endazyar', text: 'Bapîrê min endazyar e.', s: 'endazyar', extra: ['karker', 'im'] },
+        { type: 'order', word: 'endazyar', text: 'Bavê min endazyar e.', s: 'endazyar', extra: ['karker', 'im'] },
         { type: 'build', word: 'endazyar', tiles: ['yar', 'en', 'kar', 'daz'] },
         { type: 'match', words: ['bijisk', 'endazyar', 'karker'] }
       ]
@@ -268,7 +268,7 @@ const karupise = {
           word: 'dibistan',
           scene: scene('dibistan', '🏫'),
           lines: [
-            { who: 'ciyager', text: 'Ez li dibistanê dixebitim.', t: 'dib_kar' },
+            { who: 'ciyager', text: 'Hevalê min li dibistanê dixebite.', t: 'dib_kar' },
             { who: 'barin', text: 'Ev dibistan nû ye.', s: 'dibistan' }
           ]
         },
@@ -278,7 +278,7 @@ const karupise = {
           word: 'nexwesxane',
           scene: scene('nexwesxane', '🏥'),
           lines: [
-            { who: 'barin', text: 'Ez li nexweşxaneyê dixebitim.', t: 'nex_kar' },
+            { who: 'barin', text: 'Hevala min li nexweşxaneyê dixebite.', t: 'nex_kar' },
             { who: 'ciyager', text: 'Ev nexweşxane mezin e.', s: 'nexwesxane' }
           ]
         },
@@ -295,7 +295,7 @@ const karupise = {
         { type: 'fill', word: 'dibistan', options: ['dibistan', 'dikan', 'nexwesxane'] },
         { type: 'fill', word: 'nexwesxane', options: ['dikan', 'nexwesxane', 'dibistan'] },
         { type: 'fill', word: 'dikan', options: ['nexwesxane', 'dibistan', 'dikan'] },
-        { type: 'order', word: 'dibistan', text: 'Ez li dibistanê dixebitim.', t: 'dib_kar', extra: ['nexweşxane', 'im'] },
+        { type: 'order', word: 'dibistan', text: 'Hevalê min li dibistanê dixebite.', t: 'dib_kar', extra: ['nexweşxane', 'im'] },
         { type: 'build', word: 'nexwesxane', tiles: ['xweş', 'ne', 'xa', 'ne', 'kan'] },
         { type: 'match', words: ['dibistan', 'nexwesxane', 'dikan'] }
       ]
@@ -381,41 +381,41 @@ const karupise = {
             { who: 'ciyager', text: 'Barîn, tu çi karî dikî?', t: 's1' },
             { who: 'barin', blank: true }
           ],
-          answer: 'Ez bijîşk im.',
-          choices: ['Deh mamoste hene.', 'Ez bijîşk im.', 'Belê, heye, dibe.']
+          answer: 'Ez xwendekar im. Ez ê bibim bijîşk.',
+          choices: ['Deh mamoste hene.', 'Ez xwendekar im. Ez ê bibim bijîşk.', 'Belê, heye, dibe.']
         },
         {
           type: 'dialogue',
           ask: 'reply',
-          scene: { icon: '🏥', picture: pic('nexwesxane'), tone: 'day' },
+          scene: { icon: '🎓', tone: 'day' },
           lines: [
-            { who: 'ciyager', text: 'Tu li ku dixebitî?', t: 's3' },
+            { who: 'ciyager', text: 'Tu li ku dixwînî?', t: 's3' },
             { who: 'barin', blank: true }
           ],
-          answer: 'Ez li nexweşxaneyê dixebitim. Lê tu?',
-          choices: ['Ez li nexweşxaneyê dixebitim. Lê tu?', 'Ez mamoste me. Ez li dibistanê dixebitim.', 'Ez bijîşk im.']
+          answer: 'Ez li zanîngehê dixwînim. Lê tu?',
+          choices: ['Ez li zanîngehê dixwînim. Lê tu?', 'Ez jî xwendekar im. Ez ê bibim mamoste.', 'Deh mamoste hene.']
         },
         {
           type: 'dialogue',
           ask: 'reply',
-          scene: { icon: '🏫', picture: pic('dibistan'), tone: 'day' },
+          scene: { icon: '🎓', tone: 'day' },
           lines: [
-            { who: 'barin', text: 'Ez li nexweşxaneyê dixebitim. Lê tu?', t: 's4' },
+            { who: 'barin', text: 'Ez li zanîngehê dixwînim. Lê tu?', t: 's4' },
             { who: 'ciyager', blank: true }
           ],
-          answer: 'Ez mamoste me. Ez li dibistanê dixebitim.',
-          choices: ['Deh mamoste hene.', 'Li vir cihek heye, em rûnin?', 'Ez mamoste me. Ez li dibistanê dixebitim.']
+          answer: 'Ez jî xwendekar im. Ez ê bibim mamoste.',
+          choices: ['Deh mamoste hene.', 'Li vir cihek heye, em rûnin?', 'Ez jî xwendekar im. Ez ê bibim mamoste.']
         },
-        { type: 'order', word: 'bijisk', text: 'Ez bijîşk im.', t: 's2', extra: ['mamoste', 'e'] },
+        { type: 'order', word: 'bijisk', text: 'Ez xwendekar im. Ez ê bibim bijîşk.', t: 's2', extra: ['mamoste', 'e'] },
         {
           type: 'dialogue',
           ask: 'reply',
           lines: [
-            { who: 'barin', text: 'Li dibistana we çend mamoste hene?', t: 's6' },
+            { who: 'barin', text: 'Li beşa te çend mamoste hene?', t: 's6' },
             { who: 'ciyager', blank: true }
           ],
           answer: 'Deh mamoste hene.',
-          choices: ['Ez bijîşk im.', 'Deh mamoste hene.', 'Belê, heye, dibe.']
+          choices: ['Ez xwendekar im. Ez ê bibim bijîşk.', 'Deh mamoste hene.', 'Belê, heye, dibe.']
         },
         {
           type: 'dialogue',
@@ -426,7 +426,7 @@ const karupise = {
             { who: 'ciyager', blank: true }
           ],
           answer: 'Belê, heye, dibe.',
-          choices: ['Belê, heye, dibe.', 'Deh mamoste hene.', 'Tu li ku dixebitî?']
+          choices: ['Belê, heye, dibe.', 'Deh mamoste hene.', 'Tu li ku dixwînî?']
         },
         { type: 'order', word: 'hene', text: 'Li vir du pênûs hene.', s: 'hene', extra: ['heye', 'yek'] }
       ]

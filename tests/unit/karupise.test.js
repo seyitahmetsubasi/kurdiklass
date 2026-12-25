@@ -19,7 +19,7 @@ const SHEET = [
   ['du', 'Li vir ___ pirtûk hene.'],
   ['sê', 'Li vir ___ kursî hene.'],
   ['bijîşk', 'Ew ___ e.'],
-  ['endazyar', 'Bapîrê min ___ e.'], // Seyit Ahmet (2026-12-23): bapîr endazyar e, bav ajokar e
+  ['endazyar', 'Bavê min ___ e.'],
   ['karker', 'Ez ___ im.'],
   ['dibistan', 'Ev ___ nû ye.'],
   ['nexweşxane', 'Ev ___ mezin e.'],
@@ -31,11 +31,11 @@ const SHEET = [
 
 const DIALOGUE = [
   'Barîn, tu çi karî dikî?',
-  'Ez bijîşk im.',
-  'Tu li ku dixebitî?',
-  'Ez li nexweşxaneyê dixebitim. Lê tu?',
-  'Ez mamoste me. Ez li dibistanê dixebitim.',
-  'Li dibistana we çend mamoste hene?',
+  'Ez xwendekar im. Ez ê bibim bijîşk.',
+  'Tu li ku dixwînî?',
+  'Ez li zanîngehê dixwînim. Lê tu?',
+  'Ez jî xwendekar im. Ez ê bibim mamoste.',
+  'Li beşa te çend mamoste hene?',
   'Deh mamoste hene.',
   'Li vir cihek heye, em rûnin?',
   'Belê, heye, dibe.'

@@ -17,8 +17,8 @@ const MORE_I18N = {
    "Nein, er ist kein Lehrer, er ist Journalist."
   ],
   "xalti": [
-   "Ist deine Tante Sängerin?",
-   "Nein, sie ist keine Sängerin, sie ist Schriftstellerin."
+   "Ist deine Tante Schriftstellerin?",
+   "Nein, sie ist keine Schriftstellerin, sie ist Sängerin."
   ],
   "sin": [
    "Sind die Augen deines Bruders auch blau?",
@@ -43,8 +43,8 @@ const MORE_I18N = {
    "Non, il n’est pas professeur, il est journaliste."
   ],
   "xalti": [
-   "Ta tante est chanteuse ?",
-   "Non, elle n’est pas chanteuse, elle est écrivaine."
+   "Ta tante est écrivaine ?",
+   "Non, elle n’est pas écrivaine, elle est chanteuse."
   ],
   "sin": [
    "Les yeux de ton frère sont bleus aussi ?",
@@ -69,8 +69,8 @@ const MORE_I18N = {
    "No, non è insegnante, è giornalista."
   ],
   "xalti": [
-   "Tua zia è cantante?",
-   "No, non è cantante, è scrittrice."
+   "Tua zia è scrittrice?",
+   "No, non è scrittrice, è cantante."
   ],
   "sin": [
    "Anche gli occhi di tuo fratello sono azzurri?",
@@ -95,8 +95,8 @@ const MORE_I18N = {
    "لا، ليس معلمًا، إنه صحفي."
   ],
   "xalti": [
-   "هل خالتك مغنية؟",
-   "لا، ليست مغنية، إنها كاتبة."
+   "هل خالتك كاتبة؟",
+   "لا، ليست كاتبة، إنها مغنية."
   ],
   "sin": [
    "هل عينا أخيك زرقاوان أيضًا؟",
@@ -121,8 +121,8 @@ const MORE_I18N = {
    "نه، او معلم نیست، روزنامه‌نگار است."
   ],
   "xalti": [
-   "خاله‌ات خواننده است؟",
-   "نه، او خواننده نیست، نویسنده است."
+   "خاله‌ات نویسنده است؟",
+   "نه، او نویسنده نیست، خواننده است."
   ],
   "sin": [
    "چشم‌های برادرت هم آبی است؟",
@@ -147,8 +147,8 @@ const MORE_I18N = {
    "نا، ئەو مامۆستا نییە، ئەو ڕۆژنامەنووسە."
   ],
   "xalti": [
-   "پوورت گۆرانیبێژە؟",
-   "نا، ئەو گۆرانیبێژ نییە، ئەو نووسەرە."
+   "پوورت نووسەرە؟",
+   "نا، ئەو نووسەر نییە، ئەو گۆرانیبێژە."
   ],
   "sin": [
    "چاوەکانی براکەشت شینن؟",
@@ -173,8 +173,8 @@ const MORE_I18N = {
    "Nê, o malim nîyo, o rojnameger o."
   ],
   "xalti": [
-   "Xaleta to deyîrbaze ya?",
-   "Nê, a deyîrbaze nîya, a nuştoxe ya."
+   "Xaleta to nuştoxe ya?",
+   "Nê, a nuştoxe nîya, a deyîrbaze ya."
   ],
   "sin": [
    "Çimê birayê to zî kewe yê?",
