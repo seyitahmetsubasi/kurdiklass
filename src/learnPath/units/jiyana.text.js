@@ -10,8 +10,8 @@
 
 const text = {
   KU: {
-    subtitle: 'Dema niha, dibistan, roj, meh û saet',
-    description: 'Bi Barîn û Çiyager re behsa roja xwe bike: lêkerên herî zêde, amûrên dibistanê, rojên hefteyê, demsal, meh û saet.',
+    subtitle: 'Dema niha, pol, roj, meh û saet',
+    description: 'Bi Barîn û Çiyager re behsa roja xwe bike: lêkerên herî zêde, amûrên dersê, rojên hefteyê, demsal, meh û saet.',
     meanings: {
       bun: 'Di rewşekê de man (ez … im, tu … yî)',
       hebun: 'Xwedî tiştekî; li cihekî peyda',
@@ -129,7 +129,7 @@ const text = {
       'jiyana-3': 'Behsa karên malê û yên derve bike',
       'jiyana-4': 'Karên rojane yên kesên din bibêje',
       'jiyana-5': 'Bi “na-” bibêje ku tu tiştekî nakî',
-      'jiyana-6': 'Navên amûrên dibistanê hîn bibe',
+      'jiyana-6': 'Navên amûrên dersê hîn bibe',
       'jiyana-7': 'Bibêje li polê çi heye',
       'jiyana-8': 'Bi tewanga -ê, -î, -an bibêje tu çi dibînî û dixwî',
       'jiyana-9': 'Rojên hefteyê, îro, sibê û duh bibêje',
@@ -145,8 +145,8 @@ const text = {
     }
   },
   ZZA: {
-    subtitle: 'Demo nikayên, mekteb, roj, aşme û saet',
-    description: 'Bi Barîn û Çiyagerî reyde roja xo ser o qisey bike: fiîlê ke zaf yenê şuxulnayîş, çîyê mektebî, rojê heftî, mewsimî, aşmî û saet.',
+    subtitle: 'Demo nikayên, sinif, roj, aşme û saet',
+    description: 'Bi Barîn û Çiyagerî reyde roja xo ser o qisey bike: fiîlê ke zaf yenê şuxulnayîş, çîyê dersî, rojê heftî, mewsimî, aşmî û saet.',
     meanings: {
       bun: 'bîyayîş',
       hebun: 'estbîyayîş, bîyayîş',
@@ -264,7 +264,7 @@ const text = {
       'jiyana-3': 'Karê keyeyî û teberî ser o qisey bike',
       'jiyana-4': 'Karê rojaneyê merdimanê bînan vace',
       'jiyana-5': 'Bi “na-” vace ke ti yew çî nêkena',
-      'jiyana-6': 'Nameyê çîyanê mektebî bimuse',
+      'jiyana-6': 'Nameyê çîyanê dersî bimuse',
       'jiyana-7': 'Vace ke sinif de çi esto',
       'jiyana-8': 'Bi -ê, -î, -an vace ke ti çi vînena û wena',
       'jiyana-9': 'Rojê heftî, ewro, meşte û vizêr vace',
@@ -407,8 +407,8 @@ const text = {
     }
   },
   CKB: {
-    subtitle: 'کاتی ئێستا، قوتابخانە، ڕۆژ، مانگ و کاتژمێر',
-    description: 'لەگەڵ بارین و چیاگەر باسی ڕۆژی خۆت بکە: باوترین کردارەکان، کەرەستەکانی قوتابخانە، ڕۆژەکانی هەفتە، وەرز، مانگ و کاتژمێر.',
+    subtitle: 'کاتی ئێستا، پۆل، ڕۆژ، مانگ و کاتژمێر',
+    description: 'لەگەڵ بارین و چیاگەر باسی ڕۆژی خۆت بکە: باوترین کردارەکان، کەرەستەکانی وانە، ڕۆژەکانی هەفتە، وەرز، مانگ و کاتژمێر.',
     meanings: {
       bun: 'بوون',
       hebun: 'هەبوون',
@@ -526,7 +526,7 @@ const text = {
       'jiyana-3': 'باسی کارەکانی ماڵ و دەرەوە بکە',
       'jiyana-4': 'کارە ڕۆژانەکانی کەسانی تر بڵێ',
       'jiyana-5': 'بە «نا-» بڵێ کە کارێک ناکەیت',
-      'jiyana-6': 'ناوی کەرەستەکانی قوتابخانە فێر ببە',
+      'jiyana-6': 'ناوی کەرەستەکانی وانە فێر ببە',
       'jiyana-7': 'بڵێ لە پۆلدا چی هەیە',
       'jiyana-8': 'بە پاشگرەکانی -ê، -î، -an بڵێ چی دەبینیت و دەخۆیت',
       'jiyana-9': 'ڕۆژەکانی هەفتە، ئەمڕۆ، سبەینێ و دوێنێ بڵێ',
@@ -669,8 +669,8 @@ const text = {
     }
   },
   TR: {
-    subtitle: 'Şimdiki zaman, okul, günler, aylar ve saat',
-    description: 'Barîn ve Çiyager’le gününü anlat: en sık kullanılan fiiller, okul araç gereçleri, haftanın günleri, mevsimler, aylar ve saat.',
+    subtitle: 'Şimdiki zaman, sınıf, günler, aylar ve saat',
+    description: 'Barîn ve Çiyager’le gününü anlat: en sık kullanılan fiiller, ders araç gereçleri, haftanın günleri, mevsimler, aylar ve saat.',
     meanings: {
       bun: 'olmak',
       hebun: 'sahip olmak, var olmak',
@@ -788,7 +788,7 @@ const text = {
       'jiyana-3': 'Evde ve dışarıda yapılanları anlat',
       'jiyana-4': 'Başkalarının günlük işlerini anlat',
       'jiyana-5': '“na-” ile bir şeyi yapmadığını söyle',
-      'jiyana-6': 'Okul araç gereçlerinin adlarını öğren',
+      'jiyana-6': 'Ders araç gereçlerinin adlarını öğren',
       'jiyana-7': 'Sınıfta neler olduğunu söyle',
       'jiyana-8': '-ê, -î, -an ekleriyle neyi gördüğünü ve yediğini söyle',
       'jiyana-9': 'Haftanın günlerini, bugünü, yarını ve dünü söyle',
@@ -931,8 +931,8 @@ const text = {
     }
   },
   EN: {
-    subtitle: 'Present tense, school, days, months and time',
-    description: 'Talk about your day with Barîn and Çiyager: the most common verbs, school things, days of the week, seasons, months and telling the time.',
+    subtitle: 'Present tense, classroom, days, months and time',
+    description: 'Talk about your day with Barîn and Çiyager: the most common verbs, class things, days of the week, seasons, months and telling the time.',
     meanings: {
       bun: 'to be',
       hebun: 'to have, to exist',
@@ -1050,7 +1050,7 @@ const text = {
       'jiyana-3': 'Talk about things done at home and outside',
       'jiyana-4': 'Describe other people’s daily tasks',
       'jiyana-5': 'Use “na-” to say what you don’t do',
-      'jiyana-6': 'Learn the names of school things',
+      'jiyana-6': 'Learn the names of class things',
       'jiyana-7': 'Say what there is in the classroom',
       'jiyana-8': 'Use -ê, -î, -an to say what you see and eat',
       'jiyana-9': 'Say the days of the week, today, tomorrow and yesterday',
@@ -1193,8 +1193,8 @@ const text = {
     }
   },
   DE: {
-    subtitle: 'Gegenwart, Schule, Tage, Monate und Uhrzeit',
-    description: 'Erzähl mit Barîn und Çiyager von deinem Tag: die häufigsten Verben, Schulsachen, Wochentage, Jahreszeiten, Monate und die Uhrzeit.',
+    subtitle: 'Gegenwart, Unterricht, Tage, Monate und Uhrzeit',
+    description: 'Erzähl mit Barîn und Çiyager von deinem Tag: die häufigsten Verben, Unterrichtssachen, Wochentage, Jahreszeiten, Monate und die Uhrzeit.',
     meanings: {
       bun: 'sein',
       hebun: 'haben, vorhanden sein',
@@ -1312,7 +1312,7 @@ const text = {
       'jiyana-3': 'Über Tätigkeiten zu Hause und draußen sprechen',
       'jiyana-4': 'Die täglichen Aufgaben anderer beschreiben',
       'jiyana-5': 'Mit „na-“ sagen, was du nicht tust',
-      'jiyana-6': 'Die Namen der Schulsachen lernen',
+      'jiyana-6': 'Die Namen der Unterrichtssachen lernen',
       'jiyana-7': 'Sagen, was es im Klassenzimmer gibt',
       'jiyana-8': 'Mit -ê, -î, -an sagen, was du siehst und isst',
       'jiyana-9': 'Die Wochentage, heute, morgen und gestern sagen',
@@ -1455,8 +1455,8 @@ const text = {
     }
   },
   FR: {
-    subtitle: 'Présent, école, jours, mois et heure',
-    description: 'Raconte ta journée avec Barîn et Çiyager : les verbes les plus courants, les affaires d’école, les jours, les saisons, les mois et l’heure.',
+    subtitle: 'Présent, classe, jours, mois et heure',
+    description: 'Raconte ta journée avec Barîn et Çiyager : les verbes les plus courants, les affaires de cours, les jours, les saisons, les mois et l’heure.',
     meanings: {
       bun: 'être',
       hebun: 'avoir, exister',
@@ -1574,7 +1574,7 @@ const text = {
       'jiyana-3': 'Parler des activités à la maison et dehors',
       'jiyana-4': 'Décrire les tâches quotidiennes des autres',
       'jiyana-5': 'Dire avec « na- » ce que tu ne fais pas',
-      'jiyana-6': 'Apprendre le nom des affaires d’école',
+      'jiyana-6': 'Apprendre le nom des affaires de cours',
       'jiyana-7': 'Dire ce qu’il y a dans la classe',
       'jiyana-8': 'Dire avec -ê, -î, -an ce que tu vois et manges',
       'jiyana-9': 'Dire les jours de la semaine, aujourd’hui, demain et hier',
@@ -1717,8 +1717,8 @@ const text = {
     }
   },
   IT: {
-    subtitle: 'Presente, scuola, giorni, mesi e ore',
-    description: 'Racconta la tua giornata con Barîn e Çiyager: i verbi più comuni, le cose della scuola, i giorni, le stagioni, i mesi e l’ora.',
+    subtitle: 'Presente, aula, giorni, mesi e ore',
+    description: 'Racconta la tua giornata con Barîn e Çiyager: i verbi più comuni, le cose per la lezione, i giorni, le stagioni, i mesi e l’ora.',
     meanings: {
       bun: 'essere',
       hebun: 'avere, esserci',
@@ -1836,7 +1836,7 @@ const text = {
       'jiyana-3': 'Parlare delle attività a casa e fuori',
       'jiyana-4': 'Descrivere le attività quotidiane degli altri',
       'jiyana-5': 'Dire con “na-” cosa non fai',
-      'jiyana-6': 'Imparare i nomi delle cose della scuola',
+      'jiyana-6': 'Imparare i nomi delle cose per la lezione',
       'jiyana-7': 'Dire cosa c’è in classe',
       'jiyana-8': 'Dire con -ê, -î, -an cosa vedi e mangi',
       'jiyana-9': 'Dire i giorni della settimana, oggi, domani e ieri',
@@ -1979,8 +1979,8 @@ const text = {
     }
   },
   AR: {
-    subtitle: 'المضارع، المدرسة، الأيام، الشهور والساعة',
-    description: 'تحدّث عن يومك مع بارين وتشياغر: أكثر الأفعال استعمالًا، أدوات المدرسة، أيام الأسبوع، الفصول، الشهور والساعة.',
+    subtitle: 'المضارع، القاعة، الأيام، الشهور والساعة',
+    description: 'تحدّث عن يومك مع بارين وتشياغر: أكثر الأفعال استعمالًا، أدوات الدرس، أيام الأسبوع، الفصول، الشهور والساعة.',
     meanings: {
       bun: 'يكون',
       hebun: 'يملك، يوجد',
@@ -2098,7 +2098,7 @@ const text = {
       'jiyana-3': 'تحدّث عن الأنشطة في البيت وخارجه',
       'jiyana-4': 'صِف المهام اليومية للآخرين',
       'jiyana-5': 'استعمل «na-» لتقول ما لا تفعله',
-      'jiyana-6': 'تعلّم أسماء الأدوات المدرسية',
+      'jiyana-6': 'تعلّم أسماء أدوات الدرس',
       'jiyana-7': 'قل ما يوجد في الصف',
       'jiyana-8': 'استعمل -ê و-î و-an لتقول ماذا ترى وتأكل',
       'jiyana-9': 'قل أيام الأسبوع واليوم وغدًا وأمس',
@@ -2241,8 +2241,8 @@ const text = {
     }
   },
   FA: {
-    subtitle: 'زمان حال، مدرسه، روزها، ماه‌ها و ساعت',
-    description: 'با بارین و چیاگر از روزت بگو: پرکاربردترین فعل‌ها، وسایل مدرسه، روزهای هفته، فصل‌ها، ماه‌ها و ساعت.',
+    subtitle: 'زمان حال، کلاس، روزها، ماه‌ها و ساعت',
+    description: 'با بارین و چیاگر از روزت بگو: پرکاربردترین فعل‌ها، وسایل درس، روزهای هفته، فصل‌ها، ماه‌ها و ساعت.',
     meanings: {
       bun: 'بودن',
       hebun: 'داشتن، وجود داشتن',
@@ -2360,7 +2360,7 @@ const text = {
       'jiyana-3': 'از کارهای خانه و بیرون بگو',
       'jiyana-4': 'کارهای روزانه‌ی دیگران را بگو',
       'jiyana-5': 'با «na-» بگو چه کاری نمی‌کنی',
-      'jiyana-6': 'نام وسایل مدرسه را یاد بگیر',
+      'jiyana-6': 'نام وسایل درس را یاد بگیر',
       'jiyana-7': 'بگو در کلاس چه چیزهایی هست',
       'jiyana-8': 'با -ê، -î، -an بگو چه می‌بینی و چه می‌خوری',
       'jiyana-9': 'روزهای هفته، امروز، فردا و دیروز را بگو',
