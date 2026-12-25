@@ -170,8 +170,8 @@ const hevnasin = {
           word: 'mamoste',
           scene: scene('mamoste', '🧑‍🏫'),
           lines: [
-            { who: 'barin', text: 'Ev kî ye?', t: 'd7' },
-            { who: 'ciyager', text: 'Ew mamoste ye.', s: 'mamoste' }
+            { who: 'delal', text: 'Ev kî ye?', t: 'd7' },
+            { who: 'barin', text: 'Ew mamoste ye.', s: 'mamoste' }
           ]
         },
         { type: 'translate', dir: 'ku-x', word: 'mamoste', options: ['heval', 'mamoste', 'nav'] },
@@ -199,8 +199,8 @@ const hevnasin = {
           ask: 'reply',
           scene: { icon: '🧑‍🏫', picture: pic('mamoste'), tone: 'day' },
           lines: [
-            { who: 'barin', text: 'Ev kî ye?', t: 'd7' },
-            { who: 'ciyager', blank: true, text: 'Ew ___ ye.' }
+            { who: 'delal', text: 'Ev kî ye?', t: 'd7' },
+            { who: 'barin', blank: true, text: 'Ew ___ ye.' }
           ],
           word: 'mamoste',
           options: ['mamoste', 'pirtuk', 'spas']
