@@ -65,7 +65,7 @@ const W = [
   ['dilizin', 'dilîzin', ['di', 'lî', 'zin'], '⚽', 'Zarok li hewşê ___.'],
   ['dipeje', 'dipêje', ['di', 'pê', 'je'], '🍞', 'Dayik nan ___.'],
   ['dikire', 'dikire', ['di', 'ki', 're'], '🛒', 'Barîn ji dikanê nan ___.'],
-  ['dide', 'dide', ['di', 'de'], '🤲', 'Mamoste pirtûkê ___ Rojînê.'],
+  ['dide', 'dide', ['di', 'de'], '🤲', 'Mamoste pirtûkê ___ Barînê.'],
   ['vedike', 'vedike', ['ve', 'di', 'ke'], '🚪', 'Çiyager derî ___.'],
   ['dimese', 'dimeşe', ['di', 'me', 'şe'], '🌳', 'Dapîr li parkê ___.'],
   ['dibeje', 'dibêje', ['di', 'bê', 'je'], '🌙', 'Barîn ji Rojînê re "şevbaş" ___.'],
