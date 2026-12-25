@@ -38,10 +38,10 @@ const STORY = [
   { who: 'delal', text: 'Tu ji ku derê yî?', t: 'd4' },
   { who: 'barin', text: 'Ez ji Semsûrê me. Tu çawa yî?', t: 'd5' },
   { who: 'delal', text: 'Ez baş im, spas.', t: 'd6' },
-  { who: 'barin', text: 'Ev kî ye?', t: 'd7' },
-  { who: 'delal', text: 'Ew mamosteya me ye.', t: 'd8' },
-  { who: 'barin', text: 'Ev çi ye?', t: 'd9' },
-  { who: 'delal', text: 'Ev pirtûka me ye.', t: 'd10' }
+  { who: 'delal', text: 'Ev kî ye?', t: 'd7' },
+  { who: 'barin', text: 'Ew mamosteya me ye.', t: 'd8' },
+  { who: 'delal', text: 'Ev çi ye?', t: 'd9' },
+  { who: 'barin', text: 'Ev pirtûka me ye.', t: 'd10' }
 ];
 
 const hevnasin = {
@@ -272,8 +272,8 @@ const hevnasin = {
           ask: 'reply',
           scene: { icon: '🧑‍🏫', picture: pic('mamoste'), tone: 'day' },
           lines: [
-            { who: 'barin', text: 'Ev kî ye?', t: 'd7' },
-            { who: 'delal', blank: true }
+            { who: 'delal', text: 'Ev kî ye?', t: 'd7' },
+            { who: 'barin', blank: true }
           ],
           answer: 'Ew mamosteya me ye.',
           choices: ['Ew mamosteya me ye.', 'Ev pirtûka me ye.', 'Ez baş im, spas.']
@@ -283,8 +283,8 @@ const hevnasin = {
           ask: 'reply',
           scene: { icon: '📖', picture: pic('pirtuk'), tone: 'day' },
           lines: [
-            { who: 'barin', text: 'Ev çi ye?', t: 'd9' },
-            { who: 'delal', blank: true }
+            { who: 'delal', text: 'Ev çi ye?', t: 'd9' },
+            { who: 'barin', blank: true }
           ],
           answer: 'Ev pirtûka me ye.',
           choices: ['Ew mamosteya me ye.', 'Navê min Barîn e.', 'Ev pirtûka me ye.']
