@@ -70,7 +70,7 @@ const W = [
   ['dimese', 'dimeşe', ['di', 'me', 'şe'], '🌳', 'Dapîr li parkê ___.'],
   ['dibeje', 'dibêje', ['di', 'bê', 'je'], '🌙', 'Barîn ji Rojînê re "şevbaş" ___.'],
   ['cedike', 'çêdike', ['çê', 'di', 'ke'], '📝', 'Zerya spartekên xwe ___.'],
-  ['rudine', 'rûdine', ['rû', 'di', 'ne'], '🪑', 'Mamoste li ser kursiyê ___.'],
+  ['rudine', 'rûdine', ['rû', 'di', 'ne'], '🪑', 'Mamoste li ser kursîyê ___.'],
   ['radikevim', 'radikevim', ['ra', 'di', 'ke', 'vim'], '🛏️', 'Ez her şev saet di yazdehan de ___.'],
   // Dema niha (neyînî)
   ['nacim', 'naçim', ['na', 'çim'], '🤒', 'Ez îro ___ zanîngehê, ez nexweş im.'],
@@ -376,7 +376,7 @@ const jiyana = {
         match('nacim', 'venaxwe', 'naxebitin', 'naye', 'ranabe'),
         tr('x-ku', 'naxwine', ['dixwine', 'nabine'], 1),
         tr('x-ku', 'ranabe', ['radibim', 'naye'], 2),
-        order('naxebitin', ['dixebitin', 'şemiyê']),
+        order('naxebitin', ['dixebitin', 'şemîyê']),
         order('nacim', ['diçim', 'baş']),
         match('naxwine', 'nabine', 'dixwine', 'vedixwe')
       ]
@@ -443,7 +443,7 @@ const jiyana = {
         fill('zeliqok', ['zengil', 'tebesir'], 1),
         fill('zengil', ['zeliqok', 'pol'], 0),
         match('pol', 'texte', 'tebesir', 'nexse', 'mase'),
-        order('texte', ['kursiyê', 'dixwe']),
+        order('texte', ['kursîyê', 'dixwe']),
         order('kursi', ['maseyê', 'dide']),
         build('xwendekar', ['pol']),
         match('kursi', 'xwendekar', 'zeliqok', 'zengil', 'cente')

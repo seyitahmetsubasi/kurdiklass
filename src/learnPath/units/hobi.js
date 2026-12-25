@@ -59,7 +59,7 @@ const RAW = [
   { id: 'wene', ku: 'wêne', icon: '🖼️', cat: HUN, sentence: 'Barîn ___yekî xweşik dikişîne.' },
   // Tabloyê: "Barîn ___eke jêhatî ye." Barîn bijîşk e (lîsteya malbatê).
   { id: 'wenesaz', ku: 'wênesaz', icon: '🎨', cat: HUN, sentence: 'Ew ___eke jêhatî ye.' },
-  { id: 'muze', ku: 'muze', icon: '🏛️', cat: HUN, sentence: 'Em roja şemiyê diçin ___yê.' },
+  { id: 'muze', ku: 'muze', icon: '🏛️', cat: HUN, sentence: 'Em roja şemîyê diçin ___yê.' },
   { id: 'pesangeh', ku: 'pêşangeh', icon: '🧑‍🎨', cat: HUN, sentence: 'Îro ___eke wêneyan heye.' },
   { id: 'dans', ku: 'dans', icon: '🩰', cat: HUN, sentence: 'Roza ji ___ê hez dike.' },
   // Wêje
@@ -91,14 +91,14 @@ const RAW = [
 const K = makeKit(RAW);
 export const { fullSentence } = K;
 
-// Diyaloga tabloyê: roja şemiyê, Barîn û Roza li parkê; paşê Çiyager tê.
+// Diyaloga tabloyê: roja şemîyê, Barîn û Roza li parkê; paşê Çiyager tê.
 const STORY = [
   { who: 'roza', text: 'Barîn, kêfa te ji çi re tê?', t: 'd1' },
   { who: 'barin', text: 'Wêje bala min dikişîne. Ez helbestan dixwînim û çîrokan dinivîsim. Lê tu?', t: 'd2' },
-  { who: 'roza', text: 'Ez ji werzişê pir hez dikim. Ez her sibeh dibezim, her wiha hefteyê carekê diçim avjeniyê.', t: 'd3' },
+  { who: 'roza', text: 'Ez ji werzişê pir hez dikim. Ez her sibeh dibezim, her wiha hefteyê carekê diçim avjenîyê.', t: 'd3' },
   { who: 'barin', text: 'Çi xweş e! Ez ji werzişê zêde hez nakim, lewma jî ez naçim salona werzişê.', t: 'd4' },
   { who: 'ciyager', text: 'Silav keçino! Hûn behsa çi dikin?', t: 'd5' },
-  { who: 'roza', text: 'Em behsa hobiyên xwe dikin. Kêfa te ji çi re tê, Çiyager?', t: 'd6' },
+  { who: 'roza', text: 'Em behsa hobîyên xwe dikin. Kêfa te ji çi re tê, Çiyager?', t: 'd6' },
   { who: 'ciyager', text: 'Ez ji futbolê hez dikim. Ez alîgirê Amedsporê me. Her wiha dengê tembûrê jî bi min xweş tê.', t: 'd7' },
   { who: 'barin', text: 'Îşev konsera dengbêjan heye. Hûn jî tên?', t: 'd8' },
   { who: 'ciyager', text: 'Mixabin ez nayêm, ji ber ku sibê maça me heye.', t: 'd9' },

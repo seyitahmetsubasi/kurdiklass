@@ -182,7 +182,7 @@ const karupise = {
         { type: 'intro', word: 'hejdeh', scene: scene('hejdeh', '🔢'), lines: [] },
         { type: 'intro', word: 'nozdeh', scene: scene('nozdeh', '🔢'), lines: [] },
         { type: 'match', words: ['sanzdeh', 'hivdeh', 'hejdeh', 'nozdeh'] },
-        // Rêza "bîst kursî": wêne 20 kursiyan nîşan dide (ji wêneyê 5 kursiyên Seyit Ahmet).
+        // Rêza "bîst kursî": wêne 20 kursîyan nîşan dide (ji wêneyê 5 kursîyên Seyit Ahmet).
         { type: 'intro', word: 'bist', scene: { ...scene('bist', '🔢'), picture: '/karupise/bist-kursi.webp' }, lines: [{ who: 'ciyager', text: 'Li vir bîst kursî hene.', t: 'bist_kursi' }] },
         { type: 'intro', word: 'si', scene: scene('si', '🔢'), lines: [] },
         { type: 'intro', word: 'cil', scene: scene('cil', '🔢'), lines: [] },

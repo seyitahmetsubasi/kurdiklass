@@ -6,8 +6,8 @@
 
 const MORE = {
   // Rûne, rabe!
-  rune: ['Ez li ser wê kursiyê rûnim?', 'O sandalyeye oturayım mı?', 'Shall I sit on that chair?', 'Na, li wê kursiyê rûnene, ew şikestî ye.', 'Hayır, o sandalyeye oturma, o kırık.', "No, don't sit on that chair, it's broken."],
-  runin: ['Bila zarok li erdê rûnin?', 'Çocuklar yere mi otursun?', 'Should the children sit on the floor?', 'Na zarokno, li erdê rûnenin, li ser kursiyan rûnin!', 'Hayır çocuklar, yere oturmayın, sandalyelere oturun!', "No, children, don't sit on the floor, sit on the chairs!"],
+  rune: ['Ez li ser wê kursîyê rûnim?', 'O sandalyeye oturayım mı?', 'Shall I sit on that chair?', 'Na, li wê kursîyê rûnene, ew şikestî ye.', 'Hayır, o sandalyeye oturma, o kırık.', "No, don't sit on that chair, it's broken."],
+  runin: ['Bila zarok li erdê rûnin?', 'Çocuklar yere mi otursun?', 'Should the children sit on the floor?', 'Na zarokno, li erdê rûnenin, li ser kursîyan rûnin!', 'Hayır çocuklar, yere oturmayın, sandalyelere oturun!', "No, children, don't sit on the floor, sit on the chairs!"],
   rabe: ['Bila Welat jî rabe?', 'Welat da kalksın mı?', 'Should Welat get up too?', 'Na, bila ew ranebe, ew nexweş e.', 'Hayır, o kalkmasın, hasta.', "No, he shouldn't get up, he's sick."],
   were: ['Bila Mazlûm jî were vir?', 'Mazlûm da buraya gelsin mi?', 'Should Mazlûm come here too?', 'Na, bila ew neyê, ew xwarinê çêdike.', 'Hayır, o gelmesin, yemek yapıyor.', "No, he shouldn't come, he's cooking."],
   here: ['Em hemû herin dikanê?', 'Hepimiz mi dükkâna gidelim?', 'Should we all go to the shop?', 'Na, hûn hemû neçin, tenê tu here.', 'Hayır, hepiniz gitmeyin, sadece sen git.', "No, don't all of you go, only you go."],
@@ -57,11 +57,11 @@ const MORE = {
   // Ez dizanim
   dizane: ['Rojîn jî dizane li tembûrê bide?', 'Rojîn de tembur çalmayı biliyor mu?', 'Does Rojîn know how to play the tembûr too?', 'Na, ew nizane li tembûrê bide, lê ew dizane stranan bibêje.', 'Hayır, tembur çalmayı bilmiyor, ama şarkı söylemeyi biliyor.', "No, she doesn't know how to play the tembûr, but she knows how to sing."],
   dizani: ['Tu dizanî bi Soranî binivîsî?', 'Soranca yazmayı biliyor musun?', 'Do you know how to write in Sorani?', 'Na, ez nizanim bi Soranî binivîsim.', 'Hayır, Soranca yazmayı bilmiyorum.', "No, I don't know how to write in Sorani."],
-  nizanim: ['Tu û Welat dizanin avjeniyê bikin?', 'Sen ve Welat yüzmeyi biliyor musunuz?', 'Do you and Welat know how to swim?', 'Na, ez nizanim, Welat jî nizane.', 'Hayır, ben bilmiyorum, Welat da bilmiyor.', "No, I don't, and Welat doesn't either."],
+  nizanim: ['Tu û Welat dizanin avjenîyê bikin?', 'Sen ve Welat yüzmeyi biliyor musunuz?', 'Do you and Welat know how to swim?', 'Na, ez nizanim, Welat jî nizane.', 'Hayır, ben bilmiyorum, Welat da bilmiyor.', "No, I don't, and Welat doesn't either."],
   dizanin: ['Ew dizanin heta sedan bijmêrin?', 'Yüze kadar saymayı biliyorlar mı?', 'Do they know how to count to a hundred?', 'Na, ew hê nizanin heta sedan bijmêrin.', 'Hayır, henüz yüze kadar saymayı bilmiyorlar.', "No, they don't know how to count to a hundred yet."],
   biajom: ['Tu dizanî kamyonê jî biajoyî?', 'Kamyon da kullanmayı biliyor musun?', 'Do you know how to drive a truck too?', 'Na, ez nizanim kamyonê biajom, lê Bapîr Xelîl dizane.', 'Hayır, kamyon kullanmayı bilmiyorum, ama Xelîl dede biliyor.', "No, I don't know how to drive a truck, but Grandpa Xelîl does."],
   // Ez dikarim
-  dikarim: ['Tu dikarî sibê jî alîkariya min bikî?', 'Yarın da bana yardım edebilir misin?', 'Can you help me tomorrow too?', 'Na, sibê ez nikarim, lê roja şemiyê ez dikarim.', 'Hayır, yarın yapamam, ama cumartesi yapabilirim.', "No, I can't tomorrow, but I can on Saturday."],
+  dikarim: ['Tu dikarî sibê jî alîkariya min bikî?', 'Yarın da bana yardım edebilir misin?', 'Can you help me tomorrow too?', 'Na, sibê ez nikarim, lê roja şemîyê ez dikarim.', 'Hayır, yarın yapamam, ama cumartesi yapabilirim.', "No, I can't tomorrow, but I can on Saturday."],
   dikari: ['Tu dikarî vê maseyê bi tenê hilgirî?', 'Bu masayı tek başına taşıyabilir misin?', 'Can you carry this table on your own?', 'Na, ez nikarim wê bi tenê hilgirim, ew pir giran e.', 'Hayır, onu tek başıma taşıyamam, çok ağır.', "No, I can't carry it on my own, it's very heavy."],
   nikare: ['Dapîr dikare bi me re biçe parkê?', 'Nine bizimle parka gidebilir mi?', 'Can Grandma go to the park with us?', 'Na, ew îro nikare biçe parkê, lingên wê diêşin.', 'Hayır, bugün parka gidemez, bacakları ağrıyor.', "No, she can't go to the park today, her legs hurt."],
   nikarin: ['Hûn sibê dikarin werin?', 'Yarın gelebilir misiniz?', 'Can you come tomorrow?', 'Na, em sibê jî nikarin werin, em diçin Mêrdînê.', "Hayır, yarın da gelemeyiz, Mêrdîn'e gidiyoruz.", "No, we can't come tomorrow either, we're going to Mêrdîn."],

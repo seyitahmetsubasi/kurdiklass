@@ -57,7 +57,7 @@ const text = {
       ap: 'Apê Barînê, birayê bavê wê.',
       met: 'Meta Barînê, xwişka bavê wê.',
       xal: 'Xalê Barînê, birayê diya wê.',
-      xalti: 'Xaltiya Barînê, xwişka diya wê.',
+      xalti: 'Xaltîya Barînê, xwişka diya wê.',
       pismam: 'Pismamê Barînê, kurê apê wê.',
       dotmam: 'Dotmama Barînê, keça apê wê.',
       cav: 'Çavên şîn.',

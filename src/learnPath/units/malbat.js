@@ -204,7 +204,7 @@ const malbat = {
           type: 'intro',
           word: 'xalti',
           scene: scene('xalti', '👩'),
-          lines: [say('barin', 'xalti_ev', 'Ev xaltiya min e. Ew xwişka diya min e.')]
+          lines: [say('barin', 'xalti_ev', 'Ev xaltîya min e. Ew xwişka diya min e.')]
         },
         { type: 'picture', ask: 'who', word: 'xal', options: ['ap', 'xal', 'bapir'] },
         { type: 'fill', word: 'ap', options: ['ap', 'xal', 'met'] },
@@ -225,8 +225,8 @@ const malbat = {
           ask: 'reply',
           scene: { icon: '👩', picture: pic('xalti'), tone: 'day' },
           lines: [say('ciyager', 'xalti_q', 'Xwişka diya te kî ye?'), { who: 'barin', blank: true }],
-          answer: 'Ew xaltiya min e.',
-          choices: ['Ew meta min e.', 'Ew dapîra min e.', 'Ew xaltiya min e.']
+          answer: 'Ew xaltîya min e.',
+          choices: ['Ew meta min e.', 'Ew dapîra min e.', 'Ew xaltîya min e.']
         },
         { type: 'order', word: 'met', text: 'Ew xwişka bavê min e.', t: 'met_ki', extra: ['diya', 'apê'] },
         { type: 'build', word: 'xalti', tiles: ['tî', 'xal', 'met'] },

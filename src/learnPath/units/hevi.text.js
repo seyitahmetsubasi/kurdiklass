@@ -13,8 +13,8 @@ const text = {
     subtitle: 'Ferman, daxwaz, pêşniyar, zanîn û divê',
     description: 'Bi Barîn, Rojîn û Çiyager re plana dawiya hefteyê çêke: ferman bide û bibêje “neke”, bibêje tu çi dixwazî û hêvî dikî, pêşniyar bike, bibêje tu çi dizanî û dikarî bikî û çi divê bikî.',
     meanings: {
-      rune: 'Ferman: li ser kursiyê rûnişte (ji bo kesekî)',
-      runin: 'Ferman: li ser kursiyan rûniştin (ji bo çend kesan)',
+      rune: 'Ferman: li ser kursîyê rûnişte (ji bo kesekî)',
+      runin: 'Ferman: li ser kursîyan rûniştin (ji bo çend kesan)',
       rabe: 'Ferman: ji cihê xwe an ji xewê rabûn (ji bo kesekî)',
       were: 'Ferman: ber bi vir ve bimeşe',
       here: 'Ferman: ber bi cihekî din ve biçe',

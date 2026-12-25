@@ -187,12 +187,12 @@ describe('daxwazên Seyit Ahmet', () => {
 
 describe('hevoka tevahî', () => {
   test('valahî bi peyvê; "î" + "y" → "iy"; destpêk bi tîpa mezin', () => {
-    expect(hobiFull('avjeni')).toBe('Roza hefteyê carekê avjeniyê dike.');
-    expect(hobiFull('hobi')).toBe('Hobiya te çi ye?');
+    expect(hobiFull('avjeni')).toBe('Roza hefteyê carekê avjenîyê dike.');
+    expect(hobiFull('hobi')).toBe('Hobîya te çi ye?');
     expect(hobiFull('piyano')).toBe('Rojîn li piyanoyê dide.');
     expect(heviFull('hevi')).toBe('Hêvî dikim tu zû baş bibî.');
     expect(pediviFull('biha2')).toBe('Bihayê vê sêvê çiqas e?');
-    expect(pediviFull('firingi')).toBe('Ez ji firingiyan seleteyê çêdikim.');
+    expect(pediviFull('firingi')).toBe('Ez ji firingîyan seleteyê çêdikim.');
     expect(pediviFull('sako')).toBe('Çiyager bi sakoyî diçe zanîngehê.');
   });
 

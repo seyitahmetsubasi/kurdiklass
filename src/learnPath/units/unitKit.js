@@ -52,8 +52,8 @@ export function makeKit(rawWords) {
     const w = byId.get(id);
     if (w.full) return w.full;
     const after = w.sentence.slice(w.sentence.indexOf('___') + 3);
-    // "î" berî "y" dibe "i": avjenî + yê → avjeniyê, hobî + ya → hobiya.
-    const join = /[aeêiîouû]$/.test(w.ku) && /^[aeêiîouû]/.test(after) ? `${w.ku}y` : /î$/.test(w.ku) && /^y/.test(after) ? `${w.ku.slice(0, -1)}i` : w.ku;
+    // "î" berî "y" wek xwe dimîne: avjenî + yê → avjenîyê, hobî + ya → hobîya (Seyit Ahmet, 2026-12-25).
+    const join = /[aeêiîouû]$/.test(w.ku) && /^[aeêiîouû]/.test(after) ? `${w.ku}y` : w.ku;
     const out = w.sentence.replace('___', join);
     return w.sentence.startsWith('___') ? cap(out) : out;
   }

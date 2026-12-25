@@ -29,7 +29,7 @@ const SHORT = {
   u: ['Du guhên min hene.', 'İki kulağım var.', 'I have two ears.'],
   uu: ['Gûz hişk e.', 'Ceviz sert.', 'The walnut is hard.'],
   v: ['Nivîn nerm e.', 'Yatak yumuşak.', 'The bed is soft.'],
-  w: ['Werdek avjeniyê dike.', 'Ördek yüzüyor.', 'The duck is swimming.'],
+  w: ['Werdek avjenîyê dike.', 'Ördek yüzüyor.', 'The duck is swimming.'],
   x: ['Xiyar kesk e.', 'Salatalık yeşil.', 'The cucumber is green.'],
   y: ['Heyv bi şev xuya dibe.', 'Ay geceleyin görünür.', 'The moon can be seen at night.'],
   z: ['Zebeş şîrîn e.', 'Karpuz tatlı.', 'The watermelon is sweet.']

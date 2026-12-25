@@ -1,7 +1,7 @@
 // Nivîsên unîteya "Hobî" bi hemû zimanên malperê.
 // meanings: wateya peyvan (di moda Kurmancî de: ravekirin).
 // lessons: armanca her dersê (wek "can-do" ya Busuu/Babbel).
-// captions: sahneya diyalogê (roja şemiyê, li parkê).
+// captions: sahneya diyalogê (roja şemîyê, li parkê).
 // sentences: wergera hevokên mînak ên her peyvê.
 // lines: wergera rêzên diyalogê (di bin rêzê de tê nîşandan; ne bi Kurmancî).
 // AR, FA, CKB, ZZA bi makîneyê hatine nivîsîn; hêj nehatine kontrolkirin.
@@ -10,7 +10,7 @@
 const text = {
   KU: {
     subtitle: 'Muzîk, werziş, huner, wêje û gihanek',
-    description: 'Bi Barîn, Roza û Çiyager re behsa hobiyên xwe bike: muzîk, werziş, huner, wêje, tiştên ku tu jê hez dikî û gihanek.',
+    description: 'Bi Barîn, Roza û Çiyager re behsa hobîyên xwe bike: muzîk, werziş, huner, wêje, tiştên ku tu jê hez dikî û gihanek.',
     meanings: {
       stran: 'Gotinên ku bi awaz tên gotin',
       stranbej: 'Kesê ku stranan dibêje',
@@ -79,7 +79,7 @@ const text = {
       'hobi-12': 'Dubarekirina unîteyê'
     },
     captions: {
-      story: 'Roja şemiyê ye. Barîn û dotmama xwe Roza li parkê rûniştine û behsa hobiyan dikin. Paşê Çiyager tê.'
+      story: 'Roja şemîyê ye. Barîn û dotmama xwe Roza li parkê rûniştine û behsa hobîyan dikin. Paşê Çiyager tê.'
     }
   },
   ZZA: {
