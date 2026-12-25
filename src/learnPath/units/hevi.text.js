@@ -11,7 +11,7 @@
 const text = {
   KU: {
     subtitle: 'Ferman, daxwaz, pêşniyar, zanîn û divê',
-    description: 'Bi Barîn, Rojîn û Çiyager re plana dawiya hefteyê çêke: ferman bide û bibêje “neke”, bibêje tu çi dixwazî û hêvî dikî, pêşniyar bike, bibêje tu çi dizanî û dikarî bikî û çi divê bikî.',
+    description: 'Bi Barîn, Rojîn û Çiyager re plana dawîya hefteyê çêke: ferman bide û bibêje “neke”, bibêje tu çi dixwazî û hêvî dikî, pêşniyar bike, bibêje tu çi dizanî û dikarî bikî û çi divê bikî.',
     meanings: {
       rune: 'Ferman: li ser kursîyê rûnişte (ji bo kesekî)',
       runin: 'Ferman: li ser kursîyan rûniştin (ji bo çend kesan)',
@@ -79,16 +79,16 @@ const text = {
       'hevi-3': 'Ji kesekî bixwaze ku bide, bîne, bişo û bisekine',
       'hevi-4': 'Bi “ne-” bibêje ku nabe tiştek bê kirin',
       'hevi-5': 'Bibêje tu û yên din çi dixwazin',
-      'hevi-6': 'Behsa daxwaz û hêviyên xwe bike',
+      'hevi-6': 'Behsa daxwaz û hêvîyên xwe bike',
       'hevi-7': 'Bi “Em … ?”, “Ka” û “Bila” pêşniyar bike',
       'hevi-8': 'Bibêje tu çi dizanî bikî',
       'hevi-9': 'Bibêje tu çi dikarî û çi nikarî bikî',
       'hevi-10': 'Bi “divê”, “pêwîst”, “nabe” û “dibe” biaxive',
-      'hevi-11': 'Diyaloga plana dawiya hefteyê',
+      'hevi-11': 'Diyaloga plana dawîya hefteyê',
       'hevi-12': 'Dubarekirina unîteyê'
     },
     captions: {
-      story: 'Êvara înê ye, li mala Barînê. Barîn, xwişka wê Rojîn û Çiyager plana dawiya hefteyê çêdikin. Dayika wan Esmer jî li malê ye.'
+      story: 'Êvara înê ye, li mala Barînê. Barîn, xwişka wê Rojîn û Çiyager plana dawîya hefteyê çêdikin. Dayika wan Esmer jî li malê ye.'
     }
   },
   ZZA: {

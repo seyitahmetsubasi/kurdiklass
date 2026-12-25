@@ -165,7 +165,7 @@ const hobi = {
 };
 
 // Hevokên zêde (2026-12-24; bkz. ./hobi.more.js û ./moreKit.js): pirs û hevokeke neyînî ji bo
-// peyvan, di danasînê de û di rahênanên li dawiya dersan de.
+// peyvan, di danasînê de û di rahênanên li dawîya dersan de.
 addMoreTexts(text, MORE, MORE_I18N);
 applyMore(hobi, MORE);
 

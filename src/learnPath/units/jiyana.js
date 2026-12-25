@@ -699,7 +699,7 @@ const jiyana = {
 };
 
 // Hevokên zêde (2026-12-24; bkz. ./jiyana.more.js û ./moreKit.js): ji bo her peyvê pirsek û
-// hevokeke neyînî, di danasînê de û di sê rahênanên li dawiya her dersê de.
+// hevokeke neyînî, di danasînê de û di sê rahênanên li dawîya her dersê de.
 addMoreTexts(text, MORE, MORE_I18N);
 applyMore(jiyana, MORE);
 

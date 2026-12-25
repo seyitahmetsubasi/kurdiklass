@@ -98,7 +98,7 @@ const RAW = [
 const K = makeKit(RAW);
 export const { fullSentence } = K;
 
-// Diyaloga tabloyê: êvara înê, li mala Barînê; plana dawiya hefteyê.
+// Diyaloga tabloyê: êvara înê, li mala Barînê; plana dawîya hefteyê.
 const STORY = [
   { who: 'rojin', text: 'Barîn, sibê şemî ye. Em çi bikin?', t: 'd1' },
   { who: 'barin', text: 'Ez dixwazim biçim gund, cem Dapîrê.', t: 'd2' },
@@ -123,14 +123,14 @@ const lessons = [
   L({ id: 'hevi-3', title: 'Bide, bîne', icon: '🤲', ids: ['bide', 'bine', 'biso', 'bisekine', 'bixwinin'], prev: ['veke', 'bigire', 'rabe'], typed: 'biso' }),
   L({ id: 'hevi-4', title: 'Neke!', icon: '🤫', ids: ['neke', 'nece', 'nexwe', 'neaveje', 'negiri'], prev: ['bide', 'rune', 'veke'], typed: 'nexwe', typedMode: 'blank' }),
   L({ id: 'hevi-5', title: 'Ez dixwazim', icon: '🙋', ids: ['dixwazim', 'dixwaze', 'naxwazim', 'bice', 'bixwini', 'bibinim'], prev: ['neke', 'here', 'were'] }),
-  L({ id: 'hevi-6', title: 'Hêviyên min', icon: '💐', ids: ['bixwim', 'vexwim', 'bikirim', 'hinbibim', 'bimine', 'bigerin', 'hevi'], prev: ['dixwazim', 'bice', 'naxwazim'], typed: 'vexwim' }),
+  L({ id: 'hevi-6', title: 'Hêvîyên min', icon: '💐', ids: ['bixwim', 'vexwim', 'bikirim', 'hinbibim', 'bimine', 'bigerin', 'hevi'], prev: ['dixwazim', 'bice', 'naxwazim'], typed: 'vexwim' }),
   L({ id: 'hevi-7', title: 'Em biçin?', icon: '☀️', ids: ['bicin', 'ka', 'bilizin', 'temasebikin', 'bixwin', 'bila', 'werin', 'bine2'], prev: ['bixwim', 'bigerin', 'hevi'] }),
   L({ id: 'hevi-8', title: 'Ez dizanim', icon: '🧠', ids: ['dizane', 'dizani', 'nizanim', 'dizanin', 'biajom'], prev: ['bicin', 'bila', 'werin'], typed: 'nizanim' }),
   L({ id: 'hevi-9', title: 'Ez dikarim', icon: '🤝', ids: ['dikarim', 'dikari', 'nikare', 'nikarin'], prev: ['dizane', 'nizanim', 'dizanin'] }),
   L({ id: 'hevi-10', title: 'Divê', icon: '📝', ids: ['dive', 'bixwi', 'rakevi', 'biaxivin', 'bixebite', 'pewist', 'nabe', 'dibe'], prev: ['dikarim', 'nikare', 'dizani'] }),
   {
     id: 'hevi-11',
-    title: 'Plana dawiya hefteyê',
+    title: 'Plana dawîya hefteyê',
     icon: '🎬',
     exercises: K.storyLessons({
       lines: STORY,
@@ -174,7 +174,7 @@ const hevi = {
 };
 
 // Hevokên zêde (2026-12-24; bkz. ./hevi.more.js û ./moreKit.js): pirs û hevokeke neyînî ji bo
-// peyvan, di danasînê de û di rahênanên li dawiya dersan de.
+// peyvan, di danasînê de û di rahênanên li dawîya dersan de.
 addMoreTexts(text, MORE, MORE_I18N);
 applyMore(hevi, MORE);
 

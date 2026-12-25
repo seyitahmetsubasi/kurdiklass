@@ -27,7 +27,7 @@ const text = {
       'silavdan-5': 'Dubarekirina unîteyê'
     },
     captions: {
-      c1: 'Sibeh. Barîn dema diçe dibistanê Çiyager dibîne.',
+      c1: 'Sibeh. Barîn dema diçe zanîngehê Çiyager dibîne.',
       c2: 'Navbera nîvro. Çiyager li parkê rastî Barîn tê.',
       c3: 'Sibeh, roj nû derdikeve.',
       c4: 'Piştî nîvro, roj li jor e.',
@@ -42,12 +42,12 @@ const text = {
       c13: 'Berêvar, piştî kar.',
       c14: 'Nêzîkî nîvê şevê.',
       c15: 'Li malê. Barîn şiyar dibe, dapîra wê li metbexê ye.',
-      c16: 'Deriyê dibistanê. Barîn Çiyager dibîne.',
+      c16: 'Derîyê zanîngehê. Barîn Çiyager dibîne.',
       c17: 'Navbera nîvro. Mamoste li hewşê ye.',
       c18: 'Êvar. Barîn û Çiyager li parkê hev dibînin.',
       c19: 'Şev. Barîn diçe odeya xwe.',
       c20: 'Barîn ji Çiyager vediqete û diçe malê.',
-      c21: 'Êvar. Mamoste tê kursê.'
+      c21: 'Êvar. Mamosteya îspanyolî tê kursê.'
     }
   },
   ZZA: {
@@ -73,7 +73,7 @@ const text = {
       'silavdan-5': 'Dubarekerdişê yewîye'
     },
     captions: {
-      c1: 'Sibay. Barîn şona mekteb û Çiyager vînena.',
+      c1: 'Sibay. Barîn şona zanîngeh û Çiyager vînena.',
       c2: 'Nimroye. Çiyager parke de Barîn vîneno.',
       c3: 'Sibay, roje newe vejîyena.',
       c4: 'Badê nimroyî, roje cor de ya.',
@@ -88,12 +88,12 @@ const text = {
       c13: 'Şanî ra ver, badê kar.',
       c14: 'Nêzdê nêmeşewe.',
       c15: 'Keye de. Barîn hişyar bena, dapîra ci mitbax de ya.',
-      c16: 'Berê mektebî. Barîn Çiyager vînena.',
+      c16: 'Berê zanîngehî. Barîn Çiyager vînena.',
       c17: 'Nimroye. Mamoste hewş de ya.',
       c18: 'Şan. Barîn û Çiyager parke de yewbînan vînenê.',
       c19: 'Şewe. Barîn şona oda xo.',
       c20: 'Barîn Çiyager ra abirîyena û şona keye.',
-      c21: 'Şan. Mamoste yena kurs.'
+      c21: 'Şan. Malima îspanyolkî yena kurs.'
     }
   },
   CKB: {
@@ -119,7 +119,7 @@ const text = {
       'silavdan-5': 'دووبارەکردنەوەی یەکە'
     },
     captions: {
-      c1: 'بەیانی. بارین لە ڕێگەی قوتابخانە چیاگەر دەبینێت.',
+      c1: 'بەیانی. بارین لە ڕێگەی زانکۆ چیاگەر دەبینێت.',
       c2: 'پشووی نیوەڕۆ. چیاگەر لە پارکەکە تووشی بارین دەبێت.',
       c3: 'بەیانی، خۆر تازە هەڵدێت.',
       c4: 'دوای نیوەڕۆ، خۆر لە بەرزاییدایە.',
@@ -134,12 +134,12 @@ const text = {
       c13: 'ئێوارەی زوو، دوای کار.',
       c14: 'نزیکی نیوەشەو.',
       c15: 'لە ماڵەوە. بارین لە خەو هەڵدەستێت، داپیرەی لە چێشتخانەیە.',
-      c16: 'دەرگای قوتابخانە. بارین چیاگەر دەبینێت.',
+      c16: 'دەرگای زانکۆ. بارین چیاگەر دەبینێت.',
       c17: 'پشووی نیوەڕۆ. مامۆستا لە حەوشەکەیە.',
       c18: 'ئێوارە. بارین و چیاگەر لە پارک یەکتر دەبینن.',
       c19: 'شەو. بارین دەچێتە ژوورەکەی.',
       c20: 'بارین لە چیاگەر جیا دەبێتەوە و دەچێتەوە ماڵەوە.',
-      c21: 'ئێوارە. مامۆستا دێتە خولەکە.'
+      c21: 'ئێوارە. مامۆستای ئیسپانی دێتە خولەکە.'
     }
   },
   TR: {
@@ -165,7 +165,7 @@ const text = {
       'silavdan-5': 'Ünite tekrarı'
     },
     captions: {
-      c1: 'Sabah. Barîn okula giderken Çiyager’i görüyor.',
+      c1: 'Sabah. Barîn üniversiteye giderken Çiyager’i görüyor.',
       c2: 'Öğle arası. Çiyager parkta Barîn’e rastlıyor.',
       c3: 'Sabah, güneş yeni doğuyor.',
       c4: 'Öğleden sonra, güneş tepede.',
@@ -180,12 +180,12 @@ const text = {
       c13: 'Akşamüstü, iş çıkışı.',
       c14: 'Gece yarısına doğru.',
       c15: 'Evde. Barîn uyanıyor, ninesi mutfakta.',
-      c16: 'Okul kapısı. Barîn, Çiyager’i görüyor.',
+      c16: 'Üniversite kapısı. Barîn, Çiyager’i görüyor.',
       c17: 'Öğle arası. Öğretmen bahçede.',
       c18: 'Akşam. Barîn ve Çiyager parkta buluşuyor.',
       c19: 'Gece. Barîn odasına gidiyor.',
       c20: 'Barîn, Çiyager’den ayrılıp eve gidiyor.',
-      c21: 'Akşam. Öğretmen kursa geliyor.'
+      c21: 'Akşam. İspanyolca öğretmeni kursa geliyor.'
     }
   },
   EN: {
@@ -211,7 +211,7 @@ const text = {
       'silavdan-5': 'Unit review'
     },
     captions: {
-      c1: 'Morning. Barîn sees Çiyager on her way to school.',
+      c1: 'Morning. Barîn sees Çiyager on her way to university.',
       c2: 'Lunch break. Çiyager runs into Barîn in the park.',
       c3: 'Morning, the sun is just rising.',
       c4: 'Afternoon, the sun is high.',
@@ -226,12 +226,12 @@ const text = {
       c13: 'Early evening, after work.',
       c14: 'Close to midnight.',
       c15: 'At home. Barîn wakes up; grandma is in the kitchen.',
-      c16: 'School gate. Barîn sees Çiyager.',
+      c16: 'University gate. Barîn sees Çiyager.',
       c17: 'Lunch break. The teacher is in the schoolyard.',
       c18: 'Evening. Barîn and Çiyager meet in the park.',
       c19: 'Night. Barîn goes to her room.',
       c20: 'Barîn says goodbye to Çiyager and heads home.',
-      c21: 'Evening. The teacher arrives at the course.'
+      c21: 'Evening. The Spanish teacher arrives at the course.'
     }
   },
   DE: {
@@ -257,7 +257,7 @@ const text = {
       'silavdan-5': 'Wiederholung der Einheit'
     },
     captions: {
-      c1: 'Morgen. Barîn sieht Çiyager auf dem Weg zur Schule.',
+      c1: 'Morgen. Barîn sieht Çiyager auf dem Weg zur Uni.',
       c2: 'Mittagspause. Çiyager trifft Barîn im Park.',
       c3: 'Morgen, die Sonne geht gerade auf.',
       c4: 'Nachmittag, die Sonne steht hoch.',
@@ -272,12 +272,12 @@ const text = {
       c13: 'Früher Abend, nach der Arbeit.',
       c14: 'Kurz vor Mitternacht.',
       c15: 'Zu Hause. Barîn wacht auf, Oma ist in der Küche.',
-      c16: 'Am Schultor. Barîn sieht Çiyager.',
+      c16: 'Am Tor der Uni. Barîn sieht Çiyager.',
       c17: 'Mittagspause. Die Lehrerin ist auf dem Schulhof.',
       c18: 'Abend. Barîn und Çiyager treffen sich im Park.',
       c19: 'Nacht. Barîn geht in ihr Zimmer.',
       c20: 'Barîn verabschiedet sich von Çiyager und geht nach Hause.',
-      c21: 'Abend. Die Lehrerin kommt zum Kurs.'
+      c21: 'Abend. Die Spanischlehrerin kommt zum Kurs.'
     }
   },
   FR: {
@@ -303,7 +303,7 @@ const text = {
       'silavdan-5': 'Révision de l’unité'
     },
     captions: {
-      c1: 'Matin. En allant à l’école, Barîn voit Çiyager.',
+      c1: 'Matin. En allant à l’université, Barîn voit Çiyager.',
       c2: 'Pause de midi. Çiyager croise Barîn au parc.',
       c3: 'Matin, le soleil se lève.',
       c4: 'Après-midi, le soleil est haut.',
@@ -318,12 +318,12 @@ const text = {
       c13: 'Fin d’après-midi, après le travail.',
       c14: 'Presque minuit.',
       c15: 'À la maison. Barîn se réveille, sa mamie est dans la cuisine.',
-      c16: 'Devant l’école. Barîn voit Çiyager.',
+      c16: 'Devant l’université. Barîn voit Çiyager.',
       c17: 'Pause de midi. La professeure est dans la cour.',
       c18: 'Soir. Barîn et Çiyager se retrouvent au parc.',
       c19: 'Nuit. Barîn va dans sa chambre.',
       c20: 'Barîn quitte Çiyager et rentre chez elle.',
-      c21: 'Soir. La professeure arrive au cours.'
+      c21: 'Soir. La professeure d’espagnol arrive au cours.'
     }
   },
   IT: {
@@ -349,7 +349,7 @@ const text = {
       'silavdan-5': 'Ripasso dell’unità'
     },
     captions: {
-      c1: 'Mattina. Barîn vede Çiyager mentre va a scuola.',
+      c1: 'Mattina. Barîn vede Çiyager mentre va all’università.',
       c2: 'Pausa pranzo. Çiyager incontra Barîn al parco.',
       c3: 'Mattina, il sole sta sorgendo.',
       c4: 'Pomeriggio, il sole è alto.',
@@ -364,12 +364,12 @@ const text = {
       c13: 'Tardo pomeriggio, dopo il lavoro.',
       c14: 'Quasi mezzanotte.',
       c15: 'A casa. Barîn si sveglia, la nonna è in cucina.',
-      c16: 'Cancello della scuola. Barîn vede Çiyager.',
+      c16: 'Cancello dell’università. Barîn vede Çiyager.',
       c17: 'Pausa pranzo. L’insegnante è in cortile.',
       c18: 'Sera. Barîn e Çiyager si incontrano al parco.',
       c19: 'Notte. Barîn va in camera sua.',
       c20: 'Barîn saluta Çiyager e torna a casa.',
-      c21: 'Sera. L’insegnante arriva al corso.'
+      c21: 'Sera. L’insegnante di spagnolo arriva al corso.'
     }
   },
   AR: {
@@ -395,7 +395,7 @@ const text = {
       'silavdan-5': 'مراجعة الوحدة'
     },
     captions: {
-      c1: 'الصباح. بارين ترى چياگر وهي في طريقها إلى المدرسة.',
+      c1: 'الصباح. بارين ترى چياگر وهي في طريقها إلى الجامعة.',
       c2: 'استراحة الظهر. چياگر يلتقي بارين في الحديقة.',
       c3: 'الصباح، الشمس تشرق للتو.',
       c4: 'بعد الظهر، الشمس في كبد السماء.',
@@ -410,12 +410,12 @@ const text = {
       c13: 'قبيل المساء، بعد العمل.',
       c14: 'قرب منتصف الليل.',
       c15: 'في البيت. بارين تستيقظ وجدتها في المطبخ.',
-      c16: 'باب المدرسة. بارين ترى چياگر.',
+      c16: 'باب الجامعة. بارين ترى چياگر.',
       c17: 'استراحة الظهر. المعلمة في ساحة المدرسة.',
       c18: 'المساء. بارين وچياگر يلتقيان في الحديقة.',
       c19: 'الليل. بارين تذهب إلى غرفتها.',
       c20: 'بارين تودّع چياگر وتعود إلى البيت.',
-      c21: 'المساء. المعلمة تصل إلى الدورة.'
+      c21: 'المساء. معلمة الإسبانية تصل إلى الدورة.'
     }
   },
   FA: {
@@ -441,7 +441,7 @@ const text = {
       'silavdan-5': 'مرور واحد'
     },
     captions: {
-      c1: 'صبح. بارین در راه مدرسه چیاگر را می‌بیند.',
+      c1: 'صبح. بارین در راه دانشگاه چیاگر را می‌بیند.',
       c2: 'وقت ناهار. چیاگر در پارک بارین را می‌بیند.',
       c3: 'صبح، خورشید تازه طلوع می‌کند.',
       c4: 'بعدازظهر، خورشید بالای آسمان است.',
@@ -456,12 +456,12 @@ const text = {
       c13: 'نزدیک غروب، بعد از کار.',
       c14: 'نزدیک نیمه‌شب.',
       c15: 'در خانه. بارین بیدار می‌شود، مادربزرگ در آشپزخانه است.',
-      c16: 'دم در مدرسه. بارین چیاگر را می‌بیند.',
+      c16: 'دم در دانشگاه. بارین چیاگر را می‌بیند.',
       c17: 'وقت ناهار. معلم در حیاط مدرسه است.',
       c18: 'عصر. بارین و چیاگر در پارک همدیگر را می‌بینند.',
       c19: 'شب. بارین به اتاقش می‌رود.',
       c20: 'بارین از چیاگر خداحافظی می‌کند و به خانه می‌رود.',
-      c21: 'عصر. معلم به کلاس می‌آید.'
+      c21: 'عصر. معلم اسپانیایی به کلاس می‌آید.'
     }
   }
 };

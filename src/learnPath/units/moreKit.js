@@ -2,8 +2,8 @@
 // (./jiyana.more.js), paşê ji bo unîteyên din jî (Seyit Ahmet: "alfabe dahil diğer
 // ünitelere de bu şekilde ekleme yapalım", "Başla").
 //
-// Tenê tişt LI DAWIYÊ tên zêdekirin: rêzên nû li dawiya danasîna peyvê, rahênanên nû li
-// dawiya dersê. Wisa cih (index) û dengên heyî yên rahênan û rêzan naguherin, û guhertinên
+// Tenê tişt LI DAWIYÊ tên zêdekirin: rêzên nû li dawîya danasîna peyvê, rahênanên nû li
+// dawîya dersê. Wisa cih (index) û dengên heyî yên rahênan û rêzan naguherin, û guhertinên
 // rêveber (unit.<id>.line.<ders>.<rahênan>.<rêz>) li cihê xwe dimînin.
 //
 // Daneyên peyvê: { idPeyvê: [pirs, pirs TR, pirs EN, neyînî, neyînî TR, neyînî EN] }.
@@ -58,7 +58,7 @@ function speakersOf(e, n) {
 }
 
 // (1) Danasîna peyvê: du rêz tên zêdekirin (B dipirse, A bi neyînî bersiv dide).
-// (2) Li dawiya dersê: "bersiva rast hilbijêre" ji bo peyva yekem, rêzkirina pirsekê û
+// (2) Li dawîya dersê: "bersiva rast hilbijêre" ji bo peyva yekem, rêzkirina pirsekê û
 // "bersiva rast" ji bo peyva dawîn (dersên bi 3+ peyvan). Dersên bi 1–2 peyvan: ji bo her
 // peyvê "bersiva rast"; bersivên şaş ji peyvên din ên unîteyê tên.
 export function applyMore(unit, more) {
@@ -138,13 +138,13 @@ export function applyShort(unit, text, short, i18n = {}) {
 }
 
 // Axaftinên kurt ên zêde ji bo valahiyên unîteyê (mînak: Silav, Bi xatirê te, Oxir be;
-// "bûn" bi hemû kesan). Her yek rahênaneke "bersiva rast hilbijêre" ye li dawiya dersê.
+// "bûn" bi hemû kesan). Her yek rahênaneke "bersiva rast hilbijêre" ye li dawîya dersê.
 // { id, lesson, scene: {icon, tone, picture?}, ask: [who, ku, TR, EN], who, answer, wrong: [ku, ku] }
 // an jî { id, intro, ask } (rêzeke danasînê).
 // Wergerên din: { ZIMAN: { id: pirs } }.
 export function applyExtra(unit, text, extras, i18n = {}) {
   extras.forEach((x, k) => {
-    // { id, intro: idPeyvê, ask: [who, ku, TR, EN] }: rêzeke din li dawiya danasîna peyvê.
+    // { id, intro: idPeyvê, ask: [who, ku, TR, EN] }: rêzeke din li dawîya danasîna peyvê.
     if (x.intro) {
       const e = unit.lessons.flatMap((l) => l.exercises).find((ex) => ex.type === 'intro' && ex.word === x.intro);
       if (!e) throw new Error(`moreKit: danasîna ${x.intro} tune ye`);

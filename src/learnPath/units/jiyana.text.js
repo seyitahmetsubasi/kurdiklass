@@ -94,7 +94,7 @@ const text = {
       berbang: 'Dema ku ronahî dest pê dike û roj hiltê',
       beyani: 'Destpêka rojê; sibeh',
       nivro: 'Nîvê rojê, dema firavînê',
-      berevar: 'Dema berî êvarê, dawiya nîvroyê',
+      berevar: 'Dema berî êvarê, dawîya nîvroyê',
       evar: 'Dema ku roj diçe ava',
       sev: 'Dema tarî ya piştî êvarê',
       bihar: 'Demsala kulîlkan, piştî zivistanê',

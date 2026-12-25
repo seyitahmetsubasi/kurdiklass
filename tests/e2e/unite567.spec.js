@@ -44,7 +44,7 @@ test('Hêvî û daxwaz: diyaloga malê bi Tirkî werger', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await seed(page, [...range('hobi', 12), ...range('hevi', 10)]);
   await page.goto('/hin-bibe?lang=tr');
-  await page.getByRole('button', { name: /: Plana dawiya hefteyê$/ }).click();
+  await page.getByRole('button', { name: /: Plana dawîya hefteyê$/ }).click();
   await expect(page.getByText('Barîn, sibê şemî ye. Em çi bikin?')).toBeVisible();
   await expect(page.getByText('Barîn, yarın cumartesi. Ne yapalım?')).toBeVisible();
 });

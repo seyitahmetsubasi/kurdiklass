@@ -59,7 +59,7 @@ const text = {
       televizyon: 'Amûra ku mirov fîlm û nûçeyan lê temaşe dike',
       komputur: 'Amûra elektronîk a ku mirov li ser dixebite',
       telefon: 'Amûra ku mirov pê bi kesên dûr re diaxive',
-      lembe: 'Amûra ku ronahiyê dide',
+      lembe: 'Amûra ku ronahîyê dide',
       sobe: 'Amûra ku zivistanê malê germ dike',
       radyo: 'Amûra ku mirov li stran û nûçeyan guhdarî dike',
       fistan: 'Cilê jinan ê yekparçe',

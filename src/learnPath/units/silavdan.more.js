@@ -1,5 +1,5 @@
 // SILAVDAN: hevokên zêde (2026-12-24; bkz. ./moreKit.js).
-// Valahiyên unîteyê: Silav, Bi xatirê te, Oxir be (di danasînan û axaftinên li dawiya dersan de).
+// Valahiyên unîteyê: Silav, Bi xatirê te, Oxir be (di danasînan û axaftinên li dawîya dersan de).
 // [pirs, pirs TR, pirs EN, neyînî, neyînî TR, neyînî EN]
 const MORE = {
   morning: ['Silav, Çiyager! Tu diçî zanîngehê?', 'Merhaba Çiyager! Üniversiteye mi gidiyorsun?', 'Hi Çiyager! Are you going to university?', 'Silav, Barîn! Na, ez îro naçim zanîngehê.', 'Merhaba Barîn! Hayır, bugün üniversiteye gitmiyorum.', "Hi Barîn! No, I'm not going to university today."],
@@ -8,7 +8,7 @@ const MORE = {
   night: ['Dapîr, tu westiyayî yî?', 'Nine, yorgun musun?', 'Grandma, are you tired?', 'Na, ez ne westiyayî me, lê dereng e.', 'Hayır, yorgun değilim ama geç oldu.', "No, I'm not tired, but it's late."]
 };
 
-// Axaftinên kurt li dawiya dersan: Silav → Silav, Bi xatirê te → Oxir be.
+// Axaftinên kurt li dawîya dersan: Silav → Silav, Bi xatirê te → Oxir be.
 export const EXTRA = [
   {
     id: 'silav_silav',

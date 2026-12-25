@@ -37,7 +37,7 @@ const MORE = {
   bice: ['Welat jî dixwaze biçe parkê?', 'Welat da parka gitmek istiyor mu?', 'Does Welat want to go to the park too?', 'Na, ew naxwaze biçe, ew li malê dixebite.', 'Hayır, gitmek istemiyor, evde çalışıyor.', "No, he doesn't want to go, he's working at home."],
   bixwini: ['Tu dixwazî pirtûka min bixwînî?', 'Benim kitabımı okumak ister misin?', 'Do you want to read my book?', 'Na, ez naxwazim, ez pirtûka xwe dixwînim.', 'Hayır, istemiyorum, kendi kitabımı okuyorum.', "No, I don't want to, I'm reading my own book."],
   bibinim: ['Tu dixwazî Bapîr jî bibînî?', 'Dedeni de görmek istiyor musun?', 'Do you want to see Grandpa too?', 'Na, ez îro nikarim wî bibînim, ew li Hewlêrê ye.', "Hayır, bugün onu göremem, o Hewlêr'de.", "No, I can't see him today, he's in Hewlêr."],
-  // Hêviyên min
+  // Hêvîyên min
   bixwim: ['Tu dixwazî mûzekê jî bixwî?', 'Bir muz da yemek ister misin?', 'Do you want to eat a banana too?', 'Na, ez naxwazim mûzê bixwim, sêvek bes e.', 'Hayır, muz yemek istemiyorum, bir elma yeter.', "No, I don't want to eat a banana, one apple is enough."],
   vexwim: ['Tu dixwazî çayê jî vexwî?', 'Çay da içmek ister misin?', 'Do you want to drink tea too?', 'Na, spas, ez naxwazim êvarê çayê vexwim.', 'Hayır, teşekkürler, akşam çay içmek istemiyorum.', "No, thanks, I don't want to drink tea in the evening."],
   bikirim: ['Tu dixwazî pênûsekê jî bikirî?', 'Bir kalem de almak istiyor musun?', 'Do you want to buy a pen too?', 'Na, ez nikarim pênûsê jî bikirim, tenê deh panotên min hene.', 'Hayır, kalem de alamam, sadece on Panot\'um var.', "No, I can't buy a pen too, I only have ten Panot."],

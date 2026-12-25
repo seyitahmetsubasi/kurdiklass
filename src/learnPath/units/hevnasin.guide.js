@@ -31,7 +31,7 @@ const text = {
       '[Ev] ji bo kes an tiştê nêzîk e, [ew] ji bo yê dûr e. Ji bo kesan bi [kî], ji bo tiştan bi [çi] tê pirsîn.',
     'ezafe.title': 'Navê min, pirtûka me',
     'ezafe.body':
-      'Dema navdêrek bi peyveke din ve girê dibe, dawiya wê diguhere: [nav] → [Navê min], [pirtûk] → [pirtûka me], [mamoste] → [mamosteya me]. [min] = ya min, [te] = ya te, [me] = ya me.',
+      'Dema navdêrek bi peyveke din ve girê dibe, dawîya wê diguhere: [nav] → [Navê min], [pirtûk] → [pirtûka me], [mamoste] → [mamosteya me]. [min] = ya min, [te] = ya te, [me] = ya me.',
     'kes.title': "“Bûn” bi hemû kesan",
     'kes.body': "Ez … [im] · tu … [î] · ew … [e] · em … [in] · hûn … [in] · ew … [in].\nPiştî dengdêrê: [me], [yî], [ye], [ne]: [Ez tî me], [Ew mamoste ne].\nNeyînî: berî peyvê [ne] tê: [Ez ne tî me], [Em ne heval in]."
   },
