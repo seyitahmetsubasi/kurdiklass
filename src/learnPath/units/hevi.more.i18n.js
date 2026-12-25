@@ -170,7 +170,7 @@ const MORE_I18N = {
   ],
   "bine2": [
    "Soll Avesta auch ihre Gitarre mitbringen?",
-   "Nein, das ist nicht nötig, sie singt nur."
+   "Nein, das ist nicht nötig, heute singt sie nur."
   ],
   "dizane": [
    "Kann Rojîn auch Tembûr spielen?",
@@ -408,7 +408,7 @@ const MORE_I18N = {
   ],
   "bine2": [
    "Avesta doit apporter sa guitare aussi ?",
-   "Non, ce n’est pas la peine, elle chante seulement."
+   "Non, ce n’est pas la peine, aujourd’hui elle chante seulement."
   ],
   "dizane": [
    "Rojîn sait jouer du tembûr aussi ?",
@@ -646,7 +646,7 @@ const MORE_I18N = {
   ],
   "bine2": [
    "Anche Avesta deve portare la sua chitarra?",
-   "No, non serve, lei canta soltanto."
+   "No, non serve, oggi canta soltanto."
   ],
   "dizane": [
    "Anche Rojîn sa suonare il tembûr?",
@@ -884,7 +884,7 @@ const MORE_I18N = {
   ],
   "bine2": [
    "هل تُحضر آفستا غيتارها أيضًا؟",
-   "لا، لا حاجة لذلك، هي تغني فقط."
+   "لا، لا حاجة لذلك، اليوم ستغني فقط."
   ],
   "dizane": [
    "هل تعرف روجين أيضًا العزف على الطنبور؟",
@@ -1122,7 +1122,7 @@ const MORE_I18N = {
   ],
   "bine2": [
    "آوستا هم گیتارش را بیاورد؟",
-   "نه، لازم نیست، او فقط آواز می‌خواند."
+   "نه، لازم نیست، امروز فقط آواز می‌خواند."
   ],
   "dizane": [
    "روژین هم بلد است تنبور بزند؟",
@@ -1360,7 +1360,7 @@ const MORE_I18N = {
   ],
   "bine2": [
    "با ئاڤێستاش گیتارەکەی بهێنێت؟",
-   "نا، پێویست ناکات، ئەو تەنها گۆرانی دەڵێت."
+   "نا، پێویست ناکات، ئەمڕۆ تەنها گۆرانی دەڵێت."
   ],
   "dizane": [
    "ڕۆژینیش دەزانێت تەمبوور بژەنێت؟",
@@ -1598,7 +1598,7 @@ const MORE_I18N = {
   ],
   "bine2": [
    "Wa Avesta zî gîtara xo biyaro?",
-   "Nê, lazim nîyo, a tenya deyîran vana."
+   "Nê, lazim nîyo, a ewro tenya deyîran vana."
   ],
   "dizane": [
    "Rojîn zî zana tembure bicino?",
