@@ -31,7 +31,7 @@ const SHEET = [
   ['radibim', 'Ez her sibeh zû ___.'],
   ['temaşe dikin', 'Em êvarê li televîzyonê ___.'],
   ['radikevim', 'Ez her şev saet di yazdehan de ___.'],
-  ['naçim', 'Ez îro ___ ser kar, ez nexweş im.'],
+  ['naçim', 'Ez îro ___ zanîngehê, ez nexweş im.'],
   ['ranabe', 'Rojîn roja yekşemê zû ___.'],
   ['pênûs', 'Ez bi ___ê dinivîsim.'],
   ['zengil', '___ lê dide, ders dest pê dike.'],
