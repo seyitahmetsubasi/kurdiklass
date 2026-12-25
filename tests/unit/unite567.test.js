@@ -193,7 +193,7 @@ describe('hevoka tevahî', () => {
     expect(heviFull('hevi')).toBe('Hêvî dikim tu zû baş bibî.');
     expect(pediviFull('biha2')).toBe('Bihayê vê sêvê çiqas e?');
     expect(pediviFull('firingi')).toBe('Ez ji firingiyan seleteyê çêdikim.');
-    expect(pediviFull('sako')).toBe('Çiyager bi sakoyî diçe kar.');
+    expect(pediviFull('sako')).toBe('Çiyager bi sakoyî diçe zanîngehê.');
   });
 
   test('kîte', () => {
