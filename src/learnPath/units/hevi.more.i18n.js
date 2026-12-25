@@ -221,8 +221,8 @@ const MORE_I18N = {
    "Nein, er ist nicht müde, aber du musst früh schlafen gehen."
   ],
   "biaxivin": [
-   "Dürfen die Kinder in der Klasse Englisch sprechen?",
-   "Nein, sie sollen in der Klasse kein Englisch sprechen."
+   "Dürfen die Kinder in der Klasse sprechen?",
+   "Nein, die Kinder sollen in der Klasse nicht sprechen."
   ],
   "bixebite": [
    "Muss Roza auch mehr arbeiten?",
@@ -459,8 +459,8 @@ const MORE_I18N = {
    "Non, il n’est pas fatigué, mais toi, tu dois te coucher tôt."
   ],
   "biaxivin": [
-   "Les enfants peuvent parler anglais en classe ?",
-   "Non, ils ne doivent pas parler anglais en classe."
+   "Les enfants peuvent parler en classe ?",
+   "Non, les enfants ne doivent pas parler en classe."
   ],
   "bixebite": [
    "Roza doit travailler plus aussi ?",
@@ -697,8 +697,8 @@ const MORE_I18N = {
    "No, lui non è stanco, ma tu devi andare a letto presto."
   ],
   "biaxivin": [
-   "I bambini possono parlare inglese in classe?",
-   "No, non devono parlare inglese in classe."
+   "I bambini possono parlare in classe?",
+   "No, i bambini non devono parlare in classe."
   ],
   "bixebite": [
    "Anche Roza deve lavorare di più?",
@@ -935,8 +935,8 @@ const MORE_I18N = {
    "لا، هو ليس متعبًا، لكن يجب أن تنام أنت مبكرًا."
   ],
   "biaxivin": [
-   "هل يستطيع الأطفال أن يتكلموا بالإنجليزية في الصف؟",
-   "لا، يجب ألّا يتكلموا بالإنجليزية في الصف."
+   "هل يستطيع الأطفال أن يتكلموا في الصف؟",
+   "لا، يجب ألّا يتكلم الأطفال في الصف."
   ],
   "bixebite": [
    "هل يجب أن تعمل روزا أكثر أيضًا؟",
@@ -1173,8 +1173,8 @@ const MORE_I18N = {
    "نه، او خسته نیست، اما تو باید زود بخوابی."
   ],
   "biaxivin": [
-   "بچه‌ها می‌توانند سر کلاس انگلیسی حرف بزنند؟",
-   "نه، نباید سر کلاس انگلیسی حرف بزنند."
+   "بچه‌ها می‌توانند سر کلاس حرف بزنند؟",
+   "نه، بچه‌ها نباید سر کلاس حرف بزنند."
   ],
   "bixebite": [
    "روزا هم باید بیشتر کار کند؟",
@@ -1411,8 +1411,8 @@ const MORE_I18N = {
    "نا، ئەو ماندوو نییە، بەڵام دەبێت تۆ زوو بخەویت."
   ],
   "biaxivin": [
-   "منداڵەکان دەتوانن لە پۆلدا بە ئینگلیزی قسە بکەن؟",
-   "نا، نابێت لە پۆلدا بە ئینگلیزی قسە بکەن."
+   "منداڵەکان دەتوانن لە پۆلدا قسە بکەن؟",
+   "نا، نابێت منداڵەکان لە پۆلدا قسە بکەن."
   ],
   "bixebite": [
    "دەبێت ڕۆزاش زیاتر کار بکات؟",
@@ -1649,8 +1649,8 @@ const MORE_I18N = {
    "Nê, o betilîyaye nîyo, la gerek ti rew rakewê."
   ],
   "biaxivin": [
-   "Domanî eşkenê sinif de bi îngilîzkî qisey bikerê?",
-   "Nê, gerek ê sinif de bi îngilîzkî qisey mekerê."
+   "Domanî eşkenê sinif de qisey bikerê?",
+   "Nê, gerek domanî sinif de qisey mekerê."
   ],
   "bixebite": [
    "Gerek Roza zî hîna zaf bixebitîyo?",

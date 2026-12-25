@@ -88,7 +88,7 @@ const RAW = [
   { id: 'dive', ku: 'divê', icon: '📝', cat: DIV, alt: ['pewist', 'dikari'], sentence: 'Sibê ezmûna min heye, ___ ez bixebitim.' },
   { id: 'bixwi', ku: 'bixwî', icon: '💊', cat: DIV, alt: ['bixwim', 'bigerin'], sentence: 'Tu nexweş î, divê tu dermanê xwe ___.' },
   { id: 'rakevi', ku: 'rakevî', icon: '🛏️', cat: DIV, tone: 'night', alt: ['bixwim', 'biaxivin'], sentence: 'Divê tu zû ___.' },
-  { id: 'biaxivin', ku: 'biaxivin', icon: '💬', cat: DIV, alt: ['bixebite', 'rakevi'], sentence: 'Divê em li polê bi îspanyolî ___.' },
+  { id: 'biaxivin', ku: 'biaxivin', icon: '💬', cat: DIV, alt: ['bixebite', 'rakevi'], sentence: 'Divê em xweşik ___.' },
   { id: 'bixebite', ku: 'bixebite', icon: '📚', cat: DIV, alt: ['biaxivin', 'bixwi'], sentence: 'Divê Rojîn zêdetir ___.' },
   { id: 'pewist', ku: 'pêwîst', icon: '🍞', cat: DIV, alt: ['dive', 'dibe'], sentence: 'Ji me re nan ___ e.' },
   { id: 'nabe', ku: 'nabe', icon: '🚭', cat: DIV, alt: ['dive', 'hevi'], sentence: 'Li vir cixare kişandin ___.' },
