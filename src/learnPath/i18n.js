@@ -1031,17 +1031,17 @@ const PROMPTS = {
 const NAMES = {
   KU: { ogretmen: 'Mamoste', nine: 'Dapîr', dayik: 'Dayik', firoskar: 'Firoşkar' },
   ZZA: { ogretmen: 'Mamoste', nine: 'Dapîre', dayik: 'Maye', firoskar: 'Rotox' },
-  CKB: { barin: 'بارین', ciyager: 'چیاگەر', ogretmen: 'مامۆستا', nine: 'داپیرە', roza: 'ڕۆزا', rojin: 'ڕۆژین', dayik: 'دایک', firoskar: 'فرۆشیار' },
+  CKB: { barin: 'بارین', ciyager: 'چیاگەر', ogretmen: 'مامۆستا', nine: 'داپیرە', roza: 'ڕۆزا', rojin: 'ڕۆژین', delal: 'دەلال', dayik: 'دایک', firoskar: 'فرۆشیار' },
   TR: { ogretmen: 'Öğretmen', nine: 'Nine', dayik: 'Anne', firoskar: 'Satıcı' },
   EN: { ogretmen: 'Teacher', nine: 'Grandma', dayik: 'Mom', firoskar: 'Seller' },
   DE: { ogretmen: 'Lehrerin', nine: 'Oma', dayik: 'Mama', firoskar: 'Verkäufer' },
   FR: { ogretmen: 'Professeure', nine: 'Mamie', dayik: 'Maman', firoskar: 'Vendeur' },
   IT: { ogretmen: 'Insegnante', nine: 'Nonna', dayik: 'Mamma', firoskar: 'Venditore' },
-  AR: { barin: 'بارين', ciyager: 'چياگر', ogretmen: 'المعلمة', nine: 'الجدة', roza: 'روزا', rojin: 'روجين', dayik: 'الأم', firoskar: 'البائع' },
-  FA: { barin: 'بارین', ciyager: 'چیاگر', ogretmen: 'معلم', nine: 'مادربزرگ', roza: 'روزا', rojin: 'روژین', dayik: 'مادر', firoskar: 'فروشنده' }
+  AR: { barin: 'بارين', ciyager: 'چياگر', ogretmen: 'المعلمة', nine: 'الجدة', roza: 'روزا', rojin: 'روجين', delal: 'دلال', dayik: 'الأم', firoskar: 'البائع' },
+  FA: { barin: 'بارین', ciyager: 'چیاگر', ogretmen: 'معلم', nine: 'مادربزرگ', roza: 'روزا', rojin: 'روژین', delal: 'دلال', dayik: 'مادر', firoskar: 'فروشنده' }
 };
 
-const DEFAULT_NAMES = { barin: 'Barîn', ciyager: 'Çiyager', roza: 'Roza', rojin: 'Rojîn' };
+const DEFAULT_NAMES = { barin: 'Barîn', ciyager: 'Çiyager', roza: 'Roza', rojin: 'Rojîn', delal: 'Delal' };
 
 const fill = (tpl, vars) =>
   String(tpl || '').replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? vars[k] : ''));

@@ -25,7 +25,7 @@ const SHEET = [
 
 const DIALOGUE = [
   'Silav! Navê te çi ye?',
-  'Navê min Çiyager e. Navê te çi ye?',
+  'Navê min Delal e. Navê te çi ye?',
   'Navê min Barîn e.',
   'Tu ji ku derê yî?',
   'Ez ji Semsûrê me. Tu çawa yî?',
@@ -54,10 +54,10 @@ describe('UNÎTE Hevnasîn', () => {
     unit.words.forEach((w) => expect(filled.has(w.id), w.ku).toBe(true));
   });
 
-  test('diyaloga anîmasyonê tevahî û bi rêz e (Barîn û Çiyager)', () => {
+  test('diyaloga anîmasyonê tevahî û bi rêz e (Barîn û Delal)', () => {
     const story = unit.lessons.flatMap((l) => l.exercises).find((e) => e.type === 'story');
     expect(story.lines.map((l) => l.text)).toEqual(DIALOGUE);
-    expect(new Set(story.lines.map((l) => l.who))).toEqual(new Set(['barin', 'ciyager']));
+    expect(new Set(story.lines.map((l) => l.who))).toEqual(new Set(['barin', 'delal']));
     // Diyalog dil naxwe û di dubarekirina peyvan de nayê pirsîn.
     expect(exerciseWordIds(story)).toEqual([]);
     expect(isAnswerCorrect({ type: 'story' }, null)).toBe(true);

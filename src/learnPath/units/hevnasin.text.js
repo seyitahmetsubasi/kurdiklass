@@ -39,7 +39,7 @@ const text = {
       mamoste: 'Mamosteyek.',
       pirtuk: 'Pirtûkek.',
       penus: 'Pênûseke sor.',
-      story: 'Du xwendekar di roja yekem ya kursa kurdî de hev nas dikin.'
+      story: 'Du xwendekar di roja yekem a dema nû de hev nas dikin.'
     }
   },
   ZZA: {
@@ -74,7 +74,7 @@ const text = {
       mamoste: 'Yew malim.',
       pirtuk: 'Yew kitab.',
       penus: 'Yew qelemo sûr.',
-      story: 'Di wendekarî roja verêne ya kursê kurdkî de yewbînan nas kenê.'
+      story: 'Di wendekarî roja verêne ya donema newe de yewbînan nas kenê.'
     },
     sentences: {
       nav: 'No name zaf weş o.',
@@ -90,6 +90,7 @@ const text = {
     lines: {
       d1: 'Silam! Nameyê to çi yo?',
       d2: 'Nameyê mi Çiyager o. Nameyê to çi yo?',
+      d2d: 'Nameyê mi Delal o. Nameyê to çi yo?',
       d3: 'Nameyê mi Barîn o.',
       d4: 'Ti kotî ra yê?',
       d5: 'Ez Semsur ra ya. Ti senî yê?',
@@ -134,7 +135,7 @@ const text = {
       mamoste: 'مامۆستایەک.',
       pirtuk: 'کتێبێک.',
       penus: 'پێنووسێکی سوور.',
-      story: 'دوو خوێندکار لە یەکەم ڕۆژی خولی کوردیدا یەکتر دەناسن.'
+      story: 'دوو خوێندکار لە یەکەم ڕۆژی وەرزی نوێدا یەکتر دەناسن.'
     },
     sentences: {
       nav: 'ئەم ناوە زۆر جوانە.',
@@ -150,6 +151,7 @@ const text = {
     lines: {
       d1: 'سڵاو! ناوت چییە؟',
       d2: 'ناوی من چیاگەرە. ناوی تۆ چییە؟',
+      d2d: 'ناوی من دەلالە. ناوی تۆ چییە؟',
       d3: 'ناوی من بارینە.',
       d4: 'خەڵکی کوێیت؟',
       d5: 'من خەڵکی سەمسوورم. چۆنی؟',
@@ -193,7 +195,7 @@ const text = {
       mamoste: 'Bir öğretmen.',
       pirtuk: 'Bir kitap.',
       penus: 'Kırmızı bir kalem.',
-      story: 'İki öğrenci Kürtçe kursunun ilk gününde tanışır.'
+      story: 'İki öğrenci yeni dönemin ilk gününde tanışır.'
     },
     sentences: {
       nav: 'Bu isim çok güzel.',
@@ -209,6 +211,7 @@ const text = {
     lines: {
       d1: 'Selam! Adın ne?',
       d2: 'Benim adım Çiyager. Senin adın ne?',
+      d2d: 'Benim adım Delal. Senin adın ne?',
       d3: 'Benim adım Barîn.',
       d4: 'Nerelisin?',
       d5: 'Semsûr’danım. Nasılsın?',
@@ -253,7 +256,7 @@ const text = {
       mamoste: 'A teacher.',
       pirtuk: 'A book.',
       penus: 'A red pen.',
-      story: 'Two students meet on the first day of a Kurdish course.'
+      story: 'Two students meet on the first day of the new term.'
     },
     sentences: {
       nav: 'This name is very nice.',
@@ -269,6 +272,7 @@ const text = {
     lines: {
       d1: 'Hi! What’s your name?',
       d2: 'My name is Çiyager. What’s your name?',
+      d2d: 'My name is Delal. What’s your name?',
       d3: 'My name is Barîn.',
       d4: 'Where are you from?',
       d5: 'I’m from Semsûr. How are you?',
@@ -313,7 +317,7 @@ const text = {
       mamoste: 'Eine Lehrkraft.',
       pirtuk: 'Ein Buch.',
       penus: 'Ein roter Stift.',
-      story: 'Zwei Lernende lernen sich am ersten Tag eines Kurdischkurses kennen.'
+      story: 'Zwei Studierende lernen sich am ersten Tag des neuen Semesters kennen.'
     },
     sentences: {
       nav: 'Dieser Name ist sehr schön.',
@@ -329,6 +333,7 @@ const text = {
     lines: {
       d1: 'Hallo! Wie heißt du?',
       d2: 'Ich heiße Çiyager. Wie heißt du?',
+      d2d: 'Ich heiße Delal. Wie heißt du?',
       d3: 'Ich heiße Barîn.',
       d4: 'Woher kommst du?',
       d5: 'Ich komme aus Semsûr. Wie geht es dir?',
@@ -373,7 +378,7 @@ const text = {
       mamoste: 'Un professeur.',
       pirtuk: 'Un livre.',
       penus: 'Un stylo rouge.',
-      story: 'Deux élèves se rencontrent le premier jour d’un cours de kurde.'
+      story: 'Deux étudiantes se rencontrent le premier jour du nouveau semestre.'
     },
     sentences: {
       nav: 'Ce nom est très joli.',
@@ -389,6 +394,7 @@ const text = {
     lines: {
       d1: 'Salut ! Comment tu t’appelles ?',
       d2: 'Je m’appelle Çiyager. Comment tu t’appelles ?',
+      d2d: 'Je m’appelle Delal. Comment tu t’appelles ?',
       d3: 'Je m’appelle Barîn.',
       d4: 'Tu viens d’où ?',
       d5: 'Je viens de Semsûr. Comment vas-tu ?',
@@ -433,7 +439,7 @@ const text = {
       mamoste: 'Un insegnante.',
       pirtuk: 'Un libro.',
       penus: 'Una penna rossa.',
-      story: 'Due studenti si conoscono il primo giorno di un corso di curdo.'
+      story: 'Due studentesse si conoscono il primo giorno del nuovo semestre.'
     },
     sentences: {
       nav: 'Questo nome è molto bello.',
@@ -449,6 +455,7 @@ const text = {
     lines: {
       d1: 'Ciao! Come ti chiami?',
       d2: 'Mi chiamo Çiyager. Come ti chiami?',
+      d2d: 'Mi chiamo Delal. Come ti chiami?',
       d3: 'Mi chiamo Barîn.',
       d4: 'Di dove sei?',
       d5: 'Sono di Semsûr. Come stai?',
@@ -492,7 +499,7 @@ const text = {
       mamoste: 'معلّم.',
       pirtuk: 'كتاب.',
       penus: 'قلم أحمر.',
-      story: 'طالبان يتعارفان في اليوم الأول من دورة اللغة الكردية.'
+      story: 'طالبتان تتعارفان في اليوم الأول من الفصل الدراسي الجديد.'
     },
     sentences: {
       nav: 'هذا الاسم جميل جدًا.',
@@ -508,6 +515,7 @@ const text = {
     lines: {
       d1: 'مرحبًا! ما اسمك؟',
       d2: 'اسمي چياگر. ما اسمكِ؟',
+      d2d: 'اسمي دلال. ما اسمكِ؟',
       d3: 'اسمي بارين.',
       d4: 'من أين أنت؟',
       d5: 'أنا من سمسور. كيف حالك؟',
@@ -551,7 +559,7 @@ const text = {
       mamoste: 'یک معلم.',
       pirtuk: 'یک کتاب.',
       penus: 'یک خودکار قرمز.',
-      story: 'دو دانشجو در روز اول کلاس زبان کردی با هم آشنا می‌شوند.'
+      story: 'دو دانشجو در روز اول ترم جدید با هم آشنا می‌شوند.'
     },
     sentences: {
       nav: 'این نام خیلی قشنگ است.',
@@ -567,6 +575,7 @@ const text = {
     lines: {
       d1: 'سلام! اسمت چیست؟',
       d2: 'اسم من چیاگر است. اسم تو چیست؟',
+      d2d: 'اسم من دلال است. اسم تو چیست؟',
       d3: 'اسم من بارین است.',
       d4: 'اهل کجایی؟',
       d5: 'من اهل سمسور هستم. حالت چطور است؟',
