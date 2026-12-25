@@ -32,14 +32,14 @@ const scene = (word, icon) => ({ icon, picture: pic(word), tone: 'day', caption:
 
 // Rêzên diyaloga tabloyê (bi rêz).
 // Lîsteya Seyit Ahmet (2026-12-25): Barîn û Çiyager xwendekarên zanîngeha Amedê ne
-// (Barîn bijîşkiyê, Çiyager mamostetiyê dixwîne); endazyar bavê Barînê Emîn e.
+// (Barîn û Çiyager her du jî bijîşkiyê dixwînin, 2026-12-25); endazyar bavê Barînê Emîn e.
 const STORY = [
   { who: 'ciyager', text: 'Barîn, tu çi karî dikî?', t: 's1' },
   { who: 'barin', text: 'Ez xwendekar im. Ez ê bibim bijîşk.', t: 's2' },
   { who: 'ciyager', text: 'Tu li ku dixwînî?', t: 's3' },
   { who: 'barin', text: 'Ez li zanîngehê dixwînim. Lê tu?', t: 's4' },
-  { who: 'ciyager', text: 'Ez jî xwendekar im. Ez ê bibim mamoste.', t: 's5' },
-  { who: 'barin', text: 'Li beşa te çend mamoste hene?', t: 's6' },
+  { who: 'ciyager', text: 'Ez jî xwendekar im. Ez jî dê bibim bijîşk.', t: 's5' },
+  { who: 'barin', text: 'Li beşa me çend mamoste hene?', t: 's6' },
   { who: 'ciyager', text: 'Deh mamoste hene.', t: 's7' },
   { who: 'barin', text: 'Li vir cihek heye, em rûnin?', t: 's8' },
   { who: 'ciyager', text: 'Belê, heye, dibe.', t: 's9' }
@@ -393,7 +393,7 @@ const karupise = {
             { who: 'barin', blank: true }
           ],
           answer: 'Ez li zanîngehê dixwînim. Lê tu?',
-          choices: ['Ez li zanîngehê dixwînim. Lê tu?', 'Ez jî xwendekar im. Ez ê bibim mamoste.', 'Deh mamoste hene.']
+          choices: ['Ez li zanîngehê dixwînim. Lê tu?', 'Ez jî xwendekar im. Ez jî dê bibim bijîşk.', 'Deh mamoste hene.']
         },
         {
           type: 'dialogue',
@@ -403,15 +403,15 @@ const karupise = {
             { who: 'barin', text: 'Ez li zanîngehê dixwînim. Lê tu?', t: 's4' },
             { who: 'ciyager', blank: true }
           ],
-          answer: 'Ez jî xwendekar im. Ez ê bibim mamoste.',
-          choices: ['Deh mamoste hene.', 'Li vir cihek heye, em rûnin?', 'Ez jî xwendekar im. Ez ê bibim mamoste.']
+          answer: 'Ez jî xwendekar im. Ez jî dê bibim bijîşk.',
+          choices: ['Deh mamoste hene.', 'Li vir cihek heye, em rûnin?', 'Ez jî xwendekar im. Ez jî dê bibim bijîşk.']
         },
         { type: 'order', word: 'bijisk', text: 'Ez xwendekar im. Ez ê bibim bijîşk.', t: 's2', extra: ['mamoste', 'e'] },
         {
           type: 'dialogue',
           ask: 'reply',
           lines: [
-            { who: 'barin', text: 'Li beşa te çend mamoste hene?', t: 's6' },
+            { who: 'barin', text: 'Li beşa me çend mamoste hene?', t: 's6' },
             { who: 'ciyager', blank: true }
           ],
           answer: 'Deh mamoste hene.',

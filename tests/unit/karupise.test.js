@@ -34,8 +34,8 @@ const DIALOGUE = [
   'Ez xwendekar im. Ez ê bibim bijîşk.',
   'Tu li ku dixwînî?',
   'Ez li zanîngehê dixwînim. Lê tu?',
-  'Ez jî xwendekar im. Ez ê bibim mamoste.',
-  'Li beşa te çend mamoste hene?',
+  'Ez jî xwendekar im. Ez jî dê bibim bijîşk.',
+  'Li beşa me çend mamoste hene?',
   'Deh mamoste hene.',
   'Li vir cihek heye, em rûnin?',
   'Belê, heye, dibe.'

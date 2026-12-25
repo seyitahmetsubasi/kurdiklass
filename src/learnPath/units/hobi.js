@@ -50,7 +50,7 @@ const RAW = [
   { id: 'gog', ku: 'gog', icon: '🥎', cat: WER, sentence: '___ê bavêje min!' },
   { id: 'listikvan', ku: 'lîstikvan', icon: '👟', cat: WER, sentence: 'Ew ___ê futbolê ye.' },
   { id: 'mac', ku: 'maç', icon: '🏟️', cat: WER, who: 'ciyager', alt: ['hez', 'dibeze'], sentence: 'Îro ___a me heye.' },
-  // Tabloyê: "Çiyager ___ e, her roj werzişê dike." Çiyager mamoste ye (lîsteya malbatê).
+  // Tabloyê: "Çiyager ___ e, her roj werzişê dike." Çiyager xwendekarê bijîşkiyê ye (lîsteya 2026-12-25).
   { id: 'werzisvan', ku: 'werzişvan', icon: '🏋️', cat: WER, sentence: 'Ew ___ e, her roj werzişê dike.' },
   // Huner
   { id: 'sano', ku: 'şano', icon: '🎭', cat: HUN, sentence: 'Rojîn diçe ___yê.' },

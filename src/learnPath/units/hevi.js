@@ -48,7 +48,7 @@ const RAW = [
   { id: 'neaveje', ku: 'neavêje', icon: '🗑️', cat: NEY, alt: ['nexwe', 'negiri'], sentence: 'Çopê ___ erdê!' },
   { id: 'negiri', ku: 'negirî', icon: '🤗', cat: NEY, alt: ['nexwe', 'neaveje'], sentence: '___, her tişt baş e.' },
   // Daxwaz
-  // Barîn bijîşk e û Çiyager mamoste ye (lîsteya malbatê), lewma ev hevok ji devê Rojînê ye.
+  // Barîn û Çiyager xwendekarên bijîşkiyê ne (lîsteya 2026-12-25), lewma ev hevok ji devê Rojînê ye.
   { id: 'dixwazim', ku: 'dixwazim', icon: '🩺', cat: DAX, who: 'rojin', alt: ['dixwaze', 'dizanin'], sentence: 'Ez ___ bibim bijîşk.' },
   // Tabloyê: "Rojîn ___ bibe stranbêj." Li gorî lîsteya malbatê stranbêj Roza ye (Rojîn karker e):
   // Roza stranbêj e û dixwaze bibe stranbêjeke navdar.
