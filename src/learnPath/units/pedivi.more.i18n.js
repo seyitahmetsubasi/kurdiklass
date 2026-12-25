@@ -49,8 +49,8 @@ const MORE_I18N = {
    "Nein, wir möchten keine drei Kilo Kartoffeln, zwei Kilo reichen."
   ],
   "firingi": [
-   "Kaufst du die Tomaten auf dem Markt?",
-   "Nein, ich kaufe die Tomaten nicht auf dem Markt, sie sind aus unserem Garten."
+   "Kaufst du grüne Tomaten?",
+   "Nein, ich kaufe keine grünen Tomaten, ich kaufe rote."
   ],
   "xiyar": [
    "Sind Gurken heute teuer?",
@@ -367,8 +367,8 @@ const MORE_I18N = {
    "Non, nous ne voulons pas trois kilos de pommes de terre, deux kilos suffisent."
   ],
   "firingi": [
-   "Tu achètes les tomates au marché ?",
-   "Non, je n’achète pas les tomates au marché, elles viennent de notre jardin."
+   "Tu achètes des tomates vertes ?",
+   "Non, je n’achète pas de tomates vertes, j’achète des rouges."
   ],
   "xiyar": [
    "Les concombres sont chers aujourd’hui ?",
@@ -685,8 +685,8 @@ const MORE_I18N = {
    "No, non vogliamo tre chili di patate, bastano due chili."
   ],
   "firingi": [
-   "Compri i pomodori al mercato?",
-   "No, non compro i pomodori al mercato, sono del nostro orto."
+   "Compri pomodori verdi?",
+   "No, non compro pomodori verdi, compro quelli rossi."
   ],
   "xiyar": [
    "Oggi i cetrioli sono cari?",
@@ -1003,8 +1003,8 @@ const MORE_I18N = {
    "لا، لا نريد ثلاثة كيلوغرامات من البطاطا، يكفي كيلوان."
   ],
   "firingi": [
-   "هل تشتري الطماطم من السوق؟",
-   "لا، لا أشتري الطماطم من السوق، إنها من حديقتنا."
+   "هل تشتري طماطم خضراء؟",
+   "لا، لا أشتري طماطم خضراء، أشتري الحمراء."
   ],
   "xiyar": [
    "هل الخيار غالٍ اليوم؟",
@@ -1321,8 +1321,8 @@ const MORE_I18N = {
    "نه، سه کیلو سیب‌زمینی نمی‌خواهیم، دو کیلو کافی است."
   ],
   "firingi": [
-   "گوجه‌فرنگی را از بازار می‌خری؟",
-   "نه، گوجه‌فرنگی را از بازار نمی‌خرم، از باغچه‌ی خودمان است."
+   "گوجه‌فرنگی سبز می‌خری؟",
+   "نه، گوجه‌فرنگی سبز نمی‌خرم، قرمزها را می‌خرم."
   ],
   "xiyar": [
    "خیار امروز گران است؟",
@@ -1639,8 +1639,8 @@ const MORE_I18N = {
    "نا، سێ کیلۆ پەتاتەمان ناوێت، دوو کیلۆ بەسە."
   ],
   "firingi": [
-   "تەماتە لە بازاڕ دەکڕیت؟",
-   "نا، تەماتە لە بازاڕ ناکڕم، ئەوانە هی باخچەکەی خۆمانن."
+   "تەماتەی سەوز دەکڕیت؟",
+   "نا، تەماتەی سەوز ناکڕم، سوورەکان دەکڕم."
   ],
   "xiyar": [
    "خەیار ئەمڕۆ گرانە؟",
@@ -1957,8 +1957,8 @@ const MORE_I18N = {
    "Nê, ma hîrê kîloyî kartol nêwazenê, di kîloyî bes ê."
   ],
   "firingi": [
-   "Ti firingîyan çarşî ra herînena?",
-   "Nê, ez firingîyan çarşî ra nêherînena, ê baxçeyê ma ra yê."
+   "Ti firingîyanê kesk herînena?",
+   "Nê, ez firingîyanê kesk nêherînena, ez sûran herînena."
   ],
   "xiyar": [
    "Ewro xiyar vay o?",
