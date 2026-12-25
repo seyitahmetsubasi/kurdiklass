@@ -29,7 +29,7 @@ export const EXTRA = [
     lesson: 'hevnasin-4',
     scene: { icon: '🏙️', tone: 'day', picture: '/hevnasin/bajar.webp' },
     ask: ['barin', 'Tu ji Amedê yî?', "Amed'li misin?", 'Are you from Amed?'],
-    who: 'ciyager',
+    who: 'delal',
     answer: 'Erê, ez ji Amedê me.',
     wrong: ['Erê, ez ji Amedê ye.', 'Erê, ez ji Amedê in.']
   },
