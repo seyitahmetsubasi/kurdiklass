@@ -63,7 +63,7 @@ const MORE = {
   // Ez dikarim
   dikarim: ['Tu dikarî sibê jî alîkariya min bikî?', 'Yarın da bana yardım edebilir misin?', 'Can you help me tomorrow too?', 'Na, sibê ez nikarim, lê roja şemiyê ez dikarim.', 'Hayır, yarın yapamam, ama cumartesi yapabilirim.', "No, I can't tomorrow, but I can on Saturday."],
   dikari: ['Tu dikarî vê maseyê bi tenê hilgirî?', 'Bu masayı tek başına taşıyabilir misin?', 'Can you carry this table on your own?', 'Na, ez nikarim wê bi tenê hilgirim, ew pir giran e.', 'Hayır, onu tek başıma taşıyamam, çok ağır.', "No, I can't carry it on my own, it's very heavy."],
-  nikare: ['Dapîr dikare bi me re biçe parkê?', 'Nine bizimle parka gidebilir mi?', 'Can Grandma go to the park with us?', 'Na, ew nikare biçe parkê, lingên wê diêşin.', 'Hayır, parka gidemez, bacakları ağrıyor.', "No, she can't go to the park, her legs hurt."],
+  nikare: ['Dapîr dikare bi me re biçe parkê?', 'Nine bizimle parka gidebilir mi?', 'Can Grandma go to the park with us?', 'Na, ew îro nikare biçe parkê, lingên wê diêşin.', 'Hayır, bugün parka gidemez, bacakları ağrıyor.', "No, she can't go to the park today, her legs hurt."],
   nikarin: ['Hûn sibê dikarin werin?', 'Yarın gelebilir misiniz?', 'Can you come tomorrow?', 'Na, em sibê jî nikarin werin, em diçin Mêrdînê.', "Hayır, yarın da gelemeyiz, Mêrdîn'e gidiyoruz.", "No, we can't come tomorrow either, we're going to Mêrdîn."],
   // Divê
   dive: ['Divê tu îro biçî nexweşxaneyê?', 'Bugün hastaneye gitmen gerekiyor mu?', 'Do you have to go to the hospital today?', 'Na, îro ez naçim nexweşxaneyê, ez li malê dixwînim.', 'Hayır, bugün hastaneye gitmiyorum, evde ders çalışıyorum.', "No, I'm not going to the hospital today, I'm studying at home."],

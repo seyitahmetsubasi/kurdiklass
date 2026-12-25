@@ -9,7 +9,7 @@ const tips = [
   },
   {
     id: 'neyini',
-    examples: [{ ku: 'Ez îro naçim ser kar, ez nexweş im.' }, { ku: 'Dapîr qehweyê venaxwe, ew tenê çayê vedixwe.' }]
+    examples: [{ ku: 'Ez îro naçim zanîngehê, ez nexweş im.' }, { ku: 'Dapîr qehweyê venaxwe, ew tenê çayê vedixwe.' }]
   },
   {
     id: 'tewang',

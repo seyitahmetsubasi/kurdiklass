@@ -73,8 +73,8 @@ const MORE_I18N = {
    "Nein, ich kaufe keine scharfen Peperoni."
   ],
   "nan": [
-   "Backt ihr auch zu Hause Brot?",
-   "Nein, wir backen zu Hause kein Brot."
+   "Backt ihr jeden Tag zu Hause Brot?",
+   "Nein, wir backen nicht jeden Tag zu Hause Brot."
   ],
   "shir": [
    "Kaufst du Milch für die Katze?",
@@ -391,8 +391,8 @@ const MORE_I18N = {
    "Non, je n’achète pas de piments forts."
   ],
   "nan": [
-   "Vous faites aussi du pain à la maison ?",
-   "Non, nous ne faisons pas de pain à la maison."
+   "Vous faites du pain à la maison tous les jours ?",
+   "Non, nous ne faisons pas de pain à la maison tous les jours."
   ],
   "shir": [
    "Tu achètes du lait pour le chat ?",
@@ -709,8 +709,8 @@ const MORE_I18N = {
    "No, non compro i peperoncini piccanti."
   ],
   "nan": [
-   "Fate anche il pane in casa?",
-   "No, non facciamo il pane in casa."
+   "Fate il pane in casa ogni giorno?",
+   "No, non facciamo il pane in casa ogni giorno."
   ],
   "shir": [
    "Compri il latte per il gatto?",
@@ -1027,8 +1027,8 @@ const MORE_I18N = {
    "لا، لا أشتري الفلفل الحار."
   ],
   "nan": [
-   "هل تخبزون الخبز في البيت أيضًا؟",
-   "لا، لا نخبز الخبز في البيت."
+   "هل تخبزون الخبز في البيت كل يوم؟",
+   "لا، لا نخبز الخبز في البيت كل يوم."
   ],
   "shir": [
    "هل تشتري الحليب للقطة؟",
@@ -1345,8 +1345,8 @@ const MORE_I18N = {
    "نه، فلفل تند نمی‌خرم."
   ],
   "nan": [
-   "شما در خانه هم نان می‌پزید؟",
-   "نه، ما در خانه نان نمی‌پزیم."
+   "شما هر روز در خانه نان می‌پزید؟",
+   "نه، ما هر روز در خانه نان نمی‌پزیم."
   ],
   "shir": [
    "برای گربه شیر می‌خری؟",
@@ -1663,8 +1663,8 @@ const MORE_I18N = {
    "نا، بیبەری تیژ ناکڕم."
   ],
   "nan": [
-   "ئێوە لە ماڵەوەش نان دەکەن؟",
-   "نا، ئێمە لە ماڵەوە نان ناکەین."
+   "ئێوە هەموو ڕۆژێک لە ماڵەوە نان دەکەن؟",
+   "نا، ئێمە هەموو ڕۆژێک لە ماڵەوە نان ناکەین."
   ],
   "shir": [
    "بۆ پشیلەکە شیر دەکڕیت؟",
@@ -1981,8 +1981,8 @@ const MORE_I18N = {
    "Nê, ez îsotê tûjî nêherînena."
   ],
   "nan": [
-   "Şima keye de zî nan pewjenê?",
-   "Nê, ma keye de nan nêpewjenê."
+   "Şima her roj keye de nan pewjenê?",
+   "Nê, ma her roj keye de nan nêpewjenê."
   ],
   "shir": [
    "Ti pisînge rê şit herînena?",

@@ -202,7 +202,7 @@ const MORE_I18N = {
   ],
   "nikare": [
    "Kann Oma mit uns in den Park gehen?",
-   "Nein, sie kann nicht in den Park gehen, ihre Beine tun weh."
+   "Nein, sie kann heute nicht in den Park gehen, ihre Beine tun weh."
   ],
   "nikarin": [
    "Könnt ihr morgen kommen?",
@@ -440,7 +440,7 @@ const MORE_I18N = {
   ],
   "nikare": [
    "Mamie peut aller au parc avec nous ?",
-   "Non, elle ne peut pas aller au parc, elle a mal aux jambes."
+   "Non, elle ne peut pas aller au parc aujourd’hui, elle a mal aux jambes."
   ],
   "nikarin": [
    "Vous pouvez venir demain ?",
@@ -678,7 +678,7 @@ const MORE_I18N = {
   ],
   "nikare": [
    "La nonna può venire al parco con noi?",
-   "No, non può andare al parco, le fanno male le gambe."
+   "No, oggi non può andare al parco, le fanno male le gambe."
   ],
   "nikarin": [
    "Potete venire domani?",
@@ -916,7 +916,7 @@ const MORE_I18N = {
   ],
   "nikare": [
    "هل تستطيع الجدة أن تذهب معنا إلى الحديقة؟",
-   "لا، لا تستطيع أن تذهب إلى الحديقة، ساقاها تؤلمانها."
+   "لا، لا تستطيع اليوم أن تذهب إلى الحديقة، ساقاها تؤلمانها."
   ],
   "nikarin": [
    "هل تستطيعون أن تأتوا غدًا؟",
@@ -1154,7 +1154,7 @@ const MORE_I18N = {
   ],
   "nikare": [
    "مادربزرگ می‌تواند با ما به پارک بیاید؟",
-   "نه، نمی‌تواند به پارک برود، پاهایش درد می‌کند."
+   "نه، امروز نمی‌تواند به پارک برود، پاهایش درد می‌کند."
   ],
   "nikarin": [
    "شما فردا می‌توانید بیایید؟",
@@ -1392,7 +1392,7 @@ const MORE_I18N = {
   ],
   "nikare": [
    "داپیرە دەتوانێت لەگەڵمان بێتە پارک؟",
-   "نا، ناتوانێت بچێتە پارک، قاچەکانی دێشێن."
+   "نا، ئەمڕۆ ناتوانێت بچێتە پارک، قاچەکانی دێشێن."
   ],
   "nikarin": [
    "سبەینێ دەتوانن بێن؟",
@@ -1630,7 +1630,7 @@ const MORE_I18N = {
   ],
   "nikare": [
    "Dapîre eşkena ma reyde şêro park?",
-   "Nê, a nêeşkena şêro park, lingê aye dejenê."
+   "Nê, a ewro nêeşkena şêro park, lingê aye dejenê."
   ],
   "nikarin": [
    "Şima eşkenê meşte bêrê?",

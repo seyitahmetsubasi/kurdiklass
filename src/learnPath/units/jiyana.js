@@ -73,7 +73,7 @@ const W = [
   ['rudine', 'rûdine', ['rû', 'di', 'ne'], '🪑', 'Mamoste li ser kursiyê ___.'],
   ['radikevim', 'radikevim', ['ra', 'di', 'ke', 'vim'], '🛏️', 'Ez her şev saet di yazdehan de ___.'],
   // Dema niha (neyînî)
-  ['nacim', 'naçim', ['na', 'çim'], '🤒', 'Ez îro ___ ser kar, ez nexweş im.'],
+  ['nacim', 'naçim', ['na', 'çim'], '🤒', 'Ez îro ___ zanîngehê, ez nexweş im.'],
   ['venaxwe', 'venaxwe', ['ve', 'na', 'xwe'], '☕', 'Dapîr qehweyê ___, ew tenê çayê vedixwe.'],
   ['naxebitin', 'naxebitin', ['na', 'xe', 'bi', 'tin'], '🛋️', 'Em roja yekşemê ___.'],
   ['naye', 'nayê', ['na', 'yê'], '🪑', 'Zerya îro ___ dersê, ew nexweş e.'],

@@ -27,7 +27,7 @@ const MORE = {
   gizer: ['Kîvroşk goşt jî dixwe?', 'Tavşan et de yer mi?', 'Does the rabbit eat meat too?', 'Na, ew goşt naxwe, ew gizêran dixwe.', 'Hayır, et yemez, havuç yer.', "No, it doesn't eat meat, it eats carrots."],
   isot: ['Tu îsotên tûj dikirî?', 'Acı biber mi alıyorsun?', 'Are you buying hot peppers?', 'Na, ez îsotên tûj nakirim.', 'Hayır, acı biber almıyorum.', "No, I'm not buying hot peppers."],
   // Nan û şîr
-  nan: ['Hûn nan li malê jî dipêjin?', 'Evde de ekmek pişiriyor musunuz?', 'Do you bake bread at home too?', 'Na, em nan li malê napêjin.', 'Hayır, evde ekmek pişirmiyoruz.', "No, we don't bake bread at home."],
+  nan: ['Hûn her roj nan li malê dipêjin?', 'Her gün evde ekmek pişiriyor musunuz?', 'Do you bake bread at home every day?', 'Na, em her roj nan li malê napêjin.', 'Hayır, her gün evde ekmek pişirmiyoruz.', "No, we don't bake bread at home every day."],
   shir: ['Tu ji bo pisîkê şîr dikirî?', 'Kedi için süt mü alıyorsun?', 'Are you buying milk for the cat?', 'Na, ez ji bo pisîkê şîr nakirim, li malê şîr heye.', 'Hayır, kedi için süt almıyorum, evde süt var.', "No, I'm not buying milk for the cat, there's milk at home."],
   pener: ['Tu penêr ji sûkê dikirî?', 'Peyniri çarşıdan mı alıyorsun?', 'Do you buy cheese at the market?', 'Na, ez penêr ji sûkê nakirim, ew ji gund tê.', 'Hayır, peyniri çarşıdan almıyorum, köyden geliyor.', "No, I don't buy cheese at the market, it comes from the village."],
   hek: ['Hûn hêkan ji sûkê dikirin?', 'Yumurtaları çarşıdan mı alıyorsunuz?', 'Do you buy eggs at the market?', 'Na, em hêkan nakirin, mirîşkên me hene.', 'Hayır, yumurta almıyoruz, tavuklarımız var.', "No, we don't buy eggs, we have hens."],

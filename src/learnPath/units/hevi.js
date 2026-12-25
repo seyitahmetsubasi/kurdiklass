@@ -105,7 +105,7 @@ const STORY = [
   { who: 'ciyager', text: 'Fikreke baş e! Em bi hev re biçin?', t: 'd3' },
   { who: 'rojin', text: 'Belê. Bila Roza jî were.', t: 'd4' },
   { who: 'barin', text: 'Çiyager, tu dizanî erebeyê biajoyî?', t: 'd5' },
-  { who: 'ciyager', text: 'Mixabin, ez nizanim. Lê bavê min dikare me bibe gund.', t: 'd6' },
+  { who: 'ciyager', text: 'Belê, ez dizanim, lê erebeya min tune ye. Bavê min dikare me bibe gund.', t: 'd6' },
   { who: 'dayik', text: 'Baş e, lê divê hûn sibê zû rabin.', t: 'd7' },
   { who: 'rojin', text: 'Baş e dayê, em zû radibin.', t: 'd8' },
   { who: 'dayik', text: 'Rojîn, cilên germ li xwe bike û şalê xwe ji bîr neke! Li gund hewa sar e.', t: 'd9' },
