@@ -187,7 +187,8 @@ describe('dengê cihekî (tenê li vî cihî)', () => {
     // Hobî 116, Hêvî û daxwaz 130, Pêdivî 176 (UNÎTE 5–7).
     // Hevokên zêde yên unîteyên din (2026-12-24, moreKit): 442 nivîsên nû.
     // Hevnasîn (2026-12-25): rêza Çiyager a naskirinê bû ya Delalê, hejmar wek xwe ye.
-    expect(total).toBe(1616);
+    // Rastnivîs (2026-12-25): "î" berî "y" dimîne (kursîyê…), 3 nivîs bûn yek.
+    expect(total).toBe(1613);
   });
 
   test('dengê cihê tenê li wî cihî lê dide; cihên din dengê hevpar lê didin', () => {
