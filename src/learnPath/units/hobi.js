@@ -82,7 +82,7 @@ const RAW = [
   { id: 'an', ku: 'an', icon: '❓', cat: GIH, confuse: ['u'], sentence: 'Tu çayê ___ qehweyê dixwazî?' },
   { id: 'le', ku: 'lê', icon: '⏳', cat: GIH, confuse: ['lebele'], sentence: 'Ez dixwazim biçim, ___ wexta min tune ye.' },
   { id: 'lebele', ku: 'lê belê', icon: '⚖️', cat: GIH, who: 'ciyager', confuse: ['le'], sentence: 'Ez ji futbolê hez dikim, ___ ez ji basketbolê hez nakim.' },
-  { id: 'jiberku', ku: 'ji ber ku', icon: '💼', cat: GIH, sentence: 'Çiyager îro naçe sînemayê, ___ karê wî heye.' },
+  { id: 'jiberku', ku: 'ji ber ku', icon: '💼', cat: GIH, sentence: 'Çiyager îro naçe sînemayê, ___ ezmûna wî heye.' },
   { id: 'herwiha', ku: 'her wiha', icon: '➕', cat: GIH, confuse: ['u'], sentence: 'Roza stranan dibêje, ___ li gîtarê jî dide.' },
   { id: 'lewmaji', ku: 'lewma jî', icon: '➡️', cat: GIH, confuse: ['jiberveyeke'], sentence: 'Rojîn ji xwendinê pir hez dike, ___ gelek pirtûkan dixwîne.' },
   { id: 'jiberveyeke', ku: 'ji ber vê yekê', icon: '🌧️', cat: GIH, confuse: ['lewmaji'], sentence: 'Baran dibare, ___ em naçin parkê.' }

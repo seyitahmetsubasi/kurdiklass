@@ -9,7 +9,7 @@ const MORE_I18N = {
    "Nein, sie sind keine Geschwister, sie sind Cousin und Cousine."
   ],
   "an": [
-   "Fährst du mit dem Bus oder mit dem Fahrrad zur Arbeit?",
+   "Fährst du mit dem Bus oder mit dem Fahrrad zur Uni?",
    "Ich fahre weder mit dem Bus noch mit dem Fahrrad; ich gehe zu Fuß."
   ],
   "le": [
@@ -43,7 +43,7 @@ const MORE_I18N = {
    "Non, ils ne sont pas frère et sœur, ils sont cousins."
   ],
   "an": [
-   "Tu vas au travail en bus ou à vélo ?",
+   "Tu vas à l’université en bus ou à vélo ?",
    "Je n’y vais ni en bus ni à vélo ; j’y vais à pied."
   ],
   "le": [
@@ -77,7 +77,7 @@ const MORE_I18N = {
    "No, non sono fratello e sorella, sono cugini."
   ],
   "an": [
-   "Vai al lavoro in autobus o in bici?",
+   "Vai all’università in autobus o in bici?",
    "Non ci vado né in autobus né in bici; vado a piedi."
   ],
   "le": [
@@ -111,7 +111,7 @@ const MORE_I18N = {
    "لا، ليسا أخًا وأختًا، إنهما ابن عم وابنة عم."
   ],
   "an": [
-   "هل تذهب إلى العمل بالحافلة أم بالدراجة؟",
+   "هل تذهب إلى الجامعة بالحافلة أم بالدراجة؟",
    "لا أذهب بالحافلة ولا بالدراجة؛ أذهب ماشيًا."
   ],
   "le": [
@@ -145,7 +145,7 @@ const MORE_I18N = {
    "نه، آن‌ها خواهر و برادر نیستند، پسرعمو و دخترعمو هستند."
   ],
   "an": [
-   "با اتوبوس سر کار می‌روی یا با دوچرخه؟",
+   "با اتوبوس به دانشگاه می‌روی یا با دوچرخه؟",
    "نه با اتوبوس می‌روم، نه با دوچرخه؛ پیاده می‌روم."
   ],
   "le": [
@@ -179,7 +179,7 @@ const MORE_I18N = {
    "نا، ئەوان خوشک و برا نین، ئامۆزان."
   ],
   "an": [
-   "بە پاس دەچیتە سەر کار یان بە پاسکیل؟",
+   "بە پاس دەچیتە زانکۆ یان بە پاسکیل؟",
    "نە بە پاس دەچم، نە بە پاسکیل؛ بە پێ دەڕۆم."
   ],
   "le": [
@@ -213,7 +213,7 @@ const MORE_I18N = {
    "Nê, ê waye û bira nîyê, ê lajê apî û kêna apî yê."
   ],
   "an": [
-   "Ti bi otobus şina kar yan bi bîsiklete?",
+   "Ti bi otobus şina zanîngeh yan bi bîsiklete?",
    "Ez ne bi otobus şina, ne zî bi bîsiklete; ez peyatî şina."
   ],
   "le": [

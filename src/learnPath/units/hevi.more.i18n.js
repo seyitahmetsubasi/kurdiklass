@@ -137,7 +137,7 @@ const MORE_I18N = {
    "Nein, wir möchten nicht über den Markt bummeln, dort ist es sehr voll."
   ],
   "hevi": [
-   "Kann ich morgen zur Schule gehen?",
+   "Kann ich morgen zur Uni gehen?",
    "Nein, geh morgen nicht, ich hoffe, du ruhst dich zu Hause aus."
   ],
   "bicin": [
@@ -375,7 +375,7 @@ const MORE_I18N = {
    "Non, nous ne voulons pas nous promener au marché, il y a beaucoup de monde."
   ],
   "hevi": [
-   "Je peux aller à l’école demain ?",
+   "Je peux aller à l’université demain ?",
    "Non, n’y va pas demain, j’espère que tu te reposeras à la maison."
   ],
   "bicin": [
@@ -613,7 +613,7 @@ const MORE_I18N = {
    "No, non vogliamo fare un giro al mercato, lì c’è troppa gente."
   ],
   "hevi": [
-   "Posso andare a scuola domani?",
+   "Posso andare all’università domani?",
    "No, domani non andare, spero che tu ti riposi a casa."
   ],
   "bicin": [
@@ -851,7 +851,7 @@ const MORE_I18N = {
    "لا، لا نريد أن نتجول في السوق، المكان مزدحم جدًا هناك."
   ],
   "hevi": [
-   "هل أستطيع أن أذهب إلى المدرسة غدًا؟",
+   "هل أستطيع أن أذهب إلى الجامعة غدًا؟",
    "لا، لا تذهب غدًا، أرجو أن ترتاح في البيت."
   ],
   "bicin": [
@@ -1089,7 +1089,7 @@ const MORE_I18N = {
    "نه، نمی‌خواهیم در بازار گشت بزنیم، آنجا خیلی شلوغ است."
   ],
   "hevi": [
-   "می‌توانم فردا به مدرسه بروم؟",
+   "می‌توانم فردا به دانشگاه بروم؟",
    "نه، فردا نرو، امیدوارم در خانه استراحت کنی."
   ],
   "bicin": [
@@ -1327,7 +1327,7 @@ const MORE_I18N = {
    "نا، نامانەوێت لە بازاڕ بگەڕێین، لەوێ زۆر قەرەباڵغە."
   ],
   "hevi": [
-   "دەتوانم سبەینێ بچمە قوتابخانە؟",
+   "دەتوانم سبەینێ بچمە زانکۆ؟",
    "نا، سبەینێ مەڕۆ، هیوادارم لە ماڵەوە پشوو بدەیت."
   ],
   "bicin": [
@@ -1565,7 +1565,7 @@ const MORE_I18N = {
    "Nê, ma nêwazenê çarşî de bigêrîme, uca zaf qelebalix o."
   ],
   "hevi": [
-   "Ez eşkena meşte şêrî mekteb?",
+   "Ez eşkena meşte şêrî zanîngeh?",
    "Nê, meşte meşo, ez hêvî kena ke ti keye de rehet bibê."
   ],
   "bicin": [

@@ -203,7 +203,7 @@ const text = {
       an: 'Ti çay yan qehwe wazena?',
       le: 'Ez wazena ke şêra, la wextê mi çin o.',
       lebele: 'Ez futbol ra hes kena, labelê ez basketbol ra hes nêkena.',
-      jiberku: 'Çiyager ewro nêşino sînema, çike karê ey esto.',
+      jiberku: 'Çiyager ewro nêşino sînema, çike îmtîhanê ey esto.',
       herwiha: 'Roza deyîran vana, hem zî gîtar cinena.',
       lewmaji: 'Rojîn wendiş ra zaf hes kena, coka zaf kitaban wanena.',
       jiberveyeke: 'Varan varêno, no semed ra ma nêşinê park.'
@@ -344,7 +344,7 @@ const text = {
       an: 'چا دەخوازیت یان قاوە؟',
       le: 'دەمەوێت بچم، بەڵام کاتم نییە.',
       lebele: 'من حەزم لە تۆپی پێیە، بەڵام حەزم لە تۆپی سەبەتە نییە.',
-      jiberku: 'چیاگەر ئەمڕۆ ناچێتە سینەما، چونکە کاری هەیە.',
+      jiberku: 'چیاگەر ئەمڕۆ ناچێتە سینەما، چونکە تاقیکردنەوەی هەیە.',
       herwiha: 'ڕۆزا گۆرانی دەڵێت، هەروەها گیتاریش دەژەنێت.',
       lewmaji: 'ڕۆژین زۆر حەزی لە خوێندنەوەیە، بۆیە کتێبی زۆر دەخوێنێتەوە.',
       jiberveyeke: 'باران دەبارێت، لەبەر ئەوە ناچینە پارک.'
@@ -485,7 +485,7 @@ const text = {
       an: 'Çay mı istersin, kahve mi?',
       le: 'Gitmek istiyorum ama vaktim yok.',
       lebele: 'Futbolu severim, fakat basketbolu sevmem.',
-      jiberku: 'Çiyager bugün sinemaya gitmiyor, çünkü işi var.',
+      jiberku: 'Çiyager bugün sinemaya gitmiyor, çünkü sınavı var.',
       herwiha: 'Roza şarkı söylüyor, ayrıca gitar da çalıyor.',
       lewmaji: 'Rojîn okumayı çok seviyor, bu yüzden çok kitap okuyor.',
       jiberveyeke: 'Yağmur yağıyor, bundan dolayı parka gitmiyoruz.'
@@ -626,7 +626,7 @@ const text = {
       an: 'Would you like tea or coffee?',
       le: 'I want to go, but I don’t have time.',
       lebele: 'I like football, but I don’t like basketball.',
-      jiberku: 'Çiyager isn’t going to the cinema today because he has work.',
+      jiberku: 'Çiyager isn’t going to the cinema today because he has an exam.',
       herwiha: 'Roza sings songs, and she also plays the guitar.',
       lewmaji: 'Rojîn loves reading, so she reads lots of books.',
       jiberveyeke: 'It’s raining; therefore we’re not going to the park.'
@@ -767,7 +767,7 @@ const text = {
       an: 'Möchtest du Tee oder Kaffee?',
       le: 'Ich möchte gehen, aber ich habe keine Zeit.',
       lebele: 'Ich mag Fußball, Basketball jedoch mag ich nicht.',
-      jiberku: 'Çiyager geht heute nicht ins Kino, weil er Arbeit hat.',
+      jiberku: 'Çiyager geht heute nicht ins Kino, weil er eine Prüfung hat.',
       herwiha: 'Roza singt Lieder und spielt außerdem Gitarre.',
       lewmaji: 'Rojîn liest sehr gern, deshalb liest sie viele Bücher.',
       jiberveyeke: 'Es regnet, daher gehen wir nicht in den Park.'
@@ -908,7 +908,7 @@ const text = {
       an: 'Tu veux du thé ou du café ?',
       le: 'Je veux y aller, mais je n’ai pas le temps.',
       lebele: 'J’aime le football, mais je n’aime pas le basket.',
-      jiberku: 'Çiyager ne va pas au cinéma aujourd’hui, parce qu’il a du travail.',
+      jiberku: 'Çiyager ne va pas au cinéma aujourd’hui, parce qu’il a un examen.',
       herwiha: 'Roza chante, et elle joue aussi de la guitare.',
       lewmaji: 'Rojîn adore lire, c’est pourquoi elle lit beaucoup de livres.',
       jiberveyeke: 'Il pleut, donc nous n’allons pas au parc.'
@@ -1049,7 +1049,7 @@ const text = {
       an: 'Vuoi tè o caffè?',
       le: 'Voglio andare, ma non ho tempo.',
       lebele: 'Mi piace il calcio, però non mi piace la pallacanestro.',
-      jiberku: 'Oggi Çiyager non va al cinema, perché ha da lavorare.',
+      jiberku: 'Oggi Çiyager non va al cinema, perché ha un esame.',
       herwiha: 'Roza canta, e inoltre suona la chitarra.',
       lewmaji: 'A Rojîn piace molto leggere, perciò legge molti libri.',
       jiberveyeke: 'Piove, quindi non andiamo al parco.'
@@ -1190,7 +1190,7 @@ const text = {
       an: 'هل تريد شايًا أم قهوة؟',
       le: 'أريد أن أذهب، لكن ليس لديّ وقت.',
       lebele: 'أحب كرة القدم، لكنني لا أحب كرة السلة.',
-      jiberku: 'چياگر لا يذهب إلى السينما اليوم لأن لديه عملًا.',
+      jiberku: 'چياگر لا يذهب إلى السينما اليوم لأن لديه امتحانًا.',
       herwiha: 'روزا تغني، كما أنها تعزف على الغيتار.',
       lewmaji: 'روجين تحب القراءة كثيرًا، لذلك تقرأ كتبًا كثيرة.',
       jiberveyeke: 'إنها تمطر، لهذا السبب لن نذهب إلى الحديقة.'
@@ -1331,7 +1331,7 @@ const text = {
       an: 'چای می‌خواهی یا قهوه؟',
       le: 'می‌خواهم بروم، اما وقت ندارم.',
       lebele: 'فوتبال را دوست دارم، ولی بسکتبال را دوست ندارم.',
-      jiberku: 'چیاگر امروز به سینما نمی‌رود، چون کار دارد.',
+      jiberku: 'چیاگر امروز به سینما نمی‌رود، چون امتحان دارد.',
       herwiha: 'روزا آواز می‌خواند، همچنین گیتار هم می‌نوازد.',
       lewmaji: 'روژین خواندن را خیلی دوست دارد، برای همین کتاب‌های زیادی می‌خواند.',
       jiberveyeke: 'باران می‌بارد، به این دلیل به پارک نمی‌رویم.'

@@ -221,8 +221,8 @@ const MORE_I18N = {
    "Nein, dieser Pullover ist nicht teuer, er ist billig."
   ],
   "sako": [
-   "Gehst du auch im Sakko zur Arbeit?",
-   "Nein, ich gehe nicht im Sakko zur Arbeit, ich gehe im Hemd."
+   "Gehst du auch im Sakko zur Uni?",
+   "Nein, ich gehe nicht im Sakko zur Uni, ich gehe im Hemd."
   ],
   "palto": [
    "Kaufst du mir einen neuen Mantel?",
@@ -539,8 +539,8 @@ const MORE_I18N = {
    "Non, ce pull n’est pas cher, il est bon marché."
   ],
   "sako": [
-   "Toi aussi, tu vas au travail en veste ?",
-   "Non, je ne vais pas au travail en veste, j’y vais en chemise."
+   "Toi aussi, tu vas à l’université en veste ?",
+   "Non, je ne vais pas à l’université en veste, j’y vais en chemise."
   ],
   "palto": [
    "Tu m’achètes un nouveau manteau ?",
@@ -857,8 +857,8 @@ const MORE_I18N = {
    "No, questo maglione non è caro, è economico."
   ],
   "sako": [
-   "Anche tu vai al lavoro in giacca?",
-   "No, non vado al lavoro in giacca, ci vado in camicia."
+   "Anche tu vai all’università in giacca?",
+   "No, non vado all’università in giacca, ci vado in camicia."
   ],
   "palto": [
    "Mi compri un cappotto nuovo?",
@@ -1175,8 +1175,8 @@ const MORE_I18N = {
    "لا، هذه الكنزة ليست غالية، إنها رخيصة."
   ],
   "sako": [
-   "هل تذهب إلى العمل بالسترة أنت أيضًا؟",
-   "لا، لا أذهب إلى العمل بالسترة، أذهب بالقميص."
+   "هل تذهب إلى الجامعة بالسترة أنت أيضًا؟",
+   "لا، لا أذهب إلى الجامعة بالسترة، أذهب بالقميص."
   ],
   "palto": [
    "هل تشتري لي معطفًا جديدًا؟",
@@ -1493,8 +1493,8 @@ const MORE_I18N = {
    "نه، این ژاکت گران نیست، ارزان است."
   ],
   "sako": [
-   "تو هم با کت سر کار می‌روی؟",
-   "نه، با کت سر کار نمی‌روم، با پیراهن می‌روم."
+   "تو هم با کت به دانشگاه می‌روی؟",
+   "نه، با کت به دانشگاه نمی‌روم، با پیراهن می‌روم."
   ],
   "palto": [
    "برای من یک پالتوی نو می‌خری؟",
@@ -1811,8 +1811,8 @@ const MORE_I18N = {
    "نا، ئەم بلووزە خورییە گران نییە، هەرزانە."
   ],
   "sako": [
-   "تۆش بە چاکەتەوە دەچیتە سەر کار؟",
-   "نا، بە چاکەتەوە ناچمە سەر کار، بە کراسەوە دەچم."
+   "تۆش بە چاکەتەوە دەچیتە زانکۆ؟",
+   "نا، بە چاکەتەوە ناچمە زانکۆ، بە کراسەوە دەچم."
   ],
   "palto": [
    "پاڵتۆیەکی نوێم بۆ دەکڕیت؟",
@@ -2129,8 +2129,8 @@ const MORE_I18N = {
    "Nê, no qazax vay nîyo, erzan o."
   ],
   "sako": [
-   "Ti zî bi sako şina kar?",
-   "Nê, ez bi sako nêşina kar, ez bi işlige şina."
+   "Ti zî bi sako şina zanîngeh?",
+   "Nê, ez bi sako nêşina zanîngeh, ez bi işlige şina."
   ],
   "palto": [
    "Ti mi rê yew paltoyo newe herînena?",

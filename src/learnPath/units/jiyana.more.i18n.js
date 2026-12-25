@@ -16,8 +16,8 @@ const MORE_I18N = {
    "Nein, ich arbeite heute nicht."
   ],
   "cun": [
-   "Gehst du zur Schule?",
-   "Nein, ich gehe nicht zur Schule."
+   "Gehst du zur Uni?",
+   "Nein, ich gehe nicht zur Uni."
   ],
   "hatin": [
    "Ich komme am Abend. Kommst du auch?",
@@ -273,7 +273,7 @@ const MORE_I18N = {
   ],
   "pencsem": [
    "Gehst du auch am Donnerstag auf den Markt?",
-   "Nein, am Donnerstag gehe ich nicht auf den Markt, ich gehe zur Schule."
+   "Nein, am Donnerstag gehe ich nicht auf den Markt, ich gehe zur Uni."
   ],
   "ini": [
    "Arbeitest du am Freitag?",
@@ -292,8 +292,8 @@ const MORE_I18N = {
    "Nein, heute ist es nicht kalt."
   ],
   "sibe": [
-   "Gehst du morgen zur Arbeit?",
-   "Nein, morgen gehe ich nicht zur Arbeit, ich habe eine Prüfung."
+   "Gehst du morgen in die Bibliothek?",
+   "Nein, morgen gehe ich nicht in die Bibliothek, ich habe eine Prüfung."
   ],
   "duh": [
    "War gestern Sonntag?",
@@ -454,8 +454,8 @@ const MORE_I18N = {
    "Non, je ne travaille pas aujourd’hui."
   ],
   "cun": [
-   "Tu vas à l’école ?",
-   "Non, je ne vais pas à l’école."
+   "Tu vas à l’université ?",
+   "Non, je ne vais pas à l’université."
   ],
   "hatin": [
    "Je viens ce soir. Tu viens aussi ?",
@@ -711,7 +711,7 @@ const MORE_I18N = {
   ],
   "pencsem": [
    "Toi aussi, tu vas au marché le jeudi ?",
-   "Non, le jeudi, je ne vais pas au marché, je vais à l’école."
+   "Non, le jeudi, je ne vais pas au marché, je vais à l’université."
   ],
   "ini": [
    "Tu travailles le vendredi ?",
@@ -730,8 +730,8 @@ const MORE_I18N = {
    "Non, il ne fait pas froid aujourd’hui."
   ],
   "sibe": [
-   "Tu vas au travail demain ?",
-   "Non, demain, je ne vais pas au travail, j’ai un examen."
+   "Tu vas à la bibliothèque demain ?",
+   "Non, demain, je ne vais pas à la bibliothèque, j’ai un examen."
   ],
   "duh": [
    "Hier, c’était dimanche ?",
@@ -892,8 +892,8 @@ const MORE_I18N = {
    "No, oggi non lavoro."
   ],
   "cun": [
-   "Vai a scuola?",
-   "No, non vado a scuola."
+   "Vai all’università?",
+   "No, non vado all’università."
   ],
   "hatin": [
    "Vengo stasera. Vieni anche tu?",
@@ -1149,7 +1149,7 @@ const MORE_I18N = {
   ],
   "pencsem": [
    "Anche tu il giovedì vai al mercato?",
-   "No, il giovedì non vado al mercato, vado a scuola."
+   "No, il giovedì non vado al mercato, vado all’università."
   ],
   "ini": [
    "Il venerdì lavori?",
@@ -1168,8 +1168,8 @@ const MORE_I18N = {
    "No, oggi non fa freddo."
   ],
   "sibe": [
-   "Domani vai al lavoro?",
-   "No, domani non vado al lavoro, ho un esame."
+   "Domani vai in biblioteca?",
+   "No, domani non vado in biblioteca, ho un esame."
   ],
   "duh": [
    "Ieri era domenica?",
@@ -1330,8 +1330,8 @@ const MORE_I18N = {
    "لا، لا أعمل اليوم."
   ],
   "cun": [
-   "هل تذهب إلى المدرسة؟",
-   "لا، لا أذهب إلى المدرسة."
+   "هل تذهب إلى الجامعة؟",
+   "لا، لا أذهب إلى الجامعة."
   ],
   "hatin": [
    "سآتي في المساء. هل تأتي أنت أيضًا؟",
@@ -1587,7 +1587,7 @@ const MORE_I18N = {
   ],
   "pencsem": [
    "هل تذهب إلى السوق يوم الخميس أيضًا؟",
-   "لا، لا أذهب إلى السوق يوم الخميس، أذهب إلى المدرسة."
+   "لا، لا أذهب إلى السوق يوم الخميس، أذهب إلى الجامعة."
   ],
   "ini": [
    "هل تعمل يوم الجمعة؟",
@@ -1606,8 +1606,8 @@ const MORE_I18N = {
    "لا، الطقس ليس باردًا اليوم."
   ],
   "sibe": [
-   "هل تذهب إلى العمل غدًا؟",
-   "لا، لن أذهب إلى العمل غدًا، لدي امتحان."
+   "هل تذهب إلى المكتبة غدًا؟",
+   "لا، لن أذهب إلى المكتبة غدًا، لدي امتحان."
   ],
   "duh": [
    "هل كان أمس الأحد؟",
@@ -1768,8 +1768,8 @@ const MORE_I18N = {
    "نه، امروز کار نمی‌کنم."
   ],
   "cun": [
-   "به مدرسه می‌روی؟",
-   "نه، به مدرسه نمی‌روم."
+   "به دانشگاه می‌روی؟",
+   "نه، به دانشگاه نمی‌روم."
   ],
   "hatin": [
    "من عصر می‌آیم. تو هم می‌آیی؟",
@@ -2025,7 +2025,7 @@ const MORE_I18N = {
   ],
   "pencsem": [
    "تو هم پنجشنبه‌ها به بازار می‌روی؟",
-   "نه، پنجشنبه‌ها به بازار نمی‌روم، به مدرسه می‌روم."
+   "نه، پنجشنبه‌ها به بازار نمی‌روم، به دانشگاه می‌روم."
   ],
   "ini": [
    "جمعه‌ها کار می‌کنی؟",
@@ -2044,8 +2044,8 @@ const MORE_I18N = {
    "نه، امروز هوا سرد نیست."
   ],
   "sibe": [
-   "فردا سر کار می‌روی؟",
-   "نه، فردا سر کار نمی‌روم، امتحان دارم."
+   "فردا به کتابخانه می‌روی؟",
+   "نه، فردا به کتابخانه نمی‌روم، امتحان دارم."
   ],
   "duh": [
    "دیروز یکشنبه بود؟",
@@ -2206,8 +2206,8 @@ const MORE_I18N = {
    "نا، من ئەمڕۆ کار ناکەم."
   ],
   "cun": [
-   "تۆ دەچیتە قوتابخانە؟",
-   "نا، من ناچمە قوتابخانە."
+   "تۆ دەچیتە زانکۆ؟",
+   "نا، من ناچمە زانکۆ."
   ],
   "hatin": [
    "من ئێوارە دێم. تۆش دێیت؟",
@@ -2463,7 +2463,7 @@ const MORE_I18N = {
   ],
   "pencsem": [
    "تۆش ڕۆژی پێنجشەممە دەچیتە بازاڕ؟",
-   "نا، من ڕۆژی پێنجشەممە ناچمە بازاڕ، دەچمە قوتابخانە."
+   "نا، من ڕۆژی پێنجشەممە ناچمە بازاڕ، دەچمە زانکۆ."
   ],
   "ini": [
    "ڕۆژی هەینی کار دەکەیت؟",
@@ -2482,8 +2482,8 @@ const MORE_I18N = {
    "نا، ئەمڕۆ هەوا سارد نییە."
   ],
   "sibe": [
-   "سبەینێ دەچیتە سەر کار؟",
-   "نا، سبەینێ ناچمە سەر کار، تاقیکردنەوەم هەیە."
+   "سبەینێ دەچیتە کتێبخانە؟",
+   "نا، سبەینێ ناچمە کتێبخانە، تاقیکردنەوەم هەیە."
   ],
   "duh": [
    "دوێنێ یەکشەممە بوو؟",
@@ -2644,8 +2644,8 @@ const MORE_I18N = {
    "Nê, ez ewro kar nêkena."
   ],
   "cun": [
-   "Ti şina mekteb?",
-   "Nê, ez nêşina mekteb."
+   "Ti şina zanîngeh?",
+   "Nê, ez nêşina zanîngeh."
   ],
   "hatin": [
    "Ez şan yena. Ti zî yena?",
@@ -2901,7 +2901,7 @@ const MORE_I18N = {
   ],
   "pencsem": [
    "Ti zî rocê panşeme şina çarşî?",
-   "Nê, ez rocê panşeme nêşina çarşî, ez şina mekteb."
+   "Nê, ez rocê panşeme nêşina çarşî, ez şina zanîngeh."
   ],
   "ini": [
    "Rocê êne ti xebitîna?",
@@ -2920,8 +2920,8 @@ const MORE_I18N = {
    "Nê, ewro hewa serd nîya."
   ],
   "sibe": [
-   "Meşte ti şina kar?",
-   "Nê, meşte ez nêşina kar, îmtîhanê mi esto."
+   "Meşte ti şina kitabxane?",
+   "Nê, meşte ez nêşina kitabxane, îmtîhanê mi esto."
   ],
   "duh": [
    "Vizêr bazar bî?",
