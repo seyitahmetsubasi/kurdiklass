@@ -9,10 +9,10 @@ const MORE = {
   // Fêkî
   sev: ['Tu du kîlo sêv dixwazî?', 'İki kilo elma mı istiyorsun?', 'Do you want two kilos of apples?', 'Na, ez du kîlo sêv naxwazim, kîloyek bes e.', 'Hayır, iki kilo elma istemiyorum, bir kilo yeter.', "No, I don't want two kilos of apples, one kilo is enough."],
   hirmi: ['Tu hirmî jî dikirî?', 'Armut da alıyor musun?', 'Are you buying pears too?', 'Na, ez îro hirmî nakirim.', 'Hayır, bugün armut almıyorum.', "No, I'm not buying pears today."],
-  tiri: ['Tu tiriyê reş dikirî?', 'Siyah üzüm mü alıyorsun?', 'Are you buying black grapes?', 'Na, ez tiriyê reş nakirim, ez tiriyê spî dikirim.', 'Hayır, siyah üzüm almıyorum, beyaz üzüm alıyorum.', "No, I'm not buying black grapes, I'm buying white grapes."],
+  tiri: ['Tu tirîyê reş dikirî?', 'Siyah üzüm mü alıyorsun?', 'Are you buying black grapes?', 'Na, ez tirîyê reş nakirim, ez tirîyê spî dikirim.', 'Hayır, siyah üzüm almıyorum, beyaz üzüm alıyorum.', "No, I'm not buying black grapes, I'm buying white grapes."],
   muz: ['Tu mûzan dixwazî?', 'Muz istiyor musun?', 'Do you want bananas?', 'Na, ez mûzan naxwazim, ez sêvan dixwazim.', 'Hayır, muz istemiyorum, elma istiyorum.', "No, I don't want bananas, I want apples."],
   porteqal: ['Tu ava porteqalê her roj vedixwî?', 'Portakal suyunu her gün içiyor musun?', 'Do you drink orange juice every day?', 'Na, ez ava porteqalê her roj venaxwim.', 'Hayır, portakal suyunu her gün içmiyorum.', "No, I don't drink orange juice every day."],
-  // Fêkiyên havînê
+  // Fêkîyên havînê
   hinar: ['Hinar îro erzan in?', 'Narlar bugün ucuz mu?', 'Are pomegranates cheap today?', 'Na, hinar îro ne erzan in, pir biha ne.', 'Hayır, narlar bugün ucuz değil, çok pahalı.', "No, pomegranates aren't cheap today, they're very expensive."],
   xox: ['Tu kîloyek xox dixwazî?', 'Bir kilo şeftali istiyor musun?', 'Do you want a kilo of peaches?', 'Na, ez îro xox naxwazim.', 'Hayır, bugün şeftali istemiyorum.', "No, I don't want peaches today."],
   mismis: ['Tu zivistanê jî mişmişan dikirî?', 'Kışın da kayısı alıyor musun?', 'Do you buy apricots in winter too?', 'Na, zivistanê ez mişmişan nakirim.', 'Hayır, kışın kayısı almıyorum.', "No, I don't buy apricots in winter."],
@@ -43,13 +43,13 @@ const MORE = {
   erzan: ['Firingî jî erzan in?', 'Domatesler de ucuz mu?', 'Are tomatoes cheap too?', 'Na, firingî ne erzan in, biha ne.', 'Hayır, domatesler ucuz değil, pahalı.', "No, tomatoes aren't cheap, they're expensive."],
   biha2: ['Tu vê sêvê dikirî?', 'Bu elmayı alıyor musun?', 'Are you buying this apple?', 'Na, ez vê sêvê nakirim, bihayê wê zêde ye.', 'Hayır, bu elmayı almıyorum, fiyatı fazla.', "No, I'm not buying this apple, its price is too high."],
   pere: ['Tu ji min pere dixwazî?', 'Benden para istiyor musun?', 'Do you want money from me?', 'Na, spas, ez pere naxwazim, ez kêmtir dikirim.', 'Hayır, sağ ol, para istemiyorum, daha az alırım.', "No, thanks, I don't want money, I'll buy less."],
-  firoskar: ['Firoşkar hirmiyan jî difiroşe?', 'Satıcı armut da satıyor mu?', 'Does the seller sell pears too?', 'Na, firoşkar hirmiyan nafiroşe.', 'Hayır, satıcı armut satmıyor.', "No, the seller doesn't sell pears."],
+  firoskar: ['Firoşkar hirmîyan jî difiroşe?', 'Satıcı armut da satıyor mu?', 'Does the seller sell pears too?', 'Na, firoşkar hirmîyan nafiroşe.', 'Hayır, satıcı armut satmıyor.', "No, the seller doesn't sell pears."],
   panot: ['Hûn bi pênc panotan jî difiroşin?', "Beş Panot'a da satıyor musunuz?", 'Do you sell it for five Panot too?', 'Na, em bi pênc panotan nafiroşin.', "Hayır, beş Panot'a satmıyoruz.", "No, we don't sell it for five Panot."],
   // Çiqas e?
   kiloyek: ['Tu kîloyek hirmî jî dixwazî?', 'Bir kilo armut da istiyor musun?', 'Do you want a kilo of pears too?', 'Na, ez hirmî naxwazim, kîloyek sêv bes e.', 'Hayır, armut istemiyorum, bir kilo elma yeter.', "No, I don't want pears, a kilo of apples is enough."],
   ciqas: ['Tu dizanî ev çiqas e?', 'Bunun ne kadar olduğunu biliyor musun?', 'Do you know how much this is?', 'Na, ez nizanim ev çiqas e, ez ji firoşkar dipirsim.', 'Hayır, bunun ne kadar olduğunu bilmiyorum, satıcıya soruyorum.', "No, I don't know how much this is, I'm asking the seller."],
   dikirim: ['Tu penêr jî dikirî?', 'Peynir de alıyor musun?', 'Are you buying cheese too?', 'Na, ez penêr nakirim, ez tenê nan dikirim.', 'Hayır, peynir almıyorum, sadece ekmek alıyorum.', "No, I'm not buying cheese, I'm only buying bread."],
-  difirose: ['Ew fêkiyan jî difiroşe?', 'Meyve de satıyor mu?', 'Does he sell fruit too?', 'Na, ew fêkiyan nafiroşe, tenê sebzeyan difiroşe.', 'Hayır, meyve satmıyor, sadece sebze satıyor.', "No, he doesn't sell fruit, he only sells vegetables."],
+  difirose: ['Ew fêkîyan jî difiroşe?', 'Meyve de satıyor mu?', 'Does he sell fruit too?', 'Na, ew fêkîyan nafiroşe, tenê sebzeyan difiroşe.', 'Hayır, meyve satmıyor, sadece sebze satıyor.', "No, he doesn't sell fruit, he only sells vegetables."],
   liste: ['Tu goşt jî di lîsteyê de dinivîsî?', 'Eti de listeye yazıyor musun?', 'Are you writing meat on the list too?', 'Na, ez goşt di lîsteyê de nanivîsim.', 'Hayır, eti listeye yazmıyorum.', "No, I'm not writing meat on the list."],
   // Amûrên malê
   sarinc: ['Hûn sarinceke nû dikirin?', 'Yeni bir buzdolabı mı alıyorsunuz?', 'Are you buying a new fridge?', 'Na, em sarinceke nû nakirin, ya me hîn baş e.', 'Hayır, yeni buzdolabı almıyoruz, bizimki hâlâ iyi.', "No, we aren't buying a new fridge, ours is still good."],
@@ -98,11 +98,11 @@ const MORE = {
   heri: ['Tu di malbatê de herî mezin î?', 'Ailede en büyük sen misin?', 'Are you the oldest in the family?', 'Na, ez ne herî mezin im, dapîr û bapîr ji min mezintir in.', 'Hayır, en büyük ben değilim, ninem ve dedem benden büyük.', "No, I'm not the oldest, Grandma and Grandpa are older than me."],
   erzantirin: ['Tu erzantirîn fîstan dixwazî?', 'En ucuz elbiseyi mi istiyorsun?', 'Do you want the cheapest dress?', 'Na, ez erzantirîn fîstan naxwazim, ez fîstanê şîn dixwazim.', 'Hayır, en ucuz elbiseyi istemiyorum, mavi elbiseyi istiyorum.', "No, I don't want the cheapest dress, I want the blue dress."],
   xwestirin: ['Ev xweştirîn strana Avestayê ye?', "Bu Avesta'nın en güzel şarkısı mı?", "Is this Avesta's most beautiful song?", 'Na, ev ne xweştirîn strana wê ye.', 'Hayır, bu onun en güzel şarkısı değil.', "No, this isn't her most beautiful song."],
-  bastirin: ['Tu ji bo baştirîn hevalê xwe diyariyekê dikirî?', 'En iyi arkadaşın için bir hediye mi alıyorsun?', 'Are you buying a present for your best friend?', 'Na, ez îro jê re diyarî nakirim.', 'Hayır, bugün ona hediye almıyorum.', "No, I'm not buying them a present today."]
+  bastirin: ['Tu ji bo baştirîn hevalê xwe diyarîyekê dikirî?', 'En iyi arkadaşın için bir hediye mi alıyorsun?', 'Are you buying a present for your best friend?', 'Na, ez îro jê re diyarî nakirim.', 'Hayır, bugün ona hediye almıyorum.', "No, I'm not buying them a present today."]
 };
 
 export default MORE;
-// UNSURE: tiri "tiriyê reş / tiriyê spî" (tirî taken as masculine); sarinc "sarinceke nû, ya me" and
+// UNSURE: tiri "tirîyê reş / tirîyê spî" (tirî taken as masculine); sarinc "sarinceke nû, ya me" and
 // komputur "kompîtureke nû" (taken as feminine from "di sarincê de", "li ser kompîturê");
 // lembe "lembeyeke nû" (feminine assumed; the site has no ezafe form of lembe);
 // pivaz "dixî / naxim nav seleteyê" (xistin); kurtek "kurtekên xwe … nakire" (masc., as on the site);

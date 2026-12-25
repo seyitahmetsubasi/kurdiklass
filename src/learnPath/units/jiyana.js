@@ -110,7 +110,7 @@ const W = [
   // Dem û demsal (roj, hefte, meh, sal)
   ['dusem', 'duşem', ['du', 'şem'], '📅', 'Îro ___ e, sibê sêşem e.'],
   ['sesem', 'sêşem', ['sê', 'şem'], '📅', 'Piştî duşemê ___ tê.'],
-  ['carsem', 'çarşem', ['çar', 'şem'], '📅', 'Roja ___ê dersa me ya anatomiyê heye.'],
+  ['carsem', 'çarşem', ['çar', 'şem'], '📅', 'Roja ___ê dersa me ya anatomîyê heye.'],
   ['pencsem', 'pêncşem', ['pênc', 'şem'], '📅', 'Roja ___ê Barîn diçe sûkê.'],
   ['ini', 'înî', ['î', 'nî'], '📅', 'Piştî pêncşemê ___ tê.'],
   ['semi', 'şemî', ['şe', 'mî'], '📅', 'Roja ___yê em diçin gund.'],

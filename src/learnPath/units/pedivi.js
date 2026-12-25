@@ -165,7 +165,7 @@ cilStory[0].scene.caption = 'story2';
 
 const lessons = [
   L({ id: 'pedivi-1', title: 'Fêkî', icon: '🍎', ids: ['sev', 'hirmi', 'tiri', 'muz', 'porteqal'], prev: ['fistan', 'sobe'] }),
-  L({ id: 'pedivi-2', title: 'Fêkiyên havînê', icon: '🍉', ids: ['hinar', 'xox', 'mismis', 'hejir', 'zebes'], prev: ['sev', 'tiri', 'porteqal'], typed: 'zebes' }),
+  L({ id: 'pedivi-2', title: 'Fêkîyên havînê', icon: '🍉', ids: ['hinar', 'xox', 'mismis', 'hejir', 'zebes'], prev: ['sev', 'tiri', 'porteqal'], typed: 'zebes' }),
   L({ id: 'pedivi-3', title: 'Sebze', icon: '🥕', ids: ['kartol', 'firingi', 'xiyar', 'pivaz', 'sir', 'gizer', 'isot'], prev: ['hinar', 'sev', 'muz'] }),
   L({ id: 'pedivi-4', title: 'Nan û şîr', icon: '🍞', ids: ['nan', 'shir', 'pener', 'hek', 'gost'], prev: ['kartol', 'firingi', 'sev'], typed: 'pener' }),
   L({ id: 'pedivi-5', title: 'Mast û birinc', icon: '🍚', ids: ['mast', 'birinc', 'sekir', 'xwe', 'zeytun'], prev: ['nan', 'shir', 'hek'] }),

@@ -21,7 +21,7 @@ const tips = [
   },
   {
     id: 'zanin_karin',
-    examples: [{ ku: 'Çiyager, tu dizanî erebeyê biajoyî?' }, { ku: 'Ez dikarim alîkariya te bikim.' }, { ku: 'Dapîr nikare zû bimeşe.' }, { ku: 'Divê tu zû rakevî.' }]
+    examples: [{ ku: 'Çiyager, tu dizanî erebeyê biajoyî?' }, { ku: 'Ez dikarim alîkarîya te bikim.' }, { ku: 'Dapîr nikare zû bimeşe.' }, { ku: 'Divê tu zû rakevî.' }]
   }
 ];
 
@@ -41,7 +41,7 @@ const text = {
       'Pirs bi “em” û forma daxwazî: [Em biçin parkê?], [Em futbolê bilîzin?]\n[Ka] ji bo vexwendinê: [Ka em biçin!]\n[Bila] ji bo kesekî din: [Bila Roza jî were.], [Bila hemû heval werin.]',
     'zanin_karin.title': 'Zanîn, karîn û divê',
     'zanin_karin.body':
-      '[dizanim] / [dikarim] + forma daxwazî: [Ez dizanim erebeyê biajom.], [Ez dikarim alîkariya te bikim.]\nNeyînî bi “ni-”: [nizanim], “nikarim”, [nikare], [nikarin].\n[divê] + forma daxwazî: [Divê tu zû rakevî.] [pêwîst] = lazim, [nabe] = destûr nîne, [dibe] = destûr heye: [Dibe ez li vir rûnim?]'
+      '[dizanim] / [dikarim] + forma daxwazî: [Ez dizanim erebeyê biajom.], [Ez dikarim alîkarîya te bikim.]\nNeyînî bi “ni-”: [nizanim], “nikarim”, [nikare], [nikarin].\n[divê] + forma daxwazî: [Divê tu zû rakevî.] [pêwîst] = lazim, [nabe] = destûr nîne, [dibe] = destûr heye: [Dibe ez li vir rûnim?]'
   },
   ZZA: {
     'ferman.title': 'Ferman: bi- + koke + -e / -in',
@@ -58,7 +58,7 @@ const text = {
       'Persayîş bi “em” û formê waştişî: [Em biçin parkê?] (Ma şêrime park?), [Em futbolê bilîzin?]\n[Ka] (de) rê dawet: [Ka em biçin!]\n[Bila] (wa) kesêko bîn rê: [Bila Roza jî were.], [Bila hemû heval werin.]',
     'zanin_karin.title': 'Zanayîş, eşkayîş û gerek',
     'zanin_karin.body':
-      '[dizanim] (zana) / [dikarim] (eşkena) + formê waştişî: [Ez dizanim erebeyê biajom.], [Ez dikarim alîkariya te bikim.]\nNegatîf bi “ni-”: [nizanim], “nikarim”, [nikare], [nikarin].\n[divê] (gerek) + formê waştişî: [Divê tu zû rakevî.] [pêwîst] = lazim, [nabe] = nêbeno, [dibe] = beno: [Dibe ez li vir rûnim?]'
+      '[dizanim] (zana) / [dikarim] (eşkena) + formê waştişî: [Ez dizanim erebeyê biajom.], [Ez dikarim alîkarîya te bikim.]\nNegatîf bi “ni-”: [nizanim], “nikarim”, [nikare], [nikarin].\n[divê] (gerek) + formê waştişî: [Divê tu zû rakevî.] [pêwîst] = lazim, [nabe] = nêbeno, [dibe] = beno: [Dibe ez li vir rûnim?]'
   },
   CKB: {
     'ferman.title': 'فەرمان: bi- + ڕەگ + -e / -in',
@@ -75,7 +75,7 @@ const text = {
       'پرسیار بە «em» و شێوەی داخوازی: [Em biçin parkê?] (بچین بۆ پارک؟)، [Em futbolê bilîzin?]\n[Ka] بۆ بانگهێشت: [Ka em biçin!] (دە با بڕۆین!)\n[Bila] (با) بۆ کەسێکی تر: [Bila Roza jî were.]، [Bila hemû heval werin.]',
     'zanin_karin.title': 'زانین، توانین و پێویستی',
     'zanin_karin.body':
-      '[dizanim] (دەزانم) / [dikarim] (دەتوانم) + شێوەی داخوازی: [Ez dizanim erebeyê biajom.]، [Ez dikarim alîkariya te bikim.]\nنەرێ بە «ni-»: [nizanim]، «nikarim»، [nikare]، [nikarin].\n[divê] (دەبێت) + شێوەی داخوازی: [Divê tu zû rakevî.] [pêwîst] = پێویست، [nabe] = نابێت، [dibe] = دەکرێت: [Dibe ez li vir rûnim?]'
+      '[dizanim] (دەزانم) / [dikarim] (دەتوانم) + شێوەی داخوازی: [Ez dizanim erebeyê biajom.]، [Ez dikarim alîkarîya te bikim.]\nنەرێ بە «ni-»: [nizanim]، «nikarim»، [nikare]، [nikarin].\n[divê] (دەبێت) + شێوەی داخوازی: [Divê tu zû rakevî.] [pêwîst] = پێویست، [nabe] = نابێت، [dibe] = دەکرێت: [Dibe ez li vir rûnim?]'
   },
   TR: {
     'ferman.title': 'Emir: bi- + kök + -e / -in',
@@ -92,7 +92,7 @@ const text = {
       '“em” ve istek kipiyle soru: [Em biçin parkê?] (Parka gidelim mi?), [Em futbolê bilîzin?]\n[Ka] davet için: [Ka em biçin!] (Hadi gidelim!)\n[Bila] başkası için: [Bila Roza jî were.] (Roza da gelsin.), [Bila hemû heval werin.]',
     'zanin_karin.title': 'Bilmek, -ebilmek ve -meli',
     'zanin_karin.body':
-      '[dizanim] (biliyorum) / [dikarim] (-ebilirim) + istek kipi: [Ez dizanim erebeyê biajom.], [Ez dikarim alîkariya te bikim.]\nOlumsuzu “ni-” ile: [nizanim], “nikarim”, [nikare], [nikarin].\n[divê] (-meli) + istek kipi: [Divê tu zû rakevî.] [pêwîst] = gerekli, [nabe] = olmaz, [dibe] = olur: [Dibe ez li vir rûnim?]'
+      '[dizanim] (biliyorum) / [dikarim] (-ebilirim) + istek kipi: [Ez dizanim erebeyê biajom.], [Ez dikarim alîkarîya te bikim.]\nOlumsuzu “ni-” ile: [nizanim], “nikarim”, [nikare], [nikarin].\n[divê] (-meli) + istek kipi: [Divê tu zû rakevî.] [pêwîst] = gerekli, [nabe] = olmaz, [dibe] = olur: [Dibe ez li vir rûnim?]'
   },
   EN: {
     'ferman.title': 'Imperative: bi- + stem + -e / -in',
@@ -109,7 +109,7 @@ const text = {
       'A question with “em” + subjunctive: [Em biçin parkê?] (Shall we go to the park?), [Em futbolê bilîzin?]\n[Ka] invites: [Ka em biçin!] (Come on, let’s go!)\n[Bila] for someone else: [Bila Roza jî were.] (Let Roza come too.), [Bila hemû heval werin.]',
     'zanin_karin.title': 'Know how, can and must',
     'zanin_karin.body':
-      '[dizanim] (I know how) / [dikarim] (I can) + subjunctive: [Ez dizanim erebeyê biajom.], [Ez dikarim alîkariya te bikim.]\nNegative with “ni-”: [nizanim], “nikarim”, [nikare], [nikarin].\n[divê] (must) + subjunctive: [Divê tu zû rakevî.] [pêwîst] = necessary, [nabe] = not allowed, [dibe] = allowed: [Dibe ez li vir rûnim?]'
+      '[dizanim] (I know how) / [dikarim] (I can) + subjunctive: [Ez dizanim erebeyê biajom.], [Ez dikarim alîkarîya te bikim.]\nNegative with “ni-”: [nizanim], “nikarim”, [nikare], [nikarin].\n[divê] (must) + subjunctive: [Divê tu zû rakevî.] [pêwîst] = necessary, [nabe] = not allowed, [dibe] = allowed: [Dibe ez li vir rûnim?]'
   },
   DE: {
     'ferman.title': 'Imperativ: bi- + Stamm + -e / -in',
@@ -126,7 +126,7 @@ const text = {
       'Frage mit „em“ + Konjunktiv: [Em biçin parkê?] (Gehen wir in den Park?), [Em futbolê bilîzin?]\n[Ka] lädt ein: [Ka em biçin!] (Komm, lass uns gehen!)\n[Bila] für andere: [Bila Roza jî were.] (Roza soll auch kommen.), [Bila hemû heval werin.]',
     'zanin_karin.title': 'Wissen wie, können und müssen',
     'zanin_karin.body':
-      '[dizanim] (ich weiß, wie) / [dikarim] (ich kann) + Konjunktiv: [Ez dizanim erebeyê biajom.], [Ez dikarim alîkariya te bikim.]\nVerneint mit „ni-“: [nizanim], „nikarim“, [nikare], [nikarin].\n[divê] (muss) + Konjunktiv: [Divê tu zû rakevî.] [pêwîst] = nötig, [nabe] = nicht erlaubt, [dibe] = erlaubt: [Dibe ez li vir rûnim?]'
+      '[dizanim] (ich weiß, wie) / [dikarim] (ich kann) + Konjunktiv: [Ez dizanim erebeyê biajom.], [Ez dikarim alîkarîya te bikim.]\nVerneint mit „ni-“: [nizanim], „nikarim“, [nikare], [nikarin].\n[divê] (muss) + Konjunktiv: [Divê tu zû rakevî.] [pêwîst] = nötig, [nabe] = nicht erlaubt, [dibe] = erlaubt: [Dibe ez li vir rûnim?]'
   },
   FR: {
     'ferman.title': 'Impératif : bi- + radical + -e / -in',
@@ -143,7 +143,7 @@ const text = {
       'Question avec « em » + subjonctif : [Em biçin parkê?] (On va au parc ?), [Em futbolê bilîzin?]\n[Ka] pour inviter : [Ka em biçin!] (Allez, on y va !)\n[Bila] pour quelqu’un d’autre : [Bila Roza jî were.] (Que Roza vienne aussi.), [Bila hemû heval werin.]',
     'zanin_karin.title': 'Savoir, pouvoir et devoir',
     'zanin_karin.body':
-      '[dizanim] (je sais) / [dikarim] (je peux) + subjonctif : [Ez dizanim erebeyê biajom.], [Ez dikarim alîkariya te bikim.]\nNégation avec « ni- » : [nizanim], « nikarim », [nikare], [nikarin].\n[divê] (il faut) + subjonctif : [Divê tu zû rakevî.] [pêwîst] = nécessaire, [nabe] = interdit, [dibe] = permis : [Dibe ez li vir rûnim?]'
+      '[dizanim] (je sais) / [dikarim] (je peux) + subjonctif : [Ez dizanim erebeyê biajom.], [Ez dikarim alîkarîya te bikim.]\nNégation avec « ni- » : [nizanim], « nikarim », [nikare], [nikarin].\n[divê] (il faut) + subjonctif : [Divê tu zû rakevî.] [pêwîst] = nécessaire, [nabe] = interdit, [dibe] = permis : [Dibe ez li vir rûnim?]'
   },
   IT: {
     'ferman.title': 'Imperativo: bi- + radice + -e / -in',
@@ -160,7 +160,7 @@ const text = {
       'Domanda con “em” + congiuntivo: [Em biçin parkê?] (Andiamo al parco?), [Em futbolê bilîzin?]\n[Ka] per invitare: [Ka em biçin!] (Dai, andiamo!)\n[Bila] per qualcun altro: [Bila Roza jî were.] (Che venga anche Roza.), [Bila hemû heval werin.]',
     'zanin_karin.title': 'Sapere, potere e dovere',
     'zanin_karin.body':
-      '[dizanim] (so) / [dikarim] (posso) + congiuntivo: [Ez dizanim erebeyê biajom.], [Ez dikarim alîkariya te bikim.]\nNegazione con “ni-”: [nizanim], “nikarim”, [nikare], [nikarin].\n[divê] (bisogna) + congiuntivo: [Divê tu zû rakevî.] [pêwîst] = necessario, [nabe] = non si può, [dibe] = si può: [Dibe ez li vir rûnim?]'
+      '[dizanim] (so) / [dikarim] (posso) + congiuntivo: [Ez dizanim erebeyê biajom.], [Ez dikarim alîkarîya te bikim.]\nNegazione con “ni-”: [nizanim], “nikarim”, [nikare], [nikarin].\n[divê] (bisogna) + congiuntivo: [Divê tu zû rakevî.] [pêwîst] = necessario, [nabe] = non si può, [dibe] = si può: [Dibe ez li vir rûnim?]'
   },
   AR: {
     'ferman.title': 'الأمر: bi- + الجذر + -e / -in',
@@ -177,7 +177,7 @@ const text = {
       'سؤال بـ«em» مع صيغة الرغبة: [Em biçin parkê?] (هل نذهب إلى الحديقة؟)، [Em futbolê bilîzin?]\n[Ka] للدعوة: [Ka em biçin!] (هيّا بنا!)\n[Bila] لشخص آخر: [Bila Roza jî were.] (لتأتِ روزا أيضًا.)، [Bila hemû heval werin.]',
     'zanin_karin.title': 'المعرفة والقدرة والوجوب',
     'zanin_karin.body':
-      '[dizanim] (أعرف) / [dikarim] (أستطيع) + صيغة الرغبة: [Ez dizanim erebeyê biajom.]، [Ez dikarim alîkariya te bikim.]\nالنفي بـ«ni-»: [nizanim]، «nikarim»، [nikare]، [nikarin].\n[divê] (يجب) + صيغة الرغبة: [Divê tu zû rakevî.] [pêwîst] = ضروري، [nabe] = ممنوع، [dibe] = مسموح: [Dibe ez li vir rûnim?]'
+      '[dizanim] (أعرف) / [dikarim] (أستطيع) + صيغة الرغبة: [Ez dizanim erebeyê biajom.]، [Ez dikarim alîkarîya te bikim.]\nالنفي بـ«ni-»: [nizanim]، «nikarim»، [nikare]، [nikarin].\n[divê] (يجب) + صيغة الرغبة: [Divê tu zû rakevî.] [pêwîst] = ضروري، [nabe] = ممنوع، [dibe] = مسموح: [Dibe ez li vir rûnim?]'
   },
   FA: {
     'ferman.title': 'امر: bi- + بن + -e / -in',
@@ -194,7 +194,7 @@ const text = {
       'پرسش با «em» و التزامی: [Em biçin parkê?] (به پارک برویم؟)، [Em futbolê bilîzin?]\n[Ka] برای دعوت: [Ka em biçin!] (بیا برویم!)\n[Bila] (بگذار) برای کس دیگر: [Bila Roza jî were.] (بگذار روزا هم بیاید.)، [Bila hemû heval werin.]',
     'zanin_karin.title': 'دانستن، توانستن و بایستن',
     'zanin_karin.body':
-      '[dizanim] (بلدم) / [dikarim] (می‌توانم) + التزامی: [Ez dizanim erebeyê biajom.]، [Ez dikarim alîkariya te bikim.]\nمنفی با «ni-»: [nizanim]، «nikarim»، [nikare]، [nikarin].\n[divê] (باید) + التزامی: [Divê tu zû rakevî.] [pêwîst] = لازم، [nabe] = ممنوع، [dibe] = مجاز: [Dibe ez li vir rûnim?]'
+      '[dizanim] (بلدم) / [dikarim] (می‌توانم) + التزامی: [Ez dizanim erebeyê biajom.]، [Ez dikarim alîkarîya te bikim.]\nمنفی با «ni-»: [nizanim]، «nikarim»، [nikare]، [nikarin].\n[divê] (باید) + التزامی: [Divê tu zû rakevî.] [pêwîst] = لازم، [nabe] = ممنوع، [dibe] = مجاز: [Dibe ez li vir rûnim?]'
   }
 };
 

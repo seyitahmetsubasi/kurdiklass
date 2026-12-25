@@ -44,7 +44,7 @@ const RAW = [
   // Ferman (neyînî)
   { id: 'neke', ku: 'neke', icon: '🤫', cat: NEY, alt: ['nece', 'dixwazim'], sentence: 'Li polê deng ___!' },
   { id: 'nece', ku: 'neçe', icon: '🌃', cat: NEY, tone: 'night', alt: ['neke', 'nexwe'], sentence: 'Bi şev bi tenê ___ derve!' },
-  { id: 'nexwe', ku: 'nexwe', icon: '🍬', cat: NEY, alt: ['nece', 'negiri'], sentence: 'Şîraniyê zêde ___!' },
+  { id: 'nexwe', ku: 'nexwe', icon: '🍬', cat: NEY, alt: ['nece', 'negiri'], sentence: 'Şîranîyê zêde ___!' },
   { id: 'neaveje', ku: 'neavêje', icon: '🗑️', cat: NEY, alt: ['nexwe', 'negiri'], sentence: 'Çopê ___ erdê!' },
   { id: 'negiri', ku: 'negirî', icon: '🤗', cat: NEY, alt: ['nexwe', 'neaveje'], sentence: '___, her tişt baş e.' },
   // Daxwaz
@@ -80,8 +80,8 @@ const RAW = [
   { id: 'nizanim', ku: 'nizanim', icon: '🏊', cat: ZAN, alt: ['nikare', 'dizane'], sentence: 'Ez ___ avjenîyê bikim.' },
   { id: 'dizanin', ku: 'dizanin', icon: '🔢', cat: ZAN, alt: ['dikarim', 'nizanim'], sentence: 'Zarok ___ heta dehan bijmêrin.' },
   { id: 'biajom', ku: 'biajom', icon: '🚗', cat: ZAN, alt: ['bixwim', 'bigerin'], sentence: 'Ez dizanim erebeyê ___.' },
-  { id: 'dikarim', ku: 'dikarim', icon: '🤝', cat: ZAN, who: 'ciyager', alt: ['dikari', 'nikare'], sentence: 'Ez ___ alîkariya te bikim.' },
-  { id: 'dikari', ku: 'dikarî', icon: '📦', cat: ZAN, alt: ['dikarim', 'nikarin'], sentence: 'Tu ___ alîkariya min bikî?' },
+  { id: 'dikarim', ku: 'dikarim', icon: '🤝', cat: ZAN, who: 'ciyager', alt: ['dikari', 'nikare'], sentence: 'Ez ___ alîkarîya te bikim.' },
+  { id: 'dikari', ku: 'dikarî', icon: '📦', cat: ZAN, alt: ['dikarim', 'nikarin'], sentence: 'Tu ___ alîkarîya min bikî?' },
   { id: 'nikare', ku: 'nikare', icon: '🦯', cat: ZAN, alt: ['nikarin', 'dikarim'], sentence: 'Dapîr ___ zû bimeşe.' },
   { id: 'nikarin', ku: 'nikarin', icon: '☔', cat: ZAN, alt: ['nikare', 'dikari'], sentence: 'Em îro ___ werin.' },
   // Divêtî
@@ -110,7 +110,7 @@ const STORY = [
   { who: 'rojin', text: 'Baş e dayê, em zû radibin.', t: 'd8' },
   { who: 'dayik', text: 'Rojîn, cilên germ li xwe bike û şalê xwe ji bîr neke! Li gund hewa sar e.', t: 'd9' },
   { who: 'barin', text: 'Dayê, tu tiştekî ji Dapîrê re dişînî?', t: 'd10' },
-  { who: 'dayik', text: 'Belê, vê qutiya şîraniyê bibin. Bila Dapîr bi kêf bixwe.', t: 'd11' },
+  { who: 'dayik', text: 'Belê, vê qutîya şîranîyê bibin. Bila Dapîr bi kêf bixwe.', t: 'd11' },
   { who: 'ciyager', text: 'Li ser çavan! Ez êdî herim, şevbaş!', t: 'd12' }
 ];
 
