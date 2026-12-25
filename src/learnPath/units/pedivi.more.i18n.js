@@ -313,7 +313,7 @@ const MORE_I18N = {
    "Nein, ich möchte nicht das billigste Kleid, ich möchte das blaue Kleid."
   ],
   "xwestirin": [
-   "Ist das Rozas schönstes Lied?",
+   "Ist das Avestas schönstes Lied?",
    "Nein, das ist nicht ihr schönstes Lied."
   ],
   "bastirin": [
@@ -631,7 +631,7 @@ const MORE_I18N = {
    "Non, je ne veux pas la robe la moins chère, je veux la robe bleue."
   ],
   "xwestirin": [
-   "C’est la plus belle chanson de Roza ?",
+   "C’est la plus belle chanson d’Avesta ?",
    "Non, ce n’est pas sa plus belle chanson."
   ],
   "bastirin": [
@@ -949,7 +949,7 @@ const MORE_I18N = {
    "No, non voglio il vestito più economico, voglio il vestito blu."
   ],
   "xwestirin": [
-   "Questa è la canzone più bella di Roza?",
+   "Questa è la canzone più bella di Avesta?",
    "No, questa non è la sua canzone più bella."
   ],
   "bastirin": [
@@ -1267,7 +1267,7 @@ const MORE_I18N = {
    "لا، لا أريد أرخص فستان، أريد الفستان الأزرق."
   ],
   "xwestirin": [
-   "هل هذه أجمل أغنية لروزا؟",
+   "هل هذه أجمل أغنية لآفستا؟",
    "لا، هذه ليست أجمل أغانيها."
   ],
   "bastirin": [
@@ -1585,7 +1585,7 @@ const MORE_I18N = {
    "نه، ارزان‌ترین پیراهن را نمی‌خواهم، پیراهن آبی را می‌خواهم."
   ],
   "xwestirin": [
-   "این زیباترین آهنگ روزا است؟",
+   "این زیباترین آهنگ آوستا است؟",
    "نه، این زیباترین آهنگ او نیست."
   ],
   "bastirin": [
@@ -1903,7 +1903,7 @@ const MORE_I18N = {
    "نا، هەرزانترین فستانم ناوێت، فستانە شینەکەم دەوێت."
   ],
   "xwestirin": [
-   "ئەمە خۆشترین گۆرانی ڕۆزایە؟",
+   "ئەمە خۆشترین گۆرانی ئاڤێستایە؟",
    "نا، ئەمە خۆشترین گۆرانی ئەو نییە."
   ],
   "bastirin": [
@@ -2221,7 +2221,7 @@ const MORE_I18N = {
    "Nê, ez fîstano tewr erzan nêwazena, ez fîstano şîn wazena."
   ],
   "xwestirin": [
-   "Na deyîra Roza ya tewr weşe ya?",
+   "Na deyîra Avesta ya tewr weşe ya?",
    "Nê, na deyîra aye ya tewr weşe nîya."
   ],
   "bastirin": [

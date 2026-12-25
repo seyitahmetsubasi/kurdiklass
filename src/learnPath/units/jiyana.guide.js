@@ -5,7 +5,7 @@
 const tips = [
   {
     id: 'dema_niha',
-    examples: [{ ku: 'Ez avê vedixwim.' }, { ku: 'Tu çi dikî?' }, { ku: 'Çiyager taştê dixwe.' }, { ku: 'Zarok li hewşê dilîzin.' }]
+    examples: [{ ku: 'Ez avê vedixwim.' }, { ku: 'Tu çi dikî?' }, { ku: 'Barîn taştê dixwe.' }, { ku: 'Zarok li hewşê dilîzin.' }]
   },
   {
     id: 'neyini',

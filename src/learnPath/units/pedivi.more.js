@@ -97,7 +97,7 @@ const MORE = {
   // Ya herî baş
   heri: ['Tu di malbatê de herî mezin î?', 'Ailede en büyük sen misin?', 'Are you the oldest in the family?', 'Na, ez ne herî mezin im, dapîr û bapîr ji min mezintir in.', 'Hayır, en büyük ben değilim, ninem ve dedem benden büyük.', "No, I'm not the oldest, Grandma and Grandpa are older than me."],
   erzantirin: ['Tu erzantirîn fîstan dixwazî?', 'En ucuz elbiseyi mi istiyorsun?', 'Do you want the cheapest dress?', 'Na, ez erzantirîn fîstan naxwazim, ez fîstanê şîn dixwazim.', 'Hayır, en ucuz elbiseyi istemiyorum, mavi elbiseyi istiyorum.', "No, I don't want the cheapest dress, I want the blue dress."],
-  xwestirin: ['Ev xweştirîn strana Rozayê ye?', "Bu Roza'nın en güzel şarkısı mı?", "Is this Roza's most beautiful song?", 'Na, ev ne xweştirîn strana wê ye.', 'Hayır, bu onun en güzel şarkısı değil.', "No, this isn't her most beautiful song."],
+  xwestirin: ['Ev xweştirîn strana Avestayê ye?', "Bu Avesta'nın en güzel şarkısı mı?", "Is this Avesta's most beautiful song?", 'Na, ev ne xweştirîn strana wê ye.', 'Hayır, bu onun en güzel şarkısı değil.', "No, this isn't her most beautiful song."],
   bastirin: ['Tu ji bo baştirîn hevalê xwe diyariyekê dikirî?', 'En iyi arkadaşın için bir hediye mi alıyorsun?', 'Are you buying a present for your best friend?', 'Na, ez îro jê re diyarî nakirim.', 'Hayır, bugün ona hediye almıyorum.', "No, I'm not buying them a present today."]
 };
 
@@ -106,5 +106,5 @@ export default MORE;
 // komputur "kompîtureke nû" (taken as feminine from "di sarincê de", "li ser kompîturê");
 // lembe "lembeyeke nû" (feminine assumed; the site has no ezafe form of lembe);
 // pivaz "dixî / naxim nav seleteyê" (xistin); kurtek "kurtekên xwe … nakire" (masc., as on the site);
-// erzantirin "erzantirîn fîstan" as object without oblique ending; xwestirin "strana Rozayê" (oblique of Roza);
+// erzantirin "erzantirîn fîstan" as object without oblique ending; xwestirin "strana Avestayê" (oblique of Avesta);
 // direjtir "ez ji te ne dirêjtir im"; heri "ez ne herî mezin im"; firaqso "xera bûye" (= broken).

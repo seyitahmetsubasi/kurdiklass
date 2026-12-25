@@ -17,8 +17,8 @@ const MORE_I18N = {
    "Nein, ich kann nicht kommen, aber Rojîn kommt."
   ],
   "lebele": [
-   "Magst du Volleyball?",
-   "Nein, ich mag Volleyball nicht, aber dafür mag ich Tennis."
+   "Magst du Tennis?",
+   "Nein, ich mag Tennis nicht, aber dafür mag ich Fußball."
   ],
   "jiberku": [
    "Gehst du ins Kino?",
@@ -51,8 +51,8 @@ const MORE_I18N = {
    "Non, je ne peux pas venir, mais Rojîn vient."
   ],
   "lebele": [
-   "Tu aimes le volley ?",
-   "Non, je n’aime pas le volley, mais par contre j’aime le tennis."
+   "Tu aimes le tennis ?",
+   "Non, je n’aime pas le tennis, mais par contre j’aime le foot."
   ],
   "jiberku": [
    "Tu vas au cinéma ?",
@@ -85,8 +85,8 @@ const MORE_I18N = {
    "No, non posso venire, ma Rojîn viene."
   ],
   "lebele": [
-   "Ti piace la pallavolo?",
-   "No, la pallavolo non mi piace, però mi piace il tennis."
+   "Ti piace il tennis?",
+   "No, il tennis non mi piace, però mi piace il calcio."
   ],
   "jiberku": [
    "Vai al cinema?",
@@ -119,8 +119,8 @@ const MORE_I18N = {
    "لا، لا أستطيع أن آتي، لكن روجين ستأتي."
   ],
   "lebele": [
-   "هل تحب الكرة الطائرة؟",
-   "لا، لا أحب الكرة الطائرة، لكنني أحب التنس."
+   "هل تحب التنس؟",
+   "لا، لا أحب التنس، لكنني أحب كرة القدم."
   ],
   "jiberku": [
    "هل تذهب إلى السينما؟",
@@ -153,8 +153,8 @@ const MORE_I18N = {
    "نه، نمی‌توانم بیایم، اما روژین می‌آید."
   ],
   "lebele": [
-   "والیبال دوست داری؟",
-   "نه، والیبال دوست ندارم، ولی تنیس را دوست دارم."
+   "تنیس دوست داری؟",
+   "نه، تنیس دوست ندارم، ولی فوتبال را دوست دارم."
   ],
   "jiberku": [
    "به سینما می‌روی؟",
@@ -187,8 +187,8 @@ const MORE_I18N = {
    "نا، ناتوانم بێم، بەڵام ڕۆژین دێت."
   ],
   "lebele": [
-   "حەزت لە تۆپی بالەیە؟",
-   "نا، حەزم لە تۆپی بالە نییە، بەڵام حەزم لە تێنسە."
+   "حەزت لە تێنسە؟",
+   "نا، حەزم لە تێنس نییە، بەڵام حەزم لە تۆپی پێیە."
   ],
   "jiberku": [
    "دەچیتە سینەما؟",
@@ -221,8 +221,8 @@ const MORE_I18N = {
    "Nê, ez nêeşkena bêrî, la Rojîn yena."
   ],
   "lebele": [
-   "Ti voleybol ra hes kena?",
-   "Nê, ez voleybol ra hes nêkena, labelê ez tenîs ra hes kena."
+   "Ti tenîs ra hes kena?",
+   "Nê, ez tenîs ra hes nêkena, labelê ez futbol ra hes kena."
   ],
   "jiberku": [
    "Ti şina sînema?",
