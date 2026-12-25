@@ -187,7 +187,7 @@ const text = {
       jimar4: 'Yew, di, hîrê, çar.',
       penc_kursi: 'Tîya panc kursî estê.',
       bist_kursi: 'Tîya vîst kursî estê.',
-      si_mamoste: 'Mektebê ma de hîris malimî estê.'
+      si_mamoste: 'Beşê ma de hîris malimî estê.'
     }
   },
   CKB: {
@@ -300,7 +300,7 @@ const text = {
       jimar4: 'یەک، دوو، سێ، چوار.',
       penc_kursi: 'لێرە پێنج کورسی هەن.',
       bist_kursi: 'لێرە بیست کورسی هەن.',
-      si_mamoste: 'لە قوتابخانەکەمان سی مامۆستا هەن.'
+      si_mamoste: 'لە بەشەکەمان سی مامۆستا هەن.'
     }
   },
   TR: {
@@ -413,7 +413,7 @@ const text = {
       jimar4: 'Bir, iki, üç, dört.',
       penc_kursi: 'Burada beş sandalye var.',
       bist_kursi: 'Burada yirmi sandalye var.',
-      si_mamoste: 'Okulumuzda otuz öğretmen var.'
+      si_mamoste: 'Bölümümüzde otuz öğretmen var.'
     }
   },
   EN: {
@@ -551,7 +551,7 @@ const text = {
       jimar4: 'One, two, three, four.',
       penc_kursi: 'There are five chairs here.',
       bist_kursi: 'There are twenty chairs here.',
-      si_mamoste: 'There are thirty teachers at our school.'
+      si_mamoste: 'There are thirty teachers in our department.'
     }
   },
   DE: {
@@ -664,7 +664,7 @@ const text = {
       jimar4: 'Eins, zwei, drei, vier.',
       penc_kursi: 'Hier gibt es fünf Stühle.',
       bist_kursi: 'Hier gibt es zwanzig Stühle.',
-      si_mamoste: 'An unserer Schule gibt es dreißig Lehrer.'
+      si_mamoste: 'In unserem Fachbereich gibt es dreißig Lehrer.'
     }
   },
   FR: {
@@ -777,7 +777,7 @@ const text = {
       jimar4: 'Un, deux, trois, quatre.',
       penc_kursi: 'Il y a cinq chaises ici.',
       bist_kursi: 'Il y a vingt chaises ici.',
-      si_mamoste: 'Il y a trente professeurs dans notre école.'
+      si_mamoste: 'Il y a trente professeurs dans notre département.'
     }
   },
   IT: {
@@ -890,7 +890,7 @@ const text = {
       jimar4: 'Uno, due, tre, quattro.',
       penc_kursi: 'Qui ci sono cinque sedie.',
       bist_kursi: 'Qui ci sono venti sedie.',
-      si_mamoste: 'Nella nostra scuola ci sono trenta insegnanti.'
+      si_mamoste: 'Nel nostro dipartimento ci sono trenta insegnanti.'
     }
   },
   AR: {
@@ -1003,7 +1003,7 @@ const text = {
       jimar4: 'واحد، اثنان، ثلاثة، أربعة.',
       penc_kursi: 'توجد هنا خمسة كراسٍ.',
       bist_kursi: 'يوجد هنا عشرون كرسيًا.',
-      si_mamoste: 'في مدرستنا ثلاثون معلّمًا.'
+      si_mamoste: 'في قسمنا ثلاثون معلّمًا.'
     }
   },
   FA: {
@@ -1116,7 +1116,7 @@ const text = {
       jimar4: 'یک، دو، سه، چهار.',
       penc_kursi: 'اینجا پنج صندلی هست.',
       bist_kursi: 'اینجا بیست صندلی هست.',
-      si_mamoste: 'در مدرسهٔ ما سی معلم هست.'
+      si_mamoste: 'در رشتهٔ ما سی استاد هست.'
     }
   }
 };

@@ -197,7 +197,7 @@ const karupise = {
         { type: 'match', words: ['hefte', 'heste', 'nod', 'sed', 'deh'] },
         { type: 'order', word: 'bist', picture: '/karupise/bist-kursi.webp', text: 'Li vir bîst kursî hene.', t: 'bist_kursi', extra: ['sî', 'heye'] },
         // "sî mamoste": wêne 30 mamosteyan nîşan dide (ji wêneyê 10 mamosteyên Seyit Ahmet).
-        { type: 'order', word: 'si', picture: '/karupise/si-mamoste.webp', text: 'Li dibistana me sî mamoste hene.', t: 'si_mamoste', extra: ['çil', 'heye'] },
+        { type: 'order', word: 'si', picture: '/karupise/si-mamoste.webp', text: 'Li beşa me sî mamoste hene.', t: 'si_mamoste', extra: ['çil', 'heye'] },
         { type: 'translate', dir: 'x-ku', word: 'sed', options: ['sed', 'deh', 'nod', 'hest'] }
       ]
     },
