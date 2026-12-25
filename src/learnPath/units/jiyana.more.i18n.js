@@ -144,7 +144,7 @@ const MORE_I18N = {
    "Nein, am Samstag arbeiten wir auch nicht."
   ],
   "naye": [
-   "Kommt Roza morgen zum Unterricht?",
+   "Kommt Zerya morgen zum Unterricht?",
    "Nein, morgen kommt sie auch nicht."
   ],
   "naxwine": [
@@ -582,7 +582,7 @@ const MORE_I18N = {
    "Non, nous ne travaillons pas le samedi non plus."
   ],
   "naye": [
-   "Roza vient au cours demain ?",
+   "Zerya vient au cours demain ?",
    "Non, elle ne vient pas demain non plus."
   ],
   "naxwine": [
@@ -1020,7 +1020,7 @@ const MORE_I18N = {
    "No, non lavoriamo neanche il sabato."
   ],
   "naye": [
-   "Roza viene a lezione domani?",
+   "Zerya viene a lezione domani?",
    "No, non viene neanche domani."
   ],
   "naxwine": [
@@ -1458,7 +1458,7 @@ const MORE_I18N = {
    "لا، لا نعمل يوم السبت أيضًا."
   ],
   "naye": [
-   "هل تأتي روزا إلى الدرس غدًا؟",
+   "هل تأتي زريا إلى الدرس غدًا؟",
    "لا، لن تأتي غدًا أيضًا."
   ],
   "naxwine": [
@@ -1896,7 +1896,7 @@ const MORE_I18N = {
    "نه، ما شنبه‌ها هم کار نمی‌کنیم."
   ],
   "naye": [
-   "روزا فردا سر کلاس می‌آید؟",
+   "زریا فردا سر کلاس می‌آید؟",
    "نه، او فردا هم نمی‌آید."
   ],
   "naxwine": [
@@ -2334,7 +2334,7 @@ const MORE_I18N = {
    "نا، ئێمە ڕۆژی شەممەش کار ناکەین."
   ],
   "naye": [
-   "ڕۆزا سبەینێ دێتە وانە؟",
+   "زەریا سبەینێ دێتە وانە؟",
    "نا، ئەو سبەینێش نایەت."
   ],
   "naxwine": [
@@ -2772,7 +2772,7 @@ const MORE_I18N = {
    "Nê, ma rocê şeme zî nêxebitînê."
   ],
   "naye": [
-   "Roza meşte yena ders?",
+   "Zerya meşte yena ders?",
    "Nê, a meşte zî nêyena."
   ],
   "naxwine": [

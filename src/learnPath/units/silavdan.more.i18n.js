@@ -5,8 +5,8 @@
 const MORE_I18N = {
  "DE": {
   "morning": [
-   "Hallo, Çiyager! Gehst du zur Schule?",
-   "Hallo, Barîn! Nein, heute gehe ich nicht zur Schule."
+   "Hallo, Çiyager! Gehst du zur Uni?",
+   "Hallo, Barîn! Nein, heute gehe ich nicht zur Uni."
   ],
   "day": [
    "Hast du Hunger?",
@@ -23,8 +23,8 @@ const MORE_I18N = {
  },
  "FR": {
   "morning": [
-   "Salut, Çiyager ! Tu vas à l’école ?",
-   "Salut, Barîn ! Non, je ne vais pas à l’école aujourd’hui."
+   "Salut, Çiyager ! Tu vas à l’université ?",
+   "Salut, Barîn ! Non, je ne vais pas à l’université aujourd’hui."
   ],
   "day": [
    "Tu as faim ?",
@@ -41,8 +41,8 @@ const MORE_I18N = {
  },
  "IT": {
   "morning": [
-   "Ciao, Çiyager! Vai a scuola?",
-   "Ciao, Barîn! No, oggi non vado a scuola."
+   "Ciao, Çiyager! Vai all’università?",
+   "Ciao, Barîn! No, oggi non vado all’università."
   ],
   "day": [
    "Hai fame?",
@@ -59,8 +59,8 @@ const MORE_I18N = {
  },
  "AR": {
   "morning": [
-   "مرحبًا يا چياگر! هل تذهب إلى المدرسة؟",
-   "مرحبًا يا بارين! لا، لن أذهب إلى المدرسة اليوم."
+   "مرحبًا يا چياگر! هل تذهب إلى الجامعة؟",
+   "مرحبًا يا بارين! لا، لن أذهب إلى الجامعة اليوم."
   ],
   "day": [
    "هل أنت جائع؟",
@@ -77,8 +77,8 @@ const MORE_I18N = {
  },
  "FA": {
   "morning": [
-   "سلام چیاگر! به مدرسه می‌روی؟",
-   "سلام بارین! نه، امروز به مدرسه نمی‌روم."
+   "سلام چیاگر! به دانشگاه می‌روی؟",
+   "سلام بارین! نه، امروز به دانشگاه نمی‌روم."
   ],
   "day": [
    "گرسنه‌ای؟",
@@ -95,8 +95,8 @@ const MORE_I18N = {
  },
  "CKB": {
   "morning": [
-   "سڵاو، چیاگەر! دەچیتە قوتابخانە؟",
-   "سڵاو، بارین! نا، من ئەمڕۆ ناچمە قوتابخانە."
+   "سڵاو، چیاگەر! دەچیتە زانکۆ؟",
+   "سڵاو، بارین! نا، من ئەمڕۆ ناچمە زانکۆ."
   ],
   "day": [
    "برسیتە؟",
@@ -113,8 +113,8 @@ const MORE_I18N = {
  },
  "ZZA": {
   "morning": [
-   "Silam, Çiyager! Ti şina mekteb?",
-   "Silam, Barîn! Nê, ez ewro nêşina mekteb."
+   "Silam, Çiyager! Ti şina zanîngeh?",
+   "Silam, Barîn! Nê, ez ewro nêşina zanîngeh."
   ],
   "day": [
    "Ti veyşan a?",

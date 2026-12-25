@@ -2,7 +2,7 @@
 // Valahiyên unîteyê: Silav, Bi xatirê te, Oxir be (di danasînan û axaftinên li dawiya dersan de).
 // [pirs, pirs TR, pirs EN, neyînî, neyînî TR, neyînî EN]
 const MORE = {
-  morning: ['Silav, Çiyager! Tu diçî dibistanê?', 'Merhaba Çiyager! Okula mı gidiyorsun?', 'Hi Çiyager! Are you going to school?', 'Silav, Barîn! Na, ez îro naçim dibistanê.', 'Merhaba Barîn! Hayır, bugün okula gitmiyorum.', "Hi Barîn! No, I'm not going to school today."],
+  morning: ['Silav, Çiyager! Tu diçî zanîngehê?', 'Merhaba Çiyager! Üniversiteye mi gidiyorsun?', 'Hi Çiyager! Are you going to university?', 'Silav, Barîn! Na, ez îro naçim zanîngehê.', 'Merhaba Barîn! Hayır, bugün üniversiteye gitmiyorum.', "Hi Barîn! No, I'm not going to university today."],
   day: ['Tu birçî yî?', 'Aç mısın?', 'Are you hungry?', 'Na, ez ne birçî me, spas.', 'Hayır, aç değilim, teşekkürler.', "No, I'm not hungry, thanks."],
   evening: ['Tu niha diçî malê?', 'Şimdi eve mi gidiyorsun?', 'Are you going home now?', 'Na, ez naçim malê, ez diçim kursê. Bi xatirê te!', 'Hayır, eve gitmiyorum, kursa gidiyorum. Hoşça kal!', "No, I'm not going home, I'm going to the course. Goodbye!"],
   night: ['Dapîr, tu westiyayî yî?', 'Nine, yorgun musun?', 'Grandma, are you tired?', 'Na, ez ne westiyayî me, lê dereng e.', 'Hayır, yorgun değilim ama geç oldu.', "No, I'm not tired, but it's late."]

@@ -53,7 +53,7 @@ const W = [
   ['dixwe', 'dixwe', ['di', 'xwe'], '🍳', 'Çiyager taştê ___.'],
   ['vedixwe', 'vedixwe', ['ve', 'di', 'xwe'], '🍵', 'Dapîr her sibeh çayê ___.'],
   ['dicin', 'diçin', ['di', 'çin'], '🛍️', 'Barîn û Rojîn bi hev re ___ sûkê.'],
-  ['te', 'tê', ['tê'], '🏠', 'Çiyager êvarê ji kar ___ malê.'],
+  ['te', 'tê', ['tê'], '🏠', 'Çiyager êvarê ji zanîngehê ___ malê.'],
   // Tabloyê: "Bavê min li nexweşxaneyê ___." Li gorî karên malbatê yên Seyit Ahmet
   // (2026-12-25: Barîn xwendekar e, diya wê Esmer pîlot e) bû "Diya Barînê li balafirgehê".
   ['dixebite', 'dixebite', ['di', 'xe', 'bi', 'te'], '🩺', 'Diya Barînê li balafirgehê ___.'],
@@ -69,14 +69,14 @@ const W = [
   ['vedike', 'vedike', ['ve', 'di', 'ke'], '🚪', 'Çiyager derî ___.'],
   ['dimese', 'dimeşe', ['di', 'me', 'şe'], '🌳', 'Dapîr li parkê ___.'],
   ['dibeje', 'dibêje', ['di', 'bê', 'je'], '🌙', 'Barîn ji Rojînê re "şevbaş" ___.'],
-  ['cedike', 'çêdike', ['çê', 'di', 'ke'], '📝', 'Rojîn spartekên xwe ___.'],
+  ['cedike', 'çêdike', ['çê', 'di', 'ke'], '📝', 'Zerya spartekên xwe ___.'],
   ['rudine', 'rûdine', ['rû', 'di', 'ne'], '🪑', 'Mamoste li ser kursiyê ___.'],
   ['radikevim', 'radikevim', ['ra', 'di', 'ke', 'vim'], '🛏️', 'Ez her şev saet di yazdehan de ___.'],
   // Dema niha (neyînî)
   ['nacim', 'naçim', ['na', 'çim'], '🤒', 'Ez îro ___ ser kar, ez nexweş im.'],
   ['venaxwe', 'venaxwe', ['ve', 'na', 'xwe'], '☕', 'Dapîr qehweyê ___, ew tenê çayê vedixwe.'],
   ['naxebitin', 'naxebitin', ['na', 'xe', 'bi', 'tin'], '🛋️', 'Em roja yekşemê ___.'],
-  ['naye', 'nayê', ['na', 'yê'], '🪑', 'Roza îro ___ dersê, ew nexweş e.'],
+  ['naye', 'nayê', ['na', 'yê'], '🪑', 'Zerya îro ___ dersê, ew nexweş e.'],
   ['naxwine', 'naxwîne', ['na', 'xwî', 'ne'], '📰', 'Çiyager rojnameyê ___.'],
   ['nabine', 'nabîne', ['na', 'bî', 'ne'], '👓', 'Dapîr bê berçavkan baş ___.'],
   ['ranabe', 'ranabe', ['ra', 'na', 'be'], '😴', 'Rojîn roja yekşemê zû ___.'],
@@ -126,7 +126,7 @@ const W = [
   ['berbang', 'berbang', ['ber', 'bang'], '🌄', 'Di ___ê de roj hiltê.'],
   ['beyani', 'beyanî', ['be', 'ya', 'nî'], '🍵', 'Dapîr her ___ çayê vedixwe.'],
   ['nivro', 'nîvro', ['nîv', 'ro'], '🌞', '___ ez firavînê dixwim.'],
-  ['berevar', 'berêvar', ['ber', 'ê', 'var'], '🌇', 'Di ___ê de Barîn ji kar tê malê.'],
+  ['berevar', 'berêvar', ['ber', 'ê', 'var'], '🌇', '___ê Barîn ji zanîngehê tê malê.'],
   ['evar', 'êvar', ['ê', 'var'], '🌆', '___ê em şîvê dixwin.'],
   ['sev', 'şev', ['şev'], '🌙', 'Bi ___ stêrk xuya dikin.'],
   // Demsal û navên mehan

@@ -46,7 +46,7 @@ const MORE = {
   nacim: ['Tu sibê diçî nexweşxaneyê?', 'Yarın hastaneye gidiyor musun?', 'Are you going to the hospital tomorrow?', 'Na, ez sibê jî naçim.', 'Hayır, yarın da gitmiyorum.', "No, I'm not going tomorrow either."],
   venaxwe: ['Tu şîr vedixwî?', 'Süt içiyor musun?', 'Do you drink milk?', 'Na, ez şîr venaxwim.', 'Hayır, süt içmiyorum.', "No, I don't drink milk."],
   naxebitin: ['Hûn roja şemiyê dixebitin?', 'Cumartesi günü çalışıyor musunuz?', 'Do you work on Saturday?', 'Na, em roja şemiyê jî naxebitin.', 'Hayır, cumartesi günü de çalışmıyoruz.', "No, we don't work on Saturday either."],
-  naye: ['Roza sibê tê dersê?', 'Roza yarın derse geliyor mu?', 'Is Roza coming to class tomorrow?', 'Na, ew sibê jî nayê.', 'Hayır, yarın da gelmiyor.', "No, she isn't coming tomorrow either."],
+  naye: ['Zerya sibê tê dersê?', 'Zerya yarın derse geliyor mu?', 'Is Zerya coming to class tomorrow?', 'Na, ew sibê jî nayê.', 'Hayır, yarın da gelmiyor.', "No, she isn't coming tomorrow either."],
   naxwine: ['Tu rojnameyê dixwînî?', 'Gazete okuyor musun?', 'Do you read the newspaper?', 'Na, ez jî rojnameyê naxwînim.', 'Hayır, ben de gazete okumuyorum.', "No, I don't read the newspaper either."],
   nabine: ['Tu bê berçavkan baş dibînî?', 'Gözlüksüz iyi görüyor musun?', 'Do you see well without glasses?', 'Na, ez jî bê berçavkan baş nabînim.', 'Hayır, ben de gözlüksüz iyi görmüyorum.', "No, I don't see well without glasses either."],
   ranabe: ['Welat roja yekşemê zû radibe?', 'Welat pazar günü erken kalkıyor mu?', 'Does Welat get up early on Sunday?', 'Na, ew jî zû ranabe.', 'Hayır, o da erken kalkmıyor.', "No, he doesn't get up early either."],
