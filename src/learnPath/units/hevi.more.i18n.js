@@ -190,7 +190,7 @@ const MORE_I18N = {
   ],
   "biajom": [
    "Kannst du auch einen Lkw fahren?",
-   "Nein, ich kann keinen Lkw fahren, aber Emîn kann es."
+   "Nein, ich kann keinen Lkw fahren, aber Opa Xelîl kann es."
   ],
   "dikarim": [
    "Kannst du mir morgen auch helfen?",
@@ -428,7 +428,7 @@ const MORE_I18N = {
   ],
   "biajom": [
    "Tu sais conduire un camion aussi ?",
-   "Non, je ne sais pas conduire un camion, mais Emîn sait."
+   "Non, je ne sais pas conduire un camion, mais Papi Xelîl sait."
   ],
   "dikarim": [
    "Tu peux m’aider demain aussi ?",
@@ -666,7 +666,7 @@ const MORE_I18N = {
   ],
   "biajom": [
    "Sai guidare anche un camion?",
-   "No, non so guidare un camion, ma Emîn sì."
+   "No, non so guidare un camion, ma nonno Xelîl sì."
   ],
   "dikarim": [
    "Puoi aiutarmi anche domani?",
@@ -904,7 +904,7 @@ const MORE_I18N = {
   ],
   "biajom": [
    "هل تعرف قيادة الشاحنة أيضًا؟",
-   "لا، لا أعرف قيادة الشاحنة، لكن أمين يعرف."
+   "لا، لا أعرف قيادة الشاحنة، لكن الجد خليل يعرف."
   ],
   "dikarim": [
    "هل تستطيع أن تساعدني غدًا أيضًا؟",
@@ -1142,7 +1142,7 @@ const MORE_I18N = {
   ],
   "biajom": [
    "رانندگی کامیون هم بلدی؟",
-   "نه، رانندگی کامیون بلد نیستم، اما امین بلد است."
+   "نه، رانندگی کامیون بلد نیستم، اما پدربزرگ خلیل بلد است."
   ],
   "dikarim": [
    "فردا هم می‌توانی کمکم کنی؟",
@@ -1380,7 +1380,7 @@ const MORE_I18N = {
   ],
   "biajom": [
    "دەزانیت بارهەڵگریش لێبخوڕیت؟",
-   "نا، نازانم بارهەڵگر لێبخوڕم، بەڵام ئەمین دەزانێت."
+   "نا، نازانم بارهەڵگر لێبخوڕم، بەڵام باپیرە خەلیل دەزانێت."
   ],
   "dikarim": [
    "سبەینێش دەتوانیت یارمەتیم بدەیت؟",
@@ -1618,7 +1618,7 @@ const MORE_I18N = {
   ],
   "biajom": [
    "Ti zana kamyon zî biramê?",
-   "Nê, ez nêzana kamyon biramî, la Emîn zano."
+   "Nê, ez nêzana kamyon biramî, la Bapîr Xelîl zano."
   ],
   "dikarim": [
    "Ti eşkena meşte zî ardimê mi bikerê?",
