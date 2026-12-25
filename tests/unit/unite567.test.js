@@ -36,7 +36,7 @@ const SHEET = {
   hevi: [
     ['rûne', 'Barîn, li vir ___.'],
     ['neavêje', 'Çopê ___ erdê!'],
-    ['hîn bibim', 'Ez dixwazim kurdî baş ___.'],
+    ['hîn bibim', 'Ez dixwazim îspanyolî baş ___.'],
     ['ka', '___ em biçin!'],
     ['nikare', 'Dapîr ___ zû bimeşe.'],
     ['nabe', 'Li vir cixare kişandin ___.']

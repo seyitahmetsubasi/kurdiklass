@@ -60,7 +60,7 @@ const RAW = [
   { id: 'bixwim', ku: 'bixwim', icon: '🍎', cat: DAX, alt: ['vexwim', 'bice'], sentence: 'Ez dixwazim sêvekê ___.' },
   { id: 'vexwim', ku: 'vexwim', icon: '🥛', cat: DAX, alt: ['bixwim', 'bigerin'], sentence: 'Ez dixwazim avê ___.' },
   { id: 'bikirim', ku: 'bikirim', icon: '🛍️', cat: DAX, alt: ['vexwim', 'bimine'], sentence: 'Ez dixwazim pirtûkeke nû ___.' },
-  { id: 'hinbibim', ku: 'hîn bibim', icon: '📘', cat: DAX, who: 'ciyager', alt: ['bigerin', 'bixwim'], sentence: 'Ez dixwazim kurdî baş ___.' },
+  { id: 'hinbibim', ku: 'hîn bibim', icon: '📘', cat: DAX, who: 'ciyager', alt: ['bigerin', 'bixwim'], sentence: 'Ez dixwazim îspanyolî baş ___.' },
   { id: 'bimine', ku: 'bimîne', icon: '🏠', cat: DAX, alt: ['bigerin', 'bibinim'], sentence: 'Dayik dixwaze Rojîn li malê ___.' },
   { id: 'bigerin', ku: 'bigerin', icon: '🚶‍♀️', cat: DAX, alt: ['bimine', 'bixwim'], sentence: 'Em dixwazin li bajêr ___.' },
   // Tabloyê "Hêvî" bi tîpa mezin e; peyv bi tîpa biçûk e, destpêka hevokê mezin dimîne.
@@ -76,7 +76,7 @@ const RAW = [
   { id: 'bine2', ku: 'bîne', icon: '🪕', cat: PES, alt: ['bixwim', 'here'], sentence: 'Bila Çiyager tembûra xwe ___.' },
   // Zanîn (zanîn, karîn)
   { id: 'dizane', ku: 'dizane', icon: '🪕', cat: ZAN, alt: ['dizani', 'dizanin'], sentence: 'Çiyager ___ li tembûrê bide.' },
-  { id: 'dizani', ku: 'dizanî', icon: '📓', cat: ZAN, alt: ['dizane', 'dikarim'], sentence: 'Tu ___ bi kurdî binivîsî?' },
+  { id: 'dizani', ku: 'dizanî', icon: '📓', cat: ZAN, alt: ['dizane', 'dikarim'], sentence: 'Tu ___ bi îspanyolî binivîsî?' },
   { id: 'nizanim', ku: 'nizanim', icon: '🏊', cat: ZAN, alt: ['nikare', 'dizane'], sentence: 'Ez ___ avjeniyê bikim.' },
   { id: 'dizanin', ku: 'dizanin', icon: '🔢', cat: ZAN, alt: ['dikarim', 'nizanim'], sentence: 'Zarok ___ heta dehan bijmêrin.' },
   { id: 'biajom', ku: 'biajom', icon: '🚗', cat: ZAN, alt: ['bixwim', 'bigerin'], sentence: 'Ez dizanim erebeyê ___.' },
@@ -88,7 +88,7 @@ const RAW = [
   { id: 'dive', ku: 'divê', icon: '📝', cat: DIV, alt: ['pewist', 'dikari'], sentence: 'Sibê ezmûna min heye, ___ ez bixebitim.' },
   { id: 'bixwi', ku: 'bixwî', icon: '💊', cat: DIV, alt: ['bixwim', 'bigerin'], sentence: 'Tu nexweş î, divê tu dermanê xwe ___.' },
   { id: 'rakevi', ku: 'rakevî', icon: '🛏️', cat: DIV, tone: 'night', alt: ['bixwim', 'biaxivin'], sentence: 'Divê tu zû ___.' },
-  { id: 'biaxivin', ku: 'biaxivin', icon: '💬', cat: DIV, alt: ['bixebite', 'rakevi'], sentence: 'Divê em li polê bi kurdî ___.' },
+  { id: 'biaxivin', ku: 'biaxivin', icon: '💬', cat: DIV, alt: ['bixebite', 'rakevi'], sentence: 'Divê em li polê bi îspanyolî ___.' },
   { id: 'bixebite', ku: 'bixebite', icon: '📚', cat: DIV, alt: ['biaxivin', 'bixwi'], sentence: 'Divê Rojîn zêdetir ___.' },
   { id: 'pewist', ku: 'pêwîst', icon: '🍞', cat: DIV, alt: ['dive', 'dibe'], sentence: 'Ji me re nan ___ e.' },
   { id: 'nabe', ku: 'nabe', icon: '🚭', cat: DIV, alt: ['dive', 'hevi'], sentence: 'Li vir cixare kişandin ___.' },
