@@ -49,7 +49,7 @@ const RAW = [
   { id: 'negiri', ku: 'negirî', icon: '🤗', cat: NEY, alt: ['nexwe', 'neaveje'], sentence: '___, her tişt baş e.' },
   // Daxwaz
   // Barîn û Çiyager xwendekarên bijîşkiyê ne (lîsteya 2026-12-25), lewma ev hevok ji devê Rojînê ye.
-  { id: 'dixwazim', ku: 'dixwazim', icon: '🩺', cat: DAX, who: 'rojin', alt: ['dixwaze', 'dizanin'], sentence: 'Ez ___ bibim bijîşk.' },
+  { id: 'dixwazim', ku: 'dixwazim', icon: '🏗️', cat: DAX, who: 'rojin', alt: ['dixwaze', 'dizanin'], sentence: 'Ez ___ bibim mîmar.' },
   // Tabloyê: "Rojîn ___ bibe stranbêj." Li gorî lîsteya malbatê stranbêj Roza ye (Rojîn karker e):
   // Roza stranbêj e û dixwaze bibe stranbêjeke navdar.
   { id: 'dixwaze', ku: 'dixwaze', icon: '🎤', cat: DAX, alt: ['dixwazim', 'dizani'], sentence: 'Roza ___ bibe nivîskareke navdar.' },
