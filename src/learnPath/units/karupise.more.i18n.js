@@ -73,8 +73,8 @@ const MORE_I18N = {
    "Nein, nicht siebzehn, meine Hausnummer ist siebenundsiebzig."
   ],
   "hejdeh": [
-   "Bist du achtzehn?",
-   "Nein, ich bin nicht achtzehn, ich bin achtundzwanzig."
+   "Bist du neunzehn?",
+   "Nein, ich bin nicht neunzehn, ich bin achtzehn."
   ],
   "nozdeh": [
    "Gibt es in dieser Straße neunzehn Geschäfte?",
@@ -187,8 +187,8 @@ const MORE_I18N = {
    "Non, pas dix-sept, le numéro de ma maison est soixante-dix-sept."
   ],
   "hejdeh": [
-   "Tu as dix-huit ans ?",
-   "Non, je n’ai pas dix-huit ans, j’ai vingt-huit ans."
+   "Tu as dix-neuf ans ?",
+   "Non, je n’ai pas dix-neuf ans, j’ai dix-huit ans."
   ],
   "nozdeh": [
    "Il y a dix-neuf magasins dans cette rue ?",
@@ -301,8 +301,8 @@ const MORE_I18N = {
    "No, non diciassette, il mio numero civico è settantasette."
   ],
   "hejdeh": [
-   "Hai diciotto anni?",
-   "No, non ho diciotto anni, ne ho ventotto."
+   "Hai diciannove anni?",
+   "No, non ho diciannove anni, ne ho diciotto."
   ],
   "nozdeh": [
    "Ci sono diciannove negozi in questa strada?",
@@ -415,8 +415,8 @@ const MORE_I18N = {
    "لا، ليس سبعة عشر، رقم بيتي سبعة وسبعون."
   ],
   "hejdeh": [
-   "هل عمرك ثمانية عشر عامًا؟",
-   "لا، عمري ليس ثمانية عشر عامًا، عمري ثمانية وعشرون عامًا."
+   "هل عمرك تسعة عشر عامًا؟",
+   "لا، عمري ليس تسعة عشر عامًا، عمري ثمانية عشر عامًا."
   ],
   "nozdeh": [
    "هل في هذا الشارع تسعة عشر متجرًا؟",
@@ -529,8 +529,8 @@ const MORE_I18N = {
    "نه، هفده نیست، شماره‌ی خانه‌ام هفتاد و هفت است."
   ],
   "hejdeh": [
-   "تو هجده ساله‌ای؟",
-   "نه، من هجده ساله نیستم، بیست و هشت ساله‌ام."
+   "تو نوزده ساله‌ای؟",
+   "نه، من نوزده ساله نیستم، هجده ساله‌ام."
   ],
   "nozdeh": [
    "در این خیابان نوزده مغازه هست؟",
@@ -643,8 +643,8 @@ const MORE_I18N = {
    "نا، حەڤدە نییە، ژمارەی خانووەکەم حەفتا و حەوتە."
   ],
   "hejdeh": [
-   "تۆ هەژدە ساڵیت؟",
-   "نا، من هەژدە ساڵ نیم، بیست و هەشت ساڵم."
+   "تۆ نۆزدە ساڵیت؟",
+   "نا، من نۆزدە ساڵ نیم، هەژدە ساڵم."
   ],
   "nozdeh": [
    "لەم شەقامەدا نۆزدە دووکان هەن؟",
@@ -757,8 +757,8 @@ const MORE_I18N = {
    "Nê, hewtês nîya, hûmara keyeyê mi hewtay û hewt a."
   ],
   "hejdeh": [
-   "Ti heştês serre ya?",
-   "Nê, ez heştês serre nîya, ez vîst û heşt serre ya."
+   "Ti newês serre ya?",
+   "Nê, ez newês serre nîya, ez heştês serre ya."
   ],
   "nozdeh": [
    "Na kuçe de newês dikanî estê?",
