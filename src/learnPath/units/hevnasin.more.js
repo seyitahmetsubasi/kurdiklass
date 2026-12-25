@@ -2,12 +2,12 @@
 // Valahiya unîteyê: "bûn" bi hemû kesan (ez, tu, ew, em, hûn, ew) û neyînî bi "ne".
 // [pirs, pirs TR, pirs EN, neyînî, neyînî TR, neyînî EN]
 const MORE = {
-  nav: ['Ev navê te ye?', 'Bu senin adın mı?', 'Is this your name?', 'Na, ev ne navê min e. Ev navê Barînê ye.', "Hayır, bu benim adım değil. Bu Barîn'in adı.", "No, this isn't my name. This is Barîn's name."],
+  nav: ['Navê te Zerya ye?', 'Senin adın Zerya mı?', 'Is your name Zerya?', 'Na, navê min ne Zerya ye. Navê min Delal e.', 'Hayır, benim adım Zerya değil. Benim adım Delal.', "No, my name isn't Zerya. My name is Delal."],
   heval: ['Tu û Rojîn heval in?', 'Sen ve Rojîn arkadaş mısınız?', 'Are you and Rojîn friends?', 'Na, em ne heval in. Em xwişk in.', 'Hayır, arkadaş değiliz. Kız kardeşiz.', "No, we aren't friends. We're sisters."],
   bajar: ['Tu jî ji Semsûrê yî?', "Sen de Semsûr'lu musun?", 'Are you from Semsûr too?', 'Na, ez ne ji Semsûrê me. Ez ji Amedê me.', "Hayır, Semsûr'lu değilim. Amed'liyim.", "No, I'm not from Semsûr. I'm from Amed."],
   bas: ['Hevalên te jî baş in?', 'Arkadaşların da iyi mi?', 'Are your friends well too?', 'Na, ew ne baş in, ew westiyayî ne.', 'Hayır, iyi değiller, yorgunlar.', "No, they aren't well, they're tired."],
   spas: ['Tu tî yî?', 'Susadın mı?', 'Are you thirsty?', 'Na, ez ne tî me, spas.', 'Hayır, susamadım, teşekkürler.', "No, I'm not thirsty, thanks."],
-  kefxwes: ['Tu her roj kêfxweş î?', 'Her gün mutlu musun?', 'Are you happy every day?', 'Na, ez her roj ne kêfxweş im.', 'Hayır, her gün mutlu değilim.', "No, I'm not happy every day."],
+  kefxwes: ['Tu her roj kêfxweş î?', 'Her gün mutlu musun?', 'Are you happy every day?', 'Na, ez ne her roj kêfxweş im.', 'Hayır, her gün mutlu değilim.', "No, I'm not happy every day."],
   mamoste: ['Ew bijîşk e?', 'O doktor mu?', 'Is she a doctor?', 'Na, ew ne bijîşk e. Ew mamoste ye.', 'Hayır, o doktor değil. O öğretmen.', "No, she isn't a doctor. She's a teacher."],
   pirtuk: ['Ev pirtûkên te ne?', 'Bunlar senin kitapların mı?', 'Are these your books?', 'Na, ew ne pirtûkên min in.', 'Hayır, onlar benim kitaplarım değil.', "No, they aren't my books."],
   penus: ['Ev pênûsa te ye?', 'Bu senin kalemin mi?', 'Is this your pen?', 'Na, ew ne pênûsa min e. Ew pênûsa Rojînê ye.', "Hayır, o benim kalemim değil. O Rojîn'in kalemi.", "No, it isn't my pen. It's Rojîn's pen."]

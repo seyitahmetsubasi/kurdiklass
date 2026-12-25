@@ -53,6 +53,8 @@ function speakersOf(e, n) {
     return { a, b: otherWho(a) };
   }
   const a = ls[ls.length - 1].who;
+  // e.asker: kesê ku dipirse dema ew ne yê din ê diyalogê ye (mînak Delal ji Çiyager re dibêje).
+  if (e.asker) return { a, b: e.asker };
   const other = ls.find((l) => l.who !== a);
   return { a, b: other ? other.who : otherWho(a) };
 }

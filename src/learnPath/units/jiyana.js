@@ -454,7 +454,7 @@ const jiyana = {
       title: 'Ez Barînê dibînim',
       icon: '🔤',
       exercises: [
-        intro('barine', 'ciyager'),
+        { ...intro('barine', 'delal'), asker: 'ciyager' },
         intro('nani', 'barin'),
         fill('barine', ['nani', 'hevalan'], 0),
         fill('nani', ['seve', 'barine'], 1),

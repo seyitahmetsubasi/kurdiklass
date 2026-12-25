@@ -5,8 +5,8 @@
 const MORE_I18N = {
  "DE": {
   "nav": [
-   "Ist das dein Name?",
-   "Nein, das ist nicht mein Name. Das ist Barîns Name."
+   "Heißt du Zerya?",
+   "Nein, ich heiße nicht Zerya. Ich heiße Delal."
   ],
   "heval": [
    "Seid ihr Freundinnen, du und Rojîn?",
@@ -43,8 +43,8 @@ const MORE_I18N = {
  },
  "FR": {
   "nav": [
-   "C’est ton nom ?",
-   "Non, ce n’est pas mon nom. C’est le nom de Barîn."
+   "Tu t’appelles Zerya ?",
+   "Non, je ne m’appelle pas Zerya. Je m’appelle Delal."
   ],
   "heval": [
    "Toi et Rojîn, vous êtes amies ?",
@@ -81,8 +81,8 @@ const MORE_I18N = {
  },
  "IT": {
   "nav": [
-   "Questo è il tuo nome?",
-   "No, questo non è il mio nome. È il nome di Barîn."
+   "Ti chiami Zerya?",
+   "No, non mi chiamo Zerya. Mi chiamo Delal."
   ],
   "heval": [
    "Tu e Rojîn siete amiche?",
@@ -119,8 +119,8 @@ const MORE_I18N = {
  },
  "AR": {
   "nav": [
-   "هل هذا اسمك؟",
-   "لا، هذا ليس اسمي. هذا اسم بارين."
+   "هل اسمكِ زريا؟",
+   "لا، اسمي ليس زريا. اسمي دلال."
   ],
   "heval": [
    "هل أنتِ وروجين صديقتان؟",
@@ -157,8 +157,8 @@ const MORE_I18N = {
  },
  "FA": {
   "nav": [
-   "این اسم توست؟",
-   "نه، این اسم من نیست. این اسم بارین است."
+   "اسمت زریا است؟",
+   "نه، اسمم زریا نیست. اسمم دلال است."
   ],
   "heval": [
    "تو و روژین دوست هستید؟",
@@ -195,8 +195,8 @@ const MORE_I18N = {
  },
  "CKB": {
   "nav": [
-   "ئەمە ناوی تۆیە؟",
-   "نا، ئەمە ناوی من نییە. ئەمە ناوی بارینە."
+   "ناوت زەریایە؟",
+   "نا، ناوم زەریا نییە. ناوم دەلالە."
   ],
   "heval": [
    "تۆ و ڕۆژین هاوڕێن؟",
@@ -233,8 +233,8 @@ const MORE_I18N = {
  },
  "ZZA": {
   "nav": [
-   "No nameyê to yo?",
-   "Nê, no nameyê mi nîyo. No nameyê Barîne yo."
+   "Nameyê to Zerya yo?",
+   "Nê, nameyê mi Zerya nîyo. Nameyê mi Delal o."
   ],
   "heval": [
    "Ti û Rojîn embaz ê?",
