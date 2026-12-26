@@ -78,7 +78,7 @@ const RAW = [
   { id: 'hobi', ku: 'hobî', icon: '🧩', cat: HEZ, sentence: '___ya te çi ye?' },
   { id: 'heznake', ku: 'hez nake', icon: '🙅', cat: HEZ, sentence: 'Barîn ji futbolê ___.' },
   // Gihanek
-  { id: 'u', ku: 'û', icon: '🤝', cat: GIH, confuse: ['an', 'herwiha'], sentence: 'Barîn ___ Rojîn xwişk in.' },
+  { id: 'u', ku: 'û', icon: '🤝', who: 'ciyager', asker: 'delal', cat: GIH, confuse: ['an', 'herwiha'], sentence: 'Barîn ___ Rojîn xwişk in.' },
   { id: 'an', ku: 'an', icon: '❓', cat: GIH, confuse: ['u'], sentence: 'Tu çayê ___ qehweyê dixwazî?' },
   { id: 'le', ku: 'lê', icon: '⏳', cat: GIH, confuse: ['lebele'], sentence: 'Ez dixwazim biçim, ___ wexta min tune ye.' },
   { id: 'lebele', ku: 'lê belê', icon: '⚖️', cat: GIH, who: 'ciyager', confuse: ['le'], sentence: 'Ez ji futbolê hez dikim, ___ ez ji basketbolê hez nakim.' },
