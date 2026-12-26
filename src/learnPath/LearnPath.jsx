@@ -2457,8 +2457,8 @@ function RaceGame({ unit, title, lang, best, t, onExit, onFinish }) {
 // Unîteyek piştî ku hemû dersên wê qediyan vedibe; rêveber hemûyan vedike.
 const QAD_ICONS = { build: '🧩', transform: '🔄', race: '⏱️', read: '📖', words: '🔑' };
 
-function QadCard({ units, done, isAdmin, t, qad, race, raceInfo, onStart }) {
-  const [open, setOpen] = useState(null);
+// open/setOpen ji LearnPath tên, da ku piştî lîstikê heman beş vekirî bimîne.
+function QadCard({ units, done, isAdmin, t, qad, race, raceInfo, open, setOpen, onStart }) {
   const unitDone = (u) => u.lessons.every((l) => done[l.id]);
   const active = QAD_HEADINGS.find((h) => h.id === open);
   // Sêwirana nû (Seyit Ahmet 2026-12-26: "Qad en üstte güzel durmadı ... daha estetik"):
@@ -2786,6 +2786,7 @@ export default function LearnPath({
       exercises: qadExercises(active.unitId, active.qad, selectedLang)
     };
   }, [active, units, selectedLang, t.unit]);
+  const [qadOpen, setQadOpen] = useState(null);
   const startQad = (kind, unitId) => {
     setHighlightId(null);
     if (kind === 'race') {
@@ -2982,6 +2983,8 @@ export default function LearnPath({
         qad={qad}
         race={race}
         raceInfo={raceInfo}
+        open={qadOpen}
+        setOpen={setQadOpen}
         onStart={startQad}
       />
       {units.map((unit, unitIdx) => {
