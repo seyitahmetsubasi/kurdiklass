@@ -88,7 +88,7 @@ const W = [
   ['cente', 'çente', ['çen', 'te'], '🎒', '___ê min giran e.'],
   ['jebir', 'jêbir', ['jê', 'bir'], '🧽', 'Li ser maseyê ___ek heye.'],
   ['rastkes', 'rastkêş', ['rast', 'kêş'], '📏', 'Di çenteyê min de ___ek heye.'],
-  ['qelemtiras', 'qelemtiraş', ['qe', 'lem', 'ti', 'raş'], '🔪', 'Qelema min kor e, ___ li ku ye?'],
+  ['qelemtiras', 'pênûstiraş', ['pê', 'nûs', 'ti', 'raş'], '🔪', 'Pênûsa min kor e, ___ li ku ye?'],
   ['kaxez', 'kaxez', ['ka', 'xez'], '📄', 'Ji kerema xwe pelek ___ bide min.'],
   ['maqes', 'maqes', ['ma', 'qes'], '✂️', 'Barîn kaxezê bi ___ê dibire.'],
   ['zeliqok', 'zeliqok', ['ze', 'li', 'qok'], '🧴', '___ li ser maseyê ye.'],
@@ -412,7 +412,7 @@ const jiyana = {
         fill('maqes', ['kaxez', 'penus'], 2),
         match('penus', 'qelem', 'lenusk', 'cente', 'jebir'),
         order('penus', ['qelemê', 'dixwim']),
-        build('qelemtiras', ['pê']),
+        build('qelemtiras', ['qe']),
         match('rastkes', 'qelemtiras', 'kaxez', 'maqes', 'pirtuk')
       ]
     },

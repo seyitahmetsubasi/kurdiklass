@@ -59,7 +59,7 @@ const text = {
       cente: 'Tiştê ku pirtûk û amûr tê de tên hilgirtin',
       jebir: 'Amûra ku nivîsa qelemê jê dibe',
       rastkes: 'Amûra ku mirov pê xêzên rast dikişîne',
-      qelemtiras: 'Amûra ku serê qelemê tûj dike',
+      qelemtiras: 'Amûra ku serê pênûsê tûj dike',
       kaxez: 'Pelê ku mirov li ser dinivîse',
       maqes: 'Amûra ku kaxez an qumaş pê tê birîn',
       zeliqok: 'Tiştê ku kaxezan bi hev ve dizeliqîne',

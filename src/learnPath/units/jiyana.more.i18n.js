@@ -273,7 +273,7 @@ const MORE_I18N = {
   ],
   "pencsem": [
    "Gehst du auch am Donnerstag auf den Markt?",
-   "Nein, am Donnerstag gehe ich nicht auf den Markt, ich gehe zur Uni."
+   "Nein, am Donnerstag gehe ich nicht auf den Markt, ich gehe ins Haus der Dengbêjs."
   ],
   "ini": [
    "Arbeitest du am Freitag?",
@@ -711,7 +711,7 @@ const MORE_I18N = {
   ],
   "pencsem": [
    "Toi aussi, tu vas au marché le jeudi ?",
-   "Non, le jeudi, je ne vais pas au marché, je vais à l’université."
+   "Non, le jeudi, je ne vais pas au marché, je vais à la Maison des dengbêjs."
   ],
   "ini": [
    "Tu travailles le vendredi ?",
@@ -1149,7 +1149,7 @@ const MORE_I18N = {
   ],
   "pencsem": [
    "Anche tu il giovedì vai al mercato?",
-   "No, il giovedì non vado al mercato, vado all’università."
+   "No, il giovedì non vado al mercato, vado alla Casa dei dengbêj."
   ],
   "ini": [
    "Il venerdì lavori?",
@@ -1587,7 +1587,7 @@ const MORE_I18N = {
   ],
   "pencsem": [
    "هل تذهب إلى السوق يوم الخميس أيضًا؟",
-   "لا، لا أذهب إلى السوق يوم الخميس، أذهب إلى الجامعة."
+   "لا، لا أذهب إلى السوق يوم الخميس، أذهب إلى بيت الدنكبيجين."
   ],
   "ini": [
    "هل تعمل يوم الجمعة؟",
@@ -2025,7 +2025,7 @@ const MORE_I18N = {
   ],
   "pencsem": [
    "تو هم پنجشنبه‌ها به بازار می‌روی؟",
-   "نه، پنجشنبه‌ها به بازار نمی‌روم، به دانشگاه می‌روم."
+   "نه، پنجشنبه‌ها به بازار نمی‌روم، به خانه‌ی دنگ‌بیژها می‌روم."
   ],
   "ini": [
    "جمعه‌ها کار می‌کنی؟",
@@ -2463,7 +2463,7 @@ const MORE_I18N = {
   ],
   "pencsem": [
    "تۆش ڕۆژی پێنجشەممە دەچیتە بازاڕ؟",
-   "نا، من ڕۆژی پێنجشەممە ناچمە بازاڕ، دەچمە زانکۆ."
+   "نا، من ڕۆژی پێنجشەممە ناچمە بازاڕ، دەچمە ماڵی دەنگبێژان."
   ],
   "ini": [
    "ڕۆژی هەینی کار دەکەیت؟",
@@ -2901,7 +2901,7 @@ const MORE_I18N = {
   ],
   "pencsem": [
    "Ti zî rocê panşeme şina çarşî?",
-   "Nê, ez rocê panşeme nêşina çarşî, ez şina zanîngeh."
+   "Nê, ez rocê panşeme nêşina çarşî, ez şina Keyeyê Dengbêjan."
   ],
   "ini": [
    "Rocê êne ti xebitîna?",
