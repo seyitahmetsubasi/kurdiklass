@@ -14,11 +14,11 @@ const tips = [
   },
   {
     id: 'tir',
-    examples: [{ ku: 'Bajar ji gund mezintir e.' }, { ku: 'Havîn ji biharê germtir e.' }, { ku: 'Rojîn ji Barînê biçûktir e.' }]
+    examples: [{ ku: 'Bajar ji gund mezintir e.' }, { ku: 'Havîn ji biharê germtir e.' }, { ku: 'Ez ji Rojînê biçûktir im.' }]
   },
   {
     id: 'tirin',
-    examples: [{ ku: 'Ev erzantirîn fîstan e.' }, { ku: 'Ev xweştirîn stran e.' }, { ku: 'Rojîn di malbatê de herî biçûk e.' }, { ku: 'Ji bo min ev fîstanê herî xweşik e.' }]
+    examples: [{ ku: 'Ev erzantirîn fîstan e.' }, { ku: 'Ev xweştirîn stran e.' }, { ku: 'Rojîn di nav xwişk û birayan de herî mezin e.' }, { ku: 'Ji bo min ev fîstanê herî xweşik e.' }]
   }
 ];
 
@@ -35,7 +35,7 @@ const text = {
       'Rengdêr + “-tir”: [mezin] → [mezintir], [germ] → [germtir], [biha] → [bihatir].\nYa ku tê berhevkirin bi [ji] tê: [Bajar ji gund mezintir e]. [Havîn ji biharê germtir e].\nNavê piştî [ji] ditewe: “bihar” → [biharê], [Barîn] → [Barînê].',
     'tirin.title': 'Ya herî: “-tirîn” û “herî”',
     'tirin.body':
-      'Rengdêr + “-tirîn” berî navdêrê tê: [erzantirîn fîstan], [xweştirîn stran], [baştirîn hevalê min].\nAn jî [herî] berî rengdêrê: [herî biçûk], [herî xweşik]: [Rojîn di malbatê de herî biçûk e].\nBi [herî] navdêr li pêş dimîne: [ev fîstanê herî xweşik e].'
+      'Rengdêr + “-tirîn” berî navdêrê tê: [erzantirîn fîstan], [xweştirîn stran], [baştirîn hevalê min].\nAn jî [herî] berî rengdêrê: [herî biçûk], [herî xweşik]: [Rojîn di nav xwişk û birayan de herî mezin e].\nBi [herî] navdêr li pêş dimîne: [ev fîstanê herî xweşik e].'
   },
   ZZA: {
     'kirin.title': 'Çarşî de: “Çiqas e?” (Çend o?)',
@@ -49,7 +49,7 @@ const text = {
       'Sifet + “-tir” (-êr): [mezin] → [mezintir] (girdêr), [germ] → [germtir], [biha] → [bihatir].\nÇîyo ke pêver beno bi [ji] (… ra) yeno: [Bajar ji gund mezintir e] (Sûke dewe ra girdêr a). [Havîn ji biharê germtir e].\nNameyo ke [ji] ra dime yeno tewîyeno: “bihar” → [biharê], [Barîn] → [Barînê].',
     'tirin.title': 'Tewr: “-tirîn” û “herî”',
     'tirin.body':
-      'Sifet + “-tirîn” verê nameyî yeno: [erzantirîn fîstan] (fîstano tewr erzan), [xweştirîn stran], [baştirîn hevalê min].\nYan zî [herî] verê sifetî: [herî biçûk] (tewr qij), [herî xweşik]: [Rojîn di malbatê de herî biçûk e].\nBi [herî] name verî de maneno: [ev fîstanê herî xweşik e].'
+      'Sifet + “-tirîn” verê nameyî yeno: [erzantirîn fîstan] (fîstano tewr erzan), [xweştirîn stran], [baştirîn hevalê min].\nYan zî [herî] verê sifetî: [herî biçûk] (tewr qij), [herî xweşik]: [Rojîn di nav xwişk û birayan de herî mezin e].\nBi [herî] name verî de maneno: [ev fîstanê herî xweşik e].'
   },
   CKB: {
     'kirin.title': 'لە بازاڕ: «Çiqas e?» (بە چەندە؟)',
@@ -63,7 +63,7 @@ const text = {
       'ئاوەڵناو + «-tir» (-تر): [mezin] ← [mezintir] (گەورەتر)، [germ] ← [germtir]، [biha] ← [bihatir].\nئەوەی بەراورد دەکرێت بە [ji] (لە) دێت: [Bajar ji gund mezintir e] (شار لە گوند گەورەترە). [Havîn ji biharê germtir e].\nناوی دوای [ji] دەچەمێتەوە: «bihar» ← [biharê]، [Barîn] ← [Barînê].',
     'tirin.title': 'باڵاترین: «-tirîn» و «herî»',
     'tirin.body':
-      'ئاوەڵناو + «-tirîn» (-ترین) پێش ناو دێت: [erzantirîn fîstan] (هەرزانترین فستان)، [xweştirîn stran]، [baştirîn hevalê min].\nیان [herî] پێش ئاوەڵناو: [herî biçûk] (لە هەمووان بچووکتر)، [herî xweşik]: [Rojîn di malbatê de herî biçûk e].\nلەگەڵ [herî] ناوەکە لە پێشەوە دەمێنێت: [ev fîstanê herî xweşik e].'
+      'ئاوەڵناو + «-tirîn» (-ترین) پێش ناو دێت: [erzantirîn fîstan] (هەرزانترین فستان)، [xweştirîn stran]، [baştirîn hevalê min].\nیان [herî] پێش ئاوەڵناو: [herî biçûk] (لە هەمووان بچووکتر)، [herî xweşik]: [Rojîn di nav xwişk û birayan de herî mezin e].\nلەگەڵ [herî] ناوەکە لە پێشەوە دەمێنێت: [ev fîstanê herî xweşik e].'
   },
   TR: {
     'kirin.title': 'Pazarda: “Çiqas e?” (Ne kadar?)',
@@ -77,7 +77,7 @@ const text = {
       'Sıfat + “-tir” = “daha …”: [mezin] → [mezintir] (daha büyük), [germ] → [germtir], [biha] → [bihatir].\nKarşılaştırılan şey [ji] (-den) ile gelir: [Bajar ji gund mezintir e] (Şehir köyden daha büyük). [Havîn ji biharê germtir e].\n[ji] edatından sonra isim çekimlenir: “bihar” → [biharê], [Barîn] → [Barînê].',
     'tirin.title': 'En: “-tirîn” ve “herî”',
     'tirin.body':
-      'Sıfat + “-tirîn” = “en …”, ismin önüne gelir: [erzantirîn fîstan] (en ucuz elbise), [xweştirîn stran] (en güzel şarkı), [baştirîn hevalê min].\nYa da sıfattan önce [herî]: [herî biçûk] (en küçük), [herî xweşik]: [Rojîn di malbatê de herî biçûk e].\n[herî] ile isim önde kalır: [ev fîstanê herî xweşik e] (bu elbise en güzeli).'
+      'Sıfat + “-tirîn” = “en …”, ismin önüne gelir: [erzantirîn fîstan] (en ucuz elbise), [xweştirîn stran] (en güzel şarkı), [baştirîn hevalê min].\nYa da sıfattan önce [herî]: [herî biçûk] (en küçük), [herî xweşik]: [Rojîn di nav xwişk û birayan de herî mezin e].\n[herî] ile isim önde kalır: [ev fîstanê herî xweşik e] (bu elbise en güzeli).'
   },
   EN: {
     'kirin.title': 'At the market: “Çiqas e?” (How much?)',
@@ -91,7 +91,7 @@ const text = {
       'Adjective + “-tir” = “-er / more …”: [mezin] → [mezintir] (bigger), [germ] → [germtir], [biha] → [bihatir].\nThe thing compared comes with [ji] (than): [Bajar ji gund mezintir e] (The city is bigger than the village). [Havîn ji biharê germtir e].\nAfter [ji] the noun takes an ending: “bihar” → [biharê], [Barîn] → [Barînê].',
     'tirin.title': 'The most: “-tirîn” and “herî”',
     'tirin.body':
-      'Adjective + “-tirîn” = “-est / most …”, placed before the noun: [erzantirîn fîstan] (the cheapest dress), [xweştirîn stran] (the most beautiful song), [baştirîn hevalê min].\nOr [herî] before the adjective: [herî biçûk] (the youngest), [herî xweşik]: [Rojîn di malbatê de herî biçûk e].\nWith [herî] the noun stays in front: [ev fîstanê herî xweşik e] (this dress is the most beautiful).'
+      'Adjective + “-tirîn” = “-est / most …”, placed before the noun: [erzantirîn fîstan] (the cheapest dress), [xweştirîn stran] (the most beautiful song), [baştirîn hevalê min].\nOr [herî] before the adjective: [herî biçûk] (the youngest), [herî xweşik]: [Rojîn di nav xwişk û birayan de herî mezin e].\nWith [herî] the noun stays in front: [ev fîstanê herî xweşik e] (this dress is the most beautiful).'
   },
   DE: {
     'kirin.title': 'Auf dem Markt: „Çiqas e?“ (Wie viel?)',
@@ -105,7 +105,7 @@ const text = {
       'Adjektiv + „-tir“ = „-er“: [mezin] → [mezintir] (größer), [germ] → [germtir], [biha] → [bihatir].\nDas Verglichene kommt mit [ji] (als): [Bajar ji gund mezintir e] (Die Stadt ist größer als das Dorf). [Havîn ji biharê germtir e].\nNach [ji] bekommt das Nomen eine Endung: „bihar“ → [biharê], [Barîn] → [Barînê].',
     'tirin.title': 'Am meisten: „-tirîn“ und „herî“',
     'tirin.body':
-      'Adjektiv + „-tirîn“ = „-ste“, steht vor dem Nomen: [erzantirîn fîstan] (das billigste Kleid), [xweştirîn stran] (das schönste Lied), [baştirîn hevalê min].\nOder [herî] vor dem Adjektiv: [herî biçûk] (am jüngsten), [herî xweşik]: [Rojîn di malbatê de herî biçûk e].\nMit [herî] bleibt das Nomen vorn: [ev fîstanê herî xweşik e] (dieses Kleid ist das schönste).'
+      'Adjektiv + „-tirîn“ = „-ste“, steht vor dem Nomen: [erzantirîn fîstan] (das billigste Kleid), [xweştirîn stran] (das schönste Lied), [baştirîn hevalê min].\nOder [herî] vor dem Adjektiv: [herî biçûk] (am jüngsten), [herî xweşik]: [Rojîn di nav xwişk û birayan de herî mezin e].\nMit [herî] bleibt das Nomen vorn: [ev fîstanê herî xweşik e] (dieses Kleid ist das schönste).'
   },
   FR: {
     'kirin.title': 'Au marché : « Çiqas e ? » (Combien ?)',
@@ -119,7 +119,7 @@ const text = {
       'Adjectif + « -tir » = « plus … » : [mezin] → [mezintir] (plus grand), [germ] → [germtir], [biha] → [bihatir].\nCe qu’on compare vient avec [ji] (que) : [Bajar ji gund mezintir e] (La ville est plus grande que le village). [Havîn ji biharê germtir e].\nAprès [ji], le nom prend une terminaison : « bihar » → [biharê], [Barîn] → [Barînê].',
     'tirin.title': 'Le plus : « -tirîn » et « herî »',
     'tirin.body':
-      'Adjectif + « -tirîn » = « le plus … », placé devant le nom : [erzantirîn fîstan] (la robe la moins chère), [xweştirîn stran] (la plus belle chanson), [baştirîn hevalê min].\nOu [herî] devant l’adjectif : [herî biçûk] (le plus jeune), [herî xweşik] : [Rojîn di malbatê de herî biçûk e].\nAvec [herî], le nom reste devant : [ev fîstanê herî xweşik e] (cette robe est la plus belle).'
+      'Adjectif + « -tirîn » = « le plus … », placé devant le nom : [erzantirîn fîstan] (la robe la moins chère), [xweştirîn stran] (la plus belle chanson), [baştirîn hevalê min].\nOu [herî] devant l’adjectif : [herî biçûk] (le plus jeune), [herî xweşik] : [Rojîn di nav xwişk û birayan de herî mezin e].\nAvec [herî], le nom reste devant : [ev fîstanê herî xweşik e] (cette robe est la plus belle).'
   },
   IT: {
     'kirin.title': 'Al mercato: «Çiqas e?» (Quanto costa?)',
@@ -133,7 +133,7 @@ const text = {
       'Aggettivo + «-tir» = «più …»: [mezin] → [mezintir] (più grande), [germ] → [germtir], [biha] → [bihatir].\nCiò con cui si confronta viene con [ji] (di): [Bajar ji gund mezintir e] (La città è più grande del villaggio). [Havîn ji biharê germtir e].\nDopo [ji] il nome prende una desinenza: «bihar» → [biharê], [Barîn] → [Barînê].',
     'tirin.title': 'Il più: «-tirîn» e «herî»',
     'tirin.body':
-      'Aggettivo + «-tirîn» = «il più …», messo prima del nome: [erzantirîn fîstan] (il vestito più economico), [xweştirîn stran] (la canzone più bella), [baştirîn hevalê min].\nOppure [herî] prima dell’aggettivo: [herî biçûk] (il più giovane), [herî xweşik]: [Rojîn di malbatê de herî biçûk e].\nCon [herî] il nome resta davanti: [ev fîstanê herî xweşik e] (questo vestito è il più bello).'
+      'Aggettivo + «-tirîn» = «il più …», messo prima del nome: [erzantirîn fîstan] (il vestito più economico), [xweştirîn stran] (la canzone più bella), [baştirîn hevalê min].\nOppure [herî] prima dell’aggettivo: [herî biçûk] (il più giovane), [herî xweşik]: [Rojîn di nav xwişk û birayan de herî mezin e].\nCon [herî] il nome resta davanti: [ev fîstanê herî xweşik e] (questo vestito è il più bello).'
   },
   AR: {
     'kirin.title': 'في السوق: «Çiqas e?» (بكم؟)',
@@ -147,7 +147,7 @@ const text = {
       'الصفة + «-tir» = «أفعل»: [mezin] ← [mezintir] (أكبر)، [germ] ← [germtir]، [biha] ← [bihatir].\nالمقارَن به يأتي مع [ji] (من): [Bajar ji gund mezintir e] (المدينة أكبر من القرية). [Havîn ji biharê germtir e].\nبعد [ji] يأخذ الاسم لاحقة: «bihar» ← [biharê]، [Barîn] ← [Barînê].',
     'tirin.title': 'التفضيل: «-tirîn» و«herî»',
     'tirin.body':
-      'الصفة + «-tirîn» = «الأفعل» وتأتي قبل الاسم: [erzantirîn fîstan] (أرخص فستان)، [xweştirîn stran] (أجمل أغنية)، [baştirîn hevalê min].\nأو [herî] قبل الصفة: [herî biçûk] (الأصغر)، [herî xweşik]: [Rojîn di malbatê de herî biçûk e].\nمع [herî] يبقى الاسم في الأمام: [ev fîstanê herî xweşik e] (هذا الفستان هو الأجمل).'
+      'الصفة + «-tirîn» = «الأفعل» وتأتي قبل الاسم: [erzantirîn fîstan] (أرخص فستان)، [xweştirîn stran] (أجمل أغنية)، [baştirîn hevalê min].\nأو [herî] قبل الصفة: [herî biçûk] (الأصغر)، [herî xweşik]: [Rojîn di nav xwişk û birayan de herî mezin e].\nمع [herî] يبقى الاسم في الأمام: [ev fîstanê herî xweşik e] (هذا الفستان هو الأجمل).'
   },
   FA: {
     'kirin.title': 'در بازار: «Çiqas e?» (چند است؟)',
@@ -161,7 +161,7 @@ const text = {
       'صفت + «-tir» = «-تر»: [mezin] ← [mezintir] (بزرگ‌تر)، [germ] ← [germtir]، [biha] ← [bihatir].\nچیزی که مقایسه می‌شود با [ji] (از) می‌آید: [Bajar ji gund mezintir e] (شهر از روستا بزرگ‌تر است). [Havîn ji biharê germtir e].\nپس از [ji] اسم پسوند می‌گیرد: «bihar» ← [biharê]، [Barîn] ← [Barînê].',
     'tirin.title': 'برترین: «-tirîn» و «herî»',
     'tirin.body':
-      'صفت + «-tirîn» = «-ترین» و پیش از اسم می‌آید: [erzantirîn fîstan] (ارزان‌ترین پیراهن)، [xweştirîn stran] (قشنگ‌ترین آهنگ)، [baştirîn hevalê min].\nیا [herî] پیش از صفت: [herî biçûk] (از همه کوچک‌تر)، [herî xweşik]: [Rojîn di malbatê de herî biçûk e].\nبا [herî] اسم در جلو می‌ماند: [ev fîstanê herî xweşik e] (این پیراهن از همه قشنگ‌تر است).'
+      'صفت + «-tirîn» = «-ترین» و پیش از اسم می‌آید: [erzantirîn fîstan] (ارزان‌ترین پیراهن)، [xweştirîn stran] (قشنگ‌ترین آهنگ)، [baştirîn hevalê min].\nیا [herî] پیش از صفت: [herî biçûk] (از همه کوچک‌تر)، [herî xweşik]: [Rojîn di nav xwişk û birayan de herî mezin e].\nبا [herî] اسم در جلو می‌ماند: [ev fîstanê herî xweşik e] (این پیراهن از همه قشنگ‌تر است).'
   }
 };
 

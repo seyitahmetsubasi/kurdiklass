@@ -103,13 +103,13 @@ const RAW = [
   { id: 'spi', ku: 'spî', icon: '⚪', cat: RNG, alt: ['televizyon', 'lepik'], sentence: 'Berf ___ e.' },
   // Payeya rengdêran (-tir, -tirîn, herî)
   { id: 'mezintir', ku: 'mezintir', icon: '🏙️', cat: PAY, sentence: 'Bajar ji gund ___ e.' },
-  { id: 'bicuktir', ku: 'biçûktir', icon: '👧', cat: PAY, sentence: 'Rojîn ji Barînê ___ e.' },
+  { id: 'bicuktir', ku: 'biçûktir', icon: '👧', cat: PAY, who: 'barin', asker: 'ciyager', sentence: 'Ez ji Rojînê ___ im.' },
   { id: 'direjtir', ku: 'dirêjtir', icon: '📏', cat: PAY, sentence: 'Çiyager ji Barînê ___ e.' },
   { id: 'kintir', ku: 'kintir', icon: '👚', cat: PAY, sentence: 'Ev kiras ji yê din ___ e.' },
   { id: 'germtir', ku: 'germtir', icon: '🌡️', cat: PAY, sentence: 'Havîn ji biharê ___ e.' },
   { id: 'sartir', ku: 'sartir', icon: '❄️', cat: PAY, sentence: 'Zivistan ji payîzê ___ e.' },
   { id: 'bihatir', ku: 'bihatir', icon: '💸', cat: PAY, sentence: 'Palto ji kirasî ___ e.' },
-  { id: 'heri', ku: 'herî', icon: '🥇', cat: PAY, sentence: 'Rojîn di malbatê de ___ biçûk e.' },
+  { id: 'heri', ku: 'herî', icon: '🥇', cat: PAY, sentence: 'Rojîn di nav xwişk û birayan de ___ mezin e.' },
   { id: 'erzantirin', ku: 'erzantirîn', icon: '🏷️', cat: PAY, sentence: 'Ev ___ fîstan e.' },
   { id: 'xwestirin', ku: 'xweştirîn', icon: '🎶', cat: PAY, sentence: 'Ev ___ stran e.' },
   { id: 'bastirin', ku: 'baştirîn', icon: '🤗', cat: PAY, sentence: 'Ew ___ hevalê min e.' }

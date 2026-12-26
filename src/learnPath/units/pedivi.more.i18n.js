@@ -281,8 +281,8 @@ const MORE_I18N = {
    "Nein, Mêrdîn ist nicht größer als Amed, es ist kleiner."
   ],
   "bicuktir": [
-   "Ist Welat jünger als Rojîn?",
-   "Nein, Welat ist nicht jünger als Rojîn, Rojîn ist die Jüngste."
+   "Ist Rojîn jünger als du?",
+   "Nein, Rojîn ist nicht jünger als ich, sie ist meine ältere Schwester. Sie ist zwanzig."
   ],
   "direjtir": [
    "Bist du auch größer als ich?",
@@ -599,8 +599,8 @@ const MORE_I18N = {
    "Non, Mêrdîn n’est pas plus grande qu’Amed, elle est plus petite."
   ],
   "bicuktir": [
-   "Welat est plus jeune que Rojîn ?",
-   "Non, Welat n’est pas plus jeune que Rojîn, c’est Rojîn la plus jeune."
+   "Rojîn est plus jeune que toi ?",
+   "Non, Rojîn n’est pas plus jeune que moi, c’est ma grande sœur. Elle a vingt ans."
   ],
   "direjtir": [
    "Toi aussi, tu es plus grand que moi ?",
@@ -917,8 +917,8 @@ const MORE_I18N = {
    "No, Mêrdîn non è più grande di Amed, è più piccola."
   ],
   "bicuktir": [
-   "Welat è più piccolo di Rojîn?",
-   "No, Welat non è più piccolo di Rojîn, Rojîn è la più piccola."
+   "Rojîn è più giovane di te?",
+   "No, Rojîn non è più giovane di me, è mia sorella maggiore. Ha vent’anni."
   ],
   "direjtir": [
    "Anche tu sei più alto di me?",
@@ -1235,8 +1235,8 @@ const MORE_I18N = {
    "لا، ميردين ليست أكبر من آمد، إنها أصغر."
   ],
   "bicuktir": [
-   "هل ولات أصغر من روجين؟",
-   "لا، ولات ليس أصغر من روجين، روجين هي الأصغر."
+   "هل روجين أصغر منك؟",
+   "لا، روجين ليست أصغر مني، إنها أختي الكبرى. عمرها عشرون سنة."
   ],
   "direjtir": [
    "هل أنت أيضًا أطول مني؟",
@@ -1553,8 +1553,8 @@ const MORE_I18N = {
    "نه، میردین از آمِد بزرگ‌تر نیست، کوچک‌تر است."
   ],
   "bicuktir": [
-   "ولات از روژین کوچک‌تر است؟",
-   "نه، ولات از روژین کوچک‌تر نیست، روژین از همه کوچک‌تر است."
+   "روژین از تو کوچک‌تر است؟",
+   "نه، روژین از من کوچک‌تر نیست، خواهر بزرگ من است. بیست سال دارد."
   ],
   "direjtir": [
    "تو هم از من بلندتری؟",
@@ -1871,8 +1871,8 @@ const MORE_I18N = {
    "نا، مێردین لە ئامەد گەورەتر نییە، بچووکترە."
   ],
   "bicuktir": [
-   "وەلات لە ڕۆژین بچووکترە؟",
-   "نا، وەلات لە ڕۆژین بچووکتر نییە، ڕۆژین لە هەمووان بچووکترە."
+   "ڕۆژین لە تۆ بچووکترە؟",
+   "نا، ڕۆژین لە من بچووکتر نییە، خوشکە گەورەکەمە. تەمەنی بیست ساڵە."
   ],
   "direjtir": [
    "تۆش لە من درێژتریت؟",
@@ -2189,8 +2189,8 @@ const MORE_I18N = {
    "Nê, Mêrdîn Amed ra girdêr nîyo, qijêr o."
   ],
   "bicuktir": [
-   "Welat Rojîne ra qijêr o?",
-   "Nê, Welat Rojîne ra qijêr nîyo, Rojîn tewr qij a."
+   "Rojîne to ra qijêr a?",
+   "Nê, Rojîne mi ra qijêr nîya, a waya mi ya pîle ya. A vîst serre ya."
   ],
   "direjtir": [
    "Ti zî mi ra dergêr a?",
