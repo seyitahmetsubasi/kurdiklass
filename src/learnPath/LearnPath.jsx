@@ -64,10 +64,10 @@ import {
 } from './review';
 
 // ---------- Alîkar ----------
-// Pencereya rêveber ji bo dengê yek cihî (tenê ji rêveber re tê barkirin).
+// Paceya rêveber ji bo dengê yek cihî (tenê ji rêveber re tê barkirin).
 const AudioSpotDialog = lazy(() => import('../admin/AudioSpotDialog'));
 
-// Cihê dengê: rahênana niha (spot) û amûrên rêveber (admin, moda guherandinê, vekirina pencereyê).
+// Cihê dengê: rahênana niha (spot) û amûrên rêveber (admin, moda guherandinê, vekirina paceyê).
 const SpotCtx = React.createContext({ spot: null, unitId: null, admin: false, editing: false, open: null });
 
 // Moda "Nivîsan biguherîne" (rêveber): laşê rûpelê çîna kk-edit-mode digire.
@@ -95,7 +95,7 @@ function useSpotKey(part, spotProp) {
 }
 
 // Bişkoka dengê: tenê gava rêveber ji bo vê nivîsê (an vî cihî) deng tomar kiribe xuya dibe.
-// Di moda guherandinê de (rêveber) her cih bişkokekê nîşan dide; tikandin pencereya
+// Di moda guherandinê de (rêveber) her cih bişkokekê nîşan dide; tikandin paceya
 // dengê TENÊ vî cihî vedike (cihên din ên heman nivîsê naguherin).
 function SpeakButton({
   text,
@@ -1233,7 +1233,7 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, daily = 
       const el = e.target;
       const tag = el && el.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (el && el.isContentEditable)) return;
-      // Pencereya rêveber (deng an nivîs) vekirî ye: klavye ya wê ye.
+      // Paceya rêveber (deng an nivîs) vekirî ye: klavye ya wê ye.
       if (document.querySelector('[data-audio-spot-dialog]')) return;
       const cur = keyRef.current;
       if (e.key === 'Enter') {
@@ -2116,7 +2116,7 @@ export default function LearnPath({
   const [now, setNow] = useState(Date.now());
   // Dengên dersan (tomarên rêveber): gava bar dibin, bişkokên dengê xuya dibin.
   const [, setAudioVersion] = useState(0);
-  // Rêveber: di moda "Nivîsan biguherîne" de tikandina bişkoka dengê pencereya
+  // Rêveber: di moda "Nivîsan biguherîne" de tikandina bişkoka dengê paceya
   // dengê TENÊ wî cihî vedike (bkz. SpeakButton, AudioSpotDialog).
   const [spotDialog, setSpotDialog] = useState(null);
   const editingAudio = useEditMode(isAdmin);
@@ -2607,7 +2607,7 @@ export default function LearnPath({
 
   // ---------- Telefon û ekrana teng: wek berê ----------
   // Ders vekirî ye: heman avahî di her du firehiyan de, da ku zivirandina tabletê
-  // an guhertina pencereyê (li ser 1024 px) dersê ji nû ve dest pê neke.
+  // an guhertina paceyê (li ser 1024 px) dersê ji nû ve dest pê neke.
   if (!wide || lessonView) {
     return (
       <div

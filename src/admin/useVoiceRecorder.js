@@ -4,7 +4,7 @@ import { uploadToR2 } from '../r2Upload';
 import { playAudioUrl, stopAudio } from '../learnPath/audio';
 import { audioFileSlug, extForMime, pickRecorderMime } from './audioFile';
 
-// Tomarkirina dengê bi mîkrofonê (ji bo pencereya dengê cihekî di dersê de).
+// Tomarkirina dengê bi mîkrofonê (ji bo paceya dengê cihekî di dersê de).
 // phase: idle | recording | review | saving
 
 export const MAX_SECONDS = 15;

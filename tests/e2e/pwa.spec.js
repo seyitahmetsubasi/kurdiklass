@@ -102,7 +102,7 @@ function fakeInstallPrompt(page) {
 test.describe('bannera "Telefona yükle" li Android', () => {
   test.use(pixel);
 
-  test('serdana duyem banner xuya dibe; "Yükle" pencereya gerokê vedike', async ({ page }) => {
+  test('serdana duyem banner xuya dibe; "Yükle" paceya gerokê vedike', async ({ page }) => {
     await secondVisit(page);
     await fakeInstallPrompt(page);
     const banner = page.getByRole('region', { name: 'KurdiKlass’ı telefonuna yükle' });

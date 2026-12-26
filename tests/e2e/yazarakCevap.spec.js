@@ -181,7 +181,7 @@ test("Ferheng: tuşên ê î û ç ş qada lêgerînê tijî dikin û nivîsa g�
   ).toBeVisible();
 });
 
-test("guhertina firehiya pencereyê dersê ji nû ve dest pê nake", async ({
+test("guhertina firehiya paceyê dersê ji nû ve dest pê nake", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });

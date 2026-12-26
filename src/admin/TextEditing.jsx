@@ -12,7 +12,7 @@ function langName(code, langOptions) {
   return l ? `${l.nativeName} (${code})` : code;
 }
 
-// Pencereya guherandina yek nivîsê. Dikare di navbera zimanan de biguhere.
+// Paceya guherandina yek nivîsê. Dikare di navbera zimanan de biguhere.
 export function TextEditDialog({
   matches,
   missText,
@@ -243,7 +243,7 @@ export function InlineTextEditor({ active, onToggle, catalog, catalogIndex, over
       if (e.ctrlKey || e.metaKey) return; // Ctrl/Cmd + tikandin: wek her car.
       const t = e.target;
       if (!(t instanceof Element) || t.closest('[data-kk-editor]')) return;
-      // Bişkoka dengê di dersê de: pencereya dengê wî cihî vedike (LearnPath SpeakButton).
+      // Bişkoka dengê di dersê de: paceya dengê wî cihî vedike (LearnPath SpeakButton).
       if (t.closest('[data-kk-audio-spot]')) return;
       e.preventDefault();
       e.stopPropagation();

@@ -36,7 +36,7 @@ const MORE = {
   // Karên rojane
   dikire: ['Tu jî nan dikirî?', 'Sen de ekmek alıyor musun?', 'Are you buying bread too?', 'Na, ez îro nan nakirim, ez şîr dikirim.', 'Hayır, bugün ekmek almıyorum, süt alıyorum.', "No, I'm not buying bread today, I'm buying milk."],
   dide: ['Tu pênûsê didî min?', 'Kalemi bana verir misin?', 'Will you give me the pen?', 'Na, ez pênûsa xwe nadim.', 'Hayır, kalemimi vermiyorum.', "No, I'm not giving my pen."],
-  vedike: ['Tu jî pencereyê vedikî?', 'Sen de pencereyi açıyor musun?', 'Are you opening the window too?', 'Na, ez pencereyê venakim, hewa sar e.', 'Hayır, pencereyi açmıyorum, hava soğuk.', "No, I'm not opening the window, it's cold."],
+  vedike: ['Tu jî paceyê vedikî?', 'Sen de pencereyi açıyor musun?', 'Are you opening the window too?', 'Na, ez paceyê venakim, hewa sar e.', 'Hayır, pencereyi açmıyorum, hava soğuk.', "No, I'm not opening the window, it's cold."],
   dimese: ['Dapîr her roj dimeşe?', 'Nine her gün yürüyor mu?', 'Does Grandma walk every day?', 'Na, ew roja yekşemê nameşe.', 'Hayır, pazar günü yürümüyor.', "No, she doesn't walk on Sunday."],
   dibeje: ['Tu jî "şevbaş" dibêjî?', 'Sen de "iyi geceler" diyor musun?', 'Do you say "good night" too?', 'Na, ez niha "şevbaş" nabêjim, hîn zû ye.', 'Hayır, şimdi "iyi geceler" demiyorum, daha erken.', 'No, I\'m not saying "good night" now, it\'s still early.'],
   cedike: ['Tu jî spartekan çêdikî?', 'Sen de ödev yapıyor musun?', 'Do you do homework too?', 'Na, ez niha spartekan çênakim, ez westiyayî me.', 'Hayır, şimdi ödev yapmıyorum, yorgunum.', "No, I'm not doing homework now, I'm tired."],

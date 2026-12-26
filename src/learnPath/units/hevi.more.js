@@ -12,7 +12,7 @@ const MORE = {
   were: ['Bila Mazlûm jî were vir?', 'Mazlûm da buraya gelsin mi?', 'Should Mazlûm come here too?', 'Na, bila ew neyê, ew xwarinê çêdike.', 'Hayır, o gelmesin, yemek yapıyor.', "No, he shouldn't come, he's cooking."],
   here: ['Em hemû herin dikanê?', 'Hepimiz mi dükkâna gidelim?', 'Should we all go to the shop?', 'Na, hûn hemû neçin, tenê tu here.', 'Hayır, hepiniz gitmeyin, sadece sen git.', "No, don't all of you go, only you go."],
   // Li polê
-  bigire: ['Ez pencereyê jî bigirim?', 'Pencereyi de kapatayım mı?', 'Shall I close the window too?', 'Na, pencereyê negire, tenê derî bigire.', 'Hayır, pencereyi kapatma, sadece kapıyı kapat.', "No, don't close the window, just close the door."],
+  bigire: ['Ez paceyê jî bigirim?', 'Pencereyi de kapatayım mı?', 'Shall I close the window too?', 'Na, paceyê negire, tenê derî bigire.', 'Hayır, pencereyi kapatma, sadece kapıyı kapat.', "No, don't close the window, just close the door."],
   veke: ['Bila Çiyager jî pirtûka xwe veke?', 'Çiyager de kitabını açsın mı?', 'Should Çiyager open his book too?', 'Na, bila ew pirtûkê veneke, ew dinivîse.', 'Hayır, o kitabı açmasın, yazı yazıyor.', "No, he shouldn't open the book, he's writing."],
   bixwine: ['Bila Çiyager jî helbestê bixwîne?', 'Çiyager de şiiri okusun mu?', 'Should Çiyager read the poem too?', 'Na, bila ew nexwîne, qirika wî diêşe.', 'Hayır, o okumasın, boğazı ağrıyor.', "No, he shouldn't read, his throat hurts."],
   binivise: ['Ez navê xwe jî li ser texteyî binivîsim?', 'Adımı da tahtaya yazayım mı?', 'Shall I write my name on the board too?', 'Na, navê xwe nenivîse, tenê hevokê binivîse.', 'Hayır, adını yazma, sadece cümleyi yaz.', "No, don't write your name, just write the sentence."],

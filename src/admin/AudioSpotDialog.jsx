@@ -14,7 +14,7 @@ import {
 import CHARACTERS from '../learnPath/characters';
 import { MAX_SECONDS, recorderSupported, useVoiceRecorder } from './useVoiceRecorder';
 
-// Pencereya rêveber: dengê TENÊ vî cihî di dersê de tomar dike an diguherîne.
+// Paceya rêveber: dengê TENÊ vî cihî di dersê de tomar dike an diguherîne.
 // Tomar bi mifteya cihê (yer:…) tê nivîsandin; dengê hevpar ê nivîsê û cihên din
 // ên heman peyv/hevokê naguherin. Ji vir tomarek nayê jêbirin, tenê tomara vî cihî
 // dikare were rakirin da ku cih dîsa dengê hevpar lê bide.
