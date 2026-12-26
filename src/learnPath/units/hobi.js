@@ -38,7 +38,7 @@ const RAW = [
   { id: 'govend', ku: 'govend', icon: '🕺', cat: MUZ, sentence: 'Di dawetê de em ___ê digirin.' },
   { id: 'deng', ku: 'deng', icon: '🔊', cat: MUZ, sentence: '___ê wê pir xweş e.' },
   // Werziş
-  { id: 'futbol', ku: 'futbol', icon: '⚽', cat: WER, who: 'ciyager', sentence: 'Em her şemî ___ê dilîzin.' },
+  { id: 'futbol', ku: 'futbol', icon: '⚽', cat: WER, who: 'ciyager', sentence: 'Em her yekşem ___ê dilîzin.' },
   { id: 'basketbol', ku: 'basketbol', icon: '🏀', cat: WER, sentence: 'Welat û hevalên wî ___ê dilîzin.' },
   { id: 'voleybol', ku: 'voleybol', icon: '🏐', cat: WER, sentence: 'Rojîn bi hevalên xwe re ___ê dilîze.' },
   // Tabloyê: "Barîn her yekşem ___ê dilîze." Di diyalogê de Barîn dibêje ku ji werzişê

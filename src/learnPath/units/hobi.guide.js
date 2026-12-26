@@ -9,7 +9,7 @@ const tips = [
   },
   {
     id: 'li_dide',
-    examples: [{ ku: 'Çiyager li tembûrê dide.' }, { ku: 'Rojîn li piyanoyê dide.' }, { ku: 'Şivan li bilûrê dixe.' }, { ku: 'Em her şemî futbolê dilîzin.' }]
+    examples: [{ ku: 'Çiyager li tembûrê dide.' }, { ku: 'Rojîn li piyanoyê dide.' }, { ku: 'Şivan li bilûrê dixe.' }, { ku: 'Em her yekşem futbolê dilîzin.' }]
   },
   {
     id: 'paskir',

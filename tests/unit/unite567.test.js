@@ -28,7 +28,7 @@ const SHEET = {
   hobi: [
     ['stran', 'Ez ji ___ên kurdî hez dikim.'],
     ['tembûr', 'Çiyager li ___ê dide.'],
-    ['futbol', 'Em her şemî ___ê dilîzin.'],
+    ['futbol', 'Em her yekşem ___ê dilîzin.'], // şemîyê Çiyager diçe gund (2026-12-26)
     ['helbestvan', 'Cegerxwîn ___ekî kurd e.'],
     ['hez nake', 'Barîn ji futbolê ___.'],
     ['ji ber vê yekê', 'Baran dibare, ___ em naçin parkê.']
