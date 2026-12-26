@@ -60,6 +60,24 @@ describe('Qad', () => {
     LANGS.forEach((lang) => expect(qadText(lang).soon).toBeTruthy());
   });
 
+  it('7 ziman: her hevok û erk wergera xwe heye, ne îngilizî ne', () => {
+    ['DE', 'FR', 'IT', 'AR', 'FA', 'CKB', 'ZZA'].forEach((lang) => {
+      Object.keys(QAD_ITEMS).forEach((u) => {
+        ['build', 'transform'].forEach((kind) => {
+          const items = QAD_ITEMS[u].filter((it) => it.k === kind);
+          qadExercises(u, kind, lang).forEach((ex, i) => {
+            expect(ex.translation).toBeTruthy();
+            expect(ex.translation).not.toBe(items[i].en);
+            if (kind === 'transform' && !/→/.test(items[i].task)) {
+              const en = qadTaskLabel(items[i].task, 'EN');
+              expect(ex.prompt).not.toBe(en);
+            }
+          });
+        });
+      });
+    });
+  });
+
   it('tîpa Ì tune (Î be)', () => {
     expect(JSON.stringify(QAD_ITEMS)).not.toMatch(/Ì/);
   });

@@ -4,6 +4,7 @@
 // Naverok: ./qad.data.js (ji belgeya kontrolkirî). Her unîte piştî ku hemû dersên wê
 // qediyan vedibe (rêveber hemûyan dibîne).
 import QAD_ITEMS from './qad.data.js';
+import QAD_I18N from './qad.i18n.js';
 import { orderWords } from './i18n';
 
 export const QAD_HEADINGS = [
@@ -112,7 +113,7 @@ export function qadText(lang) {
   return { ...QAD_TEXT.EN, ...(QAD_TEXT[lang] || {}) };
 }
 
-// Erka veguherînê (wek di belgeyê de bi tirkî): KU / TR / EN. Zimanên din → EN.
+// Erka veguherînê (wek di belgeyê de bi tirkî): KU / TR / EN; 7 zimanên din ji ./qad.i18n.js.
 // Erkên tenê bi tîrê (wek "Ez → Barîn") di hemû zimanan de wek xwe dimînin.
 const TASKS = {
   'Olumsuz yap': ['Bike neyînî', 'Olumsuz yap', 'Make it negative'],
@@ -140,17 +141,19 @@ const ASK = { KU: 'bike pirs', TR: 'soru yap', EN: 'make it a question' };
 
 export function qadTaskLabel(task, lang) {
   const col = lang === 'KU' ? 0 : lang === 'TR' ? 1 : 2;
-  if (TASKS[task]) return TASKS[task][col];
+  const tr = QAD_I18N[lang] && QAD_I18N[lang].t;
+  if (TASKS[task]) return (tr && tr[task]) || TASKS[task][col];
   const m = /^(.*→.*), soru yap$/.exec(task);
-  if (m) return `${m[1]}, ${ASK[lang] || ASK.EN}`;
+  if (m) return `${m[1]}, ${ASK[lang] || (tr && tr.__ask_suffix) || ASK.EN}`;
   return task; // "Ez → Barîn", "Bira → xwişk"…
 }
 
 // Wergera hevokê: TR ji belgeyê, EN ji Claude; KU wergera tirkî nîşan dide
-// (da ku xwendekar bizane kîjan hevok tê xwestin); yên din → EN.
-function trans(item, lang) {
+// (da ku xwendekar bizane kîjan hevok tê xwestin); 7 zimanên din ji ./qad.i18n.js.
+function trans(item, lang, id) {
   if (lang === 'TR' || lang === 'KU') return item.tr;
-  return item.en;
+  const L = QAD_I18N[lang];
+  return (L && L.s[id]) || item.en;
 }
 
 export function qadCount(unitId, kind) {
@@ -161,8 +164,9 @@ export function qadCount(unitId, kind) {
 export function qadExercises(unitId, kind, lang) {
   const T = qadText(lang);
   return (QAD_ITEMS[unitId] || [])
-    .filter((it) => it.k === kind)
-    .map((it) => {
+    .map((it, i) => ({ it, id: `${unitId}.${i}` }))
+    .filter(({ it }) => it.k === kind)
+    .map(({ it, id }) => {
       if (it.k === 'build') {
         const answer = orderWords(it.ku);
         return {
@@ -170,7 +174,7 @@ export function qadExercises(unitId, kind, lang) {
           unitId,
           prompt: T.build_prompt,
           icon: '🧩',
-          translation: trans(it, lang),
+          translation: trans(it, lang, id),
           full: it.ku,
           answer,
           tiles: [...answer, ...(it.extra || [])]
@@ -187,7 +191,7 @@ export function qadExercises(unitId, kind, lang) {
         accept: it.accept || [],
         // Hevoka hatî dayîn wek xwe nayê qebûlkirin (ne jî wek şaşiya tîpekê).
         others: [it.given],
-        translation: trans(it, lang)
+        translation: trans(it, lang, id)
       };
     });
 }
