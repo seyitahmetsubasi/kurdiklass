@@ -9,7 +9,7 @@ const MORE_I18N = {
    "Nein, setz dich nicht auf diesen Stuhl, er ist kaputt."
   ],
   "runin": [
-   "Sollen die Kinder auf dem Boden sitzen?",
+   "Sollen wir uns auf den Boden setzen?",
    "Nein, Kinder, setzt euch nicht auf den Boden, setzt euch auf die Stühle!"
   ],
   "rabe": [
@@ -70,7 +70,7 @@ const MORE_I18N = {
   ],
   "neke": [
    "Darf ich im Hof Lärm machen?",
-   "Nein, mach auch im Hof keinen Lärm, Oma schläft."
+   "Nein, mach auch im Hof keinen Lärm, der Unterricht läuft noch."
   ],
   "nece": [
    "Darf Rojîn nachts rausgehen?",
@@ -247,7 +247,7 @@ const MORE_I18N = {
    "Non, ne t’assois pas sur cette chaise, elle est cassée."
   ],
   "runin": [
-   "Les enfants doivent s’asseoir par terre ?",
+   "On s’assoit par terre ?",
    "Non, les enfants, ne vous asseyez pas par terre, asseyez-vous sur les chaises !"
   ],
   "rabe": [
@@ -308,7 +308,7 @@ const MORE_I18N = {
   ],
   "neke": [
    "Je peux faire du bruit dans la cour ?",
-   "Non, ne fais pas de bruit dans la cour non plus, Mamie dort."
+   "Non, ne fais pas de bruit dans la cour non plus, le cours continue."
   ],
   "nece": [
    "Rojîn peut sortir la nuit ?",
@@ -485,7 +485,7 @@ const MORE_I18N = {
    "No, non sederti su quella sedia, è rotta."
   ],
   "runin": [
-   "I bambini devono sedersi per terra?",
+   "Ci sediamo per terra?",
    "No, bambini, non sedetevi per terra, sedetevi sulle sedie!"
   ],
   "rabe": [
@@ -546,7 +546,7 @@ const MORE_I18N = {
   ],
   "neke": [
    "Posso fare rumore in cortile?",
-   "No, non fare rumore neanche in cortile, la nonna dorme."
+   "No, non fare rumore neanche in cortile, la lezione continua."
   ],
   "nece": [
    "Rojîn può uscire di notte?",
@@ -723,7 +723,7 @@ const MORE_I18N = {
    "لا، لا تجلس على ذلك الكرسي، إنه مكسور."
   ],
   "runin": [
-   "هل يجلس الأطفال على الأرض؟",
+   "هل نجلس على الأرض؟",
    "لا يا أطفال، لا تجلسوا على الأرض، اجلسوا على الكراسي!"
   ],
   "rabe": [
@@ -784,7 +784,7 @@ const MORE_I18N = {
   ],
   "neke": [
    "هل أستطيع أن أُحدث ضجة في الفناء؟",
-   "لا، لا تُحدث ضجة في الفناء أيضًا، الجدة نائمة."
+   "لا، لا تُحدث ضجة في الفناء أيضًا، الدرس ما زال مستمرًا."
   ],
   "nece": [
    "هل تستطيع روجين أن تخرج في الليل؟",
@@ -961,7 +961,7 @@ const MORE_I18N = {
    "نه، روی آن صندلی ننشین، شکسته است."
   ],
   "runin": [
-   "بچه‌ها روی زمین بنشینند؟",
+   "روی زمین بنشینیم؟",
    "نه بچه‌ها، روی زمین ننشینید، روی صندلی‌ها بنشینید!"
   ],
   "rabe": [
@@ -1022,7 +1022,7 @@ const MORE_I18N = {
   ],
   "neke": [
    "می‌توانم در حیاط سروصدا کنم؟",
-   "نه، در حیاط هم سروصدا نکن، مادربزرگ خوابیده است."
+   "نه، در حیاط هم سروصدا نکن، درس هنوز ادامه دارد."
   ],
   "nece": [
    "روژین می‌تواند شب بیرون برود؟",
@@ -1199,7 +1199,7 @@ const MORE_I18N = {
    "نا، لەسەر ئەو کورسییە دامەنیشە، شکاوە."
   ],
   "runin": [
-   "با منداڵەکان لەسەر زەوی دابنیشن؟",
+   "لەسەر زەوی دابنیشین؟",
    "نا منداڵینە، لەسەر زەوی دامەنیشن، لەسەر کورسییەکان دابنیشن!"
   ],
   "rabe": [
@@ -1260,7 +1260,7 @@ const MORE_I18N = {
   ],
   "neke": [
    "دەتوانم لە حەوشەدا دەنگە دەنگ بکەم؟",
-   "نا، لە حەوشەشدا دەنگە دەنگ مەکە، داپیرە خەوتووە."
+   "نا، لە حەوشەشدا دەنگە دەنگ مەکە، وانەکە هێشتا بەردەوامە."
   ],
   "nece": [
    "ڕۆژین دەتوانێت شەو بچێتە دەرەوە؟",
@@ -1437,7 +1437,7 @@ const MORE_I18N = {
    "Nê, ê kursî ser romenişe, o şikîyaye yo."
   ],
   "runin": [
-   "Wa domanî erd ser ronişê?",
+   "Ma erd ser ronişê?",
    "Nê domanêno, erd ser romenişên, kursîyan ser ronişên!"
   ],
   "rabe": [
@@ -1498,7 +1498,7 @@ const MORE_I18N = {
   ],
   "neke": [
    "Ez eşkena hewş de veng bikerî?",
-   "Nê, hewş de zî veng meke, Dapîre rakewte ya."
+   "Nê, hewş de zî veng meke, ders hema dewam keno."
   ],
   "nece": [
    "Rojîn eşkena şewe şêro teber?",

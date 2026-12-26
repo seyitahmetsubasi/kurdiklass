@@ -7,7 +7,7 @@
 const MORE = {
   // Rûne, rabe!
   rune: ['Ez li ser wê kursîyê rûnim?', 'O sandalyeye oturayım mı?', 'Shall I sit on that chair?', 'Na, li wê kursîyê rûnene, ew şikestî ye.', 'Hayır, o sandalyeye oturma, o kırık.', "No, don't sit on that chair, it's broken."],
-  runin: ['Bila zarok li erdê rûnin?', 'Çocuklar yere mi otursun?', 'Should the children sit on the floor?', 'Na zarokno, li erdê rûnenin, li ser kursîyan rûnin!', 'Hayır çocuklar, yere oturmayın, sandalyelere oturun!', "No, children, don't sit on the floor, sit on the chairs!"],
+  runin: ['Em li erdê rûnin?', 'Yere mi oturalım?', 'Shall we sit on the floor?', 'Na zarokno, li erdê rûnenin, li ser kursîyan rûnin!', 'Hayır çocuklar, yere oturmayın, sandalyelere oturun!', "No, children, don't sit on the floor, sit on the chairs!"],
   rabe: ['Bila Welat jî rabe?', 'Welat da kalksın mı?', 'Should Welat get up too?', 'Na, bila ew ranebe, ew nexweş e.', 'Hayır, o kalkmasın, hasta.', "No, he shouldn't get up, he's sick."],
   were: ['Bila Mazlûm jî were vir?', 'Mazlûm da buraya gelsin mi?', 'Should Mazlûm come here too?', 'Na, bila ew neyê, ew xwarinê çêdike.', 'Hayır, o gelmesin, yemek yapıyor.', "No, he shouldn't come, he's cooking."],
   here: ['Em hemû herin dikanê?', 'Hepimiz mi dükkâna gidelim?', 'Should we all go to the shop?', 'Na, hûn hemû neçin, tenê tu here.', 'Hayır, hepiniz gitmeyin, sadece sen git.', "No, don't all of you go, only you go."],
@@ -25,7 +25,7 @@ const MORE = {
   bisekine: ['Bila Rojîn jî li vir bisekine?', 'Rojîn de burada beklesin mi?', 'Should Rojîn wait here too?', 'Na, bila ew nesekine, divê ew biçe kar.', 'Hayır, o beklemesin, işe gitmesi lazım.', "No, she shouldn't wait, she has to go to work."],
   bixwinin: ['Em bi dengekî bilind bixwînin?', 'Yüksek sesle mi okuyalım?', 'Should we read aloud?', 'Na, bi dengekî bilind nexwînin, bêdeng bixwînin.', 'Hayır, yüksek sesle okumayın, sessizce okuyun.', "No, don't read aloud, read silently."],
   // Neke!
-  neke: ['Ez dikarim li hewşê deng bikim?', 'Bahçede gürültü yapabilir miyim?', 'Can I make noise in the yard?', 'Na, li hewşê jî deng neke, Dapîr radizê.', 'Hayır, bahçede de gürültü yapma, nine uyuyor.', "No, don't make noise in the yard either, Grandma is sleeping."],
+  neke: ['Ez dikarim li hewşê deng bikim?', 'Bahçede gürültü yapabilir miyim?', 'Can I make noise in the yard?', 'Na, li hewşê jî deng neke, ders hîn didome.', 'Hayır, bahçede de gürültü yapma, ders hâlâ sürüyor.', "No, don't make noise in the yard either, the lesson is still going on."],
   nece: ['Rojîn dikare bi şev biçe derve?', 'Rojîn gece dışarı çıkabilir mi?', 'Can Rojîn go out at night?', 'Na, bila ew jî bi şev bi tenê neçe derve.', 'Hayır, o da gece tek başına dışarı çıkmasın.', "No, she shouldn't go out alone at night either."],
   nexwe: ['Ez dikarim perçeyek kek bixwim?', 'Bir dilim kek yiyebilir miyim?', 'Can I eat a piece of cake?', 'Na, îro kekê nexwe, tu nexweş î.', 'Hayır, bugün kek yeme, hastasın.', "No, don't eat cake today, you're sick."],
   neaveje: ['Ez çopê li vir bavêjim?', 'Çöpü buraya atayım mı?', 'Shall I throw the rubbish here?', 'Na, li vir neavêje, li wir sepeta çopê heye.', 'Hayır, buraya atma, orada çöp kutusu var.', "No, don't throw it here, there's a bin over there."],
