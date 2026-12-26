@@ -503,7 +503,7 @@ const UI_TRANSLATIONS = {
       'Lîstika Tîpa Kêm: Tîpa winda hilbijêre û peyvê temam bike',
     missing_letter_desc: 'Tîpa vala (_) di peyvê de bi tîpa rast dagire.',
     ferheng_search_placeholder:
-      'Peyvekê bi Kurdî, Tirkî an Îngilîzî binivîse...',
+      'Peyvekê bi Kurdî, Tirkî an Îngilizî binivîse...',
     ferheng_search_btn: 'Bigere',
     ferheng_empty_text: 'Peyvek nehat dîtin.',
     pronounce_label: 'Telaffuz',
@@ -3409,7 +3409,7 @@ const FERHENG_TEXT = {
     wordOfDay: 'Peyva rojê',
     tryThese: 'Van biceribîne',
     results: 'encam',
-    hintLine: 'Bi Kurmancî, Tirkî an Îngilîzî bigere',
+    hintLine: 'Bi Kurmancî, Tirkî an Îngilizî bigere',
     sourceCredit: 'Gelek peyv û gotinên pêşiyan ji Wîkîferhengê ne, bi lîsansa CC BY-SA 4.0.',
     formOf: '«{form}» formeke peyva {base} e.',
     backToDictionary: 'Vegere Ferhengê',

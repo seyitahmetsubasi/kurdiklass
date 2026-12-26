@@ -34,7 +34,7 @@ describe('Jiyana rojane: hevokên zêde', () => {
     expect(first.slice(24).map((e) => e.type)).toEqual(['dialogue', 'order', 'dialogue']);
   });
 
-  test('bi hemû 9 zimanan werger hene (ne wergera Îngilîzî ya paşverû)', () => {
+  test('bi hemû 9 zimanan werger hene (ne wergera Îngilizî ya paşverû)', () => {
     const en = localizeUnit(unit, 'EN').lessons[1].exercises[0].lines;
     ['TR', 'EN', 'DE', 'FR', 'IT', 'AR', 'FA', 'CKB', 'ZZA'].forEach((lang) => {
       const lu = localizeUnit(unit, lang);

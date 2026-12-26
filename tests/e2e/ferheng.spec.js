@@ -3,20 +3,20 @@ import { test, expect } from './fixtures';
 
 test('lêgerîna "pirtûk" encam dide', async ({ page }) => {
   await page.goto('/ferheng?lang=ku');
-  await page.getByPlaceholder('Peyvekê bi Kurdî, Tirkî an Îngilîzî binivîse...').fill('pirtûk');
+  await page.getByPlaceholder('Peyvekê bi Kurdî, Tirkî an Îngilizî binivîse...').fill('pirtûk');
   await expect(page.getByRole('main').getByText('pirtûk', { exact: true }).first()).toBeVisible();
   await expect(page.getByRole('main').getByText('kitap').first()).toBeVisible();
 });
 
 test('lêgerîna bi Tirkî ("kitap") jî pirtûk dibîne', async ({ page }) => {
   await page.goto('/ferheng?lang=ku');
-  await page.getByPlaceholder('Peyvekê bi Kurdî, Tirkî an Îngilîzî binivîse...').fill('kitap');
+  await page.getByPlaceholder('Peyvekê bi Kurdî, Tirkî an Îngilizî binivîse...').fill('kitap');
   await expect(page.getByRole('main').getByText('pirtûk', { exact: true }).first()).toBeVisible();
 });
 
 test('forma peyvê ("pirtûkên") peyva bingehîn nîşan dide', async ({ page }) => {
   await page.goto('/ferheng?lang=ku');
-  await page.getByPlaceholder('Peyvekê bi Kurdî, Tirkî an Îngilîzî binivîse...').fill('pirtûkên');
+  await page.getByPlaceholder('Peyvekê bi Kurdî, Tirkî an Îngilizî binivîse...').fill('pirtûkên');
   await expect(page.getByText(/«pirtûkên» formeke peyva/)).toBeVisible();
 });
 

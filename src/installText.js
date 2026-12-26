@@ -3,7 +3,7 @@
 // KU, TR û EN bi dest hatine nivîsîn; AR/FA/CKB/ZZA hîn ji aliyê axêverên zikmakî ve
 // nehatine kontrolkirin.
 // iPhone: navê bişkoka "Add to Home Screen" bi zimanê telefonê ye; li KU/ZZA/CKB
-// navên Tirkî û Îngilîzî bi hev re hatine nivîsîn.
+// navên Tirkî û Îngilizî bi hev re hatine nivîsîn.
 
 const INSTALL_TEXT = {
   KU: {

@@ -2,7 +2,7 @@
 // Ev nivîs dikevin nav SITE_TEXT (pêşgira site.), loma rêveber dikare wan biguherîne.
 // KU, TR û EN bi dest hatine nivîsîn; yên din hîn ji aliyê axêverên zikmakî ve
 // nehatine kontrolkirin. Nivîsên rêveberiyê (civat_admin_*) tenê bi KU, TR û EN in;
-// zimanên din wan bi Îngilîzî nîşan didin.
+// zimanên din wan bi Îngilizî nîşan didin.
 
 const ADMIN = {
   KU: {

@@ -95,7 +95,7 @@ describe('rêbera yekîneyan', () => {
     });
   });
 
-  test('Kurmancî: ravekirin ji Îngilîzî nayên', () => {
+  test('Kurmancî: ravekirin ji Îngilizî nayên', () => {
     const alfabe = units.find((u) => u.id === 'alfabe');
     const lu = localizeUnit(alfabe, 'KU');
     const tip = lu.guide.find((t) => t.id === 'this');
