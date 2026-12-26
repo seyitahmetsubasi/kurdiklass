@@ -49,7 +49,7 @@ const RAW = [
   { id: 'negiri', ku: 'negirî', icon: '🤗', cat: NEY, alt: ['nexwe', 'neaveje'], sentence: '___, her tişt baş e.' },
   // Daxwaz
   // Barîn û Çiyager xwendekarên bijîşkiyê ne (lîsteya 2026-12-25), lewma ev hevok ji devê Rojînê ye.
-  { id: 'dixwazim', ku: 'dixwazim', icon: '🏗️', cat: DAX, who: 'rojin', alt: ['dixwaze', 'dizanin'], sentence: 'Ez ___ bibim mîmar.' },
+  { id: 'dixwazim', ku: 'dixwazim', icon: '🎓', cat: DAX, who: 'rojin', alt: ['dixwaze', 'dizanin'], sentence: 'Ez ___ li zanîngehê bixwînim.' },
   // Tabloyê: "Rojîn ___ bibe stranbêj." Li gorî lîsteya malbatê stranbêj Roza ye (Rojîn karker e):
   // Roza stranbêj e û dixwaze bibe stranbêjeke navdar.
   { id: 'dixwaze', ku: 'dixwaze', icon: '🖋️', cat: DAX, alt: ['dixwazim', 'dizani'], sentence: 'Roza ___ bibe nivîskareke navdar.' },
@@ -61,7 +61,7 @@ const RAW = [
   { id: 'vexwim', ku: 'vexwim', icon: '🥛', cat: DAX, alt: ['bixwim', 'bigerin'], sentence: 'Ez dixwazim avê ___.' },
   { id: 'bikirim', ku: 'bikirim', icon: '🛍️', cat: DAX, alt: ['vexwim', 'bimine'], sentence: 'Ez dixwazim pirtûkeke nû ___.' },
   { id: 'hinbibim', ku: 'hîn bibim', icon: '📘', cat: DAX, who: 'ciyager', alt: ['bigerin', 'bixwim'], sentence: 'Ez dixwazim îspanyolî baş ___.' },
-  { id: 'bimine', ku: 'bimîne', icon: '🏠', cat: DAX, alt: ['bigerin', 'bibinim'], sentence: 'Dayik dixwaze Rojîn li malê ___.' },
+  { id: 'bimine', ku: 'bimîne', icon: '🏠', who: 'barin', asker: 'ciyager', cat: DAX, alt: ['bigerin', 'bibinim'], sentence: 'Dayik dixwaze Rojîn li malê ___.' },
   { id: 'bigerin', ku: 'bigerin', icon: '🚶‍♀️', cat: DAX, alt: ['bimine', 'bixwim'], sentence: 'Em dixwazin li bajêr ___.' },
   // Tabloyê "Hêvî" bi tîpa mezin e; peyv bi tîpa biçûk e, destpêka hevokê mezin dimîne.
   { id: 'hevi', ku: 'hêvî', icon: '💐', cat: DAX, alt: ['ka', 'dive'], sentence: '___ dikim tu zû baş bibî.' },
@@ -77,7 +77,7 @@ const RAW = [
   // Zanîn (zanîn, karîn)
   { id: 'dizane', ku: 'dizane', icon: '🪕', cat: ZAN, alt: ['dizani', 'dizanin'], sentence: 'Çiyager ___ li tembûrê bide.' },
   { id: 'dizani', ku: 'dizanî', icon: '📓', cat: ZAN, alt: ['dizane', 'dikarim'], sentence: 'Tu ___ bi îspanyolî binivîsî?' },
-  { id: 'nizanim', ku: 'nizanim', icon: '🏊', cat: ZAN, alt: ['nikare', 'dizane'], sentence: 'Ez ___ avjenîyê bikim.' },
+  { id: 'nizanim', ku: 'nizanim', icon: '🏊', asker: 'ciyager', cat: ZAN, alt: ['nikare', 'dizane'], sentence: 'Ez ___ avjenîyê bikim.' },
   { id: 'dizanin', ku: 'dizanin', icon: '🔢', cat: ZAN, alt: ['dikarim', 'nizanim'], sentence: 'Zarok ___ heta dehan bijmêrin.' },
   { id: 'biajom', ku: 'biajom', icon: '🚗', cat: ZAN, alt: ['bixwim', 'bigerin'], sentence: 'Ez dizanim erebeyê ___.' },
   { id: 'dikarim', ku: 'dikarim', icon: '🤝', cat: ZAN, who: 'ciyager', alt: ['dikari', 'nikare'], sentence: 'Ez ___ alîkarîya te bikim.' },

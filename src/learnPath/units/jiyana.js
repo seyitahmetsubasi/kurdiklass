@@ -332,7 +332,7 @@ const jiyana = {
         fill('dikire', ['dide', 'vedike'], 0),
         fill('dide', ['vedike', 'dikire'], 2),
         fill('vedike', ['dikire', 'dide'], 1),
-        intro('dimese', 'ciyager'),
+        intro('dimese', 'barin'),
         intro('dibeje', 'ciyager', 'night'),
         intro('cedike', 'barin'),
         fill('dimese', ['dibeje', 'cedike'], 0),
