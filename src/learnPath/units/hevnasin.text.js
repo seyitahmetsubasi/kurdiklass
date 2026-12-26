@@ -93,14 +93,14 @@ const text = {
       d2d: 'Nameyê mi Delal o. Nameyê to çi yo?',
       d3: 'Nameyê mi Barîn o.',
       d4: 'Ti kotî ra yê?',
-      d5: 'Ez Semsur ra ya. Ti senî yê?',
+      d5: 'Ez Semsûr ra ya. Ti senî yê?',
       d6: 'Ez weş a, sipas.',
       d7: 'No kam o?',
       d8: 'A malima ma ya.',
       d9: 'No çi yo?',
       d10: 'No kitabê ma yo.',
       cawa: 'Ti senî yê?',
-      amed: 'Ez Semsur ra ya.'
+      amed: 'Ez Semsûr ra ya.'
     }
   },
   CKB: {
