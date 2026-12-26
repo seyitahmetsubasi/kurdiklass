@@ -2710,13 +2710,10 @@ export default function LearnPath({
     </div>
   );
 
-  const header = (
-    <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
-      <div className="space-y-1">
-        <h2 className="text-xl sm:text-2xl font-black text-slate-900">{t.path_title}</h2>
-        <p className="text-xs sm:text-sm text-slate-600">{t.path_sub}</p>
-      </div>
-      {!wide && (
+  // Sernav û binnavê "Rêya Hînbûnê" li ser daxwaza bikarhêner hatin rakirin (2026-12-26).
+  const header = !wide && (
+    <div className="flex flex-wrap items-center justify-end gap-4 border-b border-slate-100 pb-4">
+      {(
         <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold">
           <span className="px-3 py-1.5 rounded-xl bg-orange-50 text-orange-800 border border-orange-200">
             🔥 {streakText(selectedLang, streak)}
