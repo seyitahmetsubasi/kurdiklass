@@ -72,7 +72,6 @@ test('di nav dersê de vedigere rahênana berê', async ({ page }) => {
   await page.goto('/hin-bibe?lang=ku');
   await page.getByRole('button', { name: 'Ders 1: A · B · C · Ç · D' }).click();
   const back = page.getByRole('button', { name: 'Rahênana berê' });
-  await expect(back).toBeDisabled();
   await expect(page.getByText('Agir', { exact: true }).first()).toBeVisible();
   await page.getByRole('button', { name: 'Bidomîne' }).click();
   await expect(page.getByText('Bilbil', { exact: true }).first()).toBeVisible();
@@ -119,4 +118,22 @@ test('pirsa rahênanê mifteya xwe ya taybet heye (guhertin tenê li vê rahêna
   const q = page.locator('h3[data-kk-text-key]');
   await expect(q).toHaveAttribute('data-kk-text-key', 'unit.alfabe.prompt.alfabe-1.2');
   await expect(q).toHaveText('Ev çi ye?');
+});
+
+test.describe('diyaloga destpêka dersê', () => {
+  test.use({ keepScenes: true });
+
+  test('dersa 1ê ya Alfabeyê bi diyaloga Barîn û Çiyager dest pê dike', async ({ page }) => {
+    await page.goto('/hin-bibe?lang=tr');
+    await page.getByRole('button', { name: /^Ders 1: A · B/ }).first().click();
+    const scene = page.locator('[data-kk-scene]');
+    await expect(scene).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Önceki oyun' })).toBeDisabled();
+    await expect(scene.getByText('Ev çi ye?').first()).toBeVisible();
+    await expect(scene.getByText('Ev agir e. Agir germ e.')).toBeVisible({ timeout: 10000 });
+    await expect(scene.getByText('Bu ne?').first()).toBeVisible();
+    await page.locator('[data-kk-continue]').click();
+    await expect(scene).toHaveCount(0);
+    await expect(page.getByText('Agir', { exact: true }).first()).toBeVisible();
+  });
 });

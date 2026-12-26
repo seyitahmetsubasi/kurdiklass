@@ -872,7 +872,7 @@ function StoryExercise({ ex, t }) {
     };
   }, [shown, total, round]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" data-kk-scene={ex.type === 'scene' ? '' : undefined}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-lg sm:text-xl font-black text-slate-900">{t.story_label}</h3>
         {shown >= total && !reduce && (
@@ -1489,6 +1489,7 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, daily = 
         {PASSIVE_TYPES.has(ex?.type) || status !== 'answering' ? (
           <button
             type="button"
+            data-kk-continue
             onClick={handleContinue}
             className={`w-full sm:w-auto sm:min-w-[160px] px-6 py-3 rounded-xl text-white text-sm font-extrabold border-b-4 ${
               status === 'wrong'
