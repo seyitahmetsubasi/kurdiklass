@@ -300,7 +300,7 @@ const text = {
       germtir: 'Amnan wisarî ra germêr o.',
       sartir: 'Zimistan payîzî ra serdêr o.',
       bihatir: 'Palto işligî ra vayêr o.',
-      heri: 'Rojîne wayan û birayan ra tewr pîl a.',
+      heri: 'Welat wayan û birayan ra tewr pîl o.',
       erzantirin: 'No fîstano tewr erzan o.',
       xwestirin: 'Na deyîra tewr weşe ya.',
       bastirin: 'O embazo tewr rindê mi yo.'
@@ -509,7 +509,7 @@ const text = {
       germtir: 'هاوین لە بەهار گەرمترە.',
       sartir: 'زستان لە پایز ساردترە.',
       bihatir: 'پاڵتۆ لە کراس گرانترە.',
-      heri: 'ڕۆژین لە نێو خوشک و براکاندا لە هەمووان گەورەترە.',
+      heri: 'وەلات لە نێو خوشک و براکاندا لە هەمووان گەورەترە.',
       erzantirin: 'ئەمە هەرزانترین فستانە.',
       xwestirin: 'ئەمە خۆشترین گۆرانییە.',
       bastirin: 'ئەو باشترین هاوڕێمە.'
@@ -718,7 +718,7 @@ const text = {
       germtir: 'Yaz ilkbahardan daha sıcaktır.',
       sartir: 'Kış sonbahardan daha soğuktur.',
       bihatir: 'Palto gömlekten daha pahalı.',
-      heri: 'Rojîn kardeşlerin en büyüğüdür.',
+      heri: 'Welat kardeşlerin en büyüğüdür.',
       erzantirin: 'Bu en ucuz elbise.',
       xwestirin: 'Bu en güzel şarkı.',
       bastirin: 'O benim en iyi arkadaşım.'
@@ -927,7 +927,7 @@ const text = {
       germtir: 'Summer is hotter than spring.',
       sartir: 'Winter is colder than autumn.',
       bihatir: 'The coat is more expensive than the shirt.',
-      heri: 'Rojîn is the oldest of the siblings.',
+      heri: 'Welat is the oldest of the siblings.',
       erzantirin: 'This is the cheapest dress.',
       xwestirin: 'This is the most beautiful song.',
       bastirin: 'He is my best friend.'
@@ -1136,7 +1136,7 @@ const text = {
       germtir: 'Der Sommer ist wärmer als der Frühling.',
       sartir: 'Der Winter ist kälter als der Herbst.',
       bihatir: 'Der Mantel ist teurer als das Hemd.',
-      heri: 'Rojîn ist die Älteste der Geschwister.',
+      heri: 'Welat ist der Älteste der Geschwister.',
       erzantirin: 'Das ist das billigste Kleid.',
       xwestirin: 'Das ist das schönste Lied.',
       bastirin: 'Er ist mein bester Freund.'
@@ -1345,7 +1345,7 @@ const text = {
       germtir: 'L’été est plus chaud que le printemps.',
       sartir: 'L’hiver est plus froid que l’automne.',
       bihatir: 'Le manteau est plus cher que la chemise.',
-      heri: 'Rojîn est la plus âgée des frères et sœurs.',
+      heri: 'Welat est l’aîné des frères et sœurs.',
       erzantirin: 'C’est la robe la moins chère.',
       xwestirin: 'C’est la plus belle chanson.',
       bastirin: 'C’est mon meilleur ami.'
@@ -1554,7 +1554,7 @@ const text = {
       germtir: 'L’estate è più calda della primavera.',
       sartir: 'L’inverno è più freddo dell’autunno.',
       bihatir: 'Il cappotto è più caro della camicia.',
-      heri: 'Rojîn è la più grande dei fratelli.',
+      heri: 'Welat è il più grande dei fratelli.',
       erzantirin: 'Questo è il vestito più economico.',
       xwestirin: 'Questa è la canzone più bella.',
       bastirin: 'È il mio migliore amico.'
@@ -1763,7 +1763,7 @@ const text = {
       germtir: 'الصيف أحرّ من الربيع.',
       sartir: 'الشتاء أبرد من الخريف.',
       bihatir: 'المعطف أغلى من القميص.',
-      heri: 'روجين هي الكبرى بين إخوتها.',
+      heri: 'ولات هو الأكبر بين إخوته.',
       erzantirin: 'هذا أرخص فستان.',
       xwestirin: 'هذه أجمل أغنية.',
       bastirin: 'إنه أفضل صديق لي.'
@@ -1972,7 +1972,7 @@ const text = {
       germtir: 'تابستان از بهار گرم‌تر است.',
       sartir: 'زمستان از پاییز سردتر است.',
       bihatir: 'پالتو از پیراهن گران‌تر است.',
-      heri: 'روژین از همهٔ خواهر و برادرها بزرگ‌تر است.',
+      heri: 'ولات از همهٔ خواهر و برادرها بزرگ‌تر است.',
       erzantirin: 'این ارزان‌ترین پیراهن است.',
       xwestirin: 'این قشنگ‌ترین آهنگ است.',
       bastirin: 'او بهترین دوست من است.'

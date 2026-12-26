@@ -29,8 +29,8 @@ const MORE_I18N = {
    "Nein, schließ das Fenster nicht, schließ nur die Tür."
   ],
   "veke": [
-   "Soll Rojîn auch ihr Buch öffnen?",
-   "Nein, sie soll das Buch nicht öffnen, sie schreibt."
+   "Soll Çiyager auch sein Buch öffnen?",
+   "Nein, er soll das Buch nicht öffnen, er schreibt."
   ],
   "bixwine": [
    "Soll Çiyager auch das Gedicht lesen?",
@@ -45,8 +45,8 @@ const MORE_I18N = {
    "Nein, schau nicht aufs Handy, schau an die Tafel."
   ],
   "guhdari": [
-   "Soll Welat auch dem Lehrer zuhören?",
-   "Nein, Welat hört nicht zu, er schläft."
+   "Soll der Student hinten auch der Lehrerin zuhören?",
+   "Nein, er hört nicht zu, er schläft."
   ],
   "bide": [
    "Soll ich dir auch mein Buch geben?",
@@ -267,8 +267,8 @@ const MORE_I18N = {
    "Non, ne ferme pas la fenêtre, ferme seulement la porte."
   ],
   "veke": [
-   "Rojîn doit ouvrir son livre aussi ?",
-   "Non, elle ne doit pas ouvrir le livre, elle écrit."
+   "Çiyager doit ouvrir son livre aussi ?",
+   "Non, il ne doit pas ouvrir le livre, il écrit."
   ],
   "bixwine": [
    "Çiyager doit lire le poème aussi ?",
@@ -283,8 +283,8 @@ const MORE_I18N = {
    "Non, ne regarde pas le téléphone, regarde le tableau."
   ],
   "guhdari": [
-   "Welat doit écouter le professeur aussi ?",
-   "Non, Welat n’écoute pas, il dort."
+   "L’étudiant du fond doit écouter la professeure aussi ?",
+   "Non, il n’écoute pas, il dort."
   ],
   "bide": [
    "Je te donne aussi mon livre ?",
@@ -505,7 +505,7 @@ const MORE_I18N = {
    "No, non chiudere la finestra, chiudi solo la porta."
   ],
   "veke": [
-   "Anche Rojîn deve aprire il suo libro?",
+   "Anche Çiyager deve aprire il suo libro?",
    "No, non deve aprire il libro, sta scrivendo."
   ],
   "bixwine": [
@@ -521,8 +521,8 @@ const MORE_I18N = {
    "No, non guardare il telefono, guarda la lavagna."
   ],
   "guhdari": [
-   "Anche Welat deve ascoltare l’insegnante?",
-   "No, Welat non ascolta, dorme."
+   "Anche lo studente in fondo deve ascoltare l’insegnante?",
+   "No, non ascolta, dorme."
   ],
   "bide": [
    "Ti do anche il mio libro?",
@@ -743,8 +743,8 @@ const MORE_I18N = {
    "لا، لا تغلق النافذة، أغلق الباب فقط."
   ],
   "veke": [
-   "هل تفتح روجين كتابها أيضًا؟",
-   "لا، لا ينبغي أن تفتح الكتاب، إنها تكتب."
+   "هل يفتح چياگر كتابه أيضًا؟",
+   "لا، لا ينبغي أن يفتح الكتاب، إنه يكتب."
   ],
   "bixwine": [
    "هل يقرأ چياگر القصيدة أيضًا؟",
@@ -759,8 +759,8 @@ const MORE_I18N = {
    "لا، لا تنظر إلى الهاتف، انظر إلى السبورة."
   ],
   "guhdari": [
-   "هل يستمع ولات إلى المعلم أيضًا؟",
-   "لا، ولات لا يستمع، إنه نائم."
+   "هل يستمع الطالب في الخلف إلى المعلمة أيضًا؟",
+   "لا، إنه لا يستمع، إنه نائم."
   ],
   "bide": [
    "هل أعطيك كتابي أيضًا؟",
@@ -981,7 +981,7 @@ const MORE_I18N = {
    "نه، پنجره را نبند، فقط در را ببند."
   ],
   "veke": [
-   "روژین هم کتابش را باز کند؟",
+   "چیاگر هم کتابش را باز کند؟",
    "نه، کتاب را باز نکند، دارد می‌نویسد."
   ],
   "bixwine": [
@@ -997,8 +997,8 @@ const MORE_I18N = {
    "نه، به تلفن نگاه نکن، به تخته نگاه کن."
   ],
   "guhdari": [
-   "ولات هم به معلم گوش بدهد؟",
-   "نه، ولات گوش نمی‌دهد، خوابیده است."
+   "دانشجوی ته کلاس هم به استاد گوش بدهد؟",
+   "نه، او گوش نمی‌دهد، خوابیده است."
   ],
   "bide": [
    "کتابم را هم به تو بدهم؟",
@@ -1219,7 +1219,7 @@ const MORE_I18N = {
    "نا، پەنجەرەکە دامەخە، تەنها دەرگاکە دابخە."
   ],
   "veke": [
-   "با ڕۆژینیش کتێبەکەی بکاتەوە؟",
+   "با چیاگەریش کتێبەکەی بکاتەوە؟",
    "نا، با کتێبەکە نەکاتەوە، ئەو دەنووسێت."
   ],
   "bixwine": [
@@ -1235,8 +1235,8 @@ const MORE_I18N = {
    "نا، سەیری تەلەفۆن مەکە، سەیری تەختەکە بکە."
   ],
   "guhdari": [
-   "با وەلاتیش گوێ لە مامۆستا بگرێت؟",
-   "نا، وەلات گوێ ناگرێت، ئەو خەوتووە."
+   "با خوێندکارەکەی دواوەش گوێ لە مامۆستا بگرێت؟",
+   "نا، ئەو گوێ ناگرێت، ئەو خەوتووە."
   ],
   "bide": [
    "کتێبەکەشم بدەم بە تۆ؟",
@@ -1457,8 +1457,8 @@ const MORE_I18N = {
    "Nê, pencere ramecêne, tenya ber racêne."
   ],
   "veke": [
-   "Wa Rojîn zî kitabê xo akero?",
-   "Nê, wa a kitabî amekero, a nusena."
+   "Wa Çiyager zî kitabê xo akero?",
+   "Nê, wa o kitabî amekero, o nuseno."
   ],
   "bixwine": [
    "Wa Çiyager zî şîîr biwano?",
@@ -1473,8 +1473,8 @@ const MORE_I18N = {
    "Nê, telefon ra mewnî, texte ra bewnî."
   ],
   "guhdari": [
-   "Wa Welat zî goşdarîya malimî bikero?",
-   "Nê, Welat goşdarî nêkeno, o rakewte yo."
+   "Wa wendekarê peyênî zî goşdarîya malime bikero?",
+   "Nê, o goşdarî nêkeno, o rakewte yo."
   ],
   "bide": [
    "Ez kitabê xo zî bidî to?",
