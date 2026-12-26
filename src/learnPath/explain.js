@@ -119,7 +119,7 @@ export function wrongFeedback(ex, value) {
     const mine = String(value).trim();
     if (!mine) return null;
     const key = normTyped(mine);
-    if (ex.mode === 'sentence') {
+    if (ex.mode === 'sentence' || ex.mode === 'transform') {
       const words = normTyped(mine).split(' ').filter(Boolean);
       const marked = markInOrder(
         words.map(foldTyped),

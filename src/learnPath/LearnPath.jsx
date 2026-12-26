@@ -28,6 +28,7 @@ import { characterName, getLearnTexts, localizeUnit } from './i18n';
 import { currentLessonIdsFor, focusAfterLesson } from './pathNav';
 import { streakText } from '../plural';
 import { wrongFeedback } from './explain';
+import { QAD_HEADINGS, qadCount, qadExercises, qadText } from './qad';
 import { checkTyped, deleteAt, insertAt } from './typed';
 import KurdishKeys from '../KurdishKeys';
 import {
@@ -616,7 +617,7 @@ function TypeExercise({ ex, value, setValue, locked, onSubmit, t }) {
     const [a, b] = selRange();
     applyEdit(deleteAt(text, a, b));
   };
-  const sentence = ex.mode === 'sentence';
+  const sentence = ex.mode === 'sentence' || ex.mode === 'transform';
   const Field = sentence ? 'textarea' : 'input';
   return (
     <div className="space-y-4" data-type-exercise={ex.mode}>
@@ -634,6 +635,17 @@ function TypeExercise({ ex, value, setValue, locked, onSubmit, t }) {
               <bdi>{ex.text}</bdi>
             </div>
           </div>
+        </div>
+      )}
+      {ex.mode === 'transform' && (
+        <div className="space-y-3" data-qad-given>
+          <div className="px-4 py-3 rounded-2xl bg-white border-2 border-slate-200 text-xl font-black text-slate-900" dir="ltr" lang="ku">
+            <bdi>{ex.text}</bdi>
+          </div>
+          <p className="text-xs font-bold text-slate-500">{ex.hint}</p>
+          {locked && ex.translation && (
+            <p className="text-sm font-bold text-slate-500">{ex.translation}</p>
+          )}
         </div>
       )}
       {ex.mode === 'blank' && (
@@ -2088,6 +2100,84 @@ function UnitPoster({ poster, t, canStart, onStart }) {
   );
 }
 
+// ---------- Qad (meydana rahênanan, Kurdizan) ----------
+// Pênc sernivîs (navên Seyit Ahmet); yên amade unîteyan nîşan didin.
+// Unîteyek piştî ku hemû dersên wê qediyan vedibe; rêveber hemûyan vedike.
+function QadCard({ units, done, isAdmin, t, qad, onStart }) {
+  const [open, setOpen] = useState(null);
+  const unitDone = (u) => u.lessons.every((l) => done[l.id]);
+  return (
+    <div data-qad-card className="rounded-2xl border-2 border-brand-200 bg-white p-4 sm:p-5 space-y-3">
+      <div>
+        <div className="text-xl font-black text-brand-800">Qad</div>
+        <p className="text-sm font-bold text-slate-600">{qad.sub}</p>
+      </div>
+      <div className="space-y-2">
+        {QAD_HEADINGS.map((h) => {
+          const isOpen = open === h.id;
+          const gloss = qad.gloss[h.id];
+          return (
+            <div key={h.id} data-qad-heading={h.id} className="rounded-xl border border-slate-200">
+              <button
+                type="button"
+                disabled={!h.ready}
+                onClick={() => setOpen(isOpen ? null : h.id)}
+                className={`w-full px-3 py-2.5 flex items-center justify-between gap-2 text-left ${
+                  h.ready ? 'hover:bg-slate-50' : 'opacity-60 cursor-default'
+                }`}
+              >
+                <span>
+                  <span className="font-black text-slate-900" lang="ku">{h.ku}</span>
+                  {gloss ? <span className="ml-2 text-xs font-bold text-slate-500">{gloss}</span> : null}
+                </span>
+                {h.ready ? (
+                  <span className="text-slate-400 font-black">{isOpen ? '−' : '+'}</span>
+                ) : (
+                  <span className="text-[11px] font-black uppercase text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5">
+                    {qad.soon}
+                  </span>
+                )}
+              </button>
+              {isOpen && (
+                <div className="px-3 pb-3 space-y-2">
+                  <p className="text-xs font-bold text-slate-500">{qad.locked}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {units.map((u) => {
+                      const n = qadCount(u.id, h.id);
+                      if (!n) return null;
+                      const openUnit = isAdmin || unitDone(u);
+                      return (
+                        <button
+                          key={u.id}
+                          type="button"
+                          data-qad-unit={u.id}
+                          disabled={!openUnit}
+                          onClick={() => onStart(h.id, u.id)}
+                          className={`px-3 py-2 rounded-xl border-2 border-b-4 text-sm font-black text-left ${
+                            openUnit
+                              ? 'bg-brand-50 border-brand-300 text-brand-800 hover:bg-brand-100'
+                              : 'bg-slate-50 border-slate-200 text-slate-400'
+                          }`}
+                        >
+                          {!openUnit && <Lock className="inline w-3.5 h-3.5 mr-1 -mt-0.5" />}
+                          <bdi>{unitLabel(u.id, u.title, t.unit)}</bdi>
+                          <span className="block text-[11px] font-bold opacity-80">
+                            {qad.count.replace('{n}', String(n))}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export default function LearnPath({
   selectedLang = 'KU',
   ui = {},
@@ -2259,7 +2349,7 @@ export default function LearnPath({
     const results = lessonWordResults(exercises, new Set(missed));
     const day = localDay();
     const update = (p) => {
-      let next = active.review ? p : markLessonDone(p, active.lessonId, mistakes);
+      let next = active.review || active.qad ? p : markLessonDone(p, active.lessonId, mistakes);
       if (active.practice) next = gainHeart(next);
       next = addDailyXp(next, xp, day);
       return {
@@ -2271,7 +2361,7 @@ export default function LearnPath({
     if (typeof onAwardXp === 'function') onAwardXp(xp);
     if (typeof onDailyActivity === 'function') onDailyActivity();
     // Dersek: vegere rêyê li ber dersa din (xwendekar bi xwe dest pê dike).
-    if (!active.review) {
+    if (!active.review && !active.qad) {
       const focusId = focusAfterLesson({
         units,
         progress: update(progress),
@@ -2286,11 +2376,11 @@ export default function LearnPath({
 
   // Derketina ji dersê: vegere rêyê li ber heman dersê.
   const exitLesson = () => {
-    if (active && !active.review) focusLessonRef.current = active.lessonId;
+    if (active && !active.review && !active.qad) focusLessonRef.current = active.lessonId;
     setActive(null);
   };
 
-  const activeUnit = active && !active.review && units.find((u) => u.id === active.unitId);
+  const activeUnit = active && !active.review && !active.qad && units.find((u) => u.id === active.unitId);
   const activeLesson = activeUnit && activeUnit.lessons.find((l) => l.id === active.lessonId);
   // Dersa dubarekirinê bi zimanê niha ji referansan tê avakirin.
   const reviewLesson = useMemo(() => {
@@ -2300,6 +2390,23 @@ export default function LearnPath({
       .filter(Boolean);
     return { id: REVIEW_LESSON_ID, title: t.review_title, icon: '🔁', exercises };
   }, [active, lessonById, t.review_title]);
+  // Qad: rahênanên unîteyekê (Hevokê ava bike / Hevokê veguherîne).
+  const qad = useMemo(() => qadText(selectedLang), [selectedLang]);
+  const qadLesson = useMemo(() => {
+    if (!active?.qad) return null;
+    const u = units.find((x) => x.id === active.unitId);
+    const head = QAD_HEADINGS.find((h) => h.id === active.qad);
+    return {
+      id: `qad-${active.qad}-${active.unitId}`,
+      title: `${head ? head.ku : ''} · ${u ? unitLabel(u.id, u.title, t.unit) : ''}`,
+      icon: '🧩',
+      exercises: qadExercises(active.unitId, active.qad, selectedLang)
+    };
+  }, [active, units, selectedLang, t.unit]);
+  const startQad = (kind, unitId) => {
+    setHighlightId(null);
+    setActive({ qad: kind, unitId, practice: true });
+  };
 
   const nextHeartIn = msUntilNextHeart(progress, now);
 
@@ -2369,7 +2476,22 @@ export default function LearnPath({
   };
 
   const lessonPlayerView =
-    active?.review && reviewLesson && reviewLesson.exercises.length ? (
+    active?.qad && qadLesson && qadLesson.exercises.length ? (
+      <LessonScreen label={`Qad · ${qadLesson.title}`}>
+      <LessonPlayer
+        key={`${qadLesson.id}-${selectedLang}`}
+        unit={{ id: active.unitId, title: 'Qad' }}
+        lesson={qadLesson}
+        practice
+        hearts={progress.hearts}
+        daily={{ before: dailyXp(progress, today), goal: dailyGoal(progress) }}
+        t={t}
+        onLoseHeart={handleLoseHeart}
+        onExit={() => setActive(null)}
+        onFinish={handleFinish}
+      />
+      </LessonScreen>
+    ) : active?.review && reviewLesson && reviewLesson.exercises.length ? (
       <LessonScreen label={t.review_title}>
       <LessonPlayer
         key={`${REVIEW_LESSON_ID}-${selectedLang}`}
@@ -2431,6 +2553,14 @@ export default function LearnPath({
           🔓 {t.admin_note}
         </p>
       )}
+      <QadCard
+        units={units}
+        done={progress.done}
+        isAdmin={isAdmin}
+        t={t}
+        qad={qad}
+        onStart={startQad}
+      />
       {units.map((unit, unitIdx) => {
         const doneCount = unit.lessons.filter((l) => progress.done[l.id]).length;
         const unitDone = doneCount === unit.lessons.length;
