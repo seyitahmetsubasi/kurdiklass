@@ -485,7 +485,7 @@ const jiyana = {
         fill('carsem', ['dusem', 'pencsem'], 1),
         intro('pencsem', 'ciyager'),
         intro('ini', 'barin'),
-        intro('semi', 'ciyager'),
+        intro('semi', 'barin'),
         intro('yeksem', 'barin'),
         fill('pencsem', ['ini', 'semi'], 0),
         fill('ini', ['semi', 'pencsem'], 2),

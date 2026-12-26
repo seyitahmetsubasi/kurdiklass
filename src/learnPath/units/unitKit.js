@@ -42,7 +42,7 @@ const norm = (s) => String(s).toLocaleLowerCase('tr').replace(/[.,!?;:"“”]/g
 
 export function makeKit(rawWords) {
   const words = rawWords.map((w) => ({ parts: syllables(w.ku), ...w }));
-  const isKitField = (k) => ['cat', 'alt', 'confuse', 'who', 'tone', 'full'].includes(k);
+  const isKitField = (k) => ['cat', 'alt', 'confuse', 'who', 'asker', 'tone', 'full'].includes(k);
   const byId = new Map(words.map((w) => [w.id, w]));
   if (byId.size !== words.length) throw new Error('id dubare');
 
@@ -160,7 +160,10 @@ export function makeKit(rawWords) {
     for (let i = 0; i < ids.length; i += 3) {
       const chunk = ids.slice(i, i + 3);
       chunk.forEach((w) => {
-        ex.push(intro(w, speakerFor(w, speakers, n), byId.get(w).tone || tone));
+        const e = intro(w, speakerFor(w, speakers, n), byId.get(w).tone || tone);
+        // asker: kesê ku pirsa zêde dike, mînak firoşkar (Seyit Ahmet, 2026-12-26).
+        if (byId.get(w).asker) e.asker = byId.get(w).asker;
+        ex.push(e);
         n += 1;
       });
       const first = chunk[0];
