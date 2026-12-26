@@ -44,7 +44,7 @@ const SHEET = [
   ['Adar', 'Newroz di meha ___ê de ye.'],
   ['Sibat', '___ meha duyem a salê ye.'],
   ['kêm', 'Saet pênc ___ çaryek e.'],
-  ['zû', 'Rojîn her roj ___ radibe.']
+  ['zû', 'Dapîr her roj ___ radibe.'] // Rojîn roja yekşemê zû ranabe (2026-12-26)
 ];
 
 const MONTHS = ['Adar', 'Nîsan', 'Gulan', 'Pûşper', 'Tîrmeh', 'Tebax', 'Îlon', 'Cotmeh', 'Mijdar', 'Berfanbar', 'Rêbendan', 'Sibat'];

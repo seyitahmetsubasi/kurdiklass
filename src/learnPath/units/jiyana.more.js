@@ -18,7 +18,7 @@ const MORE = {
   xwarin: ['Tu firavînê li malê dixwî?', 'Öğle yemeğini evde mi yiyorsun?', 'Do you eat lunch at home?', 'Na, ez firavînê li malê naxwim.', 'Hayır, öğle yemeğini evde yemiyorum.', "No, I don't eat lunch at home."],
   vexwarin: ['Tu qehweyê vedixwî?', 'Kahve içiyor musun?', 'Do you drink coffee?', 'Na, ez qehweyê venaxwim.', 'Hayır, kahve içmiyorum.', "No, I don't drink coffee."],
   // Sibeha min
-  radibim: ['Tu roja yekşemê jî zû radibî?', 'Pazar günü de erken mi kalkıyorsun?', 'Do you get up early on Sunday too?', 'Na, roja yekşemê ez zû ranabim.', 'Hayır, pazar günü erken kalkmıyorum.', "No, I don't get up early on Sunday."],
+  radibim: ['Tu her sibeh saet di heftan de radibî?', 'Her sabah saat yedide mi kalkıyorsun?', 'Do you get up at seven every morning?', 'Na, ez saet di heftan de ranabim, ez saet di şeşan de radibim.', 'Hayır, saat yedide kalkmıyorum, saat altıda kalkıyorum.', "No, I don't get up at seven, I get up at six."],
   diso: ['Tu jî sibehê serçavên xwe dişoyî?', 'Sen de sabah yüzünü yıkıyor musun?', 'Do you wash your face in the morning too?', 'Na, ez sibehê naşom, ez êvarê dişom.', 'Hayır, sabah yıkamıyorum, akşam yıkıyorum.', "No, I don't wash it in the morning, I wash it in the evening."],
   dixwe: ['Tu jî taştê dixwî?', 'Sen de kahvaltı ediyor musun?', 'Do you have breakfast too?', 'Na, ez taştê naxwim, tenê çayê vedixwim.', 'Hayır, kahvaltı etmiyorum, sadece çay içiyorum.', "No, I don't have breakfast, I only drink tea."],
   vedixwe: ['Dapîr qehweyê jî vedixwe?', 'Nine kahve de içiyor mu?', 'Does Grandma drink coffee too?', 'Na, ew qehweyê venaxwe.', 'Hayır, kahve içmiyor.', "No, she doesn't drink coffee."],
@@ -122,11 +122,11 @@ const MORE = {
   niv: ['Saet sê û nîv e?', 'Saat üç buçuk mu?', 'Is it half past three?', 'Na, saet ne sê û nîv e, du û nîv e.', 'Hayır, saat üç buçuk değil, iki buçuk.', "No, it isn't half past three, it's half past two."],
   caryek: ['Saet pênc û çaryek e?', 'Saat beşi çeyrek mi geçiyor?', 'Is it a quarter past five?', 'Na, saet ne pênc û çaryek e, çar û çaryek e.', 'Hayır, saat beşi çeyrek geçmiyor, dördü çeyrek geçiyor.', "No, it isn't a quarter past five, it's a quarter past four."],
   kem: ['Saet şeş kêm çaryek e?', "Saat altıya çeyrek mi var?", 'Is it a quarter to six?', 'Na, saet ne şeş kêm çaryek e, pênc kêm çaryek e.', "Hayır, altıya çeyrek yok, beşe çeyrek var.", "No, it isn't a quarter to six, it's a quarter to five."],
-  heftan: ['Tu saet di heftan de radibî?', 'Saat yedide mi kalkıyorsun?', 'Do you get up at seven?', 'Na, ez saet di heftan de ranabim, di şeşan de radibim.', 'Hayır, saat yedide kalkmıyorum, altıda kalkıyorum.', "No, I don't get up at seven, I get up at six."],
+  heftan: ['Tu saet di şeşan de radibî?', 'Saat altıda mı kalkıyorsun?', 'Do you get up at six?', 'Na, ez saet di şeşan de ranabim, di heftan de radibim.', 'Hayır, saat altıda kalkmıyorum, yedide kalkıyorum.', "No, I don't get up at six, I get up at seven."],
   dozdehan: ['Tu saet di yekê de firavînê dixwî?', 'Öğle yemeğini saat birde mi yiyorsun?', 'Do you eat lunch at one?', 'Na, ez saet di yekê de firavînê naxwim.', 'Hayır, öğle yemeğini saat birde yemiyorum.', "No, I don't eat lunch at one."],
   deqe: ['Saetek sî deqe ye?', 'Bir saat otuz dakika mı?', 'Is an hour thirty minutes?', 'Na, saetek ne sî deqe ye, şêst deqe ye.', 'Hayır, bir saat otuz dakika değil, altmış dakika.', "No, an hour isn't thirty minutes, it's sixty minutes."],
   dereng: ['Tu jî dereng têyî?', 'Sen de geç mi geliyorsun?', 'Are you coming late too?', 'Na, ez dereng nayêm.', 'Hayır, geç gelmiyorum.', "No, I'm not coming late."],
-  zu: ['Rojîn bi şev zû radikeve?', 'Rojîn gece erken mi yatıyor?', 'Does Rojîn go to bed early at night?', 'Na, ew bi şev zû ranakeve.', 'Hayır, gece erken yatmıyor.', "No, she doesn't go to bed early at night."]
+  zu: ['Dapîr bi şev dereng radikeve?', 'Nine gece geç mi yatıyor?', 'Does Grandma go to bed late at night?', 'Na, ew bi şev dereng ranakeve, zû radikeve.', 'Hayır, gece geç yatmıyor, erken yatıyor.', "No, she doesn't go to bed late at night, she goes to bed early."]
 };
 
 export default MORE;

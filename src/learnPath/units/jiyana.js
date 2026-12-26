@@ -154,7 +154,7 @@ const W = [
   ['dozdehan', 'dozdehan', ['doz', 'de', 'han'], '🕛', 'Ez saet di ___ de firavînê dixwim.'],
   ['deqe', 'deqe', ['de', 'qe'], '⏱️', 'Saetek şêst ___ ye.'],
   ['dereng', 'dereng', ['de', 'reng'], '🚌', 'Otobûs ___ tê.'],
-  ['zu', 'zû', ['zû'], '🌅', 'Rojîn her roj ___ radibe.']
+  ['zu', 'zû', ['zû'], '🌅', 'Dapîr her roj ___ radibe.']
 ];
 
 const words = W.map(([id, ku, parts, icon, sentence, example]) => {
@@ -612,7 +612,7 @@ const jiyana = {
         fill('niv', ['caryek', 'cend'], 0),
         fill('caryek', ['kem', 'niv'], 2),
         fill('kem', ['niv', 'caryek'], 1),
-        intro('heftan', 'barin', 'morning'),
+        intro('heftan', 'ciyager', 'morning'),
         intro('dozdehan', 'ciyager'),
         intro('deqe', 'barin'),
         fill('heftan', ['dozdehan', 'deqe'], 0),

@@ -44,8 +44,8 @@ const MORE_I18N = {
    "Nein, ich trinke keinen Kaffee."
   ],
   "radibim": [
-   "Stehst du auch am Sonntag früh auf?",
-   "Nein, am Sonntag stehe ich nicht früh auf."
+   "Stehst du jeden Morgen um sieben Uhr auf?",
+   "Nein, ich stehe nicht um sieben Uhr auf, ich stehe um sechs Uhr auf."
   ],
   "diso": [
    "Wäschst du dir auch morgens das Gesicht?",
@@ -416,8 +416,8 @@ const MORE_I18N = {
    "Nein, es ist nicht Viertel vor sechs, es ist Viertel vor fünf."
   ],
   "heftan": [
-   "Stehst du um sieben Uhr auf?",
-   "Nein, ich stehe nicht um sieben Uhr auf, ich stehe um sechs Uhr auf."
+   "Stehst du um sechs Uhr auf?",
+   "Nein, ich stehe nicht um sechs Uhr auf, ich stehe um sieben Uhr auf."
   ],
   "dozdehan": [
    "Isst du um ein Uhr zu Mittag?",
@@ -432,8 +432,8 @@ const MORE_I18N = {
    "Nein, ich komme nicht spät."
   ],
   "zu": [
-   "Geht Rojîn abends früh ins Bett?",
-   "Nein, sie geht abends nicht früh ins Bett."
+   "Geht Oma abends spät ins Bett?",
+   "Nein, sie geht abends nicht spät ins Bett, sie geht früh ins Bett."
   ]
  },
  "FR": {
@@ -478,8 +478,8 @@ const MORE_I18N = {
    "Non, je ne bois pas de café."
   ],
   "radibim": [
-   "Tu te lèves tôt le dimanche aussi ?",
-   "Non, le dimanche, je ne me lève pas tôt."
+   "Tu te lèves à sept heures tous les matins ?",
+   "Non, je ne me lève pas à sept heures, je me lève à six heures."
   ],
   "diso": [
    "Toi aussi, tu te laves le visage le matin ?",
@@ -850,8 +850,8 @@ const MORE_I18N = {
    "Non, il n’est pas six heures moins le quart, il est cinq heures moins le quart."
   ],
   "heftan": [
-   "Tu te lèves à sept heures ?",
-   "Non, je ne me lève pas à sept heures, je me lève à six heures."
+   "Tu te lèves à six heures ?",
+   "Non, je ne me lève pas à six heures, je me lève à sept heures."
   ],
   "dozdehan": [
    "Tu déjeunes à une heure ?",
@@ -866,8 +866,8 @@ const MORE_I18N = {
    "Non, je ne viens pas tard."
   ],
   "zu": [
-   "Rojîn se couche tôt le soir ?",
-   "Non, elle ne se couche pas tôt le soir."
+   "Mamie se couche tard le soir ?",
+   "Non, elle ne se couche pas tard le soir, elle se couche tôt."
   ]
  },
  "IT": {
@@ -912,8 +912,8 @@ const MORE_I18N = {
    "No, non bevo il caffè."
   ],
   "radibim": [
-   "Ti alzi presto anche la domenica?",
-   "No, la domenica non mi alzo presto."
+   "Ti alzi alle sette ogni mattina?",
+   "No, non mi alzo alle sette, mi alzo alle sei."
   ],
   "diso": [
    "Anche tu ti lavi il viso la mattina?",
@@ -1284,8 +1284,8 @@ const MORE_I18N = {
    "No, non sono le sei meno un quarto, sono le cinque meno un quarto."
   ],
   "heftan": [
-   "Ti alzi alle sette?",
-   "No, non mi alzo alle sette, mi alzo alle sei."
+   "Ti alzi alle sei?",
+   "No, non mi alzo alle sei, mi alzo alle sette."
   ],
   "dozdehan": [
    "Pranzi all’una?",
@@ -1300,8 +1300,8 @@ const MORE_I18N = {
    "No, non arrivo tardi."
   ],
   "zu": [
-   "Rojîn la sera va a letto presto?",
-   "No, la sera non va a letto presto."
+   "La nonna la sera va a letto tardi?",
+   "No, la sera non va a letto tardi, va a letto presto."
   ]
  },
  "AR": {
@@ -1346,8 +1346,8 @@ const MORE_I18N = {
    "لا، لا أشرب القهوة."
   ],
   "radibim": [
-   "هل تستيقظ مبكرًا يوم الأحد أيضًا؟",
-   "لا، لا أستيقظ مبكرًا يوم الأحد."
+   "هل تستيقظ كل صباح في الساعة السابعة؟",
+   "لا، لا أستيقظ في الساعة السابعة، أستيقظ في الساعة السادسة."
   ],
   "diso": [
    "هل تغسل وجهك في الصباح أيضًا؟",
@@ -1718,8 +1718,8 @@ const MORE_I18N = {
    "لا، ليست السادسة إلا ربعًا، إنها الخامسة إلا ربعًا."
   ],
   "heftan": [
-   "هل تستيقظ في الساعة السابعة؟",
-   "لا، لا أستيقظ في الساعة السابعة، أستيقظ في الساعة السادسة."
+   "هل تستيقظ في الساعة السادسة؟",
+   "لا، لا أستيقظ في الساعة السادسة، أستيقظ في الساعة السابعة."
   ],
   "dozdehan": [
    "هل تتناول الغداء في الساعة الواحدة؟",
@@ -1734,8 +1734,8 @@ const MORE_I18N = {
    "لا، لا آتي متأخرًا."
   ],
   "zu": [
-   "هل تنام روجين مبكرًا في الليل؟",
-   "لا، هي لا تنام مبكرًا في الليل."
+   "هل تنام الجدة متأخرة في الليل؟",
+   "لا، هي لا تنام متأخرة في الليل، تنام مبكرًا."
   ]
  },
  "FA": {
@@ -1780,8 +1780,8 @@ const MORE_I18N = {
    "نه، قهوه نمی‌نوشم."
   ],
   "radibim": [
-   "یکشنبه‌ها هم زود بیدار می‌شوی؟",
-   "نه، یکشنبه‌ها زود بیدار نمی‌شوم."
+   "هر صبح ساعت هفت بیدار می‌شوی؟",
+   "نه، ساعت هفت بیدار نمی‌شوم، ساعت شش بیدار می‌شوم."
   ],
   "diso": [
    "تو هم صبح صورتت را می‌شویی؟",
@@ -2152,8 +2152,8 @@ const MORE_I18N = {
    "نه، ساعت یک ربع به شش نیست، یک ربع به پنج است."
   ],
   "heftan": [
-   "ساعت هفت بیدار می‌شوی؟",
-   "نه، ساعت هفت بیدار نمی‌شوم، ساعت شش بیدار می‌شوم."
+   "ساعت شش بیدار می‌شوی؟",
+   "نه، ساعت شش بیدار نمی‌شوم، ساعت هفت بیدار می‌شوم."
   ],
   "dozdehan": [
    "ساعت یک ناهار می‌خوری؟",
@@ -2168,8 +2168,8 @@ const MORE_I18N = {
    "نه، دیر نمی‌آیم."
   ],
   "zu": [
-   "روژین شب‌ها زود می‌خوابد؟",
-   "نه، او شب‌ها زود نمی‌خوابد."
+   "مادربزرگ شب‌ها دیر می‌خوابد؟",
+   "نه، او شب‌ها دیر نمی‌خوابد، زود می‌خوابد."
   ]
  },
  "CKB": {
@@ -2214,8 +2214,8 @@ const MORE_I18N = {
    "نا، من قاوە ناخۆمەوە."
   ],
   "radibim": [
-   "تۆ ڕۆژی یەکشەممەش زوو هەڵدەستیت؟",
-   "نا، ڕۆژی یەکشەممە زوو هەڵناستم."
+   "تۆ هەموو بەیانییەک کاتژمێر حەوت هەڵدەستیت؟",
+   "نا، من کاتژمێر حەوت هەڵناستم، کاتژمێر شەش هەڵدەستم."
   ],
   "diso": [
    "تۆش بەیانیان دەموچاوت دەشۆیت؟",
@@ -2586,8 +2586,8 @@ const MORE_I18N = {
    "نا، کاتژمێر شەش چارەک کەم نییە، پێنج چارەک کەمە."
   ],
   "heftan": [
-   "تۆ کاتژمێر حەوت هەڵدەستیت؟",
-   "نا، من کاتژمێر حەوت هەڵناستم، کاتژمێر شەش هەڵدەستم."
+   "تۆ کاتژمێر شەش هەڵدەستیت؟",
+   "نا، من کاتژمێر شەش هەڵناستم، کاتژمێر حەوت هەڵدەستم."
   ],
   "dozdehan": [
    "تۆ کاتژمێر یەک نانی نیوەڕۆ دەخۆیت؟",
@@ -2602,8 +2602,8 @@ const MORE_I18N = {
    "نا، من درەنگ نایەم."
   ],
   "zu": [
-   "ڕۆژین شەوان زوو دەخەوێت؟",
-   "نا، ئەو شەوان زوو ناخەوێت."
+   "داپیرە شەوان درەنگ دەخەوێت؟",
+   "نا، ئەو شەوان درەنگ ناخەوێت، زوو دەخەوێت."
   ]
  },
  "ZZA": {
@@ -2648,8 +2648,8 @@ const MORE_I18N = {
    "Nê, ez qehwe nêşimena."
   ],
   "radibim": [
-   "Ti rocê bazarî zî rew wirzena?",
-   "Nê, rocê bazarî ez rew nêwirzena."
+   "Ti her sibay saet hewtan de wirzena?",
+   "Nê, ez saet hewtan de nêwirzena, saet şeşan de wirzena."
   ],
   "diso": [
    "Ti zî sodir çimû verê xo şuwena?",
@@ -3020,8 +3020,8 @@ const MORE_I18N = {
    "Nê, saet şeş kêm çeyrek nîya, panc kêm çeyrek a."
   ],
   "heftan": [
-   "Ti saet hewtan de wirzena?",
-   "Nê, ez saet hewtan de nêwirzena, şeşan de wirzena."
+   "Ti saet şeşan de wirzena?",
+   "Nê, ez saet şeşan de nêwirzena, hewtan de wirzena."
   ],
   "dozdehan": [
    "Ti saet yewe de şiwane wena?",
@@ -3036,8 +3036,8 @@ const MORE_I18N = {
    "Nê, ez dereng nêyena."
   ],
   "zu": [
-   "Rojîne şewe rew rakewena?",
-   "Nê, a şewe rew ranêkewena."
+   "Dapîre şewe erey rakewena?",
+   "Nê, a şewe erey ranêkewena, rew rakewena."
   ]
  }
 };

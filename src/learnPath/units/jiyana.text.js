@@ -384,7 +384,7 @@ const text = {
       dozdehan: 'Ez saet desudidan de şiwane wena.',
       deqe: 'Yew saet şeştî deqîqayî yo.',
       dereng: 'Otobus dereng yeno.',
-      zu: 'Rojîne her roj rew wirzena.'
+      zu: 'Dapîre her roj rew wirzena.'
     },
     lines: {
       d1: 'Sodir xeyr Barîn! Saet çend a?',
@@ -644,7 +644,7 @@ const text = {
       dozdehan: 'من کاتژمێر دوازدە نانی نیوەڕۆ دەخۆم.',
       deqe: 'کاتژمێرێک شەست خولەکە.',
       dereng: 'پاسەکە درەنگ دێت.',
-      zu: 'ڕۆژین هەموو ڕۆژێک زوو هەڵدەستێت.'
+      zu: 'داپیرە هەموو ڕۆژێک زوو هەڵدەستێت.'
     },
     lines: {
       d1: 'بەیانیت باش بارین! کاتژمێر چەندە؟',
@@ -904,7 +904,7 @@ const text = {
       dozdehan: 'Saat on ikide öğle yemeği yerim.',
       deqe: 'Bir saat altmış dakikadır.',
       dereng: 'Otobüs geç geliyor.',
-      zu: 'Rojîn her gün erken kalkar.'
+      zu: 'Nine her gün erken kalkar.'
     },
     lines: {
       d1: 'Günaydın Barîn! Saat kaç?',
@@ -1164,7 +1164,7 @@ const text = {
       dozdehan: 'I have lunch at twelve.',
       deqe: 'An hour is sixty minutes.',
       dereng: 'The bus is late.',
-      zu: 'Rojîn gets up early every day.'
+      zu: 'Grandma gets up early every day.'
     },
     lines: {
       d1: 'Good morning, Barîn! What time is it?',
@@ -1424,7 +1424,7 @@ const text = {
       dozdehan: 'Ich esse um zwölf zu Mittag.',
       deqe: 'Eine Stunde hat sechzig Minuten.',
       dereng: 'Der Bus kommt spät.',
-      zu: 'Rojîn steht jeden Tag früh auf.'
+      zu: 'Oma steht jeden Tag früh auf.'
     },
     lines: {
       d1: 'Guten Morgen, Barîn! Wie spät ist es?',
@@ -1684,7 +1684,7 @@ const text = {
       dozdehan: 'Je déjeune à midi.',
       deqe: 'Une heure a soixante minutes.',
       dereng: 'Le bus est en retard.',
-      zu: 'Rojîn se lève tôt tous les jours.'
+      zu: 'Mamie se lève tôt tous les jours.'
     },
     lines: {
       d1: 'Bonjour Barîn ! Quelle heure est-il ?',
@@ -1944,7 +1944,7 @@ const text = {
       dozdehan: 'Pranzo alle dodici.',
       deqe: 'Un’ora ha sessanta minuti.',
       dereng: 'L’autobus arriva in ritardo.',
-      zu: 'Rojîn si alza presto ogni giorno.'
+      zu: 'La nonna si alza presto ogni giorno.'
     },
     lines: {
       d1: 'Buongiorno, Barîn! Che ore sono?',
@@ -2204,7 +2204,7 @@ const text = {
       dozdehan: 'أتناول الغداء في الساعة الثانية عشرة.',
       deqe: 'الساعة ستون دقيقة.',
       dereng: 'الحافلة تتأخر.',
-      zu: 'روجين تستيقظ مبكرًا كل يوم.'
+      zu: 'الجدة تستيقظ مبكرًا كل يوم.'
     },
     lines: {
       d1: 'صباح الخير يا بارين! كم الساعة؟',
@@ -2464,7 +2464,7 @@ const text = {
       dozdehan: 'ساعت دوازده ناهار می‌خورم.',
       deqe: 'یک ساعت شصت دقیقه است.',
       dereng: 'اتوبوس دیر می‌آید.',
-      zu: 'روژین هر روز زود بیدار می‌شود.'
+      zu: 'مادربزرگ هر روز زود بیدار می‌شود.'
     },
     lines: {
       d1: 'صبح بخیر بارین! ساعت چند است؟',
