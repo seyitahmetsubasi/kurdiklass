@@ -188,7 +188,8 @@ describe('dengê cihekî (tenê li vî cihî)', () => {
     // Hevokên zêde yên unîteyên din (2026-12-24, moreKit): 442 nivîsên nû.
     // Hevnasîn (2026-12-25): rêza Çiyager a naskirinê bû ya Delalê, hejmar wek xwe ye.
     // Rastnivîs (2026-12-25): "î" berî "y" dimîne (kursîyê…), 3 nivîs bûn yek.
-    expect(total).toBe(1613);
+    // Peyva "qelem" derket, her tim "pênûs" (2026-12-26): 4 nivîs kêm bûn.
+    expect(total).toBe(1609);
   });
 
   test('dengê cihê tenê li wî cihî lê dide; cihên din dengê hevpar lê didin', () => {

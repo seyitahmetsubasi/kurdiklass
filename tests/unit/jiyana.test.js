@@ -77,7 +77,7 @@ describe('UNÎTE Jiyana rojane', () => {
       expect(w, ku).toBeTruthy();
       expect(w.sentence, ku).toBe(sentence);
     });
-    expect(unit.words.filter((w) => w.sentence)).toHaveLength(99);
+    expect(unit.words.filter((w) => w.sentence)).toHaveLength(98); // "qelem" derket (2026-12-26)
     MONTHS.concat(DAY_PARTS).forEach((ku) => expect(unit.words.some((w) => w.ku === ku), ku).toBe(true));
   });
 

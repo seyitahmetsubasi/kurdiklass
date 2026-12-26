@@ -25,8 +25,8 @@ const MORE_I18N = {
    "Nein, nicht sechs, es gibt fünf Stühle."
   ],
   "ses": [
-   "Gibt es hier sieben Bleistifte?",
-   "Nein, nicht sieben, es gibt sechs Bleistifte."
+   "Gibt es hier sieben Stifte?",
+   "Nein, nicht sieben, es gibt sechs Stifte."
   ],
   "heft": [
    "Gibt es hier acht Bücher?",
@@ -93,8 +93,8 @@ const MORE_I18N = {
    "Nein, er ist nicht vierzig, er ist vierundfünfzig."
   ],
   "penci": [
-   "Kostet dieser Bleistift fünfzig Panot?",
-   "Nein, nicht fünfzig, dieser Bleistift kostet fünfundzwanzig Panot."
+   "Kostet dieser Stift fünfzig Panot?",
+   "Nein, nicht fünfzig, dieser Stift kostet fünfundzwanzig Panot."
   ],
   "sest": [
    "Hat eine Stunde fünfzig Minuten?",
@@ -139,8 +139,8 @@ const MORE_I18N = {
    "Non, pas six, il y a cinq chaises."
   ],
   "ses": [
-   "Il y a sept crayons ici ?",
-   "Non, pas sept, il y a six crayons."
+   "Il y a sept stylos ici ?",
+   "Non, pas sept, il y a six stylos."
   ],
   "heft": [
    "Il y a huit livres ici ?",
@@ -207,8 +207,8 @@ const MORE_I18N = {
    "Non, il n’a pas quarante ans, il a cinquante-quatre ans."
   ],
   "penci": [
-   "Ce crayon coûte cinquante Panot ?",
-   "Non, pas cinquante, ce crayon coûte vingt-cinq Panot."
+   "Ce stylo coûte cinquante Panot ?",
+   "Non, pas cinquante, ce stylo coûte vingt-cinq Panot."
   ],
   "sest": [
    "Une heure, c’est cinquante minutes ?",
@@ -253,8 +253,8 @@ const MORE_I18N = {
    "No, non sei, ci sono cinque sedie."
   ],
   "ses": [
-   "Ci sono sette matite qui?",
-   "No, non sette, ci sono sei matite."
+   "Ci sono sette penne qui?",
+   "No, non sette, ci sono sei penne."
   ],
   "heft": [
    "Ci sono otto libri qui?",
@@ -321,8 +321,8 @@ const MORE_I18N = {
    "No, non ha quarant’anni, ne ha cinquantaquattro."
   ],
   "penci": [
-   "Questa matita costa cinquanta Panot?",
-   "No, non cinquanta, questa matita costa venticinque Panot."
+   "Questa penna costa cinquanta Panot?",
+   "No, non cinquanta, questa penna costa venticinque Panot."
   ],
   "sest": [
    "Un’ora è di cinquanta minuti?",
@@ -367,8 +367,8 @@ const MORE_I18N = {
    "لا، ليست ستة، هنا خمسة كراسٍ."
   ],
   "ses": [
-   "هل هنا سبعة أقلام رصاص؟",
-   "لا، ليست سبعة، هنا ستة أقلام رصاص."
+   "هل هنا سبعة أقلام؟",
+   "لا، ليست سبعة، هنا ستة أقلام."
   ],
   "heft": [
    "هل هنا ثمانية كتب؟",
@@ -481,8 +481,8 @@ const MORE_I18N = {
    "نه، شش تا نیست، پنج صندلی هست."
   ],
   "ses": [
-   "اینجا هفت مداد هست؟",
-   "نه، هفت تا نیست، شش مداد هست."
+   "اینجا هفت خودکار هست؟",
+   "نه، هفت تا نیست، شش خودکار هست."
   ],
   "heft": [
    "اینجا هشت کتاب هست؟",
@@ -549,8 +549,8 @@ const MORE_I18N = {
    "نه، او چهل ساله نیست، پنجاه و چهار ساله است."
   ],
   "penci": [
-   "این مداد پنجاه پانوت است؟",
-   "نه، پنجاه نیست، این مداد بیست و پنج پانوت است."
+   "این خودکار پنجاه پانوت است؟",
+   "نه، پنجاه نیست، این خودکار بیست و پنج پانوت است."
   ],
   "sest": [
    "یک ساعت پنجاه دقیقه است؟",
@@ -595,8 +595,8 @@ const MORE_I18N = {
    "نا، شەش نین، پێنج کورسی هەن."
   ],
   "ses": [
-   "لێرە حەوت قەڵەم هەن؟",
-   "نا، حەوت نین، شەش قەڵەم هەن."
+   "لێرە حەوت پێنووس هەن؟",
+   "نا، حەوت نین، شەش پێنووس هەن."
   ],
   "heft": [
    "لێرە هەشت کتێب هەن؟",
@@ -663,8 +663,8 @@ const MORE_I18N = {
    "نا، ئەو چل ساڵ نییە، پەنجا و چوار ساڵە."
   ],
   "penci": [
-   "ئەم قەڵەمە بە پەنجا پانۆتە؟",
-   "نا، پەنجا نییە، ئەم قەڵەمە بە بیست و پێنج پانۆتە."
+   "ئەم پێنووسە بە پەنجا پانۆتە؟",
+   "نا، پەنجا نییە، ئەم پێنووسە بە بیست و پێنج پانۆتە."
   ],
   "sest": [
    "کاتژمێرێک پەنجا خولەکە؟",

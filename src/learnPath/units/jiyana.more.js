@@ -50,9 +50,8 @@ const MORE = {
   naxwine: ['Tu rojnameyê dixwînî?', 'Gazete okuyor musun?', 'Do you read the newspaper?', 'Na, ez jî rojnameyê naxwînim.', 'Hayır, ben de gazete okumuyorum.', "No, I don't read the newspaper either."],
   nabine: ['Tu bê berçavkan baş dibînî?', 'Gözlüksüz iyi görüyor musun?', 'Do you see well without glasses?', 'Na, ez jî bê berçavkan baş nabînim.', 'Hayır, ben de gözlüksüz iyi görmüyorum.', "No, I don't see well without glasses either."],
   ranabe: ['Welat roja yekşemê zû radibe?', 'Welat pazar günü erken kalkıyor mu?', 'Does Welat get up early on Sunday?', 'Na, ew jî zû ranabe.', 'Hayır, o da erken kalkmıyor.', "No, he doesn't get up early either."],
-  // Amûrên dibistanê
-  penus: ['Tu bi qelemê dinivîsî?', 'Kurşun kalemle mi yazıyorsun?', 'Do you write with a pencil?', 'Na, ez bi qelemê nanivîsim, ez bi pênûsê dinivîsim.', 'Hayır, kurşun kalemle yazmıyorum, tükenmez kalemle yazıyorum.', "No, I don't write with a pencil, I write with a pen."],
-  qelem: ['Di çenteyê te de qelem heye?', 'Çantanda kurşun kalem var mı?', 'Is there a pencil in your bag?', 'Na, di çenteyê min de qelem tune ye.', 'Hayır, çantamda kurşun kalem yok.', "No, there's no pencil in my bag."],
+  // Amûrên dersê
+  penus: ['Tu bi pênûsa sor dinivîsî?', 'Kırmızı kalemle mi yazıyorsun?', 'Do you write with a red pen?', 'Na, ez bi pênûsa sor nanivîsim, ez bi pênûsa reş dinivîsim.', 'Hayır, kırmızı kalemle yazmıyorum, siyah kalemle yazıyorum.', "No, I don't write with a red pen, I write with a black pen."],
   lenusk: ['Lênûska te li ku ye?', 'Defterin nerede?', 'Where is your notebook?', 'Ez nizanim, lênûska min ne li vir e.', 'Bilmiyorum, defterim burada değil.', "I don't know, my notebook isn't here."],
   pirtuk: ['Pirtûka te li ser maseyê ye?', 'Kitabın masanın üstünde mi?', 'Is your book on the table?', 'Na, ew ne li ser maseyê ye, di çenteyê min de ye.', 'Hayır, masanın üstünde değil, çantamda.', "No, it isn't on the table, it's in my bag."],
   cente: ['Çenteyê te nû ye?', 'Çantan yeni mi?', 'Is your bag new?', 'Na, çenteyê min ne nû ye, kevn e.', 'Hayır, çantam yeni değil, eski.', "No, my bag isn't new, it's old."],

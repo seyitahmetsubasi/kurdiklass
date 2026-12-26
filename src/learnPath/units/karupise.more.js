@@ -10,7 +10,7 @@ const MORE = {
   // Çar … Deh
   car: ['Li vir sê sêv hene?', 'Burada üç elma mı var?', 'Are there three apples here?', 'Na, ne sê, çar sêv hene.', 'Hayır, üç değil, dört elma var.', 'No, not three, there are four apples.'],
   penc: ['Li vir şeş kursî hene?', 'Burada altı sandalye mi var?', 'Are there six chairs here?', 'Na, ne şeş, pênc kursî hene.', 'Hayır, altı değil, beş sandalye var.', 'No, not six, there are five chairs.'],
-  ses: ['Li vir heft qelem hene?', 'Burada yedi kurşun kalem mi var?', 'Are there seven pencils here?', 'Na, ne heft, şeş qelem hene.', 'Hayır, yedi değil, altı kurşun kalem var.', 'No, not seven, there are six pencils.'],
+  ses: ['Li vir heft pênûs hene?', 'Burada yedi kalem mi var?', 'Are there seven pens here?', 'Na, ne heft, şeş pênûs hene.', 'Hayır, yedi değil, altı kalem var.', 'No, not seven, there are six pens.'],
   heft: ['Li vir heşt pirtûk hene?', 'Burada sekiz kitap mı var?', 'Are there eight books here?', 'Na, ne heşt, heft pirtûk hene.', 'Hayır, sekiz değil, yedi kitap var.', 'No, not eight, there are seven books.'],
   hest: ['Li vir neh çente hene?', 'Burada dokuz çanta mı var?', 'Are there nine bags here?', 'Na, ne neh, heşt çente hene.', 'Hayır, dokuz değil, sekiz çanta var.', 'No, not nine, there are eight bags.'],
   neh: ['Li vir deh porteqal hene?', 'Burada on portakal mı var?', 'Are there ten oranges here?', 'Na, ne deh, neh porteqal hene.', 'Hayır, on değil, dokuz portakal var.', 'No, not ten, there are nine oranges.'],
@@ -28,7 +28,7 @@ const MORE = {
   bist: ['Bîst kursî bes in?', 'Yirmi sandalye yeter mi?', 'Are twenty chairs enough?', 'Na, bîst kursî ne bes in, bîst û pênc kursî pêwîst in.', 'Hayır, yirmi sandalye yetmez, yirmi beş sandalye lazım.', "No, twenty chairs aren't enough, we need twenty-five."],
   si: ['Li dibistanê sî û pênc mamoste hene?', 'Okulda otuz beş öğretmen mi var?', 'Are there thirty-five teachers at the school?', 'Na, ne sî û pênc, tenê sî mamoste hene.', 'Hayır, otuz beş değil, sadece otuz öğretmen var.', 'No, not thirty-five, there are only thirty teachers.'],
   cil: ['Bavê te çil salî ye?', 'Baban kırk yaşında mı?', 'Is your father forty?', 'Na, ew ne çil salî ye, ew pêncî û çar salî ye.', 'Hayır, kırk yaşında değil, elli dört yaşında.', "No, he isn't forty, he's fifty-four."],
-  penci: ['Ev qelem pêncî panot e?', 'Bu kurşun kalem elli Panot mu?', 'Is this pencil fifty Panot?', 'Na, ne pêncî, ev qelem bîst û pênc panot e.', 'Hayır, elli değil, bu kurşun kalem yirmi beş Panot.', 'No, not fifty, this pencil is twenty-five Panot.'],
+  penci: ['Ev pênûs pêncî panot e?', 'Bu kalem elli Panot mu?', 'Is this pen fifty Panot?', 'Na, ne pêncî, ev pênûs bîst û pênc panot e.', 'Hayır, elli değil, bu kalem yirmi beş Panot.', 'No, not fifty, this pen is twenty-five Panot.'],
   sest: ['Saetek pêncî deqe ye?', 'Bir saat elli dakika mı?', 'Is an hour fifty minutes?', 'Na, saetek ne pêncî deqe ye, şêst deqe ye.', 'Hayır, bir saat elli dakika değil, altmış dakika.', "No, an hour isn't fifty minutes, it's sixty minutes."],
   hefte: ['Bapîrê te heftê salî ye?', 'Deden yetmiş yaşında mı?', 'Is your grandfather seventy?', 'Na, ew ne heftê salî ye, ew heftê û pênc salî ye.', 'Hayır, yetmiş yaşında değil, yetmiş beş yaşında.', "No, he isn't seventy, he's seventy-five."],
   heste: ['Di otobûsê de heştê kes hene?', 'Otobüste seksen kişi mi var?', 'Are there eighty people on the bus?', 'Na, ne heştê, tenê sî û heşt kes hene.', 'Hayır, seksen değil, sadece otuz sekiz kişi var.', 'No, not eighty, there are only thirty-eight people.'],

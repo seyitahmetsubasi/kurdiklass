@@ -160,12 +160,8 @@ const MORE_I18N = {
    "Nein, er steht auch nicht früh auf."
   ],
   "penus": [
-   "Schreibst du mit einem Bleistift?",
-   "Nein, ich schreibe nicht mit einem Bleistift, ich schreibe mit einem Kugelschreiber."
-  ],
-  "qelem": [
-   "Ist in deiner Tasche ein Bleistift?",
-   "Nein, in meiner Tasche ist kein Bleistift."
+   "Schreibst du mit einem roten Stift?",
+   "Nein, ich schreibe nicht mit einem roten Stift, ich schreibe mit einem schwarzen Stift."
   ],
   "lenusk": [
    "Wo ist dein Heft?",
@@ -598,12 +594,8 @@ const MORE_I18N = {
    "Non, il ne se lève pas tôt non plus."
   ],
   "penus": [
-   "Tu écris avec un crayon ?",
-   "Non, je n’écris pas avec un crayon, j’écris avec un stylo."
-  ],
-  "qelem": [
-   "Il y a un crayon dans ton sac ?",
-   "Non, il n’y a pas de crayon dans mon sac."
+   "Tu écris avec un stylo rouge ?",
+   "Non, je n’écris pas avec un stylo rouge, j’écris avec un stylo noir."
   ],
   "lenusk": [
    "Où est ton cahier ?",
@@ -1036,12 +1028,8 @@ const MORE_I18N = {
    "No, neanche lui si alza presto."
   ],
   "penus": [
-   "Scrivi con la matita?",
-   "No, non scrivo con la matita, scrivo con la penna."
-  ],
-  "qelem": [
-   "Nella tua borsa c’è una matita?",
-   "No, nella mia borsa non c’è una matita."
+   "Scrivi con la penna rossa?",
+   "No, non scrivo con la penna rossa, scrivo con la penna nera."
   ],
   "lenusk": [
    "Dov’è il tuo quaderno?",
@@ -1474,12 +1462,8 @@ const MORE_I18N = {
    "لا، هو أيضًا لا يستيقظ مبكرًا."
   ],
   "penus": [
-   "هل تكتب بقلم الرصاص؟",
-   "لا، لا أكتب بقلم الرصاص، أكتب بالقلم."
-  ],
-  "qelem": [
-   "هل يوجد قلم رصاص في حقيبتك؟",
-   "لا، لا يوجد قلم رصاص في حقيبتي."
+   "هل تكتب بالقلم الأحمر؟",
+   "لا، لا أكتب بالقلم الأحمر، أكتب بالقلم الأسود."
   ],
   "lenusk": [
    "أين دفترك؟",
@@ -1912,12 +1896,8 @@ const MORE_I18N = {
    "نه، او هم زود بیدار نمی‌شود."
   ],
   "penus": [
-   "با مداد می‌نویسی؟",
-   "نه، با مداد نمی‌نویسم، با خودکار می‌نویسم."
-  ],
-  "qelem": [
-   "در کیفت مداد هست؟",
-   "نه، در کیفم مداد نیست."
+   "با خودکار قرمز می‌نویسی؟",
+   "نه، با خودکار قرمز نمی‌نویسم، با خودکار مشکی می‌نویسم."
   ],
   "lenusk": [
    "دفترت کجاست؟",
@@ -2350,12 +2330,8 @@ const MORE_I18N = {
    "نا، ئەویش زوو هەڵناستێت."
   ],
   "penus": [
-   "تۆ بە قەڵەمی ڕەساس دەنووسیت؟",
-   "نا، من بە قەڵەمی ڕەساس نانووسم، بە پێنووس دەنووسم."
-  ],
-  "qelem": [
-   "لە جانتاکەتدا قەڵەمی ڕەساس هەیە؟",
-   "نا، لە جانتاکەمدا قەڵەمی ڕەساس نییە."
+   "تۆ بە پێنووسی سوور دەنووسیت؟",
+   "نا، من بە پێنووسی سوور نانووسم، بە پێنووسی ڕەش دەنووسم."
   ],
   "lenusk": [
    "دەفتەرەکەت لە کوێیە؟",
@@ -2788,12 +2764,8 @@ const MORE_I18N = {
    "Nê, o zî rew nêwirzeno."
   ],
   "penus": [
-   "Ti bi qelemo siyaw nusena?",
-   "Nê, ez bi qelemo siyaw nênusena, ez bi qeleme nusena."
-  ],
-  "qelem": [
-   "Çenteyê to de qelemo siyaw esto?",
-   "Nê, çenteyê mi de qelemo siyaw çin o."
+   "Ti bi qelema sûre nusena?",
+   "Nê, ez bi qelema sûre nênusena, ez bi qelema siya nusena."
   ],
   "lenusk": [
    "Defterê to koti yo?",
