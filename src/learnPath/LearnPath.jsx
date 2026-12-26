@@ -2037,15 +2037,17 @@ function UnitPoster({ poster, t, canStart, onStart }) {
       document.body.style.overflow = prev;
     };
   }, [open]);
+  // Posterê bi awayekî biçûk di nav rê de: wêneyekî piçûk, nivîs û bişkok li kêlekê
+  // (Seyit Ahmet 2026-12-26: "gömülü bir hale getirebilir miyiz? böyle estetik durmuyor").
   return (
-    <div className="space-y-3">
-      {t.poster_intro && (
-        <p className="text-sm font-bold text-slate-700 text-center">{t.poster_intro}</p>
-      )}
+    <div
+      data-unit-poster
+      className="flex items-center gap-3 sm:gap-4 rounded-2xl border border-brand-100 bg-brand-50/60 p-3"
+    >
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="block w-full max-w-xl mx-auto rounded-2xl overflow-hidden border-2 border-slate-200 shadow-sm hover:shadow-md transition focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200"
+        className="shrink-0 w-16 sm:w-20 rounded-xl overflow-hidden border border-white shadow-sm hover:shadow-md transition focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200"
         aria-label={t.poster_zoom}
       >
         <img
@@ -2055,20 +2057,32 @@ function UnitPoster({ poster, t, canStart, onStart }) {
           alt="Alfabeya Kurdî"
           lang="ku"
           className="block w-full h-auto"
+          loading="lazy"
           decoding="async"
         />
       </button>
-      <div className="flex flex-col items-center gap-3">
-        <span className="text-xs font-bold text-slate-500">🔍 {t.poster_zoom}</span>
-        {canStart && (
+      <div className="min-w-0 flex-1 space-y-1.5">
+        {t.poster_intro && (
+          <p className="text-xs sm:text-sm font-bold text-slate-700 leading-snug">{t.poster_intro}</p>
+        )}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <button
             type="button"
-            onClick={onStart}
-            className="px-6 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 border-b-4 border-brand-800 text-white text-sm font-black"
+            onClick={() => setOpen(true)}
+            className="text-xs font-extrabold text-brand-700 hover:underline"
           >
-            {t.poster_start}
+            🔍 {t.poster_zoom}
           </button>
-        )}
+          {canStart && (
+            <button
+              type="button"
+              onClick={onStart}
+              className="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 border-b-2 border-brand-800 text-white text-xs font-black"
+            >
+              {t.poster_start}
+            </button>
+          )}
+        </div>
       </div>
       {open && (
         <div
