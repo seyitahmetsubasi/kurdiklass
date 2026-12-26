@@ -76,7 +76,7 @@ const W = [
   ['nacim', 'naçim', ['na', 'çim'], '🤒', 'Ez îro ___ zanîngehê, ez nexweş im.'],
   ['venaxwe', 'venaxwe', ['ve', 'na', 'xwe'], '☕', 'Dapîr qehweyê ___, ew tenê çayê vedixwe.'],
   ['naxebitin', 'naxebitin', ['na', 'xe', 'bi', 'tin'], '🛋️', 'Em roja yekşemê ___.'],
-  ['naye', 'nayê', ['na', 'yê'], '🪑', 'Zerya îro ___ dersê, ew nexweş e.'],
+  ['naye', 'nayê', ['na', 'yê'], '🤒', 'Zerya îro ___ dersê, ew nexweş e.'],
   ['naxwine', 'naxwîne', ['na', 'xwî', 'ne'], '📰', 'Çiyager rojnameyê ___.'],
   ['nabine', 'nabîne', ['na', 'bî', 'ne'], '👓', 'Dapîr bê berçavkan baş ___.'],
   ['ranabe', 'ranabe', ['ra', 'na', 'be'], '😴', 'Rojîn roja yekşemê zû ___.'],

@@ -52,7 +52,7 @@ const RAW = [
   { id: 'dixwazim', ku: 'dixwazim', icon: '🏗️', cat: DAX, who: 'rojin', alt: ['dixwaze', 'dizanin'], sentence: 'Ez ___ bibim mîmar.' },
   // Tabloyê: "Rojîn ___ bibe stranbêj." Li gorî lîsteya malbatê stranbêj Roza ye (Rojîn karker e):
   // Roza stranbêj e û dixwaze bibe stranbêjeke navdar.
-  { id: 'dixwaze', ku: 'dixwaze', icon: '🎤', cat: DAX, alt: ['dixwazim', 'dizani'], sentence: 'Roza ___ bibe nivîskareke navdar.' },
+  { id: 'dixwaze', ku: 'dixwaze', icon: '🖋️', cat: DAX, alt: ['dixwazim', 'dizani'], sentence: 'Roza ___ bibe nivîskareke navdar.' },
   { id: 'naxwazim', ku: 'naxwazim', icon: '🛋️', cat: DAX, alt: ['dixwaze', 'nikarin'], sentence: 'Ez ___ îro bixebitim.' },
   { id: 'bice', ku: 'biçe', icon: '🌳', cat: DAX, alt: ['here', 'bixwini'], sentence: 'Rojîn dixwaze ___ parkê.' },
   { id: 'bixwini', ku: 'bixwînî', icon: '📚', cat: DAX, alt: ['bixwim', 'bimine'], sentence: 'Tu dixwazî kîjan pirtûkê ___?' },
@@ -82,7 +82,7 @@ const RAW = [
   { id: 'biajom', ku: 'biajom', icon: '🚗', cat: ZAN, alt: ['bixwim', 'bigerin'], sentence: 'Ez dizanim erebeyê ___.' },
   { id: 'dikarim', ku: 'dikarim', icon: '🤝', cat: ZAN, who: 'ciyager', alt: ['dikari', 'nikare'], sentence: 'Ez ___ alîkarîya te bikim.' },
   { id: 'dikari', ku: 'dikarî', icon: '📦', cat: ZAN, alt: ['dikarim', 'nikarin'], sentence: 'Tu ___ alîkarîya min bikî?' },
-  { id: 'nikare', ku: 'nikare', icon: '🦯', cat: ZAN, alt: ['nikarin', 'dikarim'], sentence: 'Dapîr ___ zû bimeşe.' },
+  { id: 'nikare', ku: 'nikare', icon: '🐢', cat: ZAN, alt: ['nikarin', 'dikarim'], sentence: 'Dapîr ___ zû bimeşe.' },
   { id: 'nikarin', ku: 'nikarin', icon: '☔', cat: ZAN, alt: ['nikare', 'dikari'], sentence: 'Em îro ___ werin.' },
   // Divêtî
   { id: 'dive', ku: 'divê', icon: '📝', cat: DIV, alt: ['pewist', 'dikari'], sentence: 'Sibê ezmûna min heye, ___ ez bixebitim.' },
