@@ -140,6 +140,13 @@ const CHARACTERS = {
     bg: '#f7e8f1',
     look: { skin: '#ecbf9a', hair: '#3a2418', shirt: '#9d174d', longHair: true }
   },
+  // Mamosteyê kursa îspanyolî (UNÎTE 8), ne Mamoste Nûdem. Wêne tune ye: avatara SVG.
+  mamostekurs: {
+    name: 'Mamoste',
+    side: 'left',
+    bg: '#e0f2fe',
+    look: { skin: '#e3b28a', hair: '#3b2f27', shirt: '#0e7490', longHair: false, glasses: true }
+  },
   // Dikandar: xwediyê dikanê (UNÎTE 7).
   dikandar: {
     name: 'Dikandar',

@@ -10,9 +10,9 @@ const lessonIds = new Set(units.flatMap((u) => u.lessons.map((l) => l.id)));
 const GROUP = new Set(['hemu', 'herdu']);
 
 describe('diyalogên destpêka dersan', () => {
-  test('80 ders, her yek di rêyê de heye; dersên bi diyaloga dirêj tune ne', () => {
+  test('86 ders (UNÎTE 8 jî), her yek di rêyê de heye; dersên bi diyaloga dirêj tune ne', () => {
     const ids = Object.keys(SCENES);
-    expect(ids).toHaveLength(80);
+    expect(ids).toHaveLength(86);
     ids.forEach((id) => expect(lessonIds.has(id), id).toBe(true));
     units.forEach((u) =>
       u.lessons.forEach((l) => {

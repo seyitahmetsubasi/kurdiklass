@@ -10,8 +10,9 @@ import jiyana from './jiyana';
 import hobi from './hobi';
 import hevi from './hevi';
 import pedivi from './pedivi';
+import levegerin from './levegerin';
 
-const LEARN_PATH_UNITS = [alfabe, silavdan, hevnasin, karupise, malbat, jiyana, hobi, hevi, pedivi];
+const LEARN_PATH_UNITS = [alfabe, silavdan, hevnasin, karupise, malbat, jiyana, hobi, hevi, pedivi, levegerin];
 
 export default LEARN_PATH_UNITS;
 

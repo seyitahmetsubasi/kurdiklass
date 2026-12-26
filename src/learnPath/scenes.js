@@ -708,6 +708,62 @@ const SCENES = {
     { who: "barin", text: "Na, serşoka şîn herî xweşik e!" },
     { who: "welat", text: "Na, odeya spî baştirîn e!" },
     { who: "rojin", text: "Hemû xweşik in!" }
+  ],
+  "levegerin-1": [
+    { who: "bav", text: "Ez rojnameyê dixwînim. Nivîsa xalê te Hogir di rojnameyê de ye." },
+    { who: "barin", text: "Nivîs dirêj e?" },
+    { who: "bav", text: "Na, kurt e." },
+    { who: "barin", text: "Ez ji Dayê re nameyekê dinivîsim. Ew îro li Hewlêrê ye." },
+    { who: "roza", text: "Nameya te xweş e! Ez nivîskar im, ez dizanim." },
+    { who: "barin", text: "Spas, Roza!" }
+  ],
+  "levegerin-2": [
+    { who: "zerya", text: "Barîn, sibê ez li dibistanê dersa xwe ya dawî didim. Îşev tu xwendekara min î?" },
+    { who: "barin", text: "Erê, mamoste Zerya!" },
+    { who: "zerya", text: "Alfabeya kurdî çend tîp e?" },
+    { who: "barin", text: "Alfabeya kurdî sî û yek tîp e." },
+    { who: "zerya", text: "Rast e. Ev peyv nû ye: zanîngeh. Niha vê hevokê bixwîne." },
+    { who: "barin", text: "“Em li zanîngeha Amedê tibê dixwînin.”" },
+    { who: "zerya", text: "Aferin! Tu xwendekareke baş î." }
+  ],
+  "levegerin-3": [
+    { who: "xal", text: "Ji kerema xwe, xwe bide nasîn." },
+    { who: "roza", text: "Navê min Roza ye. Ez ji Semsûrê me." },
+    { who: "xal", text: "Tu li ku dijî?" },
+    { who: "roza", text: "Ez li Dîlokê dijîm." },
+    { who: "xal", text: "Tu çend salî yî?" },
+    { who: "roza", text: "Ez bîst û pênc salî me." },
+    { who: "xal", text: "Tu çi karî dikî?" },
+    { who: "roza", text: "Ez nivîskar im. Ez çîrok û helbestan dinivîsim." }
+  ],
+  "levegerin-4": [
+    { who: "xal", text: "Avesta, tu bi çend zimanan dizanî?" },
+    { who: "xalti", text: "Ez bi sê zimanan dizanim, lê ez bi kurdî distrêm." },
+    { who: "xal", text: "Tu zewicî yî?" },
+    { who: "xalti", text: "Erê, ez zewicî me. Du zarokên min hene." },
+    { who: "xal", text: "Hobîya te çi ye?" },
+    { who: "xalti", text: "Hobîya min xwendin e." },
+    { who: "xal", text: "Guhdarino, hejmara telefona radyoya me ev e." }
+  ],
+  "levegerin-5": [
+    { who: "nine", text: "Îşev ez ji we re çîroka Kawayî û Dehaqî dibêjim." },
+    { who: "rojin", text: "Dehaq kî ye?" },
+    { who: "nine", text: "Dehaq padîşahekî zalim e. Li ser milên wî du mar hene. Mar her roj du ciwan dixwaze." },
+    { who: "welat", text: "Kawa kî ye?" },
+    { who: "nine", text: "Kawa hesinkar e. Kawa û gel li dijî Dehaqî radibin. Dehaq dikeve û gel azad dibe." },
+    { who: "barin", text: "Paşê çi dibe?" },
+    { who: "nine", text: "Wê şevê li ser çiyayan agir vêdikeve." },
+    { who: "rojin", text: "Ew agir agirê Newrozê ye!" }
+  ],
+  "levegerin-6": [
+    { who: "zerya", text: "Barîn, tu saet di çendan de radibî?" },
+    { who: "barin", text: "Ez saet di şeşan de radibim." },
+    { who: "zerya", text: "Tu ji çi hez dikî?" },
+    { who: "barin", text: "Ez ji xwendinê hez dikim, lê belê ez ji avjenîyê hez nakim." },
+    { who: "zerya", text: "Tu çi dixwazî?" },
+    { who: "barin", text: "Ez dixwazim bi îspanyolî baş biaxivim. Divê em her roj bixwînin." },
+    { who: "zerya", text: "Îspanyolîya te îro ji duh baştir e!" },
+    { who: "barin", text: "Spas! Îspanyolî ji bo min zimanekî xweş e." }
   ]
 };
 

@@ -54,7 +54,7 @@ const SHEET = {
 describe('UNÎTE 5, 6, 7: rêz û etîket', () => {
   test('piştî Jiyana rojane bi rêz tên, bê `numbered`', () => {
     const ids = units.map((u) => u.id);
-    expect(ids.slice(ids.indexOf('jiyana'))).toEqual(['jiyana', 'hobi', 'hevi', 'pedivi']);
+    expect(ids.slice(ids.indexOf('jiyana'))).toEqual(['jiyana', 'hobi', 'hevi', 'pedivi', 'levegerin']);
     UNITS.forEach(({ id, n, title }) => {
       expect(get(id).numbered, id).toBeUndefined();
       expect(get(id).title).toBe(title);

@@ -94,6 +94,7 @@ describe("rahênanên nivîskî di dersan de", () => {
     hobi: 5,
     hevi: 5,
     pedivi: 7,
+    levegerin: 4,
   };
 
   test("hejmara her yekîneyê", () => {

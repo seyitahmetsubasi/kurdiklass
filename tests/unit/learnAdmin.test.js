@@ -28,7 +28,7 @@ describe('Rêya Hînbûnê: rêveber', () => {
 });
 
 describe('Rêya Hînbûnê: etîketên unîteyan', () => {
-  test('ALFABE, SILAVDAN, UNÎTE 1 … UNÎTE 7', () => {
+  test('ALFABE, SILAVDAN, UNÎTE 1 … UNÎTE 8', () => {
     const html = renderToString(React.createElement(LearnPath, { selectedLang: 'KU' }));
     expect(html).toMatch(/ALFABE<!-- --> · <!-- -->0/);
     expect(html).toMatch(/SILAVDAN<!-- --> · <!-- -->0/);
@@ -43,6 +43,8 @@ describe('Rêya Hînbûnê: etîketên unîteyan', () => {
     expect(html).toMatch(/UNÎTE 5<!-- --> · <!-- -->0/);
     expect(html).toMatch(/UNÎTE 6<!-- --> · <!-- -->0/);
     expect(html).toMatch(/UNÎTE 7<!-- --> · <!-- -->0/);
-    expect(html).not.toMatch(/UNÎTE 8/);
+    // Lêvegerîn piştî Pêdivî UNÎTE 8 e (2026-12-26).
+    expect(html).toMatch(/UNÎTE 8<!-- --> · <!-- -->0/);
+    expect(html).not.toMatch(/UNÎTE 9/);
   });
 });

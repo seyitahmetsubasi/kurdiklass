@@ -194,7 +194,8 @@ describe('dengê cihekî (tenê li vî cihî)', () => {
     // Rastnivîs (2026-12-25): "î" berî "y" dimîne (kursîyê…), 3 nivîs bûn yek.
     // Peyva "qelem" derket, her tim "pênûs" (2026-12-26): 4 nivîs kêm bûn.
     // Diyalogên destpêka dersan (2026-12-26, 80 ders): 460 nivîsên nû.
-    expect(total).toBe(2069);
+    // UNÎTE 8 Lêvegerîn (2026-12-26): 128 nivîsên nû.
+    expect(total).toBe(2197);
   });
 
   test('dengê cihê tenê li wî cihî lê dide; cihên din dengê hevpar lê didin', () => {
