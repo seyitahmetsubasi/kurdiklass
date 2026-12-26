@@ -1057,6 +1057,12 @@ const DEFAULT_NAMES = {
 const fill = (tpl, vars) =>
   String(tpl || '').replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? vars[k] : ''));
 
+// Şablona pirsê ya hevpar (bi guhertinên rêveber), ji bo lîstikên Qadê (Pêşbirk).
+export function learnPrompt(lang, tpl, vars = {}) {
+  const P = withOverrides(PROMPTS[lang] || PROMPTS.EN, lang, 'learn.prompt.');
+  return fill(P[tpl] || PROMPTS.EN[tpl] || '', vars);
+}
+
 export function getLearnTexts(lang, ui = {}) {
   const base = withOverrides(UI[lang] || UI.EN, lang, 'learn.');
   return {

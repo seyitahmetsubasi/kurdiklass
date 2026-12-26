@@ -29,6 +29,19 @@ import { currentLessonIdsFor, focusAfterLesson } from './pathNav';
 import { streakText } from '../plural';
 import { wrongFeedback } from './explain';
 import { QAD_HEADINGS, qadCount, qadExercises, qadText } from './qad';
+import {
+  RACE_START_MS,
+  RACE_STREAK_FROM,
+  applyRaceAnswer,
+  createRaceDeck,
+  raceBest,
+  raceQuestions,
+  raceStart,
+  raceText,
+  raceWordCount,
+  raceXp,
+  setRaceBest
+} from './race';
 import { checkTyped, deleteAt, insertAt } from './typed';
 import KurdishKeys from '../KurdishKeys';
 import {
@@ -2114,12 +2127,337 @@ function UnitPoster({ poster, t, canStart, onStart }) {
   );
 }
 
+// ---------- Pêşbirk (lîstika lezê ya Qadê) ----------
+// Wek "Match Madness" ya Duolingo û dubarekirina lez a Memrise: dem diherike,
+// bersiva rast xal û çirke zêde dike, ya şaş çirke dibe; dawiyê rekor û peyvên şaş.
+function RaceGame({ unit, title, lang, best, t, onExit, onFinish }) {
+  const R = useMemo(() => raceText(lang), [lang]);
+  const questions = useMemo(() => raceQuestions(unit, lang), [unit, lang]);
+  const deckRef = useRef(null);
+  const [phase, setPhase] = useState('intro'); // intro | count | play | done
+  const [count, setCount] = useState(3);
+  const [game, setGame] = useState(raceStart);
+  const [q, setQ] = useState(null);
+  const [picked, setPicked] = useState(null);
+  const [missed, setMissed] = useState([]);
+  const [flash, setFlash] = useState(0);
+  const [result, setResult] = useState(null);
+  const bestAtStart = useRef(best);
+  const pausedRef = useRef(false);
+  const doneRef = useRef(false);
+  const gameRef = useRef(game);
+  gameRef.current = game;
+
+  const begin = () => {
+    deckRef.current = createRaceDeck(questions);
+    bestAtStart.current = best;
+    doneRef.current = false;
+    pausedRef.current = false;
+    setGame(raceStart());
+    setMissed([]);
+    setPicked(null);
+    setResult(null);
+    setQ(deckRef.current());
+    setCount(3);
+    setPhase('count');
+  };
+
+  // 3-2-1
+  useEffect(() => {
+    if (phase !== 'count') return undefined;
+    if (count <= 0) {
+      setPhase('play');
+      return undefined;
+    }
+    const id = setTimeout(() => setCount((c) => c - 1), 650);
+    return () => clearTimeout(id);
+  }, [phase, count]);
+
+  const finish = () => {
+    if (doneRef.current) return;
+    doneRef.current = true;
+    const g = gameRef.current;
+    const xp = raceXp(g.right);
+    const res = { score: g.score, right: g.right, wrong: g.wrong, xp, record: g.score > bestAtStart.current && g.score > 0 };
+    setResult(res);
+    setPhase('done');
+    onFinish({ score: g.score, right: g.right, xp });
+  };
+
+  // Dem: her 100 ms; dema bersiv tê nîşandan an rûpel veşartî ye radiweste.
+  useEffect(() => {
+    if (phase !== 'play') return undefined;
+    let last = performance.now();
+    const id = setInterval(() => {
+      const nowTs = performance.now();
+      const dt = nowTs - last;
+      last = nowTs;
+      if (pausedRef.current || (typeof document !== 'undefined' && document.hidden)) return;
+      const left = gameRef.current.remaining - dt;
+      if (left <= 0) {
+        gameRef.current = { ...gameRef.current, remaining: 0 };
+        setGame(gameRef.current);
+        clearInterval(id);
+        finish();
+        return;
+      }
+      setGame((g) => ({ ...g, remaining: left }));
+    }, 100);
+    return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase]);
+
+  const pick = (opt) => {
+    if (phase !== 'play' || picked != null || !q) return;
+    const ok = opt === q.answer;
+    pausedRef.current = true;
+    setPicked(opt);
+    const next = applyRaceAnswer(gameRef.current, ok);
+    gameRef.current = next;
+    setGame(next);
+    if (ok) setFlash((f) => f + 1);
+    else
+      setMissed((list) =>
+        list.some((m) => m.key === q.key && m.kind === q.kind)
+          ? list
+          : [...list, { key: q.key, kind: q.kind, text: q.text, picture: q.picture, masked: q.masked, answer: q.answer }]
+      );
+    setTimeout(() => {
+      pausedRef.current = false;
+      setPicked(null);
+      if (gameRef.current.remaining <= 0) {
+        finish();
+        return;
+      }
+      setQ(deckRef.current());
+    }, ok ? 260 : 950);
+  };
+
+  // Klavye: 1–4 bersiv, Enter dest pê dike / dîsa dilîze.
+  const keyRef = useRef(null);
+  keyRef.current = { phase, q, pick, begin };
+  useEffect(() => {
+    const onKey = (e) => {
+      const cur = keyRef.current;
+      if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+      if (cur.phase === 'play' && cur.q) {
+        const n = Number(e.key);
+        if (n >= 1 && n <= cur.q.options.length) {
+          e.preventDefault();
+          cur.pick(cur.q.options[n - 1]);
+        }
+      } else if ((cur.phase === 'intro' || cur.phase === 'done') && e.key === 'Enter') {
+        e.preventDefault();
+        cur.begin();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const secs = Math.ceil(game.remaining / 1000);
+  const pct = Math.max(0, Math.min(100, (game.remaining / RACE_START_MS) * 100));
+  const barColor = game.remaining > 15000 ? 'bg-emerald-500' : game.remaining > 7000 ? 'bg-sun-400' : 'bg-rose-500';
+  const letters = q && q.kind === 'letter';
+
+  return (
+    <div className="h-full flex flex-col" data-race-game>
+      <div className="shrink-0 bg-white">
+        <div className="max-w-2xl mx-auto w-full px-3 sm:px-6 pt-3 sm:pt-5 pb-2 flex items-center gap-3">
+          <button
+            type="button"
+            onClick={onExit}
+            title={t.exit}
+            aria-label={t.exit}
+            className="p-2 rounded-xl hover:bg-slate-100 text-slate-500"
+          >
+            <X className="w-5 h-5" />
+          </button>
+          <div
+            className="flex-1 h-3 rounded-full bg-slate-100 overflow-hidden"
+            role="timer"
+            aria-label={`${R.time}: ${secs}`}
+          >
+            <div className={`h-full ${barColor} rounded-full transition-[width] duration-100 ease-linear`} style={{ width: `${pct}%` }} />
+          </div>
+          <span data-race-time className={`w-9 text-end text-sm font-black tabular-nums ${game.remaining <= 7000 && phase === 'play' ? 'text-rose-600' : 'text-slate-600'}`}>
+            {secs}
+          </span>
+          <span data-race-score className="min-w-[3rem] text-end text-sm font-black text-brand-700 tabular-nums">
+            ⭐ {game.score}
+          </span>
+        </div>
+      </div>
+
+      <div className="flex-1 overflow-y-auto">
+        <div className="max-w-2xl mx-auto w-full px-4 sm:px-6 py-4 sm:py-8 space-y-6">
+          {phase === 'intro' && (
+            <div className="text-center space-y-5 pt-4" data-race-intro>
+              <div className="mx-auto w-20 h-20 rounded-3xl bg-sun-400 text-4xl grid place-items-center shadow-sm" aria-hidden>
+                ⏱️
+              </div>
+              <div className="space-y-1">
+                <h2 className="text-2xl sm:text-3xl font-black text-brand-800" lang="ku">Pêşbirk</h2>
+                <p className="text-sm font-bold text-slate-500"><bdi>{title}</bdi></p>
+              </div>
+              <p className="text-base font-bold text-slate-700 max-w-md mx-auto">{R.rules}</p>
+              <p className="text-sm font-extrabold text-slate-500">
+                {best > 0 ? R.best_n.replace('{n}', String(best)) : R.no_best}
+              </p>
+              <button
+                type="button"
+                data-race-start
+                onClick={begin}
+                disabled={!questions.length}
+                className="px-8 py-3.5 rounded-2xl bg-brand-700 hover:bg-brand-800 text-white text-base font-black border-b-4 border-brand-900 disabled:opacity-40"
+              >
+                {R.start}
+              </button>
+            </div>
+          )}
+
+          {phase === 'count' && (
+            <div className="text-center pt-16 space-y-3" data-race-count>
+              <p className="text-sm font-extrabold text-slate-500">{R.ready}</p>
+              <div key={count} className="text-7xl font-black text-brand-700 animate-pulse">{count > 0 ? count : '🚀'}</div>
+            </div>
+          )}
+
+          {phase === 'play' && q && (
+            <div className="space-y-5" data-race-question={q.kind}>
+              <div className="flex items-center justify-between gap-2 min-h-[1.75rem]">
+                <h3 className="text-lg sm:text-xl font-black text-slate-900">{q.prompt}</h3>
+                {game.streak >= RACE_STREAK_FROM && (
+                  <span data-race-streak className="shrink-0 rounded-full bg-sun-100 text-sun-800 px-2.5 py-0.5 text-sm font-black">
+                    🔥 ×{game.streak}
+                  </span>
+                )}
+              </div>
+              {q.picture ? <PictureCard src={q.picture} big /> : null}
+              {letters && (
+                <div dir="ltr" className="text-center text-3xl sm:text-4xl font-black text-slate-900 tracking-wide">
+                  {q.masked[0]}
+                  <span className="inline-block min-w-[1.4em] mx-0.5 px-1 rounded-lg border-b-4 text-slate-400 border-slate-400 bg-slate-100">
+                    {picked ? (q.masked[0] ? q.answer.toLowerCase() : q.answer) : '?'}
+                  </span>
+                  {q.masked[1]}
+                </div>
+              )}
+              {!q.picture && q.text && (
+                <div className="flex justify-center">
+                  <div className="relative px-6 py-5 rounded-3xl bg-white border-2 border-slate-200 border-b-4 text-2xl sm:text-3xl font-black text-slate-900 text-center">
+                    <bdi>{q.text}</bdi>
+                    {flash > 0 && picked === q.answer && (
+                      <span key={flash} className="absolute -top-3 -end-3 rounded-full bg-emerald-500 text-white text-xs font-black px-2 py-0.5">
+                        +{game.last}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              )}
+              <div className={letters ? 'grid grid-cols-3 gap-2.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-2.5'}>
+                {q.options.map((opt, i) => {
+                  const isAnswer = opt === q.answer;
+                  const look =
+                    picked == null
+                      ? 'bg-white border-slate-200 hover:border-brand-300 hover:bg-brand-50 text-slate-900'
+                      : isAnswer
+                        ? 'bg-emerald-50 border-emerald-400 text-emerald-800'
+                        : opt === picked
+                          ? 'bg-rose-50 border-rose-400 text-rose-700'
+                          : 'bg-white border-slate-200 text-slate-400';
+                  return (
+                    <button
+                      key={`${q.key}-${opt}`}
+                      type="button"
+                      data-kbd
+                      data-race-option
+                      data-correct={isAnswer ? 'true' : undefined}
+                      onClick={() => pick(opt)}
+                      className={`relative px-4 py-3.5 rounded-2xl border-2 border-b-4 font-extrabold transition ${look} ${
+                        letters ? 'text-center text-2xl' : 'text-start text-base'
+                      }`}
+                    >
+                      {i < 9 ? <KbdHint n={i + 1} corner={letters} /> : null}
+                      <bdi>{opt}</bdi>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {phase === 'done' && result && (
+            <div className="space-y-6 text-center pt-2" data-race-result>
+              <div className="space-y-1">
+                <p className="text-sm font-extrabold uppercase tracking-wide text-slate-500">{R.time_up}</p>
+                <div className="text-6xl font-black text-brand-700 tabular-nums" data-race-final>{result.score}</div>
+                <p className="text-sm font-bold text-slate-500">{R.score}</p>
+              </div>
+              {result.record ? (
+                <p data-race-record className="inline-block rounded-full bg-sun-100 text-sun-800 px-4 py-1.5 text-sm font-black">
+                  🏆 {R.new_best}
+                </p>
+              ) : (
+                <p className="text-sm font-extrabold text-slate-500">
+                  {bestAtStart.current > 0 ? R.best_n.replace('{n}', String(bestAtStart.current)) : R.no_best}
+                </p>
+              )}
+              <div className="flex justify-center gap-2 flex-wrap text-sm font-black">
+                <span className="rounded-xl bg-emerald-50 text-emerald-700 px-3 py-1.5">✓ {R.correct_n.replace('{n}', String(result.right))}</span>
+                <span className="rounded-xl bg-rose-50 text-rose-700 px-3 py-1.5">✗ {R.wrong_n.replace('{n}', String(result.wrong))}</span>
+                {result.xp > 0 && <span className="rounded-xl bg-sun-50 text-sun-800 px-3 py-1.5">+{result.xp} XP</span>}
+              </div>
+              {missed.length > 0 && (
+                <div className="text-start rtl:text-right rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2" data-race-missed>
+                  <p className="text-xs font-black uppercase tracking-wide text-slate-500">{R.missed}</p>
+                  <ul className="space-y-1.5">
+                    {missed.slice(0, 8).map((m) => (
+                      <li key={`${m.kind}-${m.key}`} className="flex items-center gap-2 text-sm font-bold text-slate-800">
+                        {m.picture ? (
+                          <img src={m.picture} alt="" className="w-8 h-8 rounded-lg object-contain bg-white border border-slate-200" />
+                        ) : null}
+                        {m.text ? <bdi className="text-slate-500">{m.text}</bdi> : null}
+                        {m.masked ? <bdi className="text-slate-500">{m.masked[0]}_{m.masked[1]}</bdi> : null}
+                        <span aria-hidden className="text-slate-400">→</span>
+                        <bdi className="font-black text-emerald-700">{m.answer}</bdi>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              <div className="flex flex-col sm:flex-row gap-2 justify-center">
+                <button
+                  type="button"
+                  data-race-again
+                  onClick={begin}
+                  className="px-8 py-3.5 rounded-2xl bg-brand-700 hover:bg-brand-800 text-white text-base font-black border-b-4 border-brand-900"
+                >
+                  {R.again}
+                </button>
+                <button
+                  type="button"
+                  data-race-back
+                  onClick={onExit}
+                  className="px-8 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-brand-800 text-base font-black border-2 border-b-4 border-slate-200"
+                >
+                  {R.back}
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // ---------- Qad (meydana rahênanan, Kurdizan) ----------
 // Pênc sernivîs (navên Seyit Ahmet); yên amade unîteyan nîşan didin.
 // Unîteyek piştî ku hemû dersên wê qediyan vedibe; rêveber hemûyan vedike.
 const QAD_ICONS = { build: '🧩', transform: '🔄', race: '⏱️', read: '📖', words: '🔑' };
 
-function QadCard({ units, done, isAdmin, t, qad, onStart }) {
+function QadCard({ units, done, isAdmin, t, qad, race, raceInfo, onStart }) {
   const [open, setOpen] = useState(null);
   const unitDone = (u) => u.lessons.every((l) => done[l.id]);
   const active = QAD_HEADINGS.find((h) => h.id === open);
@@ -2186,8 +2524,10 @@ function QadCard({ units, done, isAdmin, t, qad, onStart }) {
           <p className="text-xs font-bold text-slate-500">{qad.locked}</p>
           <div className="flex flex-wrap gap-2">
             {units.map((u) => {
-              const n = qadCount(u.id, active.id);
+              const isRace = active.id === 'race';
+              const n = isRace ? raceInfo[u.id]?.words || 0 : qadCount(u.id, active.id);
               if (!n) return null;
+              const best = isRace ? raceInfo[u.id]?.best || 0 : 0;
               const openUnit = isAdmin || unitDone(u);
               return (
                 <button
@@ -2205,7 +2545,11 @@ function QadCard({ units, done, isAdmin, t, qad, onStart }) {
                   {!openUnit && <Lock className="inline w-3.5 h-3.5 mr-1 -mt-0.5" />}
                   <bdi>{unitLabel(u.id, u.title, t.unit)}</bdi>
                   <span className="block text-[11px] font-bold opacity-80">
-                    {qad.count.replace('{n}', String(n))}
+                    {isRace
+                      ? best > 0
+                        ? `${race.words_n.replace('{n}', String(n))} · ${race.best_n.replace('{n}', String(best))}`
+                        : race.words_n.replace('{n}', String(n))
+                      : qad.count.replace('{n}', String(n))}
                   </span>
                 </button>
               );
@@ -2444,7 +2788,32 @@ export default function LearnPath({
   }, [active, units, selectedLang, t.unit]);
   const startQad = (kind, unitId) => {
     setHighlightId(null);
+    if (kind === 'race') {
+      setActive({ race: true, unitId });
+      return;
+    }
     setActive({ qad: kind, unitId, practice: true });
+  };
+  // Pêşbirk: hejmara peyvan û rekor ji bo her unîteyê.
+  const race = useMemo(() => raceText(selectedLang), [selectedLang]);
+  const raceWords = useMemo(() => {
+    const out = {};
+    units.forEach((u) => {
+      out[u.id] = raceWordCount(u, selectedLang);
+    });
+    return out;
+  }, [units, selectedLang]);
+  const raceInfo = {};
+  units.forEach((u) => {
+    raceInfo[u.id] = { words: raceWords[u.id], best: raceBest(progress, u.id) };
+  });
+  const raceUnit = active?.race ? units.find((u) => u.id === active.unitId) : null;
+  const finishRace = ({ score, xp }) => {
+    if (!raceUnit) return;
+    const day = localDay();
+    setProgress((p) => addDailyXp(setRaceBest(p, raceUnit.id, score), xp, day));
+    if (xp > 0 && typeof onAwardXp === 'function') onAwardXp(xp);
+    if (typeof onDailyActivity === 'function') onDailyActivity();
   };
 
   const nextHeartIn = msUntilNextHeart(progress, now);
@@ -2515,7 +2884,20 @@ export default function LearnPath({
   };
 
   const lessonPlayerView =
-    active?.qad && qadLesson && qadLesson.exercises.length ? (
+    raceUnit ? (
+      <LessonScreen label={`Qad · Pêşbirk · ${unitLabel(raceUnit.id, raceUnit.title, t.unit)}`}>
+        <RaceGame
+          key={`race-${raceUnit.id}-${selectedLang}`}
+          unit={raceUnit}
+          title={unitNumber(raceUnit.id) == null ? raceUnit.title : `${unitLabel(raceUnit.id, raceUnit.title, t.unit)} · ${raceUnit.title}`}
+          lang={selectedLang}
+          best={raceBest(progress, raceUnit.id)}
+          t={t}
+          onExit={() => setActive(null)}
+          onFinish={finishRace}
+        />
+      </LessonScreen>
+    ) : active?.qad && qadLesson && qadLesson.exercises.length ? (
       <LessonScreen label={`Qad · ${qadLesson.title}`}>
       <LessonPlayer
         key={`${qadLesson.id}-${selectedLang}`}
@@ -2598,6 +2980,8 @@ export default function LearnPath({
         isAdmin={isAdmin}
         t={t}
         qad={qad}
+        race={race}
+        raceInfo={raceInfo}
         onStart={startQad}
       />
       {units.map((unit, unitIdx) => {
