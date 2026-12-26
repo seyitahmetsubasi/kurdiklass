@@ -100,8 +100,8 @@ const MORE_I18N = {
    "Nein, ich backe kein Brot."
   ],
   "dikire": [
-   "Kaufst du auch Milch?",
-   "Nein, heute kaufe ich keine Milch."
+   "Kaufst du auch Brot?",
+   "Nein, heute kaufe ich kein Brot, ich kaufe Milch."
   ],
   "dide": [
    "Gibst du mir den Stift?",
@@ -538,8 +538,8 @@ const MORE_I18N = {
    "Non, je ne fais pas de pain."
   ],
   "dikire": [
-   "Tu achètes aussi du lait ?",
-   "Non, aujourd’hui, je n’achète pas de lait."
+   "Tu achètes aussi du pain ?",
+   "Non, aujourd’hui, je n’achète pas de pain, j’achète du lait."
   ],
   "dide": [
    "Tu me donnes le stylo ?",
@@ -976,8 +976,8 @@ const MORE_I18N = {
    "No, non cuocio il pane."
   ],
   "dikire": [
-   "Compri anche il latte?",
-   "No, oggi non compro il latte."
+   "Compri anche il pane?",
+   "No, oggi non compro il pane, compro il latte."
   ],
   "dide": [
    "Mi dai la penna?",
@@ -1414,8 +1414,8 @@ const MORE_I18N = {
    "لا، لا أخبز الخبز."
   ],
   "dikire": [
-   "هل تشتري الحليب أيضًا؟",
-   "لا، لن أشتري الحليب اليوم."
+   "هل تشتري الخبز أنت أيضًا؟",
+   "لا، لن أشتري الخبز اليوم، سأشتري الحليب."
   ],
   "dide": [
    "هل تعطيني القلم؟",
@@ -1852,8 +1852,8 @@ const MORE_I18N = {
    "نه، نان نمی‌پزم."
   ],
   "dikire": [
-   "شیر هم می‌خری؟",
-   "نه، امروز شیر نمی‌خرم."
+   "تو هم نان می‌خری؟",
+   "نه، امروز نان نمی‌خرم، شیر می‌خرم."
   ],
   "dide": [
    "خودکار را به من می‌دهی؟",
@@ -2290,8 +2290,8 @@ const MORE_I18N = {
    "نا، من نان نابرژێنم."
   ],
   "dikire": [
-   "تۆ شیریش دەکڕیت؟",
-   "نا، من ئەمڕۆ شیر ناکڕم."
+   "تۆش نان دەکڕیت؟",
+   "نا، من ئەمڕۆ نان ناکڕم، شیر دەکڕم."
   ],
   "dide": [
    "پێنووسەکە دەدەیت بە من؟",
@@ -2728,8 +2728,8 @@ const MORE_I18N = {
    "Nê, ez nan nêpewjena."
   ],
   "dikire": [
-   "Ti şit zî heramnena?",
-   "Nê, ez ewro şit nêheramnena."
+   "Ti zî nan heramnena?",
+   "Nê, ez ewro nan nêheramnena, ez şit heramnena."
   ],
   "dide": [
    "Ti qeleme dana mi?",

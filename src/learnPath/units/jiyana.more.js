@@ -34,7 +34,7 @@ const MORE = {
   dilizin: ['Zarok li malê jî dilîzin?', 'Çocuklar evde de oynuyor mu?', 'Do the children play at home too?', 'Na, ew li malê nalîzin.', 'Hayır, evde oynamıyorlar.', "No, they don't play at home."],
   dipeje: ['Tu jî nan dipêjî?', 'Sen de ekmek pişiriyor musun?', 'Do you bake bread too?', 'Na, ez nan napêjim.', 'Hayır, ekmek pişirmiyorum.', "No, I don't bake bread."],
   // Karên rojane
-  dikire: ['Tu şîr jî dikirî?', 'Süt de alıyor musun?', 'Are you buying milk too?', 'Na, ez îro şîr nakirim.', 'Hayır, bugün süt almıyorum.', "No, I'm not buying milk today."],
+  dikire: ['Tu jî nan dikirî?', 'Sen de ekmek alıyor musun?', 'Are you buying bread too?', 'Na, ez îro nan nakirim, ez şîr dikirim.', 'Hayır, bugün ekmek almıyorum, süt alıyorum.', "No, I'm not buying bread today, I'm buying milk."],
   dide: ['Tu pênûsê didî min?', 'Kalemi bana verir misin?', 'Will you give me the pen?', 'Na, ez pênûsa xwe nadim.', 'Hayır, kalemimi vermiyorum.', "No, I'm not giving my pen."],
   vedike: ['Tu jî pencereyê vedikî?', 'Sen de pencereyi açıyor musun?', 'Are you opening the window too?', 'Na, ez pencereyê venakim, hewa sar e.', 'Hayır, pencereyi açmıyorum, hava soğuk.', "No, I'm not opening the window, it's cold."],
   dimese: ['Dapîr her roj dimeşe?', 'Nine her gün yürüyor mu?', 'Does Grandma walk every day?', 'Na, ew roja yekşemê nameşe.', 'Hayır, pazar günü yürümüyor.', "No, she doesn't walk on Sunday."],
