@@ -82,6 +82,71 @@ const CHARACTERS = {
     side: 'left',
     bg: '#fef3c7',
     look: { skin: '#d9a47a', hair: '#2b211b', shirt: '#7c5a2b', longHair: false }
+  },
+  // Karakterên diyalogên destpêka dersan (2026-12-26). Wêneyên wan hê tune ne: avatara SVG.
+  // Zerya: hevala malê ya Barînê, xwendekara mamostetiyê.
+  zerya: {
+    name: 'Zerya',
+    gender: 'f',
+    side: 'right',
+    bg: '#e9f3e4',
+    look: { skin: '#e7b892', hair: '#5a3a22', shirt: '#4f7d3a', longHair: true }
+  },
+  // Bapîr Xelîl: bapîrê Barînê.
+  bapir: {
+    name: 'Bapîr',
+    gender: 'm',
+    side: 'left',
+    bg: '#eef0f3',
+    look: { skin: '#e5b48c', hair: '#cfcfd4', shirt: '#4b5563', longHair: false }
+  },
+  // Bav Emîn: bavê Barînê.
+  bav: {
+    name: 'Bav',
+    gender: 'm',
+    side: 'left',
+    bg: '#e5eef6',
+    look: { skin: '#e2b088', hair: '#2b211b', shirt: '#1e4e79', longHair: false }
+  },
+  // Welat: birayê Barînê yê mezin (23), mîmar.
+  welat: {
+    name: 'Welat',
+    gender: 'm',
+    side: 'left',
+    bg: '#f1ece2',
+    look: { skin: '#e6b68e', hair: '#1f1a17', shirt: '#8a5a2b', longHair: false }
+  },
+  // Mazlûm: pismamê Barînê, aşpêj.
+  mazlum: {
+    name: 'Mazlûm',
+    gender: 'm',
+    side: 'right',
+    bg: '#fbefe0',
+    look: { skin: '#dcaa82', hair: '#2b211b', shirt: '#c2410c', longHair: false }
+  },
+  // Xal Hogir: xalê Barînê, rojnameger.
+  xal: {
+    name: 'Xal Hogir',
+    gender: 'm',
+    side: 'left',
+    bg: '#eceff7',
+    look: { skin: '#e3b28a', hair: '#4b4b4b', shirt: '#334155', longHair: false, glasses: true }
+  },
+  // Xaltî Avesta: xaltiya Barînê, stranbêj.
+  xalti: {
+    name: 'Xaltî Avesta',
+    gender: 'f',
+    side: 'right',
+    bg: '#f7e8f1',
+    look: { skin: '#ecbf9a', hair: '#3a2418', shirt: '#9d174d', longHair: true }
+  },
+  // Dikandar: xwediyê dikanê (UNÎTE 7).
+  dikandar: {
+    name: 'Dikandar',
+    gender: 'm',
+    side: 'left',
+    bg: '#fef3c7',
+    look: { skin: '#d9a47a', hair: '#3b2f27', shirt: '#166534', longHair: false }
   }
 };
 

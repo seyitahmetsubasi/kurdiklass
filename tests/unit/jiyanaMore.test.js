@@ -35,15 +35,15 @@ describe('Jiyana rojane: hevokên zêde', () => {
   });
 
   test('bi hemû 9 zimanan werger hene (ne wergera Îngilizî ya paşverû)', () => {
-    const en = localizeUnit(unit, 'EN').lessons[1].exercises[0].lines;
+    const en = localizeUnit(unit, 'EN').lessons[1].exercises.filter((e) => e.type !== 'scene')[0].lines;
     ['TR', 'EN', 'DE', 'FR', 'IT', 'AR', 'FA', 'CKB', 'ZZA'].forEach((lang) => {
       const lu = localizeUnit(unit, lang);
       lu.lessons.forEach((ls) =>
         ls.exercises.filter((e) => e.type === 'intro').forEach((e) => e.lines.forEach((l) => expect(l.tr, `${lang} ${l.text}`).toBeTruthy()))
       );
-      if (lang !== 'EN') expect(lu.lessons[1].exercises[0].lines[1].tr, lang).not.toBe(en[1].tr);
+      if (lang !== 'EN') expect(lu.lessons[1].exercises.filter((e) => e.type !== 'scene')[0].lines[1].tr, lang).not.toBe(en[1].tr);
     });
-    const tr = localizeUnit(unit, 'TR').lessons[0].exercises[0];
+    const tr = localizeUnit(unit, 'TR').lessons[0].exercises.filter((e) => e.type !== 'scene')[0];
     expect(tr.lines[1].tr).toBe('Yorgun musun?');
     expect(tr.lines[2].tr).toBe('Hayır, yorgun değilim.');
   });

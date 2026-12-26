@@ -135,6 +135,7 @@ export function collectUnitAudioItems(unit) {
           (ex.options || []).forEach((o) => add(o, L, undefined, { spot: opt(o) }));
           break;
         case 'story':
+        case 'scene':
           (ex.lines || []).forEach((l, i) => add(l.text, L, undefined, { who: l.who, spot: at(`line${i}`) }));
           break;
         case 'fill':

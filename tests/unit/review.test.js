@@ -158,8 +158,9 @@ describe('dersa dubarekirinê bi yekîneyên rastîn', () => {
     const refs = buildReviewRefs(keys, pool);
     expect(refs).toHaveLength(REVIEW_MAX_WORDS);
     refs.forEach((ref) => {
+      // ref.idx rêza rahênanê di dersa lokalîzekirî de ye (bi diyaloga destpêkê û rahênanên nivîskî).
       const unit = units.find((u) => u.lessons.some((l) => l.id === ref.lessonId));
-      const lesson = unit.lessons.find((l) => l.id === ref.lessonId);
+      const lesson = localizeUnit(unit, 'KU').lessons.find((l) => l.id === ref.lessonId);
       const ex = lesson.exercises[ref.idx];
       expect(ex).toBeTruthy();
       expect(['intro', 'match']).not.toContain(ex.type);

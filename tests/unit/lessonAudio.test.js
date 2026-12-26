@@ -23,6 +23,10 @@ import { exerciseSpot } from '../../src/learnPath/i18n';
 import CHARACTERS from '../../src/learnPath/characters';
 import { audioFileSlug, extForMime } from '../../src/admin/audioFile';
 import SILAVDAN_MORE_DATA, { EXTRA as SILAVDAN_EXTRA } from '../../src/learnPath/units/silavdan.more';
+import SCENES from '../../src/learnPath/scenes';
+
+// Nivîsên diyalogên destpêka dersan (2026-12-26, bkz. scenes.js).
+const SCENE_TEXTS = new Set(Object.values(SCENES).flatMap((ls) => ls.map((l) => l.text)));
 
 // Hevokên zêde yên Silavdan (2026-12-24): pirs, neyînî û axaftinên kurt (Silav, Bi xatirê te, Oxir be).
 const SILAVDAN_MORE = new Set([
@@ -68,7 +72,7 @@ describe('collectUnitAudioItems', () => {
   });
 
   test('wateyên Kurmancî (KU) nayên tomarkirin', () => {
-    expect(byId.silavdan.map((i) => i.text).filter((t) => !SILAVDAN_MORE.has(t))).toEqual(['Beyanîbaş', 'Rojbaş', 'Êvarbaş', 'Şevbaş']);
+    expect(byId.silavdan.map((i) => i.text).filter((t) => !SILAVDAN_MORE.has(t) && !SCENE_TEXTS.has(t))).toEqual(['Beyanîbaş', 'Rojbaş', 'Êvarbaş', 'Şevbaş']);
   });
 
   test('hevoka bi valahî bi bersivê tê tomarkirin', () => {
@@ -161,7 +165,7 @@ describe('dengê cihekî (tenê li vî cihî)', () => {
       const seen = new Set();
       local.lessons.forEach((l) =>
         l.exercises.forEach((ex) => {
-          expect(ex.spot).toMatch(new RegExp(`^${u.id}\\.${l.id}\\.(t)?\\d+$`));
+          expect(ex.spot).toMatch(new RegExp(`^${u.id}\\.${l.id}\\.(t|s)?\\d+$`));
           expect(seen.has(ex.spot)).toBe(false);
           seen.add(ex.spot);
         })
@@ -180,7 +184,7 @@ describe('dengê cihekî (tenê li vî cihî)', () => {
   });
 
   test('lîsteya hevpar naguhere: her nivîs carekê, Silavdan 4 peyv', () => {
-    expect(byId.silavdan.map((i) => i.text).filter((t) => !SILAVDAN_MORE.has(t))).toEqual(['Beyanîbaş', 'Rojbaş', 'Êvarbaş', 'Şevbaş']);
+    expect(byId.silavdan.map((i) => i.text).filter((t) => !SILAVDAN_MORE.has(t) && !SCENE_TEXTS.has(t))).toEqual(['Beyanîbaş', 'Rojbaş', 'Êvarbaş', 'Şevbaş']);
     const total = Object.values(byId).reduce((n, items) => n + items.length, 0);
     // 301 heta Malbatê; Jiyana rojane (UNÎTE 4) 451 nivîsên nû zêde dike
     // (233 + 218 hevokên zêde: pirs û neyînî ji bo her peyvê);
@@ -189,7 +193,8 @@ describe('dengê cihekî (tenê li vî cihî)', () => {
     // Hevnasîn (2026-12-25): rêza Çiyager a naskirinê bû ya Delalê, hejmar wek xwe ye.
     // Rastnivîs (2026-12-25): "î" berî "y" dimîne (kursîyê…), 3 nivîs bûn yek.
     // Peyva "qelem" derket, her tim "pênûs" (2026-12-26): 4 nivîs kêm bûn.
-    expect(total).toBe(1609);
+    // Diyalogên destpêka dersan (2026-12-26, 80 ders): 460 nivîsên nû.
+    expect(total).toBe(2069);
   });
 
   test('dengê cihê tenê li wî cihî lê dide; cihên din dengê hevpar lê didin', () => {

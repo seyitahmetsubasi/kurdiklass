@@ -17,6 +17,7 @@ import {
   normTyped,
 } from "../../src/learnPath/typed";
 import { wrongFeedback } from "../../src/learnPath/explain";
+import SCENES from "../../src/learnPath/scenes";
 
 describe("kontrola bersiva nivîskî", () => {
   const ex = { answer: "bijîşk", others: ["bijîşk", "karker", "dikan"] };
@@ -133,13 +134,13 @@ describe("rahênanên nivîskî di dersan de", () => {
         const lu = localizeUnit(u, lang);
         lu.lessons.forEach((l, li) => {
           const raw = u.lessons[li];
-          const rest = l.exercises.filter((ex) => ex.type !== "type");
+          const rest = l.exercises.filter((ex) => ex.type !== "type" && ex.type !== "scene");
           expect(
             rest.map((ex) => ex.type),
             `${lang} ${l.id}`,
           ).toEqual(raw.exercises.map((ex) => ex.type));
           expect(l.exercises.length - rest.length).toBe(
-            (raw.typed || []).length,
+            (raw.typed || []).length + (SCENES[raw.id] ? 1 : 0),
           );
         });
       });

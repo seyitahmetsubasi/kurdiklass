@@ -7,6 +7,8 @@
 
 import { getOverride, getOverrideAll, withOverrides } from '../textOverrides';
 import { exerciseWordIds } from './review';
+import SCENES from './scenes';
+import SCENE_TEXT from './scenes.i18n';
 import { tipWordIds } from './explain';
 import { normTyped } from './typed';
 
@@ -1029,19 +1031,28 @@ const PROMPTS = {
 
 // Navên karakteran li gorî ziman (navên Latînî di nivîsa Erebî de).
 const NAMES = {
-  KU: { ogretmen: 'Mamoste', nine: 'Dapîr', dayik: 'Dayik', firoskar: 'Firoşkar' },
-  ZZA: { ogretmen: 'Mamoste', nine: 'Dapîre', dayik: 'Maye', firoskar: 'Rotox' },
-  CKB: { barin: 'بارین', ciyager: 'چیاگەر', ogretmen: 'مامۆستا', nine: 'داپیرە', roza: 'ڕۆزا', rojin: 'ڕۆژین', delal: 'دەلال', dayik: 'دایک', firoskar: 'فرۆشیار' },
-  TR: { ogretmen: 'Öğretmen', nine: 'Nine', dayik: 'Anne', firoskar: 'Satıcı' },
-  EN: { ogretmen: 'Teacher', nine: 'Grandma', dayik: 'Mom', firoskar: 'Seller' },
-  DE: { ogretmen: 'Lehrerin', nine: 'Oma', dayik: 'Mama', firoskar: 'Verkäufer' },
-  FR: { ogretmen: 'Professeure', nine: 'Mamie', dayik: 'Maman', firoskar: 'Vendeur' },
-  IT: { ogretmen: 'Insegnante', nine: 'Nonna', dayik: 'Mamma', firoskar: 'Venditore' },
-  AR: { barin: 'بارين', ciyager: 'چياگر', ogretmen: 'المعلمة', nine: 'الجدة', roza: 'روزا', rojin: 'روجين', delal: 'دلال', dayik: 'الأم', firoskar: 'البائع' },
-  FA: { barin: 'بارین', ciyager: 'چیاگر', ogretmen: 'معلم', nine: 'مادربزرگ', roza: 'روزا', rojin: 'روژین', delal: 'دلال', dayik: 'مادر', firoskar: 'فروشنده' }
+  KU: { ogretmen: 'Mamoste', nine: 'Dapîr', dayik: 'Dayik', firoskar: 'Firoşkar', zerya: 'Zerya', bapir: 'Bapîr', bav: 'Bav', welat: 'Welat', mazlum: 'Mazlûm', xal: 'Xal Hogir', xalti: 'Xaltî Avesta', dikandar: 'Dikandar', hemu: 'Hemû', herdu: 'Barîn û Çiyager' },
+  ZZA: { ogretmen: 'Mamoste', nine: 'Dapîre', dayik: 'Maye', firoskar: 'Rotox', bapir: 'Bapîr', bav: 'Pî', xal: 'Xal Hogir', xalti: 'Xaltî Avesta', dikandar: 'Dikandar', hemu: 'Pêro', herdu: 'Barîn û Çiyager' },
+  CKB: { barin: 'بارین', ciyager: 'چیاگەر', ogretmen: 'مامۆستا', nine: 'داپیرە', roza: 'ڕۆزا', rojin: 'ڕۆژین', delal: 'دەلال', dayik: 'دایک', firoskar: 'فرۆشیار', zerya: 'زەریا', bapir: 'باپیرە', bav: 'باوک', welat: 'وەڵات', mazlum: 'مەزلووم', xal: 'خاڵە هۆگر', xalti: 'پووری ئاڤێستا', dikandar: 'دوکاندار', hemu: 'هەمووان', herdu: 'بارین و چیاگەر' },
+  TR: { ogretmen: 'Öğretmen', nine: 'Nine', dayik: 'Anne', firoskar: 'Satıcı', bapir: 'Dede', bav: 'Baba', xal: 'Hogir Dayı', xalti: 'Avesta Teyze', dikandar: 'Dükkâncı', hemu: 'Herkes', herdu: 'Barîn ve Çiyager' },
+  EN: { ogretmen: 'Teacher', nine: 'Grandma', dayik: 'Mom', firoskar: 'Seller', bapir: 'Grandpa', bav: 'Dad', xal: 'Uncle Hogir', xalti: 'Aunt Avesta', dikandar: 'Shopkeeper', hemu: 'Everyone', herdu: 'Barîn and Çiyager' },
+  DE: { ogretmen: 'Lehrerin', nine: 'Oma', dayik: 'Mama', firoskar: 'Verkäufer', bapir: 'Opa', bav: 'Papa', xal: 'Onkel Hogir', xalti: 'Tante Avesta', dikandar: 'Ladenbesitzer', hemu: 'Alle', herdu: 'Barîn und Çiyager' },
+  FR: { ogretmen: 'Professeure', nine: 'Mamie', dayik: 'Maman', firoskar: 'Vendeur', bapir: 'Papi', bav: 'Papa', xal: 'Oncle Hogir', xalti: 'Tante Avesta', dikandar: 'Commerçant', hemu: 'Tous', herdu: 'Barîn et Çiyager' },
+  IT: { ogretmen: 'Insegnante', nine: 'Nonna', dayik: 'Mamma', firoskar: 'Venditore', bapir: 'Nonno', bav: 'Papà', xal: 'Zio Hogir', xalti: 'Zia Avesta', dikandar: 'Negoziante', hemu: 'Tutti', herdu: 'Barîn e Çiyager' },
+  AR: { barin: 'بارين', ciyager: 'چياگر', ogretmen: 'المعلمة', nine: 'الجدة', roza: 'روزا', rojin: 'روجين', delal: 'دلال', dayik: 'الأم', firoskar: 'البائع', zerya: 'زريا', bapir: 'الجد', bav: 'الأب', welat: 'ولات', mazlum: 'مزلوم', xal: 'الخال هوگر', xalti: 'الخالة أفستا', dikandar: 'صاحب المتجر', hemu: 'الجميع', herdu: 'بارين وچياگر' },
+  FA: { barin: 'بارین', ciyager: 'چیاگر', ogretmen: 'معلم', nine: 'مادربزرگ', roza: 'روزا', rojin: 'روژین', delal: 'دلال', dayik: 'مادر', firoskar: 'فروشنده', zerya: 'زریا', bapir: 'پدربزرگ', bav: 'پدر', welat: 'ولات', mazlum: 'مزلوم', xal: 'دایی هوگر', xalti: 'خاله اوستا', dikandar: 'مغازه‌دار', hemu: 'همه', herdu: 'بارین و چیاگر' }
 };
 
-const DEFAULT_NAMES = { barin: 'Barîn', ciyager: 'Çiyager', roza: 'Roza', rojin: 'Rojîn', delal: 'Delal' };
+const DEFAULT_NAMES = {
+  barin: 'Barîn',
+  ciyager: 'Çiyager',
+  roza: 'Roza',
+  rojin: 'Rojîn',
+  delal: 'Delal',
+  zerya: 'Zerya',
+  welat: 'Welat',
+  mazlum: 'Mazlûm'
+};
 
 const fill = (tpl, vars) =>
   String(tpl || '').replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? vars[k] : ''));
@@ -1474,6 +1485,23 @@ export function localizeUnit(unit, lang) {
     return out;
   };
 
+  // Diyaloga kurt a destpêka dersê (bkz. ./scenes.js): berî rahênana yekem tê
+  // danîn û bi mifteya xwe ya "s0" ye, ji ber vê rêzên rahênanên din (dengên
+  // taybet, guhertinên rêveber) naguherin.
+  const sceneTr = SCENE_TEXT[lang] || {};
+  const withScene = (lesson, list) => {
+    const sc = SCENES[lesson.id];
+    if (!Array.isArray(sc) || !sc.length) return list;
+    const out = lines(lesson.id, 's0', sc).map((l, i) => {
+      const tr = showTr ? sceneTr[`${lesson.id}.${i}`] || '' : '';
+      return tr ? { ...l, tr } : l;
+    });
+    return [
+      { type: 'scene', lines: out, spot: exerciseSpot(unit.id, lesson.id, 's0'), unitId: unit.id, wordIds: [] },
+      ...list
+    ];
+  };
+
   return {
     id: unit.id,
     title: getOverrideAll(`${pre}title`) || unit.title,
@@ -1502,15 +1530,18 @@ export function localizeUnit(unit, lang) {
       icon: l.icon,
       subtitle: T.lessons[l.id] || '',
       // unitId û wordIds ji bo dubarekirina peyvan (bkz. ./review.js).
-      exercises: withTyped(
+      exercises: withScene(
         l,
-        l.exercises.map((ex, i) => ({
-          ...explainFor(ex, localizeExercise(l.id)(ex, i)),
-          // Cihê rahênanê ji bo dengê taybet ê rêveber (bkz. audio.js spotKey).
-          spot: exerciseSpot(unit.id, l.id, i),
-          unitId: unit.id,
-          wordIds: exerciseWordIds(ex)
-        }))
+        withTyped(
+          l,
+          l.exercises.map((ex, i) => ({
+            ...explainFor(ex, localizeExercise(l.id)(ex, i)),
+            // Cihê rahênanê ji bo dengê taybet ê rêveber (bkz. audio.js spotKey).
+            spot: exerciseSpot(unit.id, l.id, i),
+            unitId: unit.id,
+            wordIds: exerciseWordIds(ex)
+          }))
+        )
       )
     }))
   };

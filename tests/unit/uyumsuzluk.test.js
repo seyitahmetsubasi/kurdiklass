@@ -15,7 +15,7 @@ describe('pirsên taybet ên wêneyan', () => {
         u.lessons.forEach((l, li) =>
           l.exercises.forEach((ex, i) => {
             if (ex.type !== 'picture' || !ex.ask) return;
-            const out = loc.lessons[li].exercises.find((e, j) => j === i);
+            const out = loc.lessons[li].exercises.filter((e) => e.type !== 'scene').find((e, j) => j === i);
             expect(out.prompt, `${lang} ${l.id}[${i}]`).toBeTruthy();
             expect(out.prompt).not.toMatch(/\{name\}/);
           })
@@ -41,7 +41,7 @@ describe('wêne li gorî nivîsê', () => {
     const w = unit('malbat').words.find((x) => x.id === 'sin');
     expect(w.picture).toBe('/malbat/sin.webp');
     expect(fs.existsSync('public/malbat/sin.webp')).toBe(true);
-    expect(localizeUnit(unit('malbat'), 'TR').lessons[4].exercises[1].scene.caption).toMatch(/Rojîn/);
+    expect(localizeUnit(unit('malbat'), 'TR').lessons[4].exercises.filter((e) => e.type !== 'scene')[1].scene.caption).toMatch(/Rojîn/);
   });
 
   it('"bîst kursî" û "sî mamoste" wêneyên kursî û mamosteyan in', () => {

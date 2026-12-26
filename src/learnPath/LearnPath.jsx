@@ -244,6 +244,7 @@ export function isAnswerCorrect(exercise, value) {
   switch (exercise.type) {
     case 'intro':
     case 'story':
+    case 'scene':
       return true;
     case 'match':
       return value === 'done';
@@ -1068,7 +1069,8 @@ function MatchExercise({ ex, setValue, locked, onMistake, t }) {
 function ExerciseView(props) {
   const { ex } = props;
   if (ex.type === 'intro') return <IntroExercise {...props} />;
-  if (ex.type === 'story') return <StoryExercise {...props} />;
+  // scene: diyaloga kurt a destpêka dersê (bkz. scenes.js), wek çîrokê tê nîşandan.
+  if (ex.type === 'story' || ex.type === 'scene') return <StoryExercise {...props} />;
   if (ex.type === 'build' || ex.type === 'order') return <BuildExercise {...props} />;
   if (ex.type === 'match') return <MatchExercise {...props} />;
   if (ex.type === 'type') return <TypeExercise {...props} />;
@@ -1077,7 +1079,7 @@ function ExerciseView(props) {
 
 // ---------- Lîstikvanê dersê ----------
 // Rahênanên ku bersiv naxwazin (tenê "Bidomîne").
-const PASSIVE_TYPES = new Set(['intro', 'story']);
+const PASSIVE_TYPES = new Set(['intro', 'story', 'scene']);
 
 // Piştî vegera rêyê, heta ku wêne bar dibin (rê dirêjtir dibe), dersê
 // li navenda ekranê bihêle; gava xwendekar bi xwe dikişîne, dev jê berde.

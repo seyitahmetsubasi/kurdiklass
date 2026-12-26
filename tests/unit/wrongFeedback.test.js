@@ -8,7 +8,7 @@ import { buildTextCatalog, findTextMatches } from '../../src/admin/textCatalog';
 
 const byId = (lang) => Object.fromEntries(units.map((u) => [u.id, localizeUnit(u, lang)]));
 const exercise = (lang, unitId, lessonId, idx) =>
-  byId(lang)[unitId].lessons.find((l) => l.id === lessonId).exercises[idx];
+  byId(lang)[unitId].lessons.find((l) => l.id === lessonId).exercises.filter((e) => e.type !== 'scene')[idx];
 
 describe('alîkar', () => {
   test('mentionsWord tenê peyva tevahî dibîne', () => {

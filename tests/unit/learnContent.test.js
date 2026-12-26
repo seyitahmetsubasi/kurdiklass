@@ -37,7 +37,7 @@ describe('yekîne û ders', () => {
               ex.words.forEach((w) => expect(byId.has(w), `${where}: ${w}`).toBe(true));
               return;
             }
-            if (ex.type === 'story') {
+            if (ex.type === 'story' || ex.type === 'scene') {
               expect(ex.lines.length, where).toBeGreaterThan(1);
               ex.lines.forEach((l) => expect(l.text, where).toBeTruthy());
               return;
@@ -92,7 +92,7 @@ describe('yekîne û ders', () => {
               expect(ex.word, where).toBeTruthy();
               return;
             }
-            if (ex.type === 'story') {
+            if (ex.type === 'story' || ex.type === 'scene') {
               expect(ex.lines.length, where).toBeGreaterThan(1);
               return;
             }
