@@ -29,7 +29,11 @@
       "destination": "/api/sitemap?type=words&n=:n"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/assets/:path*",
+      "destination": "/api/asset-missing"
+    },
+    {
+      "source": "/((?!api/|assets/).*)",
       "destination": "/index.html"
     }
   ],

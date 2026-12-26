@@ -6,6 +6,11 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
+        // Navên pelan bi "-k2": 2026-12-26 piştî weşanekê hin gerokan li şûna CSS-ê
+        // rûpela HTML tomar kiribû (bîra 1 salî). Navên nû wan pelên xerab qet bi kar naynin.
+        entryFileNames: 'assets/[name]-[hash]-k2.js',
+        chunkFileNames: 'assets/[name]-[hash]-k2.js',
+        assetFileNames: 'assets/[name]-[hash]-k2[extname]',
         // Pirtûkxaneyên mezin di pelên cuda de: dema kodê malperê diguhere,
         // gerok van pelan ji bîra xwe bi kar tîne û ji nû ve danaxe.
         manualChunks(id) {

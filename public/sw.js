@@ -8,7 +8,7 @@
 // - /api/*, Supabase, R2 û hemû malperên din: dest lê nayê dayîn (rasterast diçin).
 // Guhertoya bîrê (VERSION) biguhere heke awayê bîrê biguhere; bîrên kevn têne jêbirin.
 
-const VERSION = 'v1';
+const VERSION = 'v2'; // v2 (2026-12-26): bîra pelên /assets/ ya kevn tê paqijkirin
 const SHELL = `kk-shell-${VERSION}`;
 const ASSETS = `kk-assets-${VERSION}`;
 const STATIC = `kk-static-${VERSION}`;
@@ -84,7 +84,8 @@ async function cacheFirst(event, cacheName, max) {
   const hit = await cache.match(event.request);
   if (hit) return hit;
   const response = await fetch(event.request);
-  if (response.ok && response.type === 'basic') {
+  // Tenê pelê rast tê tomarkirin: rûpela HTML (an 404) li şûna CSS/JS qet nayê girtin.
+  if (response.ok && response.type === 'basic' && !isHtml(response)) {
     const copy = response.clone();
     event.waitUntil(cache.put(event.request, copy).then(() => trim(cacheName, max)));
   }
