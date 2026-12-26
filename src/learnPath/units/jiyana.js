@@ -56,7 +56,7 @@ const W = [
   ['te', 'tê', ['tê'], '🏠', 'Çiyager êvarê ji zanîngehê ___ malê.'],
   // Tabloyê: "Bavê min li nexweşxaneyê ___." Li gorî karên malbatê yên Seyit Ahmet
   // (2026-12-25: Barîn xwendekar e, diya wê Esmer pîlot e) bû "Diya Barînê li balafirgehê".
-  ['dixebite', 'dixebite', ['di', 'xe', 'bi', 'te'], '🩺', 'Diya Barînê li balafirgehê ___.'],
+  ['dixebite', 'dixebite', ['di', 'xe', 'bi', 'te'], '✈️', 'Diya Barînê li balafirgehê ___.'],
   ['dixwine', 'dixwîne', ['di', 'xwî', 'ne'], '📖', 'Rojîn pirtûkê ___.'],
   ['dinivise', 'dinivîse', ['di', 'ni', 'vî', 'se'], '✍️', 'Roza nameyekê ___.'],
   ['dinere', 'dinêre', ['di', 'nê', 're'], '👀', 'Rojîn li wêneyan ___.'],
