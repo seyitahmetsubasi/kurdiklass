@@ -23,8 +23,8 @@ test('Qad: pênc sernivîs, unîteya qedandî vedibe, ya din girtî ye', async (
   for (const h of ['Hevokê ava bike', 'Hevokê veguherîne', 'Pêşbirk', 'Xwendin', 'Peyvên Sereke']) {
     await expect(card.getByText(h, { exact: true })).toBeVisible();
   }
-  await expect(card.locator('[data-qad-heading="race"] button')).toBeDisabled();
-  await card.locator('[data-qad-heading="build"] button').first().click();
+  await expect(card.locator('button[data-qad-heading="race"]')).toBeDisabled();
+  await card.locator('button[data-qad-heading="build"]').first().click();
   await expect(card.locator('[data-qad-unit="alfabe"]')).toBeEnabled();
   await expect(card.locator('[data-qad-unit="silavdan"]')).toBeDisabled();
 });
@@ -33,7 +33,7 @@ test('Hevokê ava bike: kutuyan rêz dike û rast e', async ({ page }) => {
   await seed(page, ALFABE);
   await page.goto('/hin-bibe?lang=tr');
   const card = page.locator('[data-qad-card]');
-  await card.locator('[data-qad-heading="build"] button').first().click();
+  await card.locator('button[data-qad-heading="build"]').first().click();
   await card.locator('[data-qad-unit="alfabe"]').click();
   await expect(page.getByText('Buz soğuktur.')).toBeVisible();
   for (const w of ['Cemed', 'sar', 'e']) {
@@ -47,7 +47,7 @@ test('Hevokê veguherîne: hevoka nû tê nivîsîn', async ({ page }) => {
   await seed(page, ALFABE);
   await page.goto('/hin-bibe?lang=tr');
   const card = page.locator('[data-qad-card]');
-  await card.locator('[data-qad-heading="transform"] button').first().click();
+  await card.locator('button[data-qad-heading="transform"]').first().click();
   await card.locator('[data-qad-unit="alfabe"]').click();
   await expect(page.getByText('Olumsuz yap')).toBeVisible();
   await expect(page.locator('[data-qad-given]')).toContainText('Çay sar e.');

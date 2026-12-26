@@ -2117,78 +2117,103 @@ function UnitPoster({ poster, t, canStart, onStart }) {
 // ---------- Qad (meydana rahênanan, Kurdizan) ----------
 // Pênc sernivîs (navên Seyit Ahmet); yên amade unîteyan nîşan didin.
 // Unîteyek piştî ku hemû dersên wê qediyan vedibe; rêveber hemûyan vedike.
+const QAD_ICONS = { build: '🧩', transform: '🔄', race: '⏱️', read: '📖', words: '🔑' };
+
 function QadCard({ units, done, isAdmin, t, qad, onStart }) {
   const [open, setOpen] = useState(null);
   const unitDone = (u) => u.lessons.every((l) => done[l.id]);
+  const active = QAD_HEADINGS.find((h) => h.id === open);
+  // Sêwirana nû (Seyit Ahmet 2026-12-26: "Qad en üstte güzel durmadı ... daha estetik"):
+  // kartek bi rengê tav û krêmê, pênc kartên biçûk wek "meydan", unîte li binê yê hilbijartî.
   return (
-    <div data-qad-card className="rounded-2xl border-2 border-brand-200 bg-white p-4 sm:p-5 space-y-3">
-      <div>
-        <div className="text-xl font-black text-brand-800">Qad</div>
-        <p className="text-sm font-bold text-slate-600">{qad.sub}</p>
+    <section
+      data-qad-card
+      className="rounded-3xl border border-sun-200 bg-gradient-to-br from-sun-50 via-cream to-brand-50 p-4 sm:p-5 space-y-4 shadow-sm"
+    >
+      <div className="flex items-center gap-3">
+        <div
+          aria-hidden="true"
+          className="shrink-0 w-11 h-11 rounded-2xl bg-sun-400 text-brand-900 grid place-items-center text-xl font-black shadow-sm"
+        >
+          Q
+        </div>
+        <div className="min-w-0">
+          <h3 className="text-lg sm:text-xl font-black text-brand-800 leading-tight" lang="ku">Qad</h3>
+          <p className="text-xs sm:text-sm font-bold text-muted leading-snug">{qad.sub}</p>
+        </div>
       </div>
-      <div className="space-y-2">
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
         {QAD_HEADINGS.map((h) => {
           const isOpen = open === h.id;
           const gloss = qad.gloss[h.id];
+          const base =
+            'relative flex flex-col items-start gap-1 rounded-2xl p-3 text-left rtl:text-right transition min-h-[5.5rem] last:col-span-2 sm:last:col-span-1';
+          const look = !h.ready
+            ? 'bg-white/50 border border-dashed border-sand text-slate-400 cursor-default'
+            : isOpen
+              ? 'bg-brand-700 border border-brand-800 border-b-4 text-white shadow-md'
+              : 'bg-white border border-sun-200 border-b-4 border-b-sun-300 text-brand-800 hover:-translate-y-0.5 hover:shadow-md';
           return (
-            <div key={h.id} data-qad-heading={h.id} className="rounded-xl border border-slate-200">
-              <button
-                type="button"
-                disabled={!h.ready}
-                onClick={() => setOpen(isOpen ? null : h.id)}
-                className={`w-full px-3 py-2.5 flex items-center justify-between gap-2 text-left ${
-                  h.ready ? 'hover:bg-slate-50' : 'opacity-60 cursor-default'
-                }`}
-              >
-                <span>
-                  <span className="font-black text-slate-900" lang="ku">{h.ku}</span>
-                  {gloss ? <span className="ml-2 text-xs font-bold text-slate-500">{gloss}</span> : null}
+            <button
+              key={h.id}
+              type="button"
+              data-qad-heading={h.id}
+              disabled={!h.ready}
+              aria-expanded={h.ready ? isOpen : undefined}
+              onClick={() => setOpen(isOpen ? null : h.id)}
+              className={`${base} ${look}`}
+            >
+              <span aria-hidden="true" className={`text-2xl ${h.ready ? '' : 'grayscale opacity-60'}`}>
+                {QAD_ICONS[h.id]}
+              </span>
+              <span className="text-sm font-black leading-tight" lang="ku">{h.ku}</span>
+              {gloss ? (
+                <span className={`text-[11px] font-bold leading-tight ${isOpen ? 'text-brand-100' : 'text-slate-500'}`}>
+                  {gloss}
                 </span>
-                {h.ready ? (
-                  <span className="text-slate-400 font-black">{isOpen ? '−' : '+'}</span>
-                ) : (
-                  <span className="text-[11px] font-black uppercase text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5">
-                    {qad.soon}
-                  </span>
-                )}
-              </button>
-              {isOpen && (
-                <div className="px-3 pb-3 space-y-2">
-                  <p className="text-xs font-bold text-slate-500">{qad.locked}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {units.map((u) => {
-                      const n = qadCount(u.id, h.id);
-                      if (!n) return null;
-                      const openUnit = isAdmin || unitDone(u);
-                      return (
-                        <button
-                          key={u.id}
-                          type="button"
-                          data-qad-unit={u.id}
-                          disabled={!openUnit}
-                          onClick={() => onStart(h.id, u.id)}
-                          className={`px-3 py-2 rounded-xl border-2 border-b-4 text-sm font-black text-left ${
-                            openUnit
-                              ? 'bg-brand-50 border-brand-300 text-brand-800 hover:bg-brand-100'
-                              : 'bg-slate-50 border-slate-200 text-slate-400'
-                          }`}
-                        >
-                          {!openUnit && <Lock className="inline w-3.5 h-3.5 mr-1 -mt-0.5" />}
-                          <bdi>{unitLabel(u.id, u.title, t.unit)}</bdi>
-                          <span className="block text-[11px] font-bold opacity-80">
-                            {qad.count.replace('{n}', String(n))}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
+              ) : null}
+              {!h.ready && (
+                <span className="mt-auto text-[10px] font-black uppercase tracking-wide text-sun-700 bg-sun-100 rounded-full px-2 py-0.5">
+                  {qad.soon}
+                </span>
               )}
-            </div>
+            </button>
           );
         })}
       </div>
-    </div>
+      {active && (
+        <div data-qad-units className="rounded-2xl bg-white/80 border border-sun-200 p-3 space-y-2">
+          <p className="text-xs font-bold text-slate-500">{qad.locked}</p>
+          <div className="flex flex-wrap gap-2">
+            {units.map((u) => {
+              const n = qadCount(u.id, active.id);
+              if (!n) return null;
+              const openUnit = isAdmin || unitDone(u);
+              return (
+                <button
+                  key={u.id}
+                  type="button"
+                  data-qad-unit={u.id}
+                  disabled={!openUnit}
+                  onClick={() => onStart(active.id, u.id)}
+                  className={`px-3 py-2 rounded-xl border-2 border-b-4 text-sm font-black text-left rtl:text-right ${
+                    openUnit
+                      ? 'bg-brand-50 border-brand-300 text-brand-800 hover:bg-brand-100'
+                      : 'bg-slate-50 border-slate-200 text-slate-400'
+                  }`}
+                >
+                  {!openUnit && <Lock className="inline w-3.5 h-3.5 mr-1 -mt-0.5" />}
+                  <bdi>{unitLabel(u.id, u.title, t.unit)}</bdi>
+                  <span className="block text-[11px] font-bold opacity-80">
+                    {qad.count.replace('{n}', String(n))}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </section>
   );
 }
 
