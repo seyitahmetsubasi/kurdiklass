@@ -29,6 +29,7 @@ import { currentLessonIdsFor, focusAfterLesson } from './pathNav';
 import { streakText } from '../plural';
 import { wrongFeedback } from './explain';
 import { QAD_HEADINGS, qadCount, qadExercises, qadText } from './qad';
+import { loadReadI18n, localizeStory, readBest, readCount, readText, readXp, setReadBest } from './read';
 import {
   RACE_START_MS,
   RACE_STREAK_FROM,
@@ -2452,13 +2453,339 @@ function RaceGame({ unit, title, lang, best, t, onExit, onFinish }) {
   );
 }
 
+// ---------- Xwendin (nivîsa dawiya unîteyê) ----------
+// Wek rûpelên "xwendin û fêmkirin": li milê çepê nivîs (li ser telefonê li jor), li ser
+// her peyvê wate; li milê rastê pirs yek bi yek, piştî her bersivê ravekirin; dawiyê encam û XP.
+function ReadGame({ unit, title, lang, best, t, onExit, onFinish, onGuide }) {
+  const R = useMemo(() => readText(lang), [lang]);
+  const [i18n, setI18n] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    loadReadI18n().then((m) => {
+      if (alive) setI18n(m);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+  const story = useMemo(() => localizeStory(unit.id, lang, i18n), [unit.id, lang, i18n]);
+  const [sel, setSel] = useState(null); // { i, ku, meaning }
+  const [showTr, setShowTr] = useState(false);
+  const [showWords, setShowWords] = useState(false);
+  const [qi, setQi] = useState(0);
+  const [picked, setPicked] = useState(null);
+  const [checked, setChecked] = useState(false);
+  const [right, setRight] = useState(0);
+  const [done, setDone] = useState(null);
+  const bestAtStart = useRef(best);
+  if (!story) {
+    return (
+      <div className="max-w-6xl mx-auto px-3 sm:px-6 py-16 text-center text-slate-400 font-black" data-read-loading>
+        <span className="text-4xl" aria-hidden>📖</span>
+      </div>
+    );
+  }
+  const qs = story.questions;
+  const q = qs[qi];
+  const isRight = checked && picked === q.answer;
+
+  const check = () => {
+    if (picked == null || checked) return;
+    setChecked(true);
+    if (picked === q.answer) setRight((r) => r + 1);
+  };
+  const next = () => {
+    if (qi + 1 < qs.length) {
+      setQi(qi + 1);
+      setPicked(null);
+      setChecked(false);
+      return;
+    }
+    const xp = readXp(right);
+    const res = { right, n: qs.length, xp, record: right > bestAtStart.current && right > 0 };
+    setDone(res);
+    onFinish({ right, n: qs.length, xp });
+  };
+  const again = () => {
+    bestAtStart.current = Math.max(bestAtStart.current, done ? done.right : 0);
+    setQi(0);
+    setPicked(null);
+    setChecked(false);
+    setRight(0);
+    setDone(null);
+    setSel(null);
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <div className="max-w-6xl mx-auto px-3 sm:px-6 py-4 space-y-4" data-read-game={unit.id}>
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          onClick={onExit}
+          aria-label={R.back}
+          title={R.back}
+          className="shrink-0 w-10 h-10 rounded-xl bg-white border-2 border-slate-200 text-slate-600 hover:bg-slate-50 grid place-items-center"
+        >
+          <X className="w-5 h-5" />
+        </button>
+        <div className="min-w-0">
+          <p className="text-xs font-extrabold uppercase tracking-wide text-slate-500">
+            <span lang="ku">Qad · Xwendin</span> · <bdi>{title}</bdi>
+          </p>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+        <section
+          data-read-text
+          className="rounded-3xl bg-white border-2 border-sun-200 p-4 sm:p-6 space-y-4 lg:sticky lg:top-4"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-xs font-black uppercase tracking-wide text-sun-700">{R.read_first}</p>
+              <h2 className="text-xl sm:text-2xl font-black text-brand-800 leading-tight" lang="ku" dir="ltr">
+                {story.title}
+              </h2>
+              {story.subtitle && lang !== 'KU' ? (
+                <p className="text-sm font-bold text-slate-500">
+                  <bdi>{story.subtitle}</bdi>
+                </p>
+              ) : null}
+            </div>
+            <SpeakButton text={story.ku} spot={`qad.read.${unit.id}`} part="text" label={R.read_first} />
+          </div>
+          <p className="text-xs font-bold text-slate-500">{R.tap_hint}</p>
+          <p
+            data-read-body
+            lang="ku"
+            dir="ltr"
+            className="text-lg sm:text-xl leading-[2.1rem] sm:leading-[2.4rem] text-slate-900 text-left"
+          >
+            {story.parts.map((p, i) =>
+              p.w ? (
+                <button
+                  key={i}
+                  type="button"
+                  data-read-word={p.w}
+                  onClick={() => setSel(sel && sel.i === i ? null : { i, ku: p.w, meaning: story.meaning(p.w) })}
+                  className={`rounded-md px-0.5 -mx-0.5 transition underline decoration-dotted decoration-sun-300 underline-offset-[6px] ${
+                    sel && sel.i === i ? 'bg-sun-200 text-brand-900 decoration-transparent' : 'hover:bg-sun-50'
+                  }`}
+                >
+                  {p.w}
+                </button>
+              ) : (
+                <span key={i}>{p.s}</span>
+              )
+            )}
+          </p>
+          <div
+            data-read-meaning
+            aria-live="polite"
+            className={`rounded-2xl px-4 py-3 text-sm font-bold min-h-[3rem] flex items-center gap-2 ${
+              sel ? 'bg-brand-700 text-white' : 'bg-slate-50 text-slate-400 border border-dashed border-slate-200'
+            }`}
+          >
+            {sel ? (
+              <>
+                <bdi lang="ku" dir="ltr" className="font-black">{sel.ku}</bdi>
+                <span aria-hidden>·</span>
+                <bdi>{sel.meaning || '—'}</bdi>
+              </>
+            ) : (
+              <span>{R.tap_hint}</span>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-read-toggle="tr"
+              aria-expanded={showTr}
+              onClick={() => setShowTr((v) => !v)}
+              className="px-3 py-2 rounded-xl border-2 border-b-4 border-slate-200 bg-white text-sm font-black text-brand-800 hover:bg-slate-50"
+            >
+              {showTr ? R.hide_tr : R.show_tr}
+            </button>
+            <button
+              type="button"
+              data-read-toggle="words"
+              aria-expanded={showWords}
+              onClick={() => setShowWords((v) => !v)}
+              className="px-3 py-2 rounded-xl border-2 border-b-4 border-slate-200 bg-white text-sm font-black text-brand-800 hover:bg-slate-50"
+            >
+              {R.words}
+            </button>
+            {onGuide ? (
+              <button
+                type="button"
+                data-read-guide
+                onClick={onGuide}
+                className="px-3 py-2 rounded-xl border-2 border-b-4 border-sun-200 bg-sun-50 text-sm font-black text-sun-800 hover:bg-sun-100"
+              >
+                💡 {R.guide}
+              </button>
+            ) : null}
+          </div>
+          {showTr && (
+            <p data-read-translation className="rounded-2xl bg-cream border border-sand p-4 text-sm sm:text-base leading-relaxed text-slate-700">
+              <bdi>{story.translation}</bdi>
+            </p>
+          )}
+          {showWords && (
+            <ul data-read-words className="rounded-2xl bg-cream border border-sand p-3 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-sm">
+              {story.words.map((w) => (
+                <li key={w.ku} className="flex gap-2 min-w-0">
+                  <bdi lang="ku" dir="ltr" className="font-black text-brand-800 shrink-0">{w.ku}</bdi>
+                  <span className="text-slate-600 min-w-0">
+                    <bdi>{w.meaning}</bdi>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section data-read-questions className="rounded-3xl bg-white border-2 border-slate-200 p-4 sm:p-6 space-y-4">
+          {!done ? (
+            <>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-black uppercase tracking-wide text-slate-500">{R.questions}</p>
+                  <p className="text-xs font-black text-slate-500" data-read-step>
+                    {R.q_of.replace('{i}', String(qi + 1)).replace('{n}', String(qs.length))}
+                  </p>
+                </div>
+                <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                  <div
+                    className="h-full bg-brand-600 rounded-full transition-all"
+                    style={{ width: `${((qi + (checked ? 1 : 0)) / qs.length) * 100}%` }}
+                  />
+                </div>
+              </div>
+              <h3 className="text-lg font-black text-slate-900 leading-snug" data-read-prompt>
+                <GuideText text={q.prompt} />
+              </h3>
+              <div className="grid gap-2" role="radiogroup">
+                {q.options.map((opt, oi) => {
+                  const chosen = picked === oi;
+                  const look = checked
+                    ? oi === q.answer
+                      ? 'bg-emerald-50 border-emerald-400 text-emerald-800'
+                      : chosen
+                        ? 'bg-rose-50 border-rose-400 text-rose-800'
+                        : 'bg-white border-slate-200 text-slate-400'
+                    : chosen
+                      ? 'bg-sky-50 border-sky-400 text-sky-900'
+                      : 'bg-white border-slate-200 text-slate-800 hover:bg-slate-50';
+                  return (
+                    <button
+                      key={oi}
+                      type="button"
+                      role="radio"
+                      aria-checked={chosen}
+                      disabled={checked}
+                      data-read-option={oi}
+                      onClick={() => setPicked(oi)}
+                      className={`text-left rtl:text-right px-4 py-3 rounded-2xl border-2 border-b-4 text-base font-bold ${look}`}
+                    >
+                      <bdi lang={q.kuOptions ? 'ku' : undefined} dir={q.kuOptions ? 'ltr' : undefined}>{opt}</bdi>
+                    </button>
+                  );
+                })}
+              </div>
+              {checked && (
+                <div
+                  data-read-feedback={isRight ? 'right' : 'wrong'}
+                  className={`rounded-2xl p-4 space-y-1 ${isRight ? 'bg-emerald-50 text-emerald-900' : 'bg-rose-50 text-rose-900'}`}
+                >
+                  <p className="font-black">{isRight ? `✓ ${R.right}` : `✗ ${R.wrong}`}</p>
+                  {!isRight && (
+                    <p className="text-sm font-bold">
+                      {R.answer_is.split('{a}')[0]}
+                      <bdi lang={q.kuOptions ? 'ku' : undefined}>{q.options[q.answer]}</bdi>
+                      {R.answer_is.split('{a}')[1] || ''}
+                    </p>
+                  )}
+                  {q.explain && (
+                    <p className="text-sm leading-relaxed">
+                      <bdi>{q.explain}</bdi>
+                    </p>
+                  )}
+                </div>
+              )}
+              <div>
+                {!checked ? (
+                  <button
+                    type="button"
+                    data-read-check
+                    disabled={picked == null}
+                    onClick={check}
+                    className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-brand-700 hover:bg-brand-800 disabled:bg-slate-300 disabled:border-slate-400 text-white text-base font-black border-b-4 border-brand-900"
+                  >
+                    {R.check}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    data-read-next
+                    onClick={next}
+                    className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-brand-700 hover:bg-brand-800 text-white text-base font-black border-b-4 border-brand-900"
+                  >
+                    {qi + 1 < qs.length ? R.next : R.see_result}
+                  </button>
+                )}
+              </div>
+            </>
+          ) : (
+            <div className="space-y-5 text-center py-2" data-read-result>
+              <div className="text-5xl" aria-hidden>📖</div>
+              <div className="text-4xl font-black text-brand-700 tabular-nums" data-read-score>
+                {R.result.replace('{r}', String(done.right)).replace('{n}', String(done.n))}
+              </div>
+              <div className="flex justify-center gap-2 flex-wrap text-sm font-black">
+                {done.xp > 0 && <span className="rounded-xl bg-sun-50 text-sun-800 px-3 py-1.5">+{done.xp} XP</span>}
+                {done.record ? (
+                  <span className="rounded-xl bg-emerald-50 text-emerald-700 px-3 py-1.5">🏆</span>
+                ) : bestAtStart.current > 0 ? (
+                  <span className="rounded-xl bg-slate-50 text-slate-600 px-3 py-1.5">
+                    {R.best.replace('{r}', String(bestAtStart.current)).replace('{n}', String(done.n))}
+                  </span>
+                ) : null}
+              </div>
+              <div className="flex flex-col sm:flex-row gap-2 justify-center">
+                <button
+                  type="button"
+                  data-read-again
+                  onClick={again}
+                  className="px-8 py-3.5 rounded-2xl bg-brand-700 hover:bg-brand-800 text-white text-base font-black border-b-4 border-brand-900"
+                >
+                  {R.again}
+                </button>
+                <button
+                  type="button"
+                  data-read-back
+                  onClick={onExit}
+                  className="px-8 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-brand-800 text-base font-black border-2 border-b-4 border-slate-200"
+                >
+                  {R.back}
+                </button>
+              </div>
+            </div>
+          )}
+        </section>
+      </div>
+    </div>
+  );
+}
+
 // ---------- Qad (meydana rahênanan, Kurdizan) ----------
 // Pênc sernivîs (navên Seyit Ahmet); yên amade unîteyan nîşan didin.
 // Unîteyek piştî ku hemû dersên wê qediyan vedibe; rêveber hemûyan vedike.
 const QAD_ICONS = { build: '🧩', transform: '🔄', race: '⏱️', read: '📖', words: '🔑' };
 
 // open/setOpen ji LearnPath tên, da ku piştî lîstikê heman beş vekirî bimîne.
-function QadCard({ units, done, isAdmin, t, qad, race, raceInfo, open, setOpen, onStart }) {
+function QadCard({ units, done, isAdmin, t, qad, race, raceInfo, read, readInfo, open, setOpen, onStart }) {
   const unitDone = (u) => u.lessons.every((l) => done[l.id]);
   const active = QAD_HEADINGS.find((h) => h.id === open);
   // Sêwirana nû (Seyit Ahmet 2026-12-26: "Qad en üstte güzel durmadı ... daha estetik"):
@@ -2525,9 +2852,10 @@ function QadCard({ units, done, isAdmin, t, qad, race, raceInfo, open, setOpen, 
           <div className="flex flex-wrap gap-2">
             {units.map((u) => {
               const isRace = active.id === 'race';
-              const n = isRace ? raceInfo[u.id]?.words || 0 : qadCount(u.id, active.id);
+              const isRead = active.id === 'read';
+              const n = isRace ? raceInfo[u.id]?.words || 0 : isRead ? readCount(u.id) : qadCount(u.id, active.id);
               if (!n) return null;
-              const best = isRace ? raceInfo[u.id]?.best || 0 : 0;
+              const best = isRace ? raceInfo[u.id]?.best || 0 : isRead ? readInfo[u.id] || 0 : 0;
               const openUnit = isAdmin || unitDone(u);
               return (
                 <button
@@ -2549,7 +2877,11 @@ function QadCard({ units, done, isAdmin, t, qad, race, raceInfo, open, setOpen, 
                       ? best > 0
                         ? `${race.words_n.replace('{n}', String(n))} · ${race.best_n.replace('{n}', String(best))}`
                         : race.words_n.replace('{n}', String(n))
-                      : qad.count.replace('{n}', String(n))}
+                      : isRead
+                        ? best > 0
+                          ? `${read.count.replace('{n}', String(n))} · ${read.best.replace('{r}', String(best)).replace('{n}', String(n))}`
+                          : read.count.replace('{n}', String(n))
+                        : qad.count.replace('{n}', String(n))}
                   </span>
                 </button>
               );
@@ -2793,6 +3125,10 @@ export default function LearnPath({
       setActive({ race: true, unitId });
       return;
     }
+    if (kind === 'read') {
+      setActive({ read: true, unitId });
+      return;
+    }
     setActive({ qad: kind, unitId, practice: true });
   };
   // Pêşbirk: hejmara peyvan û rekor ji bo her unîteyê.
@@ -2813,6 +3149,21 @@ export default function LearnPath({
     if (!raceUnit) return;
     const day = localDay();
     setProgress((p) => addDailyXp(setRaceBest(p, raceUnit.id, score), xp, day));
+    if (xp > 0 && typeof onAwardXp === 'function') onAwardXp(xp);
+    if (typeof onDailyActivity === 'function') onDailyActivity();
+  };
+
+  // Xwendin: nivîsa dawiya unîteyê û pirsên wê.
+  const read = useMemo(() => readText(selectedLang), [selectedLang]);
+  const readInfo = {};
+  units.forEach((u) => {
+    readInfo[u.id] = readBest(progress, u.id);
+  });
+  const readUnit = active?.read ? units.find((u) => u.id === active.unitId) : null;
+  const finishRead = ({ right, xp }) => {
+    if (!readUnit) return;
+    const day = localDay();
+    setProgress((p) => addDailyXp(setReadBest(p, readUnit.id, right), xp, day));
     if (xp > 0 && typeof onAwardXp === 'function') onAwardXp(xp);
     if (typeof onDailyActivity === 'function') onDailyActivity();
   };
@@ -2896,6 +3247,28 @@ export default function LearnPath({
           t={t}
           onExit={() => setActive(null)}
           onFinish={finishRace}
+        />
+      </LessonScreen>
+    ) : readUnit ? (
+      <LessonScreen label={`Qad · Xwendin · ${unitLabel(readUnit.id, readUnit.title, t.unit)}`}>
+        <ReadGame
+          key={`read-${readUnit.id}-${selectedLang}`}
+          unit={readUnit}
+          title={unitNumber(readUnit.id) == null ? readUnit.title : `${unitLabel(readUnit.id, readUnit.title, t.unit)} · ${readUnit.title}`}
+          lang={selectedLang}
+          best={readBest(progress, readUnit.id)}
+          t={t}
+          onExit={() => setActive(null)}
+          onFinish={finishRead}
+          onGuide={
+            readUnit.guide && readUnit.guide.length
+              ? () => {
+                  const id = readUnit.id;
+                  setActive(null);
+                  setTimeout(() => openGuideFor(id), 0);
+                }
+              : null
+          }
         />
       </LessonScreen>
     ) : active?.qad && qadLesson && qadLesson.exercises.length ? (
@@ -2983,6 +3356,8 @@ export default function LearnPath({
         qad={qad}
         race={race}
         raceInfo={raceInfo}
+        read={read}
+        readInfo={readInfo}
         open={qadOpen}
         setOpen={setQadOpen}
         onStart={startQad}

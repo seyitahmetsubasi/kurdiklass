@@ -11,7 +11,7 @@ export const QAD_HEADINGS = [
   { id: 'build', ku: 'Hevokê ava bike', ready: true },
   { id: 'transform', ku: 'Hevokê veguherîne', ready: true },
   { id: 'race', ku: 'Pêşbirk', ready: true },
-  { id: 'read', ku: 'Xwendin', ready: false },
+  { id: 'read', ku: 'Xwendin', ready: true },
   { id: 'words', ku: 'Peyvên Sereke', ready: false }
 ];
 

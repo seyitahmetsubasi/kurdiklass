@@ -24,7 +24,8 @@ test('Qad: pênc sernivîs, unîteya qedandî vedibe, ya din girtî ye', async (
     await expect(card.getByText(h, { exact: true })).toBeVisible();
   }
   await expect(card.locator('button[data-qad-heading="race"]')).toBeEnabled();
-  await expect(card.locator('button[data-qad-heading="read"]')).toBeDisabled();
+  await expect(card.locator('button[data-qad-heading="read"]')).toBeEnabled();
+  await expect(card.locator('button[data-qad-heading="words"]')).toBeDisabled();
   await card.locator('button[data-qad-heading="build"]').first().click();
   await expect(card.locator('[data-qad-unit="alfabe"]')).toBeEnabled();
   await expect(card.locator('[data-qad-unit="silavdan"]')).toBeDisabled();
@@ -85,4 +86,44 @@ test('Pêşbirk: 45 çirke, bersiva rast xal dide, dawiyê rekor tê tomarkirin'
   await page.locator('[data-race-back]').click();
   await expect(page.locator('[data-race-game]')).toHaveCount(0);
   await expect(card.locator('[data-qad-unit="alfabe"]')).toContainText('Rekor: 10');
+});
+
+test('Xwendin: nivîs, wateya peyvê, werger û pirs bi ravekirinê', async ({ page }) => {
+  await seed(page, ALFABE);
+  await page.goto('/hin-bibe?lang=tr');
+  const card = page.locator('[data-qad-card]');
+  await card.locator('button[data-qad-heading="read"]').first().click();
+  await expect(card.locator('[data-qad-unit="silavdan"]')).toBeDisabled();
+  await card.locator('[data-qad-unit="alfabe"]').click();
+  const game = page.locator('[data-read-game="alfabe"]');
+  await expect(game.getByText('Ji sibehê heta şevê')).toBeVisible();
+  await game.locator('[data-read-word="cemed"]').first().click();
+  await expect(game.locator('[data-read-meaning]')).toContainText('buz');
+  await game.locator('[data-read-toggle="tr"]').click();
+  await expect(game.locator('[data-read-translation]')).toContainText('Dedem şoför.');
+  const answers = [0, 1, 0, 1];
+  for (let i = 0; i < answers.length; i += 1) {
+    await expect(game.locator('[data-read-step]')).toContainText(`Soru ${i + 1} / 4`);
+    await game.locator(`[data-read-option="${answers[i]}"]`).click();
+    await game.locator('[data-read-check]').click();
+    await expect(game.locator('[data-read-feedback="right"]')).toBeVisible();
+    await game.locator('[data-read-next]').click();
+  }
+  await expect(game.locator('[data-read-score]')).toContainText('4 / 4 doğru');
+  await expect(game.getByText('+8 XP')).toBeVisible();
+  await game.locator('[data-read-back]').click();
+  await expect(page.locator('[data-qad-card]')).toBeVisible();
+});
+
+test('Xwendin: bersiva şaş bersiva rast û ravekirinê nîşan dide (EN)', async ({ page }) => {
+  await seed(page, ALFABE);
+  await page.goto('/hin-bibe?lang=en');
+  const card = page.locator('[data-qad-card]');
+  await card.locator('button[data-qad-heading="read"]').first().click();
+  await card.locator('[data-qad-unit="alfabe"]').click();
+  const game = page.locator('[data-read-game="alfabe"]');
+  await game.locator('[data-read-option="1"]').click();
+  await game.locator('[data-read-check]').click();
+  await expect(game.locator('[data-read-feedback="wrong"]')).toContainText('Correct answer: ajokar');
+  await expect(game.locator('[data-read-feedback="wrong"]')).toContainText('My grandfather is a driver.');
 });
