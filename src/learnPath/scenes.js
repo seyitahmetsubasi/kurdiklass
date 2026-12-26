@@ -58,7 +58,7 @@ const SCENES = {
     { who: "ciyager", text: "Ev çi ye?" },
     { who: "barin", text: "Ev şêr e. Şêr xurt e." },
     { who: "ciyager", text: "Ev çi ye?" },
-    { who: "barin", text: "Ev telefon e. Telefon res e." },
+    { who: "barin", text: "Ev telefon e. Telefon reş e." },
     { who: "ciyager", text: "Ev çi ne?" },
     { who: "barin", text: "Ev guh in." }
   ],
@@ -457,7 +457,7 @@ const SCENES = {
     { who: "xal", text: "Roza, tu çi dixwînî?" },
     { who: "roza", text: "Ez romanê dixwînim." },
     { who: "xal", text: "Ev kovara nû ye. Nivîsa min di vê kovarê de ye." },
-    { who: "roza", text: "Pîroz be, xalo! Çîroka min jî di kovarê de ye?" },
+    { who: "roza", text: "Pîroz be, keko! Çîroka min jî di kovarê de ye?" },
     { who: "xal", text: "Erê, li rûpela dawî ye." },
     { who: "roza", text: "Ez ji pirtûkxaneya Semsûrê jî hez dikim." }
   ],
