@@ -46,7 +46,7 @@ const text = {
       c17: 'Navbera nîvro. Mamoste li hewşê ye.',
       c18: 'Êvar. Barîn û Çiyager li parkê hev dibînin.',
       c19: 'Şev. Barîn diçe odeya xwe.',
-      c20: 'Barîn ji Çiyager vediqete û diçe malê.',
+      c20: 'Barîn ji Çiyagerî vediqete û diçe malê.',
       c21: 'Êvar. Mamosteya îspanyolî tê kursê.'
     }
   },

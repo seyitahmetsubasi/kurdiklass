@@ -157,7 +157,7 @@ const silavdan = {
       id: 'silavdan-4',
       // Bersiva nivîskî: piştî rahênana bi rêza `after` (bkz. ../typed.js).
       typed: [{ after: 5, mode: 'word', word: 'day' }],
-      title: 'Rojek bi Barîn û Çiyager re',
+      title: 'Rojek bi Barînê û Çiyagerî re',
       icon: '📖',
       exercises: [
         {

@@ -35,7 +35,7 @@ const RAW = [
   { id: 'bixwine', ku: 'bixwîne', icon: '📜', cat: FER, who: 'ogretmen', asker: 'barin', alt: ['binere', 'neaveje'], sentence: 'Helbestê bi dengekî bilind ___.' },
   { id: 'binivise', ku: 'binivîse', icon: '✍️', cat: FER, alt: ['runin', 'naxwazim'], sentence: 'Hevokê li ser texteyî ___.' },
   { id: 'binere', ku: 'binêre', icon: '👀', cat: FER, picture: '/hevnasin/kurs.webp', alt: ['bigire', 'dizane'], sentence: 'Li texteyî ___.' },
-  { id: 'guhdari', ku: 'guhdarî bike', icon: '👂', cat: FER, who: 'ciyager', asker: 'barin', picture: '/hevnasin/mamoste.webp', alt: ['bigire', 'dixwazim'], sentence: 'Li mamoste ___!' },
+  { id: 'guhdari', ku: 'guhdarî bike', icon: '👂', cat: FER, who: 'ciyager', asker: 'barin', picture: '/hevnasin/mamoste.webp', alt: ['bigire', 'dixwazim'], sentence: 'Li mamosteyê ___!' },
   { id: 'bide', ku: 'bide', icon: '🖊️', cat: FER, alt: ['veke', 'nexwe'], sentence: 'Pênûsa xwe ___ min.' },
   { id: 'bine', ku: 'bîne', icon: '🥛', cat: FER, alt: ['veke', 'rabe'], sentence: 'Avê ji min re ___.' },
   { id: 'biso', ku: 'bişo', icon: '🍽️', cat: FER, alt: ['binivise', 'dikari'], sentence: 'Firaqan ___.' },

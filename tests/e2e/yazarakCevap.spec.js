@@ -25,7 +25,7 @@ test("bersiva nivîskî: bê kumik tê qebûlkirin û not tê nîşandan (TR)", 
   await seed(page, [...ALFABE, "silavdan-1", "silavdan-2", "silavdan-3"]);
   await page.goto("/hin-bibe?lang=tr");
   await page
-    .getByRole("button", { name: /: Rojek bi Barîn û Çiyager re$/ })
+    .getByRole("button", { name: /: Rojek bi Barînê û Çiyagerî re$/ })
     .click();
   // 5 diyalog + 1 werger, bi mişkê bijartin û bi Enter kontrol / berdewam.
   for (const answer of [
@@ -72,7 +72,7 @@ test("klavyeya ekranê hemû tîpan dide: bersiv bê klavyeya komputerê tê niv
   await seed(page, [...ALFABE, "silavdan-1", "silavdan-2", "silavdan-3"]);
   await page.goto("/hin-bibe?lang=tr");
   await page
-    .getByRole("button", { name: /: Rojek bi Barîn û Çiyager re$/ })
+    .getByRole("button", { name: /: Rojek bi Barînê û Çiyagerî re$/ })
     .click();
   for (const answer of [
     "Beyanîbaş",
@@ -115,7 +115,7 @@ test("bersiva nivîskî ya şaş tê ravekirin", async ({ page }) => {
   await seed(page, [...ALFABE, "silavdan-1", "silavdan-2", "silavdan-3"]);
   await page.goto("/hin-bibe?lang=tr");
   await page
-    .getByRole("button", { name: /: Rojek bi Barîn û Çiyager re$/ })
+    .getByRole("button", { name: /: Rojek bi Barînê û Çiyagerî re$/ })
     .click();
   for (const answer of [
     "Beyanîbaş",
