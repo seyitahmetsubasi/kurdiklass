@@ -603,8 +603,8 @@ const MORE_I18N = {
    "Non, Rojîn n’est pas plus jeune que moi, c’est ma grande sœur. Elle a vingt ans."
   ],
   "direjtir": [
-   "Toi aussi, tu es plus grand que moi ?",
-   "Non, je ne suis pas plus grand que toi."
+   "Toi aussi, tu es plus grande que moi ?",
+   "Non, je ne suis pas plus grande que toi."
   ],
   "kintir": [
    "Tu achètes la chemise plus courte ?",
@@ -623,8 +623,8 @@ const MORE_I18N = {
    "Non, l’écharpe n’est pas plus chère que la chemise, elle est moins chère."
   ],
   "heri": [
-   "Tu es le plus âgé de la famille ?",
-   "Non, je ne suis pas le plus âgé, Mamie et Papi sont plus âgés que moi."
+   "Tu es la plus âgée de la famille ?",
+   "Non, je ne suis pas la plus âgée, Mamie et Papi sont plus âgés que moi."
   ],
   "erzantirin": [
    "Tu veux la robe la moins chère ?",
@@ -921,8 +921,8 @@ const MORE_I18N = {
    "No, Rojîn non è più giovane di me, è mia sorella maggiore. Ha vent’anni."
   ],
   "direjtir": [
-   "Anche tu sei più alto di me?",
-   "No, non sono più alto di te."
+   "Anche tu sei più alta di me?",
+   "No, non sono più alta di te."
   ],
   "kintir": [
    "Compri la camicia più corta?",
@@ -941,8 +941,8 @@ const MORE_I18N = {
    "No, la sciarpa non è più cara della camicia, è più economica."
   ],
   "heri": [
-   "Sei il più grande della famiglia?",
-   "No, non sono il più grande, la nonna e il nonno sono più grandi di me."
+   "Sei la più grande della famiglia?",
+   "No, non sono la più grande, la nonna e il nonno sono più grandi di me."
   ],
   "erzantirin": [
    "Vuoi il vestito più economico?",

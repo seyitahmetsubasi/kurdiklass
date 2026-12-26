@@ -56,7 +56,7 @@ const MORE_I18N = {
   ],
   "jiberku": [
    "Tu vas au cinéma ?",
-   "Non, je n’y vais pas non plus, parce que je suis fatigué."
+   "Non, je n’y vais pas non plus, parce que je suis fatiguée."
   ],
   "herwiha": [
    "Elle joue aussi du piano ?",
@@ -90,7 +90,7 @@ const MORE_I18N = {
   ],
   "jiberku": [
    "Vai al cinema?",
-   "No, non ci vado neanch’io, perché sono stanco."
+   "No, non ci vado neanch’io, perché sono stanca."
   ],
   "herwiha": [
    "Suona anche il pianoforte?",
@@ -124,7 +124,7 @@ const MORE_I18N = {
   ],
   "jiberku": [
    "هل تذهب إلى السينما؟",
-   "لا، أنا أيضًا لن أذهب، لأنني متعب."
+   "لا، أنا أيضًا لن أذهب، لأنني متعبة."
   ],
   "herwiha": [
    "هل تعزف هي على البيانو أيضًا؟",

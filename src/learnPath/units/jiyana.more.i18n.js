@@ -438,8 +438,8 @@ const MORE_I18N = {
  },
  "FR": {
   "bun": [
-   "Tu es fatigué ?",
-   "Non, je ne suis pas fatigué."
+   "Tu es fatiguée ?",
+   "Non, je ne suis pas fatiguée."
   ],
   "hebun": [
    "Tu as un sac ?",
@@ -872,8 +872,8 @@ const MORE_I18N = {
  },
  "IT": {
   "bun": [
-   "Sei stanco?",
-   "No, non sono stanco."
+   "Sei stanca?",
+   "No, non sono stanca."
   ],
   "hebun": [
    "Hai una borsa?",
@@ -1306,8 +1306,8 @@ const MORE_I18N = {
  },
  "AR": {
   "bun": [
-   "هل أنت متعب؟",
-   "لا، أنا لست متعبًا."
+   "هل أنتِ متعبة؟",
+   "لا، أنا لست متعبة."
   ],
   "hebun": [
    "هل عندك حقيبة؟",

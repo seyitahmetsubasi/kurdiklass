@@ -554,7 +554,7 @@ const MORE_I18N = {
   ],
   "nexwe": [
    "Posso mangiare una fetta di torta?",
-   "No, oggi non mangiare la torta, sei malato."
+   "No, oggi non mangiare la torta, sei malata."
   ],
   "neaveje": [
    "Butto la spazzatura qui?",
@@ -792,7 +792,7 @@ const MORE_I18N = {
   ],
   "nexwe": [
    "هل أستطيع أن آكل قطعة من الكعك؟",
-   "لا، لا تأكل الكعك اليوم، أنت مريض."
+   "لا، لا تأكلي الكعك اليوم، أنتِ مريضة."
   ],
   "neaveje": [
    "هل أرمي القمامة هنا؟",
@@ -932,7 +932,7 @@ const MORE_I18N = {
   ],
   "rakevi": [
    "هل يجب أن ينام الجد مبكرًا أيضًا؟",
-   "لا، هو ليس متعبًا، لكن يجب أن تنام أنت مبكرًا."
+   "لا، هو ليس متعبًا، لكن يجب أن تنامي أنتِ مبكرًا."
   ],
   "biaxivin": [
    "هل يستطيع الأطفال أن يتكلموا في الصف؟",
