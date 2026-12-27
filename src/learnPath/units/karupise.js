@@ -377,6 +377,7 @@ const karupise = {
         {
           type: 'dialogue',
           ask: 'reply',
+          scene: { icon: '🎓', picture: '/karupise/zaningeh.webp', tone: 'day' },
           lines: [
             { who: 'ciyager', text: 'Barîn, tu çi karî dikî?', t: 's1' },
             { who: 'barin', blank: true }
@@ -410,6 +411,7 @@ const karupise = {
         {
           type: 'dialogue',
           ask: 'reply',
+          scene: { icon: '🔢', picture: pic('deh'), tone: 'day' },
           lines: [
             { who: 'barin', text: 'Li beşa me çend mamoste hene?', t: 's6' },
             { who: 'ciyager', blank: true }
