@@ -21,7 +21,7 @@ const text = {
       bigire: 'Ferman: derî an tiştekî vekirî bike girtî',
       veke: 'Ferman: tiştekî girtî bike vekirî',
       bixwine: 'Ferman: nivîsekê bi çavan an bi deng bişopîne',
-      binivise: 'Ferman: bi pênûsê peyvan deyne ser kaxezê',
+      binivise: 'Ferman: bi pênûsê peyvan deyne ser kaxizê',
       binere: 'Ferman: bi çavan li tiştekî mêze bike',
       guhdari: 'Ferman: bi guhê xwe baş bibihîze',
       bide: 'Ferman: tiştekî radestî kesekî bike',

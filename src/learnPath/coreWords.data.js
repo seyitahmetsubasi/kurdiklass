@@ -2267,7 +2267,7 @@ const CORE_WORDS = [
      414
     ],
     [
-     "kaxez",
+     "kaxiz",
      "kâğıt",
      415
     ],

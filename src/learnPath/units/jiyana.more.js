@@ -58,7 +58,7 @@ const MORE = {
   jebir: ['Di çenteyê te de jêbir heye?', 'Çantanda silgi var mı?', 'Is there an eraser in your bag?', 'Na, di çenteyê min de jêbir tune ye.', 'Hayır, çantamda silgi yok.', "No, there's no eraser in my bag."],
   rastkes: ['Li ser maseyê rastkêş heye?', 'Masanın üstünde cetvel var mı?', 'Is there a ruler on the table?', 'Na, li ser maseyê rastkêş tune ye.', 'Hayır, masanın üstünde cetvel yok.', "No, there's no ruler on the table."],
   qelemtiras: ['Pênûstiraş di çenteyê te de ye?', 'Kalemtıraş çantanda mı?', 'Is the pencil sharpener in your bag?', 'Na, pênûstiraş ne di çenteyê min de ye.', 'Hayır, kalemtıraş çantamda değil.', "No, the pencil sharpener isn't in my bag."],
-  kaxez: ['Tu du pel kaxez dixwazî?', 'İki yaprak kâğıt mı istiyorsun?', 'Do you want two sheets of paper?', 'Na, ez du pelan naxwazim, yek bes e.', 'Hayır, iki yaprak istemiyorum, biri yeter.', "No, I don't want two sheets, one is enough."],
+  kaxez: ['Tu du pel kaxiz dixwazî?', 'İki yaprak kâğıt mı istiyorsun?', 'Do you want two sheets of paper?', 'Na, ez du pelan naxwazim, yek bes e.', 'Hayır, iki yaprak istemiyorum, biri yeter.', "No, I don't want two sheets, one is enough."],
   maqes: ['Meqes li ser maseyê ye?', 'Makas masanın üstünde mi?', 'Are the scissors on the table?', 'Na, meqes ne li ser maseyê ye.', 'Hayır, makas masanın üstünde değil.', "No, the scissors aren't on the table."],
   // Li polê
   pol: ['Hûn li hewşê ne?', 'Bahçede misiniz?', 'Are you in the schoolyard?', 'Na, em ne li hewşê ne, em li polê ne.', 'Hayır, bahçede değiliz, sınıftayız.', "No, we aren't in the schoolyard, we're in the classroom."],
