@@ -111,12 +111,13 @@ const CHARACTERS = {
     bg: '#e5eef6',
     look: { skin: '#e2b088', hair: '#2b211b', shirt: '#1e4e79', longHair: false }
   },
-  // Welat: birayê Barînê yê mezin (23), mîmar.
+  // Welat: birayê Barînê yê mezin (23), mîmar. Wêneyê Seyit Ahmet (2026-12-27).
   welat: {
     name: 'Welat',
     gender: 'm',
     side: 'left',
     bg: '#f1ece2',
+    photo: '/karakter/welat.webp',
     look: { skin: '#e6b68e', hair: '#1f1a17', shirt: '#8a5a2b', longHair: false }
   },
   // Mazlûm: pismamê Barînê, aşpêj.
