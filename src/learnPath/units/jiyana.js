@@ -53,7 +53,8 @@ const PICTURE = {
   deqe: '/jiyana/deqe.webp',
   jebir: '/jiyana/jebir.webp',
   maqes: '/jiyana/maqes.webp',
-  lenusk: '/jiyana/lenusk.webp'
+  lenusk: '/jiyana/lenusk.webp',
+  rastkes: '/jiyana/rastkes.webp'
 };
 
 // [id, ku, parts, icon, sentence] — sentence: hevoka tabloyê bi valahî (___).
@@ -109,7 +110,7 @@ const W = [
   ['pirtuk', 'pirtûk', ['pir', 'tûk'], '📕', '___a min di çenteyê min de ye.'],
   ['cente', 'çente', ['çen', 'te'], '🎒', '___ê min giran e.'],
   ['jebir', 'jêbir', ['jê', 'bir'], '🧽', 'Li ser maseyê ___ek heye.'],
-  ['rastkes', 'rastkêş', ['rast', 'kêş'], '📏', 'Di çenteyê min de ___ek heye.'],
+  ['rastkes', 'rastkêş', ['rast', 'kêş'], '📏', '___a min heye.'],
   ['qelemtiras', 'pênûstiraş', ['pê', 'nûs', 'ti', 'raş'], '🔪', 'Pênûsa min sor e, ___ li ku ye?'],
   ['kaxez', 'kaxiz', ['ka', 'xiz'], '📄', 'Ji kerema xwe pelek ___ bide min.'],
   ['maqes', 'meqes', ['me', 'qes'], '✂️', 'Barîn kaxizê bi ___ê dibire.'],
