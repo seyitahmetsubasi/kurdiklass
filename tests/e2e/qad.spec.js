@@ -79,6 +79,8 @@ test('Pêşbirk: 45 çirke, bersiva rast xal dide, dawiyê rekor tê tomarkirin'
   await page.clock.runFor(70000);
   await expect(page.locator('[data-race-result]')).toBeVisible();
   await expect(page.locator('[data-race-final]')).toHaveText('10');
+  await expect(page.locator('[data-race-over]')).toHaveText('Oyun bitti!');
+  await expect(page.locator('[data-race-end]')).toHaveText('Süre bitti!');
   await expect(page.locator('[data-race-record]')).toContainText('Yeni rekor');
   await expect(page.locator('[data-race-missed]')).toBeVisible();
   const best = await page.evaluate(() => JSON.parse(localStorage.getItem('kurdiklass_path_v1')).race.alfabe);
@@ -105,6 +107,7 @@ test('Pêşbirk: peyv qediyan, lîstik diqede (Silavdan 4 peyv), bi zimanê malp
   await expect(page.locator('[data-race-result]')).toBeVisible();
   await expect(page.locator('[data-race-end]')).toHaveAttribute('data-race-end', 'words');
   await expect(page.locator('[data-race-end]')).toHaveText('You’ve done all the words!');
+  await expect(page.locator('[data-race-over]')).toHaveText('Game over!');
   await expect(page.locator('[data-race-final]')).toHaveText('50');
 });
 

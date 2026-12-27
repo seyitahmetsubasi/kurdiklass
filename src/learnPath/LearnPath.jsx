@@ -2406,7 +2406,8 @@ function RaceGame({ unit, title, lang, best, t, onExit, onFinish }) {
           {phase === 'done' && result && (
             <div className="space-y-6 text-center pt-2" data-race-result>
               <div className="space-y-1">
-                <p data-race-end={result.reason} className="text-sm font-extrabold uppercase tracking-wide text-slate-500">
+                <h2 data-race-over className="text-2xl sm:text-3xl font-black text-brand-800">{R.game_over}</h2>
+                <p data-race-end={result.reason} className="text-base font-extrabold text-slate-600">
                   {result.reason === 'words' ? R.all_done : R.time_up}
                 </p>
                 <div className="text-6xl font-black text-brand-700 tabular-nums" data-race-final>{result.score}</div>
