@@ -86,15 +86,29 @@ describe('Pêşbirk', () => {
     });
   });
 
-  it('rêza pirsan heman peyvê li pey hev nade', () => {
-    const u = localizeUnit(LEARN_PATH_UNITS.find((x) => x.id === 'malbat'), 'TR');
-    const next = createRaceDeck(raceQuestions(u, 'TR'));
-    let prev = null;
-    for (let i = 0; i < 200; i += 1) {
-      const q = next();
-      expect(q.key).not.toBe(prev);
-      prev = q.key;
-    }
+  it('her peyv tenê carekê tê pirsîn, paşê lîstik diqede (null)', () => {
+    LEARN_PATH_UNITS.forEach((raw) => {
+      const u = localizeUnit(raw, 'TR');
+      const qs = raceQuestions(u, 'TR');
+      const next = createRaceDeck(qs);
+      const total = raceWordCount(u, 'TR');
+      expect(next.total, u.id).toBe(total);
+      const keys = [];
+      for (let q = next(); q; q = next()) {
+        expect(q.options).toContain(q.answer);
+        keys.push(q.key);
+      }
+      expect(keys.length, u.id).toBe(total);
+      expect(new Set(keys).size, u.id).toBe(total);
+      expect(next()).toBeNull();
+      expect(next.left()).toBe(0);
+    });
+    // Silavdan: 4 peyv → 4 pirs.
+    const sil = localizeUnit(LEARN_PATH_UNITS.find((x) => x.id === 'silavdan'), 'TR');
+    const next = createRaceDeck(raceQuestions(sil, 'TR'));
+    expect(next.total).toBe(4);
+    [1, 2, 3, 4].forEach(() => expect(next()).not.toBeNull());
+    expect(next()).toBeNull();
   });
 
   it('xal, dem û XP', () => {

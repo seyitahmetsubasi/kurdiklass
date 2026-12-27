@@ -88,6 +88,26 @@ test('Pêşbirk: 45 çirke, bersiva rast xal dide, dawiyê rekor tê tomarkirin'
   await expect(card.locator('[data-qad-unit="alfabe"]')).toContainText('Rekor: 10');
 });
 
+test('Pêşbirk: peyv qediyan, lîstik diqede (Silavdan 4 peyv), bi zimanê malperê', async ({ page }) => {
+  await page.clock.install();
+  await seed(page, [...ALFABE, 'silavdan-1', 'silavdan-2', 'silavdan-3', 'silavdan-4', 'silavdan-5']);
+  await page.goto('/hin-bibe?lang=en');
+  const card = page.locator('[data-qad-card]');
+  await card.locator('button[data-qad-heading="race"]').first().click();
+  await card.locator('[data-qad-unit="silavdan"]').click();
+  await page.locator('[data-race-start]').click();
+  await page.clock.runFor(3000);
+  for (let i = 1; i <= 4; i += 1) {
+    await expect(page.locator('[data-race-progress]')).toHaveText(`${i}/4`);
+    await page.locator('[data-race-option][data-correct="true"]').click();
+    await page.clock.runFor(500);
+  }
+  await expect(page.locator('[data-race-result]')).toBeVisible();
+  await expect(page.locator('[data-race-end]')).toHaveAttribute('data-race-end', 'words');
+  await expect(page.locator('[data-race-end]')).toHaveText('You’ve done all the words!');
+  await expect(page.locator('[data-race-final]')).toHaveText('50');
+});
+
 test('Xwendin: nivîs, wateya peyvê, werger û pirs bi ravekirinê', async ({ page }) => {
   await seed(page, ALFABE);
   await page.goto('/hin-bibe?lang=tr');

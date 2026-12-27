@@ -23,6 +23,7 @@ const RACE_TEXT = {
     no_best: 'Hîn rekor tune',
     time: 'Dema mayî',
     time_up: 'Dem qediya!',
+    all_done: 'Hemû peyv qediyan!',
     new_best: 'Rekora nû!',
     again: 'Dîsa bilîze',
     back: 'Vegere Qadê',
@@ -41,6 +42,7 @@ const RACE_TEXT = {
     no_best: 'Henüz rekor yok',
     time: 'Kalan süre',
     time_up: 'Süre bitti!',
+    all_done: 'Bütün kelimeler bitti!',
     new_best: 'Yeni rekor!',
     again: 'Tekrar oyna',
     back: 'Qad’a dön',
@@ -59,6 +61,7 @@ const RACE_TEXT = {
     no_best: 'No record yet',
     time: 'Time left',
     time_up: 'Time’s up!',
+    all_done: 'You’ve done all the words!',
     new_best: 'New record!',
     again: 'Play again',
     back: 'Back to Qad',
@@ -77,6 +80,7 @@ const RACE_TEXT = {
     no_best: 'Noch kein Rekord',
     time: 'Verbleibende Zeit',
     time_up: 'Die Zeit ist um!',
+    all_done: 'Alle Wörter geschafft!',
     new_best: 'Neuer Rekord!',
     again: 'Nochmal spielen',
     back: 'Zurück zu Qad',
@@ -95,6 +99,7 @@ const RACE_TEXT = {
     no_best: 'Pas encore de record',
     time: 'Temps restant',
     time_up: 'Temps écoulé !',
+    all_done: 'Tous les mots sont faits !',
     new_best: 'Nouveau record !',
     again: 'Rejouer',
     back: 'Retour à Qad',
@@ -113,6 +118,7 @@ const RACE_TEXT = {
     no_best: 'Ancora nessun record',
     time: 'Tempo rimasto',
     time_up: 'Tempo scaduto!',
+    all_done: 'Hai finito tutte le parole!',
     new_best: 'Nuovo record!',
     again: 'Gioca ancora',
     back: 'Torna a Qad',
@@ -131,6 +137,7 @@ const RACE_TEXT = {
     no_best: 'لا يوجد رقم قياسي بعد',
     time: 'الوقت المتبقي',
     time_up: 'انتهى الوقت!',
+    all_done: 'انتهت كل الكلمات!',
     new_best: 'رقم قياسي جديد!',
     again: 'العب مرة أخرى',
     back: 'العودة إلى Qad',
@@ -149,6 +156,7 @@ const RACE_TEXT = {
     no_best: 'هنوز رکوردی نیست',
     time: 'زمان باقی‌مانده',
     time_up: 'وقت تمام شد!',
+    all_done: 'همهٔ واژه‌ها تمام شد!',
     new_best: 'رکورد تازه!',
     again: 'دوباره بازی کن',
     back: 'بازگشت به Qad',
@@ -167,6 +175,7 @@ const RACE_TEXT = {
     no_best: 'هێشتا ڕیکۆرد نییە',
     time: 'کاتی ماوە',
     time_up: 'کات تەواو بوو!',
+    all_done: 'هەموو وشەکان تەواو بوون!',
     new_best: 'ڕیکۆردی نوێ!',
     again: 'دووبارە یاری بکە',
     back: 'گەڕانەوە بۆ Qad',
@@ -185,6 +194,7 @@ const RACE_TEXT = {
     no_best: 'Hema rekor çin o',
     time: 'Wextê mendeyî',
     time_up: 'Wext qedîya!',
+    all_done: 'Çekuyê pêroyî qedîyay!',
     new_best: 'Rekoro newe!',
     again: 'Reyna kay bike',
     back: 'Agêre Qad',
@@ -339,30 +349,24 @@ export function raceWordCount(unit, lang) {
   return new Set(raceQuestions(unit, lang).map((q) => q.key)).size;
 }
 
-// Rêza pirsan: tevlihev, heman peyv di 3 pirsên dawî de dubare nabe.
+// Rêza pirsan: her peyv tenê carekê tê pirsîn (yek ji pirsên wê, bi tesadufî),
+// bi rêzeke tevlihev. Gava peyv qediyan, next() null vedigerîne û lîstik diqede.
 export function createRaceDeck(questions, rng = Math.random) {
-  let queue = [];
-  const recent = [];
-  const refill = () => {
-    queue = shuffle(questions, rng);
-  };
-  return function next() {
-    if (!questions.length) return null;
-    if (!queue.length) refill();
-    const gap = Math.min(3, Math.max(0, new Set(questions.map((q) => q.key)).size - 1));
-    const fresh = (q) => !recent.slice(-gap).includes(q.key);
-    let idx = queue.findIndex(fresh);
-    if (idx < 0) {
-      // Yên mayî hemû nû hatin pirsîn: rêzeke nû li dû wan zêde bike.
-      queue = queue.concat(shuffle(questions, rng));
-      idx = queue.findIndex(fresh);
-      if (idx < 0) idx = 0;
-    }
-    const [q] = queue.splice(idx, 1);
-    recent.push(q.key);
-    if (recent.length > 3) recent.shift();
+  const byKey = new Map();
+  (questions || []).forEach((q) => {
+    if (!byKey.has(q.key)) byKey.set(q.key, []);
+    byKey.get(q.key).push(q);
+  });
+  const queue = shuffle([...byKey.values()], rng).map((list) => list[Math.floor(rng() * list.length)]);
+  const total = queue.length;
+  const next = function next() {
+    if (!queue.length) return null;
+    const q = queue.shift();
     return { ...q, options: shuffle(q.options, rng) };
   };
+  next.total = total;
+  next.left = () => queue.length;
+  return next;
 }
 
 // Rewşa lîstikê piştî bersivekê.

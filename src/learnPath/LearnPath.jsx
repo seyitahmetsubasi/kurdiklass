@@ -2144,6 +2144,7 @@ function RaceGame({ unit, title, lang, best, t, onExit, onFinish }) {
   const [missed, setMissed] = useState([]);
   const [flash, setFlash] = useState(0);
   const [result, setResult] = useState(null);
+  const [asked, setAsked] = useState(0);
   const bestAtStart = useRef(best);
   const pausedRef = useRef(false);
   const doneRef = useRef(false);
@@ -2160,6 +2161,7 @@ function RaceGame({ unit, title, lang, best, t, onExit, onFinish }) {
     setPicked(null);
     setResult(null);
     setQ(deckRef.current());
+    setAsked(1);
     setCount(3);
     setPhase('count');
   };
@@ -2175,12 +2177,13 @@ function RaceGame({ unit, title, lang, best, t, onExit, onFinish }) {
     return () => clearTimeout(id);
   }, [phase, count]);
 
-  const finish = () => {
+  // reason: 'time' (dem qediya) an 'words' (hemû peyv hatin pirsîn).
+  const finish = (reason = 'time') => {
     if (doneRef.current) return;
     doneRef.current = true;
     const g = gameRef.current;
     const xp = raceXp(g.right);
-    const res = { score: g.score, right: g.right, wrong: g.wrong, xp, record: g.score > bestAtStart.current && g.score > 0 };
+    const res = { reason, score: g.score, right: g.right, wrong: g.wrong, xp, record: g.score > bestAtStart.current && g.score > 0 };
     setResult(res);
     setPhase('done');
     onFinish({ score: g.score, right: g.right, xp });
@@ -2200,7 +2203,7 @@ function RaceGame({ unit, title, lang, best, t, onExit, onFinish }) {
         gameRef.current = { ...gameRef.current, remaining: 0 };
         setGame(gameRef.current);
         clearInterval(id);
-        finish();
+        finish('time');
         return;
       }
       setGame((g) => ({ ...g, remaining: left }));
@@ -2228,10 +2231,16 @@ function RaceGame({ unit, title, lang, best, t, onExit, onFinish }) {
       pausedRef.current = false;
       setPicked(null);
       if (gameRef.current.remaining <= 0) {
-        finish();
+        finish('time');
         return;
       }
-      setQ(deckRef.current());
+      const nextQ = deckRef.current();
+      if (!nextQ) {
+        finish('words');
+        return;
+      }
+      setQ(nextQ);
+      setAsked((n) => n + 1);
     }, ok ? 260 : 950);
   };
 
@@ -2285,6 +2294,11 @@ function RaceGame({ unit, title, lang, best, t, onExit, onFinish }) {
           <span data-race-time className={`w-9 text-end text-sm font-black tabular-nums ${game.remaining <= 7000 && phase === 'play' ? 'text-rose-600' : 'text-slate-600'}`}>
             {secs}
           </span>
+          {phase !== 'intro' && deckRef.current && deckRef.current.total > 0 && (
+            <span data-race-progress dir="ltr" className="text-xs font-black text-slate-500 tabular-nums">
+              {Math.min(asked, deckRef.current.total)}/{deckRef.current.total}
+            </span>
+          )}
           <span data-race-score className="min-w-[3rem] text-end text-sm font-black text-brand-700 tabular-nums">
             ⭐ {game.score}
           </span>
@@ -2392,7 +2406,9 @@ function RaceGame({ unit, title, lang, best, t, onExit, onFinish }) {
           {phase === 'done' && result && (
             <div className="space-y-6 text-center pt-2" data-race-result>
               <div className="space-y-1">
-                <p className="text-sm font-extrabold uppercase tracking-wide text-slate-500">{R.time_up}</p>
+                <p data-race-end={result.reason} className="text-sm font-extrabold uppercase tracking-wide text-slate-500">
+                  {result.reason === 'words' ? R.all_done : R.time_up}
+                </p>
                 <div className="text-6xl font-black text-brand-700 tabular-nums" data-race-final>{result.score}</div>
                 <p className="text-sm font-bold text-slate-500">{R.score}</p>
               </div>
