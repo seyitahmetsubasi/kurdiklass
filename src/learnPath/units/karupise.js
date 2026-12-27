@@ -387,7 +387,7 @@ const karupise = {
         {
           type: 'dialogue',
           ask: 'reply',
-          scene: { icon: '🎓', tone: 'day' },
+          scene: { icon: '🎓', picture: '/karupise/zaningeh.webp', tone: 'day' },
           lines: [
             { who: 'ciyager', text: 'Tu li ku dixwînî?', t: 's3' },
             { who: 'barin', blank: true }
@@ -398,7 +398,7 @@ const karupise = {
         {
           type: 'dialogue',
           ask: 'reply',
-          scene: { icon: '🎓', tone: 'day' },
+          scene: { icon: '🎓', picture: '/karupise/zaningeh.webp', tone: 'day' },
           lines: [
             { who: 'barin', text: 'Ez li zanîngehê dixwînim. Lê tu?', t: 's4' },
             { who: 'ciyager', blank: true }
