@@ -56,7 +56,8 @@ const PICTURE = {
   lenusk: '/jiyana/lenusk.webp',
   rastkes: '/jiyana/rastkes.webp',
   qelemtiras: '/jiyana/qelemtiras.webp',
-  kaxez: '/jiyana/kaxez.webp'
+  kaxez: '/jiyana/kaxez.webp',
+  zeliqok: '/jiyana/zeliqok.webp'
 };
 
 // [id, ku, parts, icon, sentence] — sentence: hevoka tabloyê bi valahî (___).
