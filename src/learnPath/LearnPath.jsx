@@ -3560,14 +3560,13 @@ export default function LearnPath({
             <div className="rounded-2xl bg-brand-700 text-white p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div className="text-[11px] font-extrabold uppercase tracking-wider text-brand-100">
-                  {unitLabel(unit.id, unit.title, t.unit)}
+                  {unitLabel(unit.id, unit.title, t.unit)} · {doneCount}/{unit.lessons.length} {t.lesson_count}
+                  {unitDone && (unitNumber(unit.id) == null ? ' · ✓' : ` · ✓ ${t.unit_done}`)}
                   {levelId && (
-                    <span data-level-chip className="mx-1.5 px-1.5 py-0.5 rounded-md bg-sun-400 text-slate-900 normal-case tracking-normal">
+                    <span data-level-chip className="ms-2 px-1.5 py-0.5 rounded-md bg-sun-400 text-slate-900 normal-case tracking-normal">
                       <bdi>{pt[`level_${levelId}`]}</bdi>
                     </span>
                   )}
-                  · {doneCount}/{unit.lessons.length} {t.lesson_count}
-                  {unitDone && (unitNumber(unit.id) == null ? ' · ✓' : ` · ✓ ${t.unit_done}`)}
                 </div>
                 <div className="text-2xl font-black">{unit.title}</div>
                 <div className="text-sm font-bold text-brand-100">
