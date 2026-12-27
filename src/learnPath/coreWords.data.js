@@ -1,5 +1,5 @@
 // Peyvên Sereke (Qad): lîsteya ku Seyit Ahmet kontrol kir (2026-12-27, belge rev 453,
-// tabloya "malper seyit ehmed", sekme PEYVÊN SEREKE). Her kategorî: navê KU/TR û set (her peyv [ku, tr]).
+// tabloya "malper seyit ehmed", sekme PEYVÊN SEREKE). Her kategorî: navê KU/TR û set (her peyv [ku, tr, id]); id ji bo wergerên ./coreWords.i18n.js.
 // Setên belgeyê wek xwe ne (piraniya wan 10 peyv; seta dawî carinan 9 an 11–13).
 const CORE_WORDS = [
  {
@@ -9,85 +9,105 @@ const CORE_WORDS = [
    [
     [
      "silav",
-     "merhaba, selam"
+     "merhaba, selam",
+     0
     ],
     [
      "Beyanîbaş",
-     "günaydın"
+     "günaydın",
+     1
     ],
     [
      "Rojbaş",
-     "iyi günler"
+     "iyi günler",
+     2
     ],
     [
      "Êvarbaş",
-     "iyi akşamlar"
+     "iyi akşamlar",
+     3
     ],
     [
      "Şevbaş",
-     "iyi geceler"
+     "iyi geceler",
+     4
     ],
     [
      "bi xêr hatî",
-     "hoş geldin"
+     "hoş geldin",
+     5
     ],
     [
      "bi xatirê te",
-     "hoşça kal"
+     "hoşça kal",
+     6
     ],
     [
      "oxir be",
-     "güle güle"
+     "güle güle",
+     7
     ],
     [
      "spas",
-     "teşekkürler"
+     "teşekkürler",
+     8
     ],
     [
      "sax bî",
-     "sağ ol"
+     "sağ ol",
+     9
     ]
    ],
    [
     [
      "ji kerema xwe",
-     "lütfen"
+     "lütfen",
+     10
     ],
     [
      "bibore",
-     "özür dilerim, affedersin"
+     "özür dilerim, affedersin",
+     11
     ],
     [
      "ne xem e",
-     "önemli değil"
+     "önemli değil",
+     12
     ],
     [
      "erê",
-     "evet"
+     "evet",
+     13
     ],
     [
      "na",
-     "hayır"
+     "hayır",
+     14
     ],
     [
      "baş e",
-     "iyi, tamam"
+     "iyi, tamam",
+     15
     ],
     [
      "temam",
-     "tamam"
+     "tamam",
+     16
     ],
     [
      "tu çawa yî?",
-     "nasılsın?"
+     "nasılsın?",
+     17
     ],
     [
      "ez baş im",
-     "iyiyim"
+     "iyiyim",
+     18
     ],
     [
      "pîroz be",
-     "tebrikler, kutlu olsun"
+     "tebrikler, kutlu olsun",
+     19
     ]
    ]
   ]
@@ -99,169 +119,209 @@ const CORE_WORDS = [
    [
     [
      "sifir",
-     "sıfır"
+     "sıfır",
+     20
     ],
     [
      "yek",
-     "bir"
+     "bir",
+     21
     ],
     [
      "du",
-     "iki"
+     "iki",
+     22
     ],
     [
      "sê",
-     "üç"
+     "üç",
+     23
     ],
     [
      "çar",
-     "dört"
+     "dört",
+     24
     ],
     [
      "pênc",
-     "beş"
+     "beş",
+     25
     ],
     [
      "şeş",
-     "altı"
+     "altı",
+     26
     ],
     [
      "heft",
-     "yedi"
+     "yedi",
+     27
     ],
     [
      "heşt",
-     "sekiz"
+     "sekiz",
+     28
     ],
     [
      "neh",
-     "dokuz"
+     "dokuz",
+     29
     ]
    ],
    [
     [
      "deh",
-     "on"
+     "on",
+     30
     ],
     [
      "yazdeh",
-     "on bir"
+     "on bir",
+     31
     ],
     [
      "dozdeh",
-     "on iki"
+     "on iki",
+     32
     ],
     [
      "sêzdeh",
-     "on üç"
+     "on üç",
+     33
     ],
     [
      "çardeh",
-     "on dört"
+     "on dört",
+     34
     ],
     [
      "pazdeh",
-     "on beş"
+     "on beş",
+     35
     ],
     [
      "şazdeh",
-     "on altı"
+     "on altı",
+     36
     ],
     [
      "hevdeh",
-     "on yedi"
+     "on yedi",
+     37
     ],
     [
      "hejdeh",
-     "on sekiz"
+     "on sekiz",
+     38
     ],
     [
      "nozdeh",
-     "on dokuz"
+     "on dokuz",
+     39
     ]
    ],
    [
     [
      "bîst",
-     "yirmi"
+     "yirmi",
+     40
     ],
     [
      "sî",
-     "otuz"
+     "otuz",
+     41
     ],
     [
      "çil",
-     "kırk"
+     "kırk",
+     42
     ],
     [
      "pêncî",
-     "elli"
+     "elli",
+     43
     ],
     [
      "şêst",
-     "altmış"
+     "altmış",
+     44
     ],
     [
      "heftê",
-     "yetmiş"
+     "yetmiş",
+     45
     ],
     [
      "heştê",
-     "seksen"
+     "seksen",
+     46
     ],
     [
      "nod",
-     "doksan"
+     "doksan",
+     47
     ],
     [
      "sed",
-     "yüz"
+     "yüz",
+     48
     ],
     [
      "dused",
-     "iki yüz"
+     "iki yüz",
+     49
     ]
    ],
    [
     [
      "pêncsed",
-     "beş yüz"
+     "beş yüz",
+     50
     ],
     [
      "hezar",
-     "bin"
+     "bin",
+     51
     ],
     [
      "milyon",
-     "milyon"
+     "milyon",
+     52
     ],
     [
      "nîv",
-     "yarım, buçuk"
+     "yarım, buçuk",
+     53
     ],
     [
      "çaryek",
-     "çeyrek"
+     "çeyrek",
+     54
     ],
     [
      "cot",
-     "çift"
+     "çift",
+     55
     ],
     [
      "hejmar",
-     "sayı"
+     "sayı",
+     56
     ],
     [
      "jimartin",
-     "saymak"
+     "saymak",
+     57
     ],
     [
      "zêde",
-     "fazla"
+     "fazla",
+     58
     ],
     [
      "kêm",
-     "az, eksik"
+     "az, eksik",
+     59
     ]
    ]
   ]
@@ -273,85 +333,105 @@ const CORE_WORDS = [
    [
     [
      "reng",
-     "renk"
+     "renk",
+     60
     ],
     [
      "sor",
-     "kırmızı"
+     "kırmızı",
+     61
     ],
     [
      "şîn",
-     "mavi"
+     "mavi",
+     62
     ],
     [
      "kesk",
-     "yeşil"
+     "yeşil",
+     63
     ],
     [
      "zer",
-     "sarı"
+     "sarı",
+     64
     ],
     [
      "reş",
-     "siyah"
+     "siyah",
+     65
     ],
     [
      "spî",
-     "beyaz"
+     "beyaz",
+     66
     ],
     [
      "qehweyî",
-     "kahverengi"
+     "kahverengi",
+     67
     ],
     [
      "gewr",
-     "gri"
+     "gri",
+     68
     ],
     [
      "pembe",
-     "pembe"
+     "pembe",
+     69
     ]
    ],
    [
     [
      "mor",
-     "mor"
+     "mor",
+     70
     ],
     [
      "porteqalî",
-     "turuncu"
+     "turuncu",
+     71
     ],
     [
      "zêrîn",
-     "altın rengi"
+     "altın rengi",
+     72
     ],
     [
      "zîvîn",
-     "gümüş rengi"
+     "gümüş rengi",
+     73
     ],
     [
      "ronî",
-     "açık (renk)"
+     "açık (renk)",
+     74
     ],
     [
      "tarî",
-     "koyu"
+     "koyu",
+     75
     ],
     [
      "rengîn",
-     "renkli"
+     "renkli",
+     76
     ],
     [
      "bêreng",
-     "renksiz"
+     "renksiz",
+     77
     ],
     [
      "şînê vekirî",
-     "açık mavi"
+     "açık mavi",
+     78
     ],
     [
      "keskê tarî",
-     "koyu yeşil"
+     "koyu yeşil",
+     79
     ]
    ]
   ]
@@ -363,131 +443,162 @@ const CORE_WORDS = [
    [
     [
      "ez",
-     "ben"
+     "ben",
+     80
     ],
     [
      "tu",
-     "sen"
+     "sen",
+     81
     ],
     [
      "ew",
-     "o (tekil)"
+     "o (tekil)",
+     82
     ],
     [
      "em",
-     "biz"
+     "biz",
+     83
     ],
     [
      "hûn",
-     "siz"
+     "siz",
+     84
     ],
     [
      "ew",
-     "onlar (çoğul)"
+     "onlar (çoğul)",
+     85
     ],
     [
      "min",
-     "ben, beni (bükümlü)"
+     "ben, beni (bükümlü)",
+     86
     ],
     [
      "te",
-     "sen, seni (bükümlü)"
+     "sen, seni (bükümlü)",
+     87
     ],
     [
      "wî",
-     "o, onu (eril bükümlü)"
+     "o, onu (eril bükümlü)",
+     88
     ],
     [
      "wê",
-     "o, onu (dişil bükümlü)"
+     "o, onu (dişil bükümlü)",
+     89
     ]
    ],
    [
     [
      "me",
-     "biz, bizi (bükümlü)"
+     "biz, bizi (bükümlü)",
+     90
     ],
     [
      "we",
-     "siz, sizi (bükümlü)"
+     "siz, sizi (bükümlü)",
+     91
     ],
     [
      "wan",
-     "onlar, onları (bükümlü)"
+     "onlar, onları (bükümlü)",
+     92
     ],
     [
      "xwe",
-     "kendi, kendini"
+     "kendi, kendini",
+     93
     ],
     [
      "ev",
-     "bu, bunlar"
+     "bu, bunlar",
+     94
     ],
     [
      "çi",
-     "ne"
+     "ne",
+     95
     ],
     [
      "kî",
-     "kim"
+     "kim",
+     96
     ],
     [
      "li ku",
-     "nerede"
+     "nerede",
+     97
     ],
     [
      "ji ku",
-     "nereden"
+     "nereden",
+     98
     ],
     [
      "kengî",
-     "ne zaman"
+     "ne zaman",
+     99
     ]
    ],
    [
     [
      "çima",
-     "neden"
+     "neden",
+     100
     ],
     [
      "çawa",
-     "nasıl"
+     "nasıl",
+     101
     ],
     [
      "çend",
-     "kaç"
+     "kaç",
+     102
     ],
     [
      "kîjan",
-     "hangisi"
+     "hangisi",
+     103
     ],
     [
      "bo çi",
-     "ne için"
+     "ne için",
+     104
     ],
     [
      "her",
-     "her"
+     "her",
+     105
     ],
     [
      "hemû",
-     "hepsi, bütün"
+     "hepsi, bütün",
+     106
     ],
     [
      "hin",
-     "bazı"
+     "bazı",
+     107
     ],
     [
      "tiştek",
-     "bir şey"
+     "bir şey",
+     108
     ],
     [
      "kes",
-     "kimse, kişi"
+     "kimse, kişi",
+     109
     ],
     [
      "hevdu",
-     "birbirini"
+     "birbirini",
+     110
     ]
    ]
   ]
@@ -499,127 +610,157 @@ const CORE_WORDS = [
    [
     [
      "malbat",
-     "aile"
+     "aile",
+     111
     ],
     [
      "dayik",
-     "anne"
+     "anne",
+     112
     ],
     [
      "bav",
-     "baba"
+     "baba",
+     113
     ],
     [
      "xwişk",
-     "kız kardeş"
+     "kız kardeş",
+     114
     ],
     [
      "bira",
-     "erkek kardeş"
+     "erkek kardeş",
+     115
     ],
     [
      "dapîr",
-     "büyükanne, nine"
+     "büyükanne, nine",
+     116
     ],
     [
      "bapîr",
-     "büyükbaba, dede"
+     "büyükbaba, dede",
+     117
     ],
     [
      "kur",
-     "oğul, oğlan"
+     "oğul, oğlan",
+     118
     ],
     [
      "keç",
-     "kız"
+     "kız",
+     119
     ],
     [
      "ap",
-     "amca"
+     "amca",
+     120
     ]
    ],
    [
     [
      "met",
-     "hala"
+     "hala",
+     121
     ],
     [
      "xal",
-     "dayı"
+     "dayı",
+     122
     ],
     [
      "xaltî",
-     "teyze"
+     "teyze",
+     123
     ],
     [
      "pismam",
-     "amca oğlu"
+     "amca oğlu",
+     124
     ],
     [
      "dotmam",
-     "amca kızı"
+     "amca kızı",
+     125
     ],
     [
      "jin",
-     "kadın"
+     "kadın",
+     126
     ],
     [
      "mêr",
-     "erkek, koca"
+     "erkek, koca",
+     127
     ],
     [
      "zarok",
-     "çocuk"
+     "çocuk",
+     128
     ],
     [
      "pitik",
-     "bebek"
+     "bebek",
+     129
     ],
     [
      "nevî",
-     "torun"
+     "torun",
+     130
     ]
    ],
    [
     [
      "xezûr",
-     "kayınpeder"
+     "kayınpeder",
+     131
     ],
     [
      "xesû",
-     "kayınvalide"
+     "kayınvalide",
+     132
     ],
     [
      "bûk",
-     "gelin"
+     "gelin",
+     133
     ],
     [
      "zava",
-     "damat"
+     "damat",
+     134
     ],
     [
      "birazî",
-     "yeğen (erkek kardeşin çocuğu)"
+     "yeğen (erkek kardeşin çocuğu)",
+     135
     ],
     [
      "xwarzî",
-     "yeğen (kız kardeşin çocuğu)"
+     "yeğen (kız kardeşin çocuğu)",
+     136
     ],
     [
      "cêwî",
-     "ikiz"
+     "ikiz",
+     137
     ],
     [
      "xizm",
-     "akraba"
+     "akraba",
+     138
     ],
     [
      "dêûbav",
-     "anne baba"
+     "anne baba",
+     139
     ],
     [
      "hevjîn",
-     "eş"
+     "eş",
+     140
     ]
    ]
   ]
@@ -631,127 +772,157 @@ const CORE_WORDS = [
    [
     [
      "laş",
-     "vücut"
+     "vücut",
+     141
     ],
     [
      "ser",
-     "baş"
+     "baş",
+     142
     ],
     [
      "por",
-     "saç"
+     "saç",
+     143
     ],
     [
      "rû",
-     "yüz"
+     "yüz",
+     144
     ],
     [
      "çav",
-     "göz"
+     "göz",
+     145
     ],
     [
      "guh",
-     "kulak"
+     "kulak",
+     146
     ],
     [
      "poz",
-     "burun"
+     "burun",
+     147
     ],
     [
      "dev",
-     "ağız"
+     "ağız",
+     148
     ],
     [
      "diran",
-     "diş"
+     "diş",
+     149
     ],
     [
      "ziman",
-     "dil (organ)"
+     "dil (organ)",
+     150
     ]
    ],
    [
     [
      "lêv",
-     "dudak"
+     "dudak",
+     151
     ],
     [
      "stû",
-     "boyun"
+     "boyun",
+     152
     ],
     [
      "mil",
-     "omuz"
+     "omuz",
+     153
     ],
     [
      "dest",
-     "el"
+     "el",
+     154
     ],
     [
      "tilî",
-     "parmak"
+     "parmak",
+     155
     ],
     [
      "neynok",
-     "tırnak"
+     "tırnak",
+     156
     ],
     [
      "çeng",
-     "kol"
+     "kol",
+     157
     ],
     [
      "ling",
-     "bacak"
+     "bacak",
+     158
     ],
     [
      "pê",
-     "ayak"
+     "ayak",
+     159
     ],
     [
      "çok",
-     "diz"
+     "diz",
+     160
     ]
    ],
    [
     [
      "zik",
-     "karın"
+     "karın",
+     161
     ],
     [
      "pişt",
-     "sırt"
+     "sırt",
+     162
     ],
     [
      "sing",
-     "göğüs"
+     "göğüs",
+     163
     ],
     [
      "dil",
-     "kalp, gönül"
+     "kalp, gönül",
+     164
     ],
     [
      "rih",
-     "sakal"
+     "sakal",
+     165
     ],
     [
      "birû",
-     "kaş"
+     "kaş",
+     166
     ],
     [
      "enî",
-     "alın"
+     "alın",
+     167
     ],
     [
      "hinarik",
-     "yanak"
+     "yanak",
+     168
     ],
     [
      "çene",
-     "çene"
+     "çene",
+     169
     ],
     [
      "hestî",
-     "kemik"
+     "kemik",
+     170
     ]
    ]
   ]
@@ -763,85 +934,105 @@ const CORE_WORDS = [
    [
     [
      "mirov",
-     "insan"
+     "insan",
+     171
     ],
     [
      "dewlemend",
-     "zengin"
+     "zengin",
+     172
     ],
     [
      "feqîr",
-     "fakir"
+     "fakir",
+     173
     ],
     [
      "jîr",
-     "zeki"
+     "zeki",
+     174
     ],
     [
      "tiral",
-     "tembel"
+     "tembel",
+     175
     ],
     [
      "xebatkar",
-     "emekçi-çalışkan"
+     "emekçi-çalışkan",
+     176
     ],
     [
      "dilovan",
-     "merhametli"
+     "merhametli",
+     177
     ],
     [
      "bêdeng",
-     "sessiz"
+     "sessiz",
+     178
     ],
     [
      "xurt",
-     "güçlü"
+     "güçlü",
+     179
     ],
     [
      "lawaz",
-     "zayıf, cılız"
+     "zayıf, cılız",
+     180
     ]
    ],
    [
     [
      "qelew",
-     "şişman"
+     "şişman",
+     181
     ],
     [
      "bedew",
-     "güzel"
+     "güzel",
+     182
     ],
     [
      "kirêt",
-     "çirkin"
+     "çirkin",
+     183
     ],
     [
      "bi aqil",
-     "akıllı"
+     "akıllı",
+     184
     ],
     [
      "zana",
-     "bilgili"
+     "bilgili",
+     185
     ],
     [
      "nezan",
-     "cahil"
+     "cahil",
+     186
     ],
     [
      "dilpak",
-     "dürüst"
+     "dürüst",
+     187
     ],
     [
      "derewker",
-     "yalancı"
+     "yalancı",
+     188
     ],
     [
      "jêhatî",
-     "yetenekli"
+     "yetenekli",
+     189
     ],
     [
      "bi edeb",
-     "terbiyeli"
+     "terbiyeli",
+     190
     ]
    ]
   ]
@@ -853,85 +1044,105 @@ const CORE_WORDS = [
    [
     [
      "hest",
-     "duygu"
+     "duygu",
+     191
     ],
     [
      "kêfxweş",
-     "mutlu"
+     "mutlu",
+     192
     ],
     [
      "xemgîn",
-     "üzgün"
+     "üzgün",
+     193
     ],
     [
      "şa",
-     "sevinçli"
+     "sevinçli",
+     194
     ],
     [
      "dilxweş",
-     "memnun"
+     "memnun",
+     195
     ],
     [
      "bextewar",
-     "mutlu, bahtiyar"
+     "mutlu, bahtiyar",
+     196
     ],
     [
      "tirs",
-     "korku"
+     "korku",
+     197
     ],
     [
      "hêrs",
-     "öfke"
+     "öfke",
+     198
     ],
     [
      "evîn",
-     "aşk"
+     "aşk",
+     199
     ],
     [
      "hezkirin",
-     "sevgi"
+     "sevgi",
+     200
     ]
    ],
    [
     [
      "aciz",
-     "rahatsız, sıkılmış"
+     "rahatsız, sıkılmış",
+     201
     ],
     [
      "bêzar",
-     "bıkkın"
+     "bıkkın",
+     202
     ],
     [
      "şerm",
-     "utanç"
+     "utanç",
+     203
     ],
     [
      "meraq",
-     "merak"
+     "merak",
+     204
     ],
     [
      "hêvî",
-     "umut, dilek"
+     "umut, dilek",
+     205
     ],
     [
      "bêrî",
-     "özlem"
+     "özlem",
+     206
     ],
     [
      "kêf",
-     "keyif"
+     "keyif",
+     207
     ],
     [
      "xem",
-     "dert, kaygı"
+     "dert, kaygı",
+     208
     ],
     [
      "aram",
-     "sakin"
+     "sakin",
+     209
     ],
     [
      "tenê",
-     "yalnız"
+     "yalnız",
+     210
     ]
    ]
   ]
@@ -943,85 +1154,105 @@ const CORE_WORDS = [
    [
     [
      "fêkî",
-     "meyve"
+     "meyve",
+     211
     ],
     [
      "sêv",
-     "elma"
+     "elma",
+     212
     ],
     [
      "hirmî",
-     "armut"
+     "armut",
+     213
     ],
     [
      "tirî",
-     "üzüm"
+     "üzüm",
+     214
     ],
     [
      "mûz",
-     "muz"
+     "muz",
+     215
     ],
     [
      "porteqal",
-     "portakal"
+     "portakal",
+     216
     ],
     [
      "hinar",
-     "nar"
+     "nar",
+     217
     ],
     [
      "xox",
-     "şeftali"
+     "şeftali",
+     218
     ],
     [
      "mişmiş",
-     "kayısı"
+     "kayısı",
+     219
     ],
     [
      "hêjîr",
-     "incir"
+     "incir",
+     220
     ]
    ],
    [
     [
      "zebeş",
-     "karpuz"
+     "karpuz",
+     221
     ],
     [
      "petêx",
-     "kavun"
+     "kavun",
+     222
     ],
     [
      "gûz",
-     "ceviz"
+     "ceviz",
+     223
     ],
     [
      "gilyaz",
-     "kiraz"
+     "kiraz",
+     224
     ],
     [
      "tû",
-     "dut"
+     "dut",
+     225
     ],
     [
      "biyok",
-     "ayva"
+     "ayva",
+     226
     ],
     [
      "alû",
-     "erik"
+     "erik",
+     227
     ],
     [
      "lîmon",
-     "limon"
+     "limon",
+     228
     ],
     [
      "mandalîna",
-     "mandalina"
+     "mandalina",
+     229
     ],
     [
      "behîv",
-     "badem"
+     "badem",
+     230
     ]
    ]
   ]
@@ -1033,85 +1264,105 @@ const CORE_WORDS = [
    [
     [
      "sebze",
-     "sebze"
+     "sebze",
+     231
     ],
     [
      "kartol",
-     "patates"
+     "patates",
+     232
     ],
     [
      "firingî",
-     "domates"
+     "domates",
+     233
     ],
     [
      "xiyar",
-     "salatalık"
+     "salatalık",
+     234
     ],
     [
      "pîvaz",
-     "soğan"
+     "soğan",
+     235
     ],
     [
      "sîr",
-     "sarımsak"
+     "sarımsak",
+     236
     ],
     [
      "gizêr",
-     "havuç"
+     "havuç",
+     237
     ],
     [
      "îsot",
-     "biber"
+     "biber",
+     238
     ],
     [
      "balîcan",
-     "patlıcan"
+     "patlıcan",
+     239
     ],
     [
      "kelem",
-     "lahana"
+     "lahana",
+     240
     ]
    ],
    [
     [
      "xas",
-     "marul"
+     "marul",
+     241
     ],
     [
      "îspenax",
-     "ıspanak"
+     "ıspanak",
+     242
     ],
     [
      "kundir",
-     "kabak"
+     "kabak",
+     243
     ],
     [
      "fasûlî",
-     "fasulye"
+     "fasulye",
+     244
     ],
     [
      "nok",
-     "nohut"
+     "nohut",
+     245
     ],
     [
      "nîsk",
-     "mercimek"
+     "mercimek",
+     246
     ],
     [
      "tivir",
-     "turp"
+     "turp",
+     247
     ],
     [
      "bexdenûs",
-     "maydanoz"
+     "maydanoz",
+     248
     ],
     [
      "pûng",
-     "nane"
+     "nane",
+     249
     ],
     [
      "kerewîz",
-     "kereviz"
+     "kereviz",
+     250
     ]
    ]
   ]
@@ -1123,127 +1374,157 @@ const CORE_WORDS = [
    [
     [
      "xurek",
-     "besin, yiyecek"
+     "besin, yiyecek",
+     251
     ],
     [
      "nan",
-     "ekmek"
+     "ekmek",
+     252
     ],
     [
      "şîr",
-     "süt"
+     "süt",
+     253
     ],
     [
      "penêr",
-     "peynir"
+     "peynir",
+     254
     ],
     [
      "hêk",
-     "yumurta"
+     "yumurta",
+     255
     ],
     [
      "goşt",
-     "et"
+     "et",
+     256
     ],
     [
      "mast",
-     "yoğurt"
+     "yoğurt",
+     257
     ],
     [
      "birinc",
-     "pirinç"
+     "pirinç",
+     258
     ],
     [
      "şekir",
-     "şeker"
+     "şeker",
+     259
     ],
     [
      "xwê",
-     "tuz"
+     "tuz",
+     260
     ]
    ],
    [
     [
      "zeytûn",
-     "zeytin"
+     "zeytin",
+     261
     ],
     [
      "av",
-     "su"
+     "su",
+     262
     ],
     [
      "çay",
-     "çay"
+     "çay",
+     263
     ],
     [
      "qehwe",
-     "kahve"
+     "kahve",
+     264
     ],
     [
      "dew",
-     "ayran"
+     "ayran",
+     265
     ],
     [
      "şorbe",
-     "çorba"
+     "çorba",
+     266
     ],
     [
      "savar",
-     "bulgur"
+     "bulgur",
+     267
     ],
     [
      "rûn",
-     "yağ"
+     "yağ",
+     268
     ],
     [
      "hingiv",
-     "bal"
+     "bal",
+     269
     ],
     [
      "şîranî",
-     "tatlı"
+     "tatlı",
+     270
     ]
    ],
    [
     [
      "taştê",
-     "kahvaltı"
+     "kahvaltı",
+     271
     ],
     [
      "firavîn",
-     "öğle yemeği"
+     "öğle yemeği",
+     272
     ],
     [
      "şîv",
-     "akşam yemeği"
+     "akşam yemeği",
+     273
     ],
     [
      "ava fêkiyan",
-     "meyve suyu"
+     "meyve suyu",
+     274
     ],
     [
      "to",
-     "kaymak"
+     "kaymak",
+     275
     ],
     [
      "kulîçe",
-     "çörek, kurabiye"
+     "çörek, kurabiye",
+     276
     ],
     [
      "goştê mirîşkê",
-     "tavuk eti"
+     "tavuk eti",
+     277
     ],
     [
      "kebab",
-     "kebap"
+     "kebap",
+     278
     ],
     [
      "dolme",
-     "dolma"
+     "dolma",
+     279
     ],
     [
      "nanê tenûrê",
-     "tandır ekmeği"
+     "tandır ekmeği",
+     280
     ]
    ]
   ]
@@ -1255,81 +1536,100 @@ const CORE_WORDS = [
    [
     [
      "selete",
-     "salata"
+     "salata",
+     281
     ],
     [
      "meqarne",
-     "makarna"
+     "makarna",
+     282
     ],
     [
      "kutilk",
-     "içli köfte"
+     "içli köfte",
+     283
     ],
     [
      "mirtoxe",
-     "mırtoğa"
+     "mırtoğa",
+     284
     ],
     [
      "nanê sêlê",
-     "sac ekmeği"
+     "sac ekmeği",
+     285
     ],
     [
      "goştê biraştî",
-     "ızgara et"
+     "ızgara et",
+     286
     ],
     [
      "sicûq",
-     "sucuk"
+     "sucuk",
+     287
     ],
     [
      "paste",
-     "pasta"
+     "pasta",
+     288
     ],
     [
      "çokolat",
-     "çikolata"
+     "çikolata",
+     289
     ]
    ],
    [
     [
      "berfeşîr",
-     "dondurma"
+     "dondurma",
+     290
     ],
     [
      "sandwîç",
-     "sandviç"
+     "sandviç",
+     291
     ],
     [
      "kartolên sorkirî",
-     "patates kızartması"
+     "patates kızartması",
+     292
     ],
     [
      "hêka sorkirî",
-     "sahanda yumurta"
+     "sahanda yumurta",
+     293
     ],
     [
      "şorbeya nîskê",
-     "mercimek çorbası"
+     "mercimek çorbası",
+     294
     ],
     [
      "dims",
-     "pekmez"
+     "pekmez",
+     295
     ],
     [
      "rûnê zeytûnê",
-     "zeytinyağı"
+     "zeytinyağı",
+     296
     ],
     [
      "îsota hêrandî",
-     "pul biber"
+     "pul biber",
+     297
     ],
     [
      "biharat",
-     "baharat"
+     "baharat",
+     298
     ],
     [
      "mewij",
-     "kuru üzüm"
+     "kuru üzüm",
+     299
     ]
    ]
   ]
@@ -1341,81 +1641,100 @@ const CORE_WORDS = [
    [
     [
      "firaq",
-     "kap kacak"
+     "kap kacak",
+     300
     ],
     [
      "kevçî",
-     "kaşık"
+     "kaşık",
+     301
     ],
     [
      "çetel",
-     "çatal"
+     "çatal",
+     302
     ],
     [
      "kêr",
-     "bıçak"
+     "bıçak",
+     303
     ],
     [
      "teyfik",
-     "tabak"
+     "tabak",
+     304
     ],
     [
      "îskan",
-     "bardak"
+     "bardak",
+     305
     ],
     [
      "tas",
-     "kâse, tas"
+     "kâse, tas",
+     306
     ],
     [
      "beroş",
-     "tencere"
+     "tencere",
+     307
     ],
     [
      "tawe",
-     "tava"
+     "tava",
+     308
     ]
    ],
    [
     [
      "çaydank",
-     "çaydanlık"
+     "çaydanlık",
+     309
     ],
     [
      "satil",
-     "kova"
+     "kova",
+     310
     ],
     [
      "sênî",
-     "tepsi"
+     "tepsi",
+     311
     ],
     [
      "xwêdank",
-     "tuzluk"
+     "tuzluk",
+     312
     ],
     [
      "şûşe",
-     "şişe"
+     "şişe",
+     313
     ],
     [
      "qapax",
-     "kapak"
+     "kapak",
+     314
     ],
     [
      "sifre",
-     "sofra"
+     "sofra",
+     315
     ],
     [
      "kîs",
-     "poşet"
+     "poşet",
+     316
     ],
     [
      "kevgîr",
-     "kevgir"
+     "kevgir",
+     317
     ],
     [
      "ocax",
-     "ocak"
+     "ocak",
+     318
     ]
    ]
   ]
@@ -1427,85 +1746,105 @@ const CORE_WORDS = [
    [
     [
      "mal",
-     "ev"
+     "ev",
+     319
     ],
     [
      "xanî",
-     "ev, bina"
+     "ev, bina",
+     320
     ],
     [
      "ode",
-     "oda"
+     "oda",
+     321
     ],
     [
      "pêjgeh",
-     "mutfak"
+     "mutfak",
+     322
     ],
     [
      "salon",
-     "salon"
+     "salon",
+     323
     ],
     [
      "odeya razanê",
-     "yatak odası"
+     "yatak odası",
+     324
     ],
     [
      "serşok",
-     "banyo"
+     "banyo",
+     325
     ],
     [
      "tiwalet",
-     "tuvalet"
+     "tuvalet",
+     326
     ],
     [
      "derî",
-     "kapı"
+     "kapı",
+     327
     ],
     [
      "pace",
-     "pencere"
+     "pencere",
+     328
     ]
    ],
    [
     [
      "dîwar",
-     "duvar"
+     "duvar",
+     329
     ],
     [
      "erd",
-     "yer, zemin"
+     "yer, zemin",
+     330
     ],
     [
      "ban",
-     "dam, çatı"
+     "dam, çatı",
+     331
     ],
     [
      "nerdîwan",
-     "merdiven"
+     "merdiven",
+     332
     ],
     [
      "mase",
-     "masa"
+     "masa",
+     333
     ],
     [
      "kursî",
-     "sandalye"
+     "sandalye",
+     334
     ],
     [
      "nivîn",
-     "yatak"
+     "yatak",
+     335
     ],
     [
      "qenepe",
-     "kanepe"
+     "kanepe",
+     336
     ],
     [
      "dolab",
-     "dolap"
+     "dolap",
+     337
     ],
     [
      "xalî",
-     "halı"
+     "halı",
+     338
     ]
    ]
   ]
@@ -1517,127 +1856,157 @@ const CORE_WORDS = [
    [
     [
      "sarinc",
-     "buzdolabı"
+     "buzdolabı",
+     339
     ],
     [
      "cilşo",
-     "çamaşır makinesi"
+     "çamaşır makinesi",
+     340
     ],
     [
      "firaqşo",
-     "bulaşık makinesi"
+     "bulaşık makinesi",
+     341
     ],
     [
      "firin",
-     "fırın"
+     "fırın",
+     342
     ],
     [
      "tozmij",
-     "elektrikli süpürge"
+     "elektrikli süpürge",
+     343
     ],
     [
      "televîzyon",
-     "televizyon"
+     "televizyon",
+     344
     ],
     [
      "kompîtur",
-     "bilgisayar"
+     "bilgisayar",
+     345
     ],
     [
      "lembe",
-     "lamba"
+     "lamba",
+     346
     ],
     [
      "sobe",
-     "soba"
+     "soba",
+     347
     ],
     [
      "radyo",
-     "radyo"
+     "radyo",
+     348
     ]
    ],
    [
     [
      "utî",
-     "ütü"
+     "ütü",
+     349
     ],
     [
      "klîma",
-     "klima"
+     "klima",
+     350
     ],
     [
      "perde",
-     "perde"
+     "perde",
+     351
     ],
     [
      "neynik",
-     "ayna"
+     "ayna",
+     352
     ],
     [
      "mifte",
-     "anahtar"
+     "anahtar",
+     353
     ],
     [
      "qufil",
-     "kilit"
+     "kilit",
+     354
     ],
     [
      "sabûn",
-     "sabun"
+     "sabun",
+     355
     ],
     [
      "şampûan",
-     "şampuan"
+     "şampuan",
+     356
     ],
     [
      "firçe",
-     "fırça"
+     "fırça",
+     357
     ],
     [
      "firçeya diranan",
-     "diş fırçası"
+     "diş fırçası",
+     358
     ]
    ],
    [
     [
      "şeh",
-     "tarak"
+     "tarak",
+     359
     ],
     [
      "pêşgîr",
-     "havlu"
+     "havlu",
+     360
     ],
     [
      "balîf",
-     "yastık"
+     "yastık",
+     361
     ],
     [
      "betanî",
-     "battaniye"
+     "battaniye",
+     362
     ],
     [
      "lihêf",
-     "yorgan"
+     "yorgan",
+     363
     ],
     [
      "mûm",
-     "mum"
+     "mum",
+     364
     ],
     [
      "gêzî",
-     "süpürge"
+     "süpürge",
+     365
     ],
     [
      "dergûş",
-     "beşik"
+     "beşik",
+     366
     ],
     [
      "prîz",
-     "priz"
+     "priz",
+     367
     ],
     [
      "zengil",
-     "zil"
+     "zil",
+     368
     ]
    ]
   ]
@@ -1649,81 +2018,100 @@ const CORE_WORDS = [
    [
     [
      "amûr",
-     "alet"
+     "alet",
+     369
     ],
     [
      "çakûç",
-     "çekiç"
+     "çekiç",
+     370
     ],
     [
      "bizmar",
-     "çivi"
+     "çivi",
+     371
     ],
     [
      "destere",
-     "testere"
+     "testere",
+     372
     ],
     [
      "bivir",
-     "balta"
+     "balta",
+     373
     ],
     [
      "bêr",
-     "kürek"
+     "kürek",
+     374
     ],
     [
      "pêç",
-     "vida"
+     "vida",
+     375
     ],
     [
      "kelbetan",
-     "kerpeten"
+     "kerpeten",
+     376
     ],
     [
      "ben",
-     "ip"
+     "ip",
+     377
     ]
    ],
    [
     [
      "têl",
-     "tel"
+     "tel",
+     378
     ],
     [
      "boyax",
-     "boya"
+     "boya",
+     379
     ],
     [
      "kulbe",
-     "kazma"
+     "kazma",
+     380
     ],
     [
      "das",
-     "orak"
+     "orak",
+     381
     ],
     [
      "fener",
-     "fener"
+     "fener",
+     382
     ],
     [
      "pîl",
-     "pil"
+     "pil",
+     383
     ],
     [
      "kablo",
-     "kablo"
+     "kablo",
+     384
     ],
     [
      "zincîr",
-     "zincir"
+     "zincir",
+     385
     ],
     [
      "makîne",
-     "makine"
+     "makine",
+     386
     ],
     [
      "hesin",
-     "demir"
+     "demir",
+     387
     ]
    ]
   ]
@@ -1735,85 +2123,105 @@ const CORE_WORDS = [
    [
     [
      "teknolojî",
-     "teknoloji"
+     "teknoloji",
+     388
     ],
     [
      "telefon",
-     "telefon"
+     "telefon",
+     389
     ],
     [
      "înternet",
-     "internet"
+     "internet",
+     390
     ],
     [
      "malper",
-     "web sitesi"
+     "web sitesi",
+     391
     ],
     [
      "peyam",
-     "mesaj"
+     "mesaj",
+     392
     ],
     [
      "e-name",
-     "e-posta"
+     "e-posta",
+     393
     ],
     [
      "şîfre",
-     "şifre"
+     "şifre",
+     394
     ],
     [
      "sepan",
-     "uygulama"
+     "uygulama",
+     395
     ],
     [
      "ekran",
-     "ekran"
+     "ekran",
+     396
     ],
     [
      "klavye",
-     "klavye"
+     "klavye",
+     397
     ]
    ],
    [
     [
      "şarj",
-     "şarj"
+     "şarj",
+     398
     ],
     [
      "kamera",
-     "kamera"
+     "kamera",
+     399
     ],
     [
      "tablet",
-     "tablet"
+     "tablet",
+     400
     ],
     [
      "çapker",
-     "yazıcı"
+     "yazıcı",
+     401
     ],
     [
      "vîdeo",
-     "video"
+     "video",
+     402
     ],
     [
      "elektrîk",
-     "elektrik"
+     "elektrik",
+     403
     ],
     [
      "tor",
-     "ağ"
+     "ağ",
+     404
     ],
     [
      "hesab",
-     "hesap"
+     "hesap",
+     405
     ],
     [
      "torên civakî",
-     "sosyal medya"
+     "sosyal medya",
+     406
     ],
     [
      "daxistin",
-     "indirmek"
+     "indirmek",
+     407
     ]
    ]
   ]
@@ -1825,85 +2233,105 @@ const CORE_WORDS = [
    [
     [
      "pênûs",
-     "kalem"
+     "kalem",
+     408
     ],
     [
      "lênûsk",
-     "defter"
+     "defter",
+     409
     ],
     [
      "pirtûk",
-     "kitap"
+     "kitap",
+     410
     ],
     [
      "çente",
-     "çanta"
+     "çanta",
+     411
     ],
     [
      "jêbir",
-     "silgi"
+     "silgi",
+     412
     ],
     [
      "rastkêş",
-     "cetvel"
+     "cetvel",
+     413
     ],
     [
      "pênûstiraş",
-     "kalemtıraş"
+     "kalemtıraş",
+     414
     ],
     [
      "kaxez",
-     "kâğıt"
+     "kâğıt",
+     415
     ],
     [
      "meqes",
-     "makas"
+     "makas",
+     416
     ],
     [
      "zeliqok",
-     "yapıştırıcı"
+     "yapıştırıcı",
+     417
     ]
    ],
    [
     [
      "texte",
-     "tahta"
+     "tahta",
+     418
     ],
     [
      "tebeşîr",
-     "tebeşir"
+     "tebeşir",
+     419
     ],
     [
      "nexşe",
-     "harita"
+     "harita",
+     420
     ],
     [
      "pênûsên rengîn",
-     "boya kalemleri"
+     "boya kalemleri",
+     421
     ],
     [
      "pergal",
-     "pergel"
+     "pergel",
+     422
     ],
     [
      "dosye",
-     "dosya"
+     "dosya",
+     423
     ],
     [
      "qutiya pênûsan",
-     "kalem kutusu"
+     "kalem kutusu",
+     424
     ],
     [
      "hejmarok",
-     "hesap makinesi"
+     "hesap makinesi",
+     425
     ],
     [
      "ferheng",
-     "sözlük"
+     "sözlük",
+     426
     ],
     [
      "rûpel",
-     "sayfa"
+     "sayfa",
+     427
     ]
    ]
   ]
@@ -1915,85 +2343,105 @@ const CORE_WORDS = [
    [
     [
      "dibistan",
-     "okul"
+     "okul",
+     428
     ],
     [
      "zanîngeh",
-     "üniversite"
+     "üniversite",
+     429
     ],
     [
      "pol",
-     "sınıf"
+     "sınıf",
+     430
     ],
     [
      "xwendekar",
-     "öğrenci"
+     "öğrenci",
+     431
     ],
     [
      "mamoste",
-     "öğretmen"
+     "öğretmen",
+     432
     ],
     [
      "ders",
-     "ders"
+     "ders",
+     433
     ],
     [
      "rêveber",
-     "müdür"
+     "müdür",
+     434
     ],
     [
      "ezmûn",
-     "sınav"
+     "sınav",
+     435
     ],
     [
      "Spartek",
-     "ödev"
+     "ödev",
+     436
     ],
     [
      "not",
-     "not"
+     "not",
+     437
     ]
    ],
    [
     [
      "betlane",
-     "tatil"
+     "tatil",
+     438
     ],
     [
      "bêhnvedan",
-     "teneffüs"
+     "teneffüs",
+     439
     ],
     [
      "beş",
-     "bölüm"
+     "bölüm",
+     440
     ],
     [
      "dibistana seretayî",
-     "ilkokul"
+     "ilkokul",
+     441
     ],
     [
      "lîse",
-     "lise"
+     "lise",
+     442
     ],
     [
      "baxçeyê zarokan",
-     "anaokulu"
+     "anaokulu",
+     443
     ],
     [
      "pirs",
-     "soru"
+     "soru",
+     444
     ],
     [
      "bersiv",
-     "cevap"
+     "cevap",
+     445
     ],
     [
      "mijar",
-     "konu"
+     "konu",
+     446
     ],
     [
      "tib",
-     "tıp"
+     "tıp",
+     447
     ]
    ]
   ]
@@ -2005,127 +2453,157 @@ const CORE_WORDS = [
    [
     [
      "cil",
-     "giysi"
+     "giysi",
+     448
     ],
     [
      "fîstan",
-     "elbise"
+     "elbise",
+     449
     ],
     [
      "kurtek",
-     "gömlek"
+     "gömlek",
+     450
     ],
     [
      "pantol",
-     "pantolon"
+     "pantolon",
+     451
     ],
     [
      "tîşort",
-     "tişört"
+     "tişört",
+     452
     ],
     [
      "qazax",
-     "kazak"
+     "kazak",
+     453
     ],
     [
      "sako",
-     "ceket"
+     "ceket",
+     454
     ],
     [
      "palto",
-     "palto"
+     "palto",
+     455
     ],
     [
      "stûpêç",
-     "atkı"
+     "atkı",
+     456
     ],
     [
      "lepik",
-     "eldiven"
+     "eldiven",
+     457
     ]
    ],
    [
     [
      "kum",
-     "şapka"
+     "şapka",
+     458
     ],
     [
      "gore",
-     "çorap"
+     "çorap",
+     459
     ],
     [
      "sol",
-     "ayakkabı"
+     "ayakkabı",
+     460
     ],
     [
      "şimik",
-     "terlik"
+     "terlik",
+     461
     ],
     [
      "êlek",
-     "yelek"
+     "yelek",
+     462
     ],
     [
      "dêre",
-     "etek"
+     "etek",
+     463
     ],
     [
      "şort",
-     "şort"
+     "şort",
+     464
     ],
     [
      "bot",
-     "bot"
+     "bot",
+     465
     ],
     [
      "pîjama",
-     "pijama"
+     "pijama",
+     466
     ],
     [
      "kember",
-     "kemer"
+     "kemer",
+     467
     ]
    ],
    [
     [
      "bişkok",
-     "düğme"
+     "düğme",
+     468
     ],
     [
      "berîk",
-     "cep"
+     "cep",
+     469
     ],
     [
      "destmal",
-     "mendil"
+     "mendil",
+     470
     ],
     [
      "gustîl",
-     "yüzük"
+     "yüzük",
+     471
     ],
     [
      "gerdenî",
-     "kolye"
+     "kolye",
+     472
     ],
     [
      "guhar",
-     "küpe"
+     "küpe",
+     473
     ],
     [
      "berçavk",
-     "gözlük"
+     "gözlük",
+     474
     ],
     [
      "kiras",
-     "entari, uzun gömlek"
+     "entari, uzun gömlek",
+     475
     ],
     [
      "şalwar",
-     "şalvar"
+     "şalvar",
+     476
     ],
     [
      "berdilk",
-     "önlük"
+     "önlük",
+     477
     ]
    ]
   ]
@@ -2137,89 +2615,110 @@ const CORE_WORDS = [
    [
     [
      "ajal",
-     "hayvan"
+     "hayvan",
+     478
     ],
     [
      "pisîk",
-     "kedi"
+     "kedi",
+     479
     ],
     [
      "kûçik",
-     "köpek"
+     "köpek",
+     480
     ],
     [
      "hesp",
-     "at"
+     "at",
+     481
     ],
     [
      "ker",
-     "eşek"
+     "eşek",
+     482
     ],
     [
      "çêlek",
-     "inek"
+     "inek",
+     483
     ],
     [
      "ga",
-     "öküz"
+     "öküz",
+     484
     ],
     [
      "golik",
-     "buzağı"
+     "buzağı",
+     485
     ],
     [
      "pez",
-     "davar, koyun sürüsü"
+     "davar, koyun sürüsü",
+     486
     ],
     [
      "mih",
-     "koyun"
+     "koyun",
+     487
     ]
    ],
    [
     [
      "berx",
-     "kuzu"
+     "kuzu",
+     488
     ],
     [
      "bizin",
-     "keçi"
+     "keçi",
+     489
     ],
     [
      "karik",
-     "oğlak"
+     "oğlak",
+     490
     ],
     [
      "mirîşk",
-     "tavuk"
+     "tavuk",
+     491
     ],
     [
      "dîk",
-     "horoz"
+     "horoz",
+     492
     ],
     [
      "qaz",
-     "kaz"
+     "kaz",
+     493
     ],
     [
      "werdek",
-     "ördek"
+     "ördek",
+     494
     ],
     [
      "kîvroşk",
-     "tavşan"
+     "tavşan",
+     495
     ],
     [
      "hêştir",
-     "deve"
+     "deve",
+     496
     ],
     [
      "mişk",
-     "fare"
+     "fare",
+     497
     ],
     [
      "hêstir",
-     "katır"
+     "katır",
+     498
     ]
    ]
   ]
@@ -2231,85 +2730,105 @@ const CORE_WORDS = [
    [
     [
      "şêr",
-     "aslan"
+     "aslan",
+     499
     ],
     [
      "gur",
-     "kurt"
+     "kurt",
+     500
     ],
     [
      "hirç",
-     "ayı"
+     "ayı",
+     501
     ],
     [
      "rovî",
-     "tilki"
+     "tilki",
+     502
     ],
     [
      "jûjî",
-     "kirpi"
+     "kirpi",
+     503
     ],
     [
      "mar",
-     "yılan"
+     "yılan",
+     504
     ],
     [
      "beq",
-     "kurbağa"
+     "kurbağa",
+     505
     ],
     [
      "kûsî",
-     "kaplumbağa"
+     "kaplumbağa",
+     506
     ],
     [
      "fîl",
-     "fil"
+     "fil",
+     507
     ],
     [
      "meymûn",
-     "maymun"
+     "maymun",
+     508
     ]
    ],
    [
     [
      "piling",
-     "kaplan"
+     "kaplan",
+     509
     ],
     [
      "xezal",
-     "ceylan"
+     "ceylan",
+     510
     ],
     [
      "pezkovî",
-     "dağ keçisi"
+     "dağ keçisi",
+     511
     ],
     [
      "kerkedan",
-     "gergedan"
+     "gergedan",
+     512
     ],
     [
      "zurafe",
-     "zürafa"
+     "zürafa",
+     513
     ],
     [
      "neheng",
-     "timsah"
+     "timsah",
+     514
     ],
     [
      "delfîn",
-     "yunus"
+     "yunus",
+     515
     ],
     [
      "berazê kovî",
-     "yaban domuzu"
+     "yaban domuzu",
+     516
     ],
     [
      "zebra",
-     "zebra"
+     "zebra",
+     517
     ],
     [
      "masî",
-     "balık"
+     "balık",
+     518
     ]
    ]
   ]
@@ -2321,97 +2840,120 @@ const CORE_WORDS = [
    [
     [
      "çûk",
-     "kuş"
+     "kuş",
+     519
     ],
     [
      "kevok",
-     "güvercin"
+     "güvercin",
+     520
     ],
     [
      "sîsarik",
-     "akbaba"
+     "akbaba",
+     521
     ],
     [
      "kew",
-     "keklik"
+     "keklik",
+     522
     ],
     [
      "qirik",
-     "karga"
+     "karga",
+     523
     ],
     [
      "baz",
-     "şahin"
+     "şahin",
+     524
     ],
     [
      "elok",
-     "hindi"
+     "hindi",
+     525
     ],
     [
      "pepûk",
-     "guguk kuşu"
+     "guguk kuşu",
+     526
     ],
     [
      "teyr",
-     "kuş (büyük kuş)"
+     "kuş (büyük kuş)",
+     527
     ],
     [
      "hêlîn",
-     "yuva"
+     "yuva",
+     528
     ]
    ],
    [
     [
      "kêzik",
-     "böcek"
+     "böcek",
+     529
     ],
     [
      "mêş",
-     "sinek"
+     "sinek",
+     530
     ],
     [
      "moz",
-     "eşek arısı"
+     "eşek arısı",
+     531
     ],
     [
      "mêşhingiv",
-     "arı"
+     "arı",
+     532
     ],
     [
      "perperok",
-     "kelebek"
+     "kelebek",
+     533
     ],
     [
      "morî",
-     "karınca"
+     "karınca",
+     534
     ],
     [
      "pêşû",
-     "sivrisinek"
+     "sivrisinek",
+     535
     ],
     [
      "dûpişk",
-     "akrep"
+     "akrep",
+     536
     ],
     [
      "pîrebok",
-     "örümcek"
+     "örümcek",
+     537
     ],
     [
      "kurm",
-     "solucan"
+     "solucan",
+     538
     ],
     [
      "hechecik",
-     "kırlangıç"
+     "kırlangıç",
+     539
     ],
     [
      "qijik",
-     "saksağan"
+     "saksağan",
+     540
     ],
     [
      "eylo",
-     "kartal"
+     "kartal",
+     541
     ]
    ]
   ]
@@ -2423,127 +2965,157 @@ const CORE_WORDS = [
    [
     [
      "xweza",
-     "doğa"
+     "doğa",
+     542
     ],
     [
      "dinya",
-     "dünya"
+     "dünya",
+     543
     ],
     [
      "asîman",
-     "gök"
+     "gök",
+     544
     ],
     [
      "ewr",
-     "bulut"
+     "bulut",
+     545
     ],
     [
      "çiya",
-     "dağ"
+     "dağ",
+     546
     ],
     [
      "gir",
-     "tepe"
+     "tepe",
+     547
     ],
     [
      "stêrk",
-     "yıldız"
+     "yıldız",
+     548
     ],
     [
      "deşt",
-     "ova"
+     "ova",
+     549
     ],
     [
      "çem",
-     "nehir"
+     "nehir",
+     550
     ],
     [
      "gol",
-     "göl"
+     "göl",
+     551
     ]
    ],
    [
     [
      "behr",
-     "deniz"
+     "deniz",
+     552
     ],
     [
      "kanî",
-     "pınar"
+     "pınar",
+     553
     ],
     [
      "daristan",
-     "orman"
+     "orman",
+     554
     ],
     [
      "şikeft",
-     "mağara"
+     "mağara",
+     555
     ],
     [
      "girav",
-     "ada"
+     "ada",
+     556
     ],
     [
      "heyv",
-     "ay (gökteki)"
+     "ay (gökteki)",
+     557
     ],
     [
      "kevir",
-     "taş"
+     "taş",
+     558
     ],
     [
      "ax",
-     "toprak"
+     "toprak",
+     559
     ],
     [
      "xîz",
-     "kum"
+     "kum",
+     560
     ],
     [
      "zevî",
-     "tarla"
+     "tarla",
+     561
     ]
    ],
    [
     [
      "rez",
-     "bağ"
+     "bağ",
+     562
     ],
     [
      "baxçe",
-     "bahçe"
+     "bahçe",
+     563
     ],
     [
      "gul",
-     "gül"
+     "gül",
+     564
     ],
     [
      "kulîlk",
-     "çiçek"
+     "çiçek",
+     565
     ],
     [
      "giya",
-     "ot"
+     "ot",
+     566
     ],
     [
      "pel",
-     "yaprak"
+     "yaprak",
+     567
     ],
     [
      "şax",
-     "dal"
+     "dal",
+     568
     ],
     [
      "reh",
-     "kök"
+     "kök",
+     569
     ],
     [
      "tov",
-     "tohum"
+     "tohum",
+     570
     ],
     [
      "dar",
-     "ağaç"
+     "ağaç",
+     571
     ]
    ]
   ]
@@ -2555,85 +3127,105 @@ const CORE_WORDS = [
    [
     [
      "hewa",
-     "hava"
+     "hava",
+     572
     ],
     [
      "demsal",
-     "mevsim"
+     "mevsim",
+     573
     ],
     [
      "bihar",
-     "ilkbahar"
+     "ilkbahar",
+     574
     ],
     [
      "havîn",
-     "yaz"
+     "yaz",
+     575
     ],
     [
      "payîz",
-     "sonbahar"
+     "sonbahar",
+     576
     ],
     [
      "zivistan",
-     "kış"
+     "kış",
+     577
     ],
     [
      "baran",
-     "yağmur"
+     "yağmur",
+     578
     ],
     [
      "berf",
-     "kar"
+     "kar",
+     579
     ],
     [
      "ba",
-     "rüzgâr"
+     "rüzgâr",
+     580
     ],
     [
      "tav",
-     "güneş ışığı"
+     "güneş ışığı",
+     581
     ]
    ],
    [
     [
      "germahî",
-     "sıcaklık"
+     "sıcaklık",
+     582
     ],
     [
      "serma",
-     "soğuk"
+     "soğuk",
+     583
     ],
     [
      "birûsk",
-     "şimşek"
+     "şimşek",
+     584
     ],
     [
      "mij",
-     "sis"
+     "sis",
+     585
     ],
     [
      "zîpik",
-     "dolu"
+     "dolu",
+     586
     ],
     [
      "keskesor",
-     "gökkuşağı"
+     "gökkuşağı",
+     587
     ],
     [
      "qeşa",
-     "buz, don"
+     "buz, don",
+     588
     ],
     [
      "bahoz",
-     "fırtına"
+     "fırtına",
+     589
     ],
     [
      "şil",
-     "ıslak"
+     "ıslak",
+     590
     ],
     [
      "hişk",
-     "kuru"
+     "kuru",
+     591
     ]
    ]
   ]
@@ -2645,85 +3237,105 @@ const CORE_WORDS = [
    [
     [
      "wesayît",
-     "taşıt"
+     "taşıt",
+     592
     ],
     [
      "erebe",
-     "araba"
+     "araba",
+     593
     ],
     [
      "otobûs",
-     "otobüs"
+     "otobüs",
+     594
     ],
     [
      "trên",
-     "tren"
+     "tren",
+     595
     ],
     [
      "balafir",
-     "uçak"
+     "uçak",
+     596
     ],
     [
      "keştî",
-     "gemi"
+     "gemi",
+     597
     ],
     [
      "duçerxe",
-     "bisiklet"
+     "bisiklet",
+     598
     ],
     [
      "motor",
-     "motosiklet"
+     "motosiklet",
+     599
     ],
     [
      "taksî",
-     "taksi"
+     "taksi",
+     600
     ],
     [
      "kamyon",
-     "kamyon"
+     "kamyon",
+     601
     ]
    ],
    [
     [
      "metro",
-     "metro"
+     "metro",
+     602
     ],
     [
      "ambûlans",
-     "ambulans"
+     "ambulans",
+     603
     ],
     [
      "traktor",
-     "traktör"
+     "traktör",
+     604
     ],
     [
      "kelek",
-     "kayık"
+     "kayık",
+     605
     ],
     [
      "rê",
-     "yol"
+     "yol",
+     606
     ],
     [
      "rêwî",
-     "yolcu"
+     "yolcu",
+     607
     ],
     [
      "bilêt",
-     "bilet"
+     "bilet",
+     608
     ],
     [
      "balafirgeh",
-     "havalimanı"
+     "havalimanı",
+     609
     ],
     [
      "îstgeh",
-     "istasyon"
+     "istasyon",
+     610
     ],
     [
      "trafîk",
-     "trafik"
+     "trafik",
+     611
     ]
    ]
   ]
@@ -2735,169 +3347,209 @@ const CORE_WORDS = [
    [
     [
      "bajar",
-     "şehir"
+     "şehir",
+     612
     ],
     [
      "gund",
-     "köy"
+     "köy",
+     613
     ],
     [
      "kolan",
-     "sokak"
+     "sokak",
+     614
     ],
     [
      "tax",
-     "mahalle"
+     "mahalle",
+     615
     ],
     [
      "navend",
-     "merkez"
+     "merkez",
+     616
     ],
     [
      "qad",
-     "meydan"
+     "meydan",
+     617
     ],
     [
      "park",
-     "park"
+     "park",
+     618
     ],
     [
      "qada lîstikê",
-     "oyun parkı"
+     "oyun parkı",
+     619
     ],
     [
      "avahî",
-     "bina"
+     "bina",
+     620
     ],
     [
      "nexweşxane",
-     "hastane"
+     "hastane",
+     621
     ]
    ],
    [
     [
      "dikan",
-     "dükkân"
+     "dükkân",
+     622
     ],
     [
      "bazar",
-     "pazar"
+     "pazar",
+     623
     ],
     [
      "sûk",
-     "çarşı"
+     "çarşı",
+     624
     ],
     [
      "firoşgeh",
-     "mağaza"
+     "mağaza",
+     625
     ],
     [
      "xwaringeh",
-     "lokanta"
+     "lokanta",
+     626
     ],
     [
      "qehwexane",
-     "kahvehane"
+     "kahvehane",
+     627
     ],
     [
      "kafe",
-     "kafe"
+     "kafe",
+     628
     ],
     [
      "pirtûkxane",
-     "kütüphane"
+     "kütüphane",
+     629
     ],
     [
      "dermanxane",
-     "eczane"
+     "eczane",
+     630
     ],
     [
      "otel",
-     "otel"
+     "otel",
+     631
     ]
    ],
    [
     [
      "rawestgeh",
-     "durak"
+     "durak",
+     632
     ],
     [
      "mizgeft",
-     "cami"
+     "cami",
+     633
     ],
     [
      "dêr",
-     "kilise"
+     "kilise",
+     634
     ],
     [
      "bank",
-     "banka"
+     "banka",
+     635
     ],
     [
      "postexane",
-     "postane"
+     "postane",
+     636
     ],
     [
      "şaredarî",
-     "belediye"
+     "belediye",
+     637
     ],
     [
      "dadgeh",
-     "mahkeme"
+     "mahkeme",
+     638
     ],
     [
      "stadyûm",
-     "stadyum"
+     "stadyum",
+     639
     ],
     [
      "hemam",
-     "hamam"
+     "hamam",
+     640
     ],
     [
      "fabrîka",
-     "fabrika"
+     "fabrika",
+     641
     ]
    ],
    [
     [
      "bender",
-     "liman"
+     "liman",
+     642
     ],
     [
      "goristan",
-     "mezarlık"
+     "mezarlık",
+     643
     ],
     [
      "kela",
-     "kale"
+     "kale",
+     644
     ],
     [
      "birc",
-     "kule"
+     "kule",
+     645
     ],
     [
      "çarrê",
-     "kavşak"
+     "kavşak",
+     646
     ],
     [
      "kolana sereke",
-     "ana cadde"
+     "ana cadde",
+     647
     ],
     [
      "muze",
-     "müze"
+     "müze",
+     648
     ],
     [
      "sînema",
-     "sinema"
+     "sinema",
+     649
     ],
     [
      "şano",
-     "tiyatro"
+     "tiyatro",
+     650
     ],
     [
      "derdor",
-     "çevre"
+     "çevre",
+     651
     ]
    ]
   ]
@@ -2909,85 +3561,105 @@ const CORE_WORDS = [
    [
     [
      "rêwîtî",
-     "seyahat-yolculuk"
+     "seyahat-yolculuk",
+     652
     ],
     [
      "geşt",
-     "gezi"
+     "gezi",
+     653
     ],
     [
      "geştiyar",
-     "turist"
+     "turist",
+     654
     ],
     [
      "bahol",
-     "valiz"
+     "valiz",
+     655
     ],
     [
      "pasaport",
-     "pasaport"
+     "pasaport",
+     656
     ],
     [
      "rezervasyon",
-     "rezervasyon"
+     "rezervasyon",
+     657
     ],
     [
      "rêber",
-     "rehber"
+     "rehber",
+     658
     ],
     [
      "kon",
-     "çadır"
+     "çadır",
+     659
     ],
     [
      "perav",
-     "sahil"
+     "sahil",
+     660
     ],
     [
      "diyarî",
-     "hediye"
+     "hediye",
+     661
     ]
    ],
    [
     [
      "bîranîn",
-     "hatıra"
+     "hatıra",
+     662
     ],
     [
      "ziyaret",
-     "ziyaret"
+     "ziyaret",
+     663
     ],
     [
      "mêvan",
-     "misafir"
+     "misafir",
+     664
     ],
     [
      "welat",
-     "ülke"
+     "ülke",
+     665
     ],
     [
      "sînor",
-     "sınır"
+     "sınır",
+     666
     ],
     [
      "dîmen",
-     "manzara-görüntü"
+     "manzara-görüntü",
+     667
     ],
     [
      "bajarê kevn",
-     "eski şehir"
+     "eski şehir",
+     668
     ],
     [
      "cihê dîrokî",
-     "tarihî yer"
+     "tarihî yer",
+     669
     ],
     [
      "agahî",
-     "bilgi"
+     "bilgi",
+     670
     ],
     [
      "dereng ketin",
-     "gecikmek"
+     "gecikmek",
+     671
     ]
    ]
   ]
@@ -2999,85 +3671,105 @@ const CORE_WORDS = [
    [
     [
      "pere",
-     "para"
+     "para",
+     672
     ],
     [
      "panot",
-     "Panot (sitemizdeki para)"
+     "Panot (sitemizdeki para)",
+     673
     ],
     [
      "biha",
-     "fiyat, pahalı"
+     "fiyat, pahalı",
+     674
     ],
     [
      "daxistin",
-     "indirim"
+     "indirim",
+     675
     ],
     [
      "fatûre",
-     "fatura"
+     "fatura",
+     676
     ],
     [
      "fîş",
-     "fiş"
+     "fiş",
+     677
     ],
     [
      "kart",
-     "kart"
+     "kart",
+     678
     ],
     [
      "deyn",
-     "borç"
+     "borç",
+     679
     ],
     [
      "mûçe",
-     "maaş"
+     "maaş",
+     680
     ],
     [
      "xerc",
-     "masraf"
+     "masraf",
+     681
     ]
    ],
    [
     [
      "berhem",
-     "ürün"
+     "ürün",
+     682
     ],
     [
      "pakêt",
-     "paket"
+     "paket",
+     683
     ],
     [
      "selik",
-     "sepet"
+     "sepet",
+     684
     ],
     [
      "mişterî",
-     "müşteri"
+     "müşteri",
+     685
     ],
     [
      "bazarî",
-     "pazarlık"
+     "pazarlık",
+     686
     ],
     [
      "kasa",
-     "kasa"
+     "kasa",
+     687
     ],
     [
      "pereyê hûr",
-     "bozuk para"
+     "bozuk para",
+     688
     ],
     [
      "lîsteya kirînê",
-     "alışveriş listesi"
+     "alışveriş listesi",
+     689
     ],
     [
      "kîlo",
-     "kilo"
+     "kilo",
+     690
     ],
     [
      "çiqas",
-     "ne kadar"
+     "ne kadar",
+     691
     ]
    ]
   ]
@@ -3089,169 +3781,209 @@ const CORE_WORDS = [
    [
     [
      "kar",
-     "iş"
+     "iş",
+     692
     ],
     [
      "pîşe",
-     "meslek"
+     "meslek",
+     693
     ],
     [
      "bijîşk",
-     "doktor"
+     "doktor",
+     694
     ],
     [
      "endazyar",
-     "mühendis"
+     "mühendis",
+     695
     ],
     [
      "karker",
-     "işçi"
+     "işçi",
+     696
     ],
     [
      "ajokar",
-     "şoför"
+     "şoför",
+     697
     ],
     [
      "terzî",
-     "terzi"
+     "terzi",
+     698
     ],
     [
      "pîlot",
-     "pilot"
+     "pilot",
+     699
     ],
     [
      "mîmar",
-     "mimar"
+     "mimar",
+     700
     ],
     [
      "nivîskar",
-     "yazar"
+     "yazar",
+     701
     ]
    ],
    [
     [
      "stranbêj",
-     "şarkıcı"
+     "şarkıcı",
+     702
     ],
     [
      "rojnameger",
-     "gazeteci"
+     "gazeteci",
+     703
     ],
     [
      "lêkolîner",
-     "araştırmacı"
+     "araştırmacı",
+     704
     ],
     [
      "şervan",
-     "savaşçı, asker"
+     "savaşçı, asker",
+     705
     ],
     [
      "aşpêj",
-     "aşçı"
+     "aşçı",
+     706
     ],
     [
      "hemşîre",
-     "hemşire"
+     "hemşire",
+     707
     ],
     [
      "firoşkar",
-     "satıcı"
+     "satıcı",
+     708
     ],
     [
      "cotkar",
-     "çiftçi"
+     "çiftçi",
+     709
     ],
     [
      "polîs",
-     "polis"
+     "polis",
+     710
     ],
     [
      "parêzer",
-     "avukat"
+     "avukat",
+     711
     ]
    ],
    [
     [
      "dadger",
-     "hâkim"
+     "hâkim",
+     712
     ],
     [
      "diransaz",
-     "diş hekimi"
+     "diş hekimi",
+     713
     ],
     [
      "dermansaz",
-     "eczacı"
+     "eczacı",
+     714
     ],
     [
      "nanpêj",
-     "fırıncı"
+     "fırıncı",
+     715
     ],
     [
      "qesab",
-     "kasap"
+     "kasap",
+     716
     ],
     [
      "porbir",
-     "berber"
+     "berber",
+     717
     ],
     [
      "hosta",
-     "usta"
+     "usta",
+     718
     ],
     [
      "kevanî",
-     "ev hanımı"
+     "ev hanımı",
+     719
     ],
     [
      "karmend",
-     "memur"
+     "memur",
+     720
     ],
     [
      "agirkuj",
-     "itfaiyeci"
+     "itfaiyeci",
+     721
     ]
    ],
    [
     [
      "nameber",
-     "postacı"
+     "postacı",
+     722
     ],
     [
      "garson",
-     "garson"
+     "garson",
+     723
     ],
     [
      "şivan",
-     "çoban"
+     "çoban",
+     724
     ],
     [
      "masîgir",
-     "balıkçı"
+     "balıkçı",
+     725
     ],
     [
      "hesinkar",
-     "demirci"
+     "demirci",
+     726
     ],
     [
      "wergêr",
-     "çevirmen"
+     "çevirmen",
+     727
     ],
     [
      "karsaz",
-     "iş insanı"
+     "iş insanı",
+     728
     ],
     [
      "sekreter",
-     "sekreter"
+     "sekreter",
+     729
     ],
     [
      "wênegir",
-     "fotoğrafçı"
+     "fotoğrafçı",
+     730
     ],
     [
      "xebat",
-     "çalışma, emek"
+     "çalışma, emek",
+     731
     ]
    ]
   ]
@@ -3263,169 +3995,209 @@ const CORE_WORDS = [
    [
     [
      "roj",
-     "gün"
+     "gün",
+     732
     ],
     [
      "duşem",
-     "pazartesi"
+     "pazartesi",
+     733
     ],
     [
      "sêşem",
-     "salı"
+     "salı",
+     734
     ],
     [
      "çarşem",
-     "çarşamba"
+     "çarşamba",
+     735
     ],
     [
      "pêncşem",
-     "perşembe"
+     "perşembe",
+     736
     ],
     [
      "înî",
-     "cuma"
+     "cuma",
+     737
     ],
     [
      "şemî",
-     "cumartesi"
+     "cumartesi",
+     738
     ],
     [
      "yekşem",
-     "pazar"
+     "pazar",
+     739
     ],
     [
      "hefte",
-     "hafta"
+     "hafta",
+     740
     ],
     [
      "meh",
-     "ay"
+     "ay",
+     741
     ]
    ],
    [
     [
      "sal",
-     "yıl"
+     "yıl",
+     742
     ],
     [
      "îro",
-     "bugün"
+     "bugün",
+     743
     ],
     [
      "sibe",
-     "yarın"
+     "yarın",
+     744
     ],
     [
      "duh",
-     "dün"
+     "dün",
+     745
     ],
     [
      "pêr",
-     "önceki gün"
+     "önceki gün",
+     746
     ],
     [
      "dusibe",
-     "öbür gün"
+     "öbür gün",
+     747
     ],
     [
      "îşev",
-     "bu gece"
+     "bu gece",
+     748
     ],
     [
      "niha",
-     "şimdi"
+     "şimdi",
+     749
     ],
     [
      "dem",
-     "zaman"
+     "zaman",
+     750
     ],
     [
      "saet",
-     "saat"
+     "saat",
+     751
     ]
    ],
    [
     [
      "deqe",
-     "dakika"
+     "dakika",
+     752
     ],
     [
      "çirke",
-     "saniye"
+     "saniye",
+     753
     ],
     [
      "berbang",
-     "şafak"
+     "şafak",
+     754
     ],
     [
      "beyanî",
-     "sabah"
+     "sabah",
+     755
     ],
     [
      "nîvro",
-     "öğle"
+     "öğle",
+     756
     ],
     [
      "berêvar",
-     "ikindi"
+     "ikindi",
+     757
     ],
     [
      "êvar",
-     "akşam"
+     "akşam",
+     758
     ],
     [
      "şev",
-     "gece"
+     "gece",
+     759
     ],
     [
      "Rêbendan",
-     "ocak"
+     "ocak",
+     760
     ],
     [
      "Sibat",
-     "şubat"
+     "şubat",
+     761
     ]
    ],
    [
     [
      "Adar",
-     "mart"
+     "mart",
+     762
     ],
     [
      "Nîsan",
-     "nisan"
+     "nisan",
+     763
     ],
     [
      "Gulan",
-     "mayıs"
+     "mayıs",
+     764
     ],
     [
      "Pûşper",
-     "haziran"
+     "haziran",
+     765
     ],
     [
      "Tîrmeh",
-     "temmuz"
+     "temmuz",
+     766
     ],
     [
      "Tebax",
-     "ağustos"
+     "ağustos",
+     767
     ],
     [
      "Îlon",
-     "eylül"
+     "eylül",
+     768
     ],
     [
      "Cotmeh",
-     "ekim"
+     "ekim",
+     769
     ],
     [
      "Mijdar",
-     "kasım"
+     "kasım",
+     770
     ],
     [
      "Berfanbar",
-     "aralık"
+     "aralık",
+     771
     ]
    ]
   ]
@@ -3437,85 +4209,105 @@ const CORE_WORDS = [
    [
     [
      "werziş",
-     "spor"
+     "spor",
+     772
     ],
     [
      "futbol",
-     "futbol"
+     "futbol",
+     773
     ],
     [
      "basketbol",
-     "basketbol"
+     "basketbol",
+     774
     ],
     [
      "voleybol",
-     "voleybol"
+     "voleybol",
+     775
     ],
     [
      "tenîs",
-     "tenis"
+     "tenis",
+     776
     ],
     [
      "avjenî",
-     "yüzme"
+     "yüzme",
+     777
     ],
     [
      "gulaş",
-     "güreş"
+     "güreş",
+     778
     ],
     [
      "çiyagerî",
-     "dağcılık"
+     "dağcılık",
+     779
     ],
     [
      "kişik",
-     "satranç"
+     "satranç",
+     780
     ],
     [
      "lîstik",
-     "oyun"
+     "oyun",
+     781
     ]
    ],
    [
     [
      "gog",
-     "top"
+     "top",
+     782
     ],
     [
      "lîstikvan",
-     "oyuncu"
+     "oyuncu",
+     783
     ],
     [
      "werzişvan",
-     "sporcu"
+     "sporcu",
+     784
     ],
     [
      "tîm",
-     "takım"
+     "takım",
+     785
     ],
     [
      "maç",
-     "maç"
+     "maç",
+     786
     ],
     [
      "hakem",
-     "hakem"
+     "hakem",
+     787
     ],
     [
      "pêşbirk",
-     "yarışma"
+     "yarışma",
+     788
     ],
     [
      "qada futbolê",
-     "futbol sahası"
+     "futbol sahası",
+     789
     ],
     [
      "serketin",
-     "kazanmak, başarmak"
+     "kazanmak, başarmak",
+     790
     ],
     [
      "têkçûn",
-     "yenilgi"
+     "yenilgi",
+     791
     ]
    ]
   ]
@@ -3527,85 +4319,105 @@ const CORE_WORDS = [
    [
     [
      "muzîk",
-     "müzik"
+     "müzik",
+     792
     ],
     [
      "stran",
-     "şarkı"
+     "şarkı",
+     793
     ],
     [
      "dengbêj",
-     "dengbêj-uzun hava"
+     "dengbêj-uzun hava",
+     794
     ],
     [
      "tembûr",
-     "tambur (saz)"
+     "tambur (saz)",
+     795
     ],
     [
      "gîtar",
-     "gitar"
+     "gitar",
+     796
     ],
     [
      "piyano",
-     "piyano"
+     "piyano",
+     797
     ],
     [
      "bilûr",
-     "kaval"
+     "kaval",
+     798
     ],
     [
      "def",
-     "def"
+     "def",
+     799
     ],
     [
      "dahol",
-     "davul"
+     "davul",
+     800
     ],
     [
      "zirne",
-     "zurna"
+     "zurna",
+     801
     ]
    ],
    [
     [
      "konser",
-     "konser"
+     "konser",
+     802
     ],
     [
      "govend",
-     "halay"
+     "halay",
+     803
     ],
     [
      "dans",
-     "dans"
+     "dans",
+     804
     ],
     [
      "fîlm",
-     "film"
+     "film",
+     805
     ],
     [
      "wêne",
-     "resim, fotoğraf"
+     "resim, fotoğraf",
+     806
     ],
     [
      "wênesaz",
-     "ressam"
+     "ressam",
+     807
     ],
     [
      "helbest",
-     "şiir"
+     "şiir",
+     808
     ],
     [
      "helbestvan",
-     "şair"
+     "şair",
+     809
     ],
     [
      "çîrok",
-     "hikâye, masal"
+     "hikâye, masal",
+     810
     ],
     [
      "roman",
-     "roman"
+     "roman",
+     811
     ]
    ]
   ]
@@ -3617,85 +4429,105 @@ const CORE_WORDS = [
    [
     [
      "tenduristî",
-     "sağlık"
+     "sağlık",
+     812
     ],
     [
      "nexweş",
-     "hasta"
+     "hasta",
+     813
     ],
     [
      "nexweşî",
-     "hastalık"
+     "hastalık",
+     814
     ],
     [
      "derman",
-     "ilaç"
+     "ilaç",
+     815
     ],
     [
      "êş",
-     "ağrı"
+     "ağrı",
+     816
     ],
     [
      "serêş",
-     "baş ağrısı"
+     "baş ağrısı",
+     817
     ],
     [
      "zikêş",
-     "karın ağrısı"
+     "karın ağrısı",
+     818
     ],
     [
      "diranêş",
-     "diş ağrısı"
+     "diş ağrısı",
+     819
     ],
     [
      "ta",
-     "ateş (hastalık)"
+     "ateş (hastalık)",
+     820
     ],
     [
      "kuxik",
-     "öksürük"
+     "öksürük",
+     821
     ]
    ],
    [
     [
      "sermagirtin",
-     "soğuk algınlığı"
+     "soğuk algınlığı",
+     822
     ],
     [
      "birîn",
-     "yara"
+     "yara",
+     823
     ],
     [
      "xwîn",
-     "kan"
+     "kan",
+     824
     ],
     [
      "derzî",
-     "iğne"
+     "iğne",
+     825
     ],
     [
      "acîl",
-     "acil"
+     "acil",
+     826
     ],
     [
      "westiyayî",
-     "yorgun"
+     "yorgun",
+     827
     ],
     [
      "xew",
-     "uyku"
+     "uyku",
+     828
     ],
     [
      "tendurist",
-     "sağlıklı"
+     "sağlıklı",
+     829
     ],
     [
      "baş bûn",
-     "iyileşmek"
+     "iyileşmek",
+     830
     ],
     [
      "vîtamîn",
-     "vitamin"
+     "vitamin",
+     831
     ]
    ]
   ]
@@ -3707,85 +4539,105 @@ const CORE_WORDS = [
    [
     [
      "yekem",
-     "birinci"
+     "birinci",
+     832
     ],
     [
      "duyem",
-     "ikinci"
+     "ikinci",
+     833
     ],
     [
      "sêyem",
-     "üçüncü"
+     "üçüncü",
+     834
     ],
     [
      "çarem",
-     "dördüncü"
+     "dördüncü",
+     835
     ],
     [
      "pêncem",
-     "beşinci"
+     "beşinci",
+     836
     ],
     [
      "dawî",
-     "son"
+     "son",
+     837
     ],
     [
      "gram",
-     "gram"
+     "gram",
+     838
     ],
     [
      "lître",
-     "litre"
+     "litre",
+     839
     ],
     [
      "metre",
-     "metre"
+     "metre",
+     840
     ],
     [
      "kîlometre",
-     "kilometre"
+     "kilometre",
+     841
     ]
    ],
    [
     [
      "santîmetre",
-     "santimetre"
+     "santimetre",
+     842
     ],
     [
      "giranî",
-     "ağırlık"
+     "ağırlık",
+     843
     ],
     [
      "dirêjahî",
-     "uzunluk"
+     "uzunluk",
+     844
     ],
     [
      "bilindahî",
-     "yükseklik"
+     "yükseklik",
+     845
     ],
     [
      "pîvan",
-     "ölçü"
+     "ölçü",
+     846
     ],
     [
      "carek",
-     "bir kez"
+     "bir kez",
+     847
     ],
     [
      "du caran",
-     "iki kez"
+     "iki kez",
+     848
     ],
     [
      "ji sedî",
-     "yüzde"
+     "yüzde",
+     849
     ],
     [
      "qat",
-     "kat"
+     "kat",
+     850
     ],
     [
      "ton",
-     "ton"
+     "ton",
+     851
     ]
    ]
   ]
@@ -3797,181 +4649,224 @@ const CORE_WORDS = [
    [
     [
      "mezin",
-     "büyük"
+     "büyük",
+     852
     ],
     [
      "biçûk",
-     "küçük"
+     "küçük",
+     853
     ],
     [
      "dirêj",
-     "uzun"
+     "uzun",
+     854
     ],
     [
      "kurt",
-     "kısa"
+     "kısa",
+     855
     ],
     [
      "nû",
-     "yeni"
+     "yeni",
+     856
     ],
     [
      "kevn",
-     "eski"
+     "eski",
+     857
     ],
     [
      "germ",
-     "sıcak"
+     "sıcak",
+     858
     ],
     [
      "sar",
-     "soğuk"
+     "soğuk",
+     859
     ],
     [
      "baş",
-     "iyi"
+     "iyi",
+     860
     ],
     [
      "xirab",
-     "kötü"
+     "kötü",
+     861
     ]
    ],
    [
     [
      "xweş",
-     "hoş, güzel"
+     "hoş, güzel",
+     862
     ],
     [
      "pîs",
-     "kirli"
+     "kirli",
+     863
     ],
     [
      "paqij",
-     "temiz"
+     "temiz",
+     864
     ],
     [
      "giran",
-     "ağır"
+     "ağır",
+     865
     ],
     [
      "sivik",
-     "hafif"
+     "hafif",
+     866
     ],
     [
      "bilind",
-     "yüksek"
+     "yüksek",
+     867
     ],
     [
      "nizm",
-     "alçak"
+     "alçak",
+     868
     ],
     [
      "fireh",
-     "geniş"
+     "geniş",
+     869
     ],
     [
      "teng",
-     "dar"
+     "dar",
+     870
     ],
     [
      "stûr",
-     "kalın"
+     "kalın",
+     871
     ]
    ],
    [
     [
      "zirav",
-     "ince"
+     "ince",
+     872
     ],
     [
      "erzan",
-     "ucuz"
+     "ucuz",
+     873
     ],
     [
      "rast",
-     "doğru"
+     "doğru",
+     874
     ],
     [
      "şaş",
-     "yanlış"
+     "yanlış",
+     875
     ],
     [
      "ciwan",
-     "genç, güzel"
+     "genç, güzel",
+     876
     ],
     [
      "pîr",
-     "yaşlı"
+     "yaşlı",
+     877
     ],
     [
      "birçî",
-     "aç"
+     "aç",
+     878
     ],
     [
      "têr",
-     "tok"
+     "tok",
+     879
     ],
     [
      "tî",
-     "susamış"
+     "susamış",
+     880
     ],
     [
      "vala",
-     "boş"
+     "boş",
+     881
     ]
    ],
    [
     [
      "tije",
-     "dolu"
+     "dolu",
+     882
     ],
     [
      "vekirî",
-     "açık"
+     "açık",
+     883
     ],
     [
      "girtî",
-     "kapalı"
+     "kapalı",
+     884
     ],
     [
      "amade",
-     "hazır"
+     "hazır",
+     885
     ],
     [
      "mijûl",
-     "meşgul"
+     "meşgul",
+     886
     ],
     [
      "hêsan",
-     "kolay"
+     "kolay",
+     887
     ],
     [
      "dijwar",
-     "zor"
+     "zor",
+     888
     ],
     [
      "girîng",
-     "önemli"
+     "önemli",
+     889
     ],
     [
      "bi lez",
-     "hızlı"
+     "hızlı",
+     890
     ],
     [
      "hêdî",
-     "yavaş"
+     "yavaş",
+     891
     ],
     [
      "biha",
-     "pahalı"
+     "pahalı",
+     892
     ],
     [
      "qelew",
-     "şişman"
+     "şişman",
+     181
     ],
     [
      "jar",
-     "zayıf"
+     "zayıf",
+     893
     ]
    ]
   ]
@@ -3983,253 +4878,313 @@ const CORE_WORDS = [
    [
     [
      "bûn",
-     "olmak"
+     "olmak",
+     894
     ],
     [
      "hebûn",
-     "var olmak, sahip olmak"
+     "var olmak, sahip olmak",
+     895
     ],
     [
      "kirin",
-     "yapmak, etmek"
+     "yapmak, etmek",
+     896
     ],
     [
      "çûn",
-     "gitmek"
+     "gitmek",
+     897
     ],
     [
      "hatin",
-     "gelmek"
+     "gelmek",
+     898
     ],
     [
      "gotin",
-     "söylemek, demek"
+     "söylemek, demek",
+     899
     ],
     [
      "xwestin",
-     "istemek"
+     "istemek",
+     900
     ],
     [
      "zanîn",
-     "bilmek"
+     "bilmek",
+     901
     ],
     [
      "xwarin",
-     "yemek yemek"
+     "yemek yemek",
+     902
     ],
     [
      "vexwarin",
-     "içmek"
+     "içmek",
+     903
     ]
    ],
    [
     [
      "dîtin",
-     "görmek"
+     "görmek",
+     904
     ],
     [
      "dan",
-     "vermek"
+     "vermek",
+     905
     ],
     [
      "girtin",
-     "tutmak, kapatmak"
+     "tutmak, kapatmak",
+     906
     ],
     [
      "vekirin",
-     "açmak"
+     "açmak",
+     907
     ],
     [
      "xwendin",
-     "okumak"
+     "okumak",
+     908
     ],
     [
      "nivîsîn",
-     "yazmak"
+     "yazmak",
+     909
     ],
     [
      "axaftin",
-     "konuşmak"
+     "konuşmak",
+     910
     ],
     [
      "guhdarî kirin",
-     "dinlemek"
+     "dinlemek",
+     911
     ],
     [
      "nêrîn",
-     "bakmak"
+     "bakmak",
+     912
     ],
     [
      "rûniştin",
-     "oturmak"
+     "oturmak",
+     913
     ]
    ],
    [
     [
      "rabûn",
-     "kalkmak"
+     "kalkmak",
+     914
     ],
     [
      "razan",
-     "uyumak"
+     "uyumak",
+     915
     ],
     [
      "şiyar bûn",
-     "uyanmak"
+     "uyanmak",
+     916
     ],
     [
      "meşîn",
-     "yürümek"
+     "yürümek",
+     917
     ],
     [
      "bezîn",
-     "koşmak"
+     "koşmak",
+     918
     ],
     [
      "lîstin",
-     "oynamak"
+     "oynamak",
+     919
     ],
     [
      "kirîn",
-     "satın almak"
+     "satın almak",
+     920
     ],
     [
      "firotin",
-     "satmak"
+     "satmak",
+     921
     ],
     [
      "şûştin",
-     "yıkamak"
+     "yıkamak",
+     922
     ],
     [
      "çêkirin",
-     "yapmak, üretmek"
+     "yapmak, üretmek",
+     923
     ]
    ],
    [
     [
      "pijandin",
-     "pişirmek"
+     "pişirmek",
+     924
     ],
     [
      "hîn bûn",
-     "öğrenmek"
+     "öğrenmek",
+     925
     ],
     [
      "hîn kirin",
-     "öğretmek"
+     "öğretmek",
+     926
     ],
     [
      "xebitîn",
-     "çalışmak"
+     "çalışmak",
+     927
     ],
     [
      "hez kirin",
-     "sevmek"
+     "sevmek",
+     928
     ],
     [
      "jiyan",
-     "yaşamak, hayat"
+     "yaşamak, hayat",
+     929
     ],
     [
      "anîn",
-     "getirmek"
+     "getirmek",
+     930
     ],
     [
      "birin",
-     "götürmek"
+     "götürmek",
+     931
     ],
     [
      "danîn",
-     "koymak"
+     "koymak",
+     932
     ],
     [
      "avêtin",
-     "atmak"
+     "atmak",
+     933
     ]
    ],
    [
     [
      "hildan",
-     "kaldırmak, almak"
+     "kaldırmak, almak",
+     934
     ],
     [
      "ketin",
-     "düşmek, girmek"
+     "düşmek, girmek",
+     935
     ],
     [
      "girîn",
-     "ağlamak"
+     "ağlamak",
+     936
     ],
     [
      "kenîn",
-     "gülmek"
+     "gülmek",
+     937
     ],
     [
      "bihîstin",
-     "duymak"
+     "duymak",
+     938
     ],
     [
      "fêm kirin",
-     "anlamak"
+     "anlamak",
+     939
     ],
     [
      "pirsîn",
-     "sormak"
+     "sormak",
+     940
     ],
     [
      "bersiv dan",
-     "cevap vermek"
+     "cevap vermek",
+     941
     ],
     [
      "alîkarî kirin",
-     "yardım etmek"
+     "yardım etmek",
+     942
     ],
     [
      "sekinîn",
-     "durmak, beklemek"
+     "durmak, beklemek",
+     943
     ]
    ],
    [
     [
      "mayîn",
-     "kalmak"
+     "kalmak",
+     944
     ],
     [
      "dest pê kirin",
-     "başlamak"
+     "başlamak",
+     945
     ],
     [
      "qedandin",
-     "bitirmek"
+     "bitirmek",
+     946
     ],
     [
      "vegerîn",
-     "dönmek"
+     "dönmek",
+     947
     ],
     [
      "derketin",
-     "çıkmak"
+     "çıkmak",
+     948
     ],
     [
      "ajotin",
-     "sürmek (araç)"
+     "sürmek (araç)",
+     949
     ],
     [
      "ji bîr kirin",
-     "unutmak"
+     "unutmak",
+     950
     ],
     [
      "gerîn",
-     "gezmek, dolaşmak"
+     "gezmek, dolaşmak",
+     951
     ],
     [
      "lê gerîn",
-     "aramak"
+     "aramak",
+     952
     ],
     [
      "mirin",
-     "ölmek"
+     "ölmek",
+     953
     ]
    ]
   ]
@@ -4241,127 +5196,157 @@ const CORE_WORDS = [
    [
     [
      "amade kirin",
-     "hazırlamak"
+     "hazırlamak",
+     954
     ],
     [
      "paqij kirin",
-     "temizlemek"
+     "temizlemek",
+     955
     ],
     [
      "gazî kirin",
-     "çağırmak"
+     "çağırmak",
+     956
     ],
     [
      "telefon kirin",
-     "telefon etmek"
+     "telefon etmek",
+     957
     ],
     [
      "bawer kirin",
-     "inanmak"
+     "inanmak",
+     958
     ],
     [
      "çaverê kirin",
-     "beklemek"
+     "beklemek",
+     959
     ],
     [
      "fikirîn",
-     "düşünmek"
+     "düşünmek",
+     960
     ],
     [
      "nas kirin",
-     "tanımak"
+     "tanımak",
+     961
     ],
     [
      "stran gotin",
-     "şarkı söylemek"
+     "şarkı söylemek",
+     962
     ],
     [
      "wêne kişandin",
-     "fotoğraf çekmek"
+     "fotoğraf çekmek",
+     963
     ]
    ],
    [
     [
      "şandin",
-     "göndermek"
+     "göndermek",
+     964
     ],
     [
      "wergirtin",
-     "almak, teslim almak"
+     "almak, teslim almak",
+     965
     ],
     [
      "veşartin",
-     "saklamak"
+     "saklamak",
+     966
     ],
     [
      "nîşan dan",
-     "göstermek"
+     "göstermek",
+     967
     ],
     [
      "rakirin",
-     "kaldırmak, toplamak"
+     "kaldırmak, toplamak",
+     968
     ],
     [
      "tije kirin",
-     "doldurmak"
+     "doldurmak",
+     969
     ],
     [
      "vala kirin",
-     "boşaltmak"
+     "boşaltmak",
+     970
     ],
     [
      "girêdan",
-     "bağlamak"
+     "bağlamak",
+     971
     ],
     [
      "xemilandin",
-     "süslemek"
+     "süslemek",
+     972
     ],
     [
      "lê xistin",
-     "vurmak, çalmak"
+     "vurmak, çalmak",
+     973
     ]
    ],
    [
     [
      "kişandin",
-     "çekmek"
+     "çekmek",
+     974
     ],
     [
      "pêl kirin",
-     "basmak"
+     "basmak",
+     975
     ],
     [
      "zivirîn",
-     "dönmek, çevirmek"
+     "dönmek, çevirmek",
+     976
     ],
     [
      "firîn",
-     "uçmak"
+     "uçmak",
+     977
     ],
     [
      "rêwîtî kirin",
-     "seyahat etmek"
+     "seyahat etmek",
+     978
     ],
     [
      "bar kirin",
-     "taşınmak"
+     "taşınmak",
+     979
     ],
     [
      "hilkişîn",
-     "tırmanmak"
+     "tırmanmak",
+     980
     ],
     [
      "daketin",
-     "inmek"
+     "inmek",
+     981
     ],
     [
      "derbas bûn",
-     "geçmek"
+     "geçmek",
+     982
     ],
     [
      "mezin bûn",
-     "büyümek"
+     "büyümek",
+     983
     ]
    ]
   ]
@@ -4373,127 +5358,157 @@ const CORE_WORDS = [
    [
     [
      "li",
-     "-de, -da"
+     "-de, -da",
+     984
     ],
     [
      "ji",
-     "-den, -dan"
+     "-den, -dan",
+     985
     ],
     [
      "bi",
-     "ile"
+     "ile",
+     986
     ],
     [
      "ji bo",
-     "için"
+     "için",
+     987
     ],
     [
      "di ... de",
-     "içinde"
+     "içinde",
+     988
     ],
     [
      "li ser",
-     "üstünde"
+     "üstünde",
+     989
     ],
     [
      "li bin",
-     "altında"
+     "altında",
+     990
     ],
     [
      "li pişt",
-     "arkasında"
+     "arkasında",
+     991
     ],
     [
      "li pêş",
-     "önünde"
+     "önünde",
+     992
     ],
     [
      "li kêleka",
-     "yanında"
+     "yanında",
+     993
     ]
    ],
    [
     [
      "di nav ... de",
-     "arasında, içinde"
+     "arasında, içinde",
+     994
     ],
     [
      "heta",
-     "-e kadar"
+     "-e kadar",
+     995
     ],
     [
      "bê",
-     "-sız, -siz"
+     "-sız, -siz",
+     996
     ],
     [
      "wek",
-     "gibi"
+     "gibi",
+     997
     ],
     [
      "ji bilî",
-     "-den başka"
+     "-den başka",
+     998
     ],
     [
      "berî",
-     "önce"
+     "önce",
+     999
     ],
     [
      "piştî",
-     "sonra"
+     "sonra",
+     1000
     ],
     [
      "bi ... re",
-     "ile birlikte"
+     "ile birlikte",
+     1001
     ],
     [
      "ber bi",
-     "-e doğru"
+     "-e doğru",
+     1002
     ],
     [
      "û",
-     "ve"
+     "ve",
+     1003
     ]
    ],
    [
     [
      "an",
-     "veya"
+     "veya",
+     1004
     ],
     [
      "lê",
-     "ama"
+     "ama",
+     1005
     ],
     [
      "lê belê",
-     "ama, fakat"
+     "ama, fakat",
+     1006
     ],
     [
      "ji ber ku",
-     "çünkü"
+     "çünkü",
+     1007
     ],
     [
      "eger",
-     "eğer"
+     "eğer",
+     1008
     ],
     [
      "ku",
-     "ki, -dığı"
+     "ki, -dığı",
+     1009
     ],
     [
      "jî",
-     "de, da"
+     "de, da",
+     1010
     ],
     [
      "yan jî",
-     "ya da"
+     "ya da",
+     1011
     ],
     [
      "hem ... hem",
-     "hem ... hem"
+     "hem ... hem",
+     1012
     ],
     [
      "da ku",
-     "-sın diye"
+     "-sın diye",
+     1013
     ]
    ]
   ]
@@ -4505,127 +5520,157 @@ const CORE_WORDS = [
    [
     [
      "pir",
-     "çok"
+     "çok",
+     1014
     ],
     [
      "gelek",
-     "çok, birçok"
+     "çok, birçok",
+     1015
     ],
     [
      "hinek",
-     "biraz"
+     "biraz",
+     1016
     ],
     [
      "zû",
-     "erken, çabuk"
+     "erken, çabuk",
+     1017
     ],
     [
      "dereng",
-     "geç"
+     "geç",
+     1018
     ],
     [
      "hertim",
-     "her zaman"
+     "her zaman",
+     1019
     ],
     [
      "carinan",
-     "bazen"
+     "bazen",
+     1020
     ],
     [
      "qet",
-     "hiç"
+     "hiç",
+     1021
     ],
     [
      "tu car",
-     "asla"
+     "asla",
+     1022
     ],
     [
      "hîn",
-     "henüz, hâlâ"
+     "henüz, hâlâ",
+     1023
     ]
    ],
    [
     [
      "jixwe",
-     "zaten"
+     "zaten",
+     1024
     ],
     [
      "dîsa",
-     "yine"
+     "yine",
+     1025
     ],
     [
      "bes",
-     "yeter, sadece"
+     "yeter, sadece",
+     1026
     ],
     [
      "li vir",
-     "burada"
+     "burada",
+     1027
     ],
     [
      "li wir",
-     "orada"
+     "orada",
+     1028
     ],
     [
      "hundir",
-     "içeri"
+     "içeri",
+     1029
     ],
     [
      "derve",
-     "dışarı"
+     "dışarı",
+     1030
     ],
     [
      "jor",
-     "yukarı"
+     "yukarı",
+     1031
     ],
     [
      "jêr",
-     "aşağı"
+     "aşağı",
+     1032
     ],
     [
      "nêzîk",
-     "yakın"
+     "yakın",
+     1033
     ]
    ],
    [
     [
      "dûr",
-     "uzak"
+     "uzak",
+     1034
     ],
     [
      "paşê",
-     "sonra"
+     "sonra",
+     1035
     ],
     [
      "pêşî",
-     "önce, ilk önce"
+     "önce, ilk önce",
+     1036
     ],
     [
      "hema",
-     "hemen"
+     "hemen",
+     1037
     ],
     [
      "îsal",
-     "bu yıl"
+     "bu yıl",
+     1038
     ],
     [
      "par",
-     "geçen yıl"
+     "geçen yıl",
+     1039
     ],
     [
      "belkî",
-     "belki"
+     "belki",
+     1040
     ],
     [
      "bê guman",
-     "şüphesiz"
+     "şüphesiz",
+     1041
     ],
     [
      "bi rastî",
-     "gerçekten"
+     "gerçekten",
+     1042
     ],
     [
      "bi taybetî",
-     "özellikle"
+     "özellikle",
+     1043
     ]
    ]
   ]

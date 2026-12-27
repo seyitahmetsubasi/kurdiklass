@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { CORE_WORDS, coreWordCount, coreWordExercises, coreSetDone, markCoreSetDone } from '../../src/learnPath/coreWords';
+import { CORE_WORDS, coreWordCount, coreWordExercises, coreSetDone, markCoreSetDone, coreMeaning, coreCategoryName } from '../../src/learnPath/coreWords';
+import CORE_I18N from '../../src/learnPath/coreWords.i18n.js';
 import { isAnswerCorrect } from '../../src/learnPath/LearnPath.jsx';
 import { QAD_HEADINGS, qadText } from '../../src/learnPath/qad';
 import { LEARN_LANGS } from '../../src/learnPath/i18n';
@@ -12,7 +13,7 @@ describe('Peyvên Sereke', () => {
       expect(c.ku && c.tr).toBeTruthy();
       c.sets.forEach((s) => {
         expect(s.length).toBeGreaterThan(0);
-        s.forEach(([ku, tr]) => expect(ku && tr).toBeTruthy());
+        s.forEach(([ku, tr, id]) => expect(ku && tr && Number.isInteger(id)).toBeTruthy());
       });
     });
   });
@@ -37,10 +38,27 @@ describe('Peyvên Sereke', () => {
     });
   });
 
+  it('wate bi zimanê hilbijartî ne (Seyit Ahmet: siteden hangi dili seçmişse)', () => {
+    const LANGS = ['EN', 'DE', 'FR', 'IT', 'AR', 'FA', 'CKB', 'ZZA'];
+    const ids = CORE_WORDS.flatMap((c) => c.sets.flat().map((w) => w[2]));
+    LANGS.forEach((lang) => {
+      ids.forEach((id) => expect(CORE_I18N[lang].w[id]).toBeTruthy());
+      CORE_WORDS.forEach((_, ci) => expect(coreCategoryName(ci, lang, CORE_I18N)).toBeTruthy());
+    });
+    const renk = CORE_WORDS[2].sets[0][0];
+    expect(renk[0]).toBe('reng');
+    expect(coreMeaning(renk, 'EN', CORE_I18N)).not.toBe(renk[1]);
+    const ex = coreWordExercises(2, 0, 'EN', CORE_I18N);
+    ex.filter((e) => e.type === 'translate' && e.dir === 'ku-x').forEach((e) =>
+      e.options.forEach((o) => expect(o).not.toMatch(/[ıİğĞ]|kırmızı|mavi|renk/))
+    );
+    expect(coreMeaning(renk, 'TR', CORE_I18N)).toBe('renk');
+  });
+
   it('her set rahênanên derbasdar dide', () => {
-    CORE_WORDS.forEach((c, ci) =>
+    ['TR', 'EN', 'AR', 'ZZA'].forEach((lang) => CORE_WORDS.forEach((c, ci) =>
       c.sets.forEach((s, si) => {
-        const ex = coreWordExercises(ci, si, 'TR');
+        const ex = coreWordExercises(ci, si, lang, CORE_I18N);
         expect(ex.filter((e) => e.type === 'intro')).toHaveLength(s.length);
         ex.forEach((e) => {
           expect(e.prompt === undefined || e.prompt.length > 0).toBe(true);
@@ -56,7 +74,7 @@ describe('Peyvên Sereke', () => {
           }
         });
       })
-    );
+    ));
   });
 
   it('seta qedandî tê tomarkirin', () => {

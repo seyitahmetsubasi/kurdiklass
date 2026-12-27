@@ -29,7 +29,7 @@ import { currentLessonIdsFor, focusAfterLesson } from './pathNav';
 import { streakText } from '../plural';
 import { wrongFeedback } from './explain';
 import { QAD_HEADINGS, qadCount, qadExercises, qadText } from './qad';
-import { CORE_WORDS, CORE_UNIT_ID, coreSetDone, coreWordExercises, markCoreSetDone } from './coreWords';
+import { CORE_WORDS, CORE_UNIT_ID, coreCategoryName, coreSetDone, coreWordExercises, loadCoreI18n, markCoreSetDone } from './coreWords';
 import { loadReadI18n, localizeStory, readBest, readCount, readText, readXp, setReadBest } from './read';
 import {
   RACE_START_MS,
@@ -2787,8 +2787,7 @@ const QAD_ICONS = { build: '🧩', transform: '🔄', race: '⏱️', read: '�
 
 // open/setOpen ji LearnPath tên, da ku piştî lîstikê heman beş vekirî bimîne.
 // Peyvên Sereke: kategorî (navê KU, wateya TR tenê bi tirkî), paşê set.
-function CoreWordsPanel({ qad, lang, progress, openCat, setOpenCat, onStart }) {
-  const showTrName = lang === 'TR';
+function CoreWordsPanel({ qad, lang, progress, openCat, setOpenCat, onStart, i18n }) {
   return (
     <div data-qad-core className="rounded-2xl bg-white/80 border border-sun-200 p-3 space-y-3">
       <p className="text-xs font-bold text-slate-500">{qad.words_sub}</p>
@@ -2798,6 +2797,7 @@ function CoreWordsPanel({ qad, lang, progress, openCat, setOpenCat, onStart }) {
           const n = c.sets.reduce((m, st) => m + st.length, 0);
           const doneSets = c.sets.filter((_, si) => coreSetDone(progress, ci, si)).length;
           const isOpen = openCat === ci;
+          const gloss = coreCategoryName(ci, lang, i18n);
           return (
             <button
               key={c.ku}
@@ -2814,7 +2814,7 @@ function CoreWordsPanel({ qad, lang, progress, openCat, setOpenCat, onStart }) {
               }`}
             >
               <span lang="ku" className="block leading-tight">{c.ku}</span>
-              {showTrName ? <span className="block text-[11px] font-bold opacity-80 leading-tight">{c.tr}</span> : null}
+              {gloss ? <span className="block text-[11px] font-bold opacity-80 leading-tight"><bdi>{gloss}</bdi></span> : null}
               <span className="block text-[11px] font-bold opacity-80">
                 {qad.words_n.replace('{n}', String(n))} · {qad.sets_n.replace('{n}', String(c.sets.length))}
                 {doneSets > 0 && doneSets < c.sets.length ? ` · ${doneSets}/${c.sets.length}` : ''}
@@ -2858,7 +2858,7 @@ function CoreWordsPanel({ qad, lang, progress, openCat, setOpenCat, onStart }) {
   );
 }
 
-function QadCard({ units, done, isAdmin, t, qad, race, raceInfo, read, readInfo, open, setOpen, onStart, progress, coreCat, setCoreCat, onStartCore }) {
+function QadCard({ units, done, isAdmin, t, qad, race, raceInfo, read, readInfo, open, setOpen, onStart, progress, coreCat, setCoreCat, onStartCore, coreI18n }) {
   const unitDone = (u) => u.lessons.every((l) => done[l.id]);
   const active = QAD_HEADINGS.find((h) => h.id === open);
   // Sêwirana nû (Seyit Ahmet 2026-12-26: "Qad en üstte güzel durmadı ... daha estetik"):
@@ -2927,6 +2927,7 @@ function QadCard({ units, done, isAdmin, t, qad, race, raceInfo, read, readInfo,
           openCat={coreCat}
           setOpenCat={setCoreCat}
           onStart={onStartCore}
+          i18n={coreI18n}
         />
       )}
       {active && active.id !== 'words' && (
@@ -3191,6 +3192,7 @@ export default function LearnPath({
   }, [active, lessonById, t.review_title]);
   // Qad: rahênanên unîteyekê (Hevokê ava bike / Hevokê veguherîne).
   const qad = useMemo(() => qadText(selectedLang), [selectedLang]);
+  const [coreI18n, setCoreI18n] = useState(null);
   const qadLesson = useMemo(() => {
     if (!active?.qad) return null;
     if (active.qad === 'words') {
@@ -3199,7 +3201,7 @@ export default function LearnPath({
         id: `qad-words-${active.cat}-${active.set}`,
         title: `Peyvên Sereke · ${c ? c.ku : ''} · ${qad.set_label.replace('{n}', String(active.set + 1))}`,
         icon: '🔑',
-        exercises: coreWordExercises(active.cat, active.set, selectedLang)
+        exercises: coreWordExercises(active.cat, active.set, selectedLang, coreI18n)
       };
     }
     const u = units.find((x) => x.id === active.unitId);
@@ -3210,12 +3212,35 @@ export default function LearnPath({
       icon: '🧩',
       exercises: qadExercises(active.unitId, active.qad, selectedLang)
     };
-  }, [active, units, selectedLang, t.unit, qad]);
+  }, [active, units, selectedLang, t.unit, qad, coreI18n]);
   const [qadOpen, setQadOpen] = useState(null);
   const [coreCat, setCoreCat] = useState(null);
+  // Wergerên Peyvên Sereke (8 ziman) tenê dema beş vedibe tên barkirin.
+  const coreNeedsI18n = selectedLang !== 'TR' && selectedLang !== 'KU';
+  useEffect(() => {
+    if (!coreNeedsI18n || coreI18n) return;
+    if (qadOpen !== 'words' && active?.qad !== 'words') return;
+    let alive = true;
+    loadCoreI18n()
+      .then((m) => alive && setCoreI18n(m))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [coreNeedsI18n, coreI18n, qadOpen, active]);
   const startCore = (cat, set) => {
     setHighlightId(null);
-    setActive({ qad: 'words', cat, set, unitId: CORE_UNIT_ID, practice: true });
+    const go = () => setActive({ qad: 'words', cat, set, unitId: CORE_UNIT_ID, practice: true });
+    if (coreNeedsI18n && !coreI18n) {
+      loadCoreI18n()
+        .then((m) => {
+          setCoreI18n(m);
+          go();
+        })
+        .catch(go);
+      return;
+    }
+    go();
   };
   const startQad = (kind, unitId) => {
     setHighlightId(null);
@@ -3463,6 +3488,7 @@ export default function LearnPath({
         coreCat={coreCat}
         setCoreCat={setCoreCat}
         onStartCore={startCore}
+        coreI18n={coreI18n}
       />
       {units.map((unit, unitIdx) => {
         const doneCount = unit.lessons.filter((l) => progress.done[l.id]).length;

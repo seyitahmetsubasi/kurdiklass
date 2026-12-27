@@ -142,3 +142,17 @@ test('Peyvên Sereke: kategorî, set, peyv û pirs', async ({ page }) => {
   await expect(page.getByText('fêkî', { exact: true }).first()).toBeVisible();
   await expect(page.getByText('meyve', { exact: true }).first()).toBeVisible();
 });
+
+test('Peyvên Sereke: di ingilîzî de wate bi ingilîzî ne', async ({ page }) => {
+  await seed(page, []);
+  await page.goto('/hin-bibe?lang=en');
+  const card = page.locator('[data-qad-card]');
+  await card.locator('button[data-qad-heading="words"]').first().click();
+  const panel = card.locator('[data-qad-core]');
+  await expect(panel.locator('[data-core-cat="2"]')).toContainText('Colors');
+  await panel.locator('[data-core-cat="2"]').click();
+  await panel.locator('[data-core-set="0"]').click();
+  await expect(page.getByText('reng', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('color', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('renk', { exact: true })).toHaveCount(0);
+});
