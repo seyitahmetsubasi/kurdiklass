@@ -25,7 +25,7 @@ test('Qad: pênc sernivîs, unîteya qedandî vedibe, ya din girtî ye', async (
   }
   await expect(card.locator('button[data-qad-heading="race"]')).toBeEnabled();
   await expect(card.locator('button[data-qad-heading="read"]')).toBeEnabled();
-  await expect(card.locator('button[data-qad-heading="words"]')).toBeDisabled();
+  await expect(card.locator('button[data-qad-heading="words"]')).toBeEnabled();
   await card.locator('button[data-qad-heading="build"]').first().click();
   await expect(card.locator('[data-qad-unit="alfabe"]')).toBeEnabled();
   await expect(card.locator('[data-qad-unit="silavdan"]')).toBeDisabled();
@@ -126,4 +126,19 @@ test('Xwendin: bersiva şaş bersiva rast û ravekirinê nîşan dide (EN)', asy
   await game.locator('[data-read-check]').click();
   await expect(game.locator('[data-read-feedback="wrong"]')).toContainText('Correct answer: ajokar');
   await expect(game.locator('[data-read-feedback="wrong"]')).toContainText('My grandfather is a driver.');
+});
+
+test('Peyvên Sereke: kategorî, set, peyv û pirs', async ({ page }) => {
+  await seed(page, []);
+  await page.goto('/hin-bibe?lang=tr');
+  const card = page.locator('[data-qad-card]');
+  await card.locator('button[data-qad-heading="words"]').first().click();
+  const panel = card.locator('[data-qad-core]');
+  await expect(panel.locator('[data-core-cat]')).toHaveCount(40);
+  await panel.locator('[data-core-cat="8"]').click();
+  await expect(panel.locator('[data-core-sets]')).toContainText('Fêkî');
+  await panel.locator('[data-core-set="0"]').click();
+  // Peyva yekem: fêkî = meyve
+  await expect(page.getByText('fêkî', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('meyve', { exact: true }).first()).toBeVisible();
 });

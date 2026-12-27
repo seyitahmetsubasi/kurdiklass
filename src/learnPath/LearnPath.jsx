@@ -29,6 +29,7 @@ import { currentLessonIdsFor, focusAfterLesson } from './pathNav';
 import { streakText } from '../plural';
 import { wrongFeedback } from './explain';
 import { QAD_HEADINGS, qadCount, qadExercises, qadText } from './qad';
+import { CORE_WORDS, CORE_UNIT_ID, coreSetDone, coreWordExercises, markCoreSetDone } from './coreWords';
 import { loadReadI18n, localizeStory, readBest, readCount, readText, readXp, setReadBest } from './read';
 import {
   RACE_START_MS,
@@ -2785,7 +2786,79 @@ function ReadGame({ unit, title, lang, best, t, onExit, onFinish, onGuide }) {
 const QAD_ICONS = { build: '🧩', transform: '🔄', race: '⏱️', read: '📖', words: '🔑' };
 
 // open/setOpen ji LearnPath tên, da ku piştî lîstikê heman beş vekirî bimîne.
-function QadCard({ units, done, isAdmin, t, qad, race, raceInfo, read, readInfo, open, setOpen, onStart }) {
+// Peyvên Sereke: kategorî (navê KU, wateya TR tenê bi tirkî), paşê set.
+function CoreWordsPanel({ qad, lang, progress, openCat, setOpenCat, onStart }) {
+  const showTrName = lang === 'TR';
+  return (
+    <div data-qad-core className="rounded-2xl bg-white/80 border border-sun-200 p-3 space-y-3">
+      <p className="text-xs font-bold text-slate-500">{qad.words_sub}</p>
+      {qad.words_tr_note ? <p className="text-[11px] font-bold text-sun-700">{qad.words_tr_note}</p> : null}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+        {CORE_WORDS.map((c, ci) => {
+          const n = c.sets.reduce((m, st) => m + st.length, 0);
+          const doneSets = c.sets.filter((_, si) => coreSetDone(progress, ci, si)).length;
+          const isOpen = openCat === ci;
+          return (
+            <button
+              key={c.ku}
+              type="button"
+              data-core-cat={ci}
+              aria-expanded={isOpen}
+              onClick={() => setOpenCat(isOpen ? null : ci)}
+              className={`px-3 py-2 rounded-xl border-2 border-b-4 text-sm font-black text-left rtl:text-right ${
+                isOpen
+                  ? 'bg-brand-700 border-brand-800 text-white'
+                  : doneSets === c.sets.length
+                    ? 'bg-emerald-50 border-emerald-300 text-emerald-800 hover:bg-emerald-100'
+                    : 'bg-brand-50 border-brand-300 text-brand-800 hover:bg-brand-100'
+              }`}
+            >
+              <span lang="ku" className="block leading-tight">{c.ku}</span>
+              {showTrName ? <span className="block text-[11px] font-bold opacity-80 leading-tight">{c.tr}</span> : null}
+              <span className="block text-[11px] font-bold opacity-80">
+                {qad.words_n.replace('{n}', String(n))} · {qad.sets_n.replace('{n}', String(c.sets.length))}
+                {doneSets > 0 && doneSets < c.sets.length ? ` · ${doneSets}/${c.sets.length}` : ''}
+                {doneSets === c.sets.length ? ' ✓' : ''}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      {openCat != null && CORE_WORDS[openCat] && (
+        <div data-core-sets className="rounded-xl bg-sun-50 border border-sun-200 p-3 space-y-2">
+          <p className="text-sm font-black text-brand-800" lang="ku">{CORE_WORDS[openCat].ku}</p>
+          <div className="flex flex-wrap gap-2">
+            {CORE_WORDS[openCat].sets.map((st, si) => {
+              const ok = coreSetDone(progress, openCat, si);
+              return (
+                <button
+                  key={si}
+                  type="button"
+                  data-core-set={si}
+                  onClick={() => onStart(openCat, si)}
+                  className={`px-3 py-2 rounded-xl border-2 border-b-4 text-sm font-black text-left rtl:text-right ${
+                    ok
+                      ? 'bg-emerald-50 border-emerald-300 text-emerald-800 hover:bg-emerald-100'
+                      : 'bg-white border-brand-300 text-brand-800 hover:bg-brand-50'
+                  }`}
+                >
+                  {qad.set_label.replace('{n}', String(si + 1))}
+                  {ok ? ' ✓' : ''}
+                  <span className="block text-[11px] font-bold opacity-80">{qad.words_n.replace('{n}', String(st.length))}</span>
+                  <span lang="ku" className="block text-[11px] font-bold opacity-70 max-w-[11rem] truncate">
+                    {st.slice(0, 3).map((w) => w[0]).join(', ')}…
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function QadCard({ units, done, isAdmin, t, qad, race, raceInfo, read, readInfo, open, setOpen, onStart, progress, coreCat, setCoreCat, onStartCore }) {
   const unitDone = (u) => u.lessons.every((l) => done[l.id]);
   const active = QAD_HEADINGS.find((h) => h.id === open);
   // Sêwirana nû (Seyit Ahmet 2026-12-26: "Qad en üstte güzel durmadı ... daha estetik"):
@@ -2846,7 +2919,17 @@ function QadCard({ units, done, isAdmin, t, qad, race, raceInfo, read, readInfo,
           );
         })}
       </div>
-      {active && (
+      {active && active.id === 'words' && (
+        <CoreWordsPanel
+          qad={qad}
+          lang={t.lang}
+          progress={progress}
+          openCat={coreCat}
+          setOpenCat={setCoreCat}
+          onStart={onStartCore}
+        />
+      )}
+      {active && active.id !== 'words' && (
         <div data-qad-units className="rounded-2xl bg-white/80 border border-sun-200 p-3 space-y-2">
           <p className="text-xs font-bold text-slate-500">{qad.locked}</p>
           <div className="flex flex-wrap gap-2">
@@ -3065,6 +3148,7 @@ export default function LearnPath({
     const day = localDay();
     const update = (p) => {
       let next = active.review || active.qad ? p : markLessonDone(p, active.lessonId, mistakes);
+      if (active.qad === 'words') next = markCoreSetDone(next, active.cat, active.set);
       if (active.practice) next = gainHeart(next);
       next = addDailyXp(next, xp, day);
       return {
@@ -3109,6 +3193,15 @@ export default function LearnPath({
   const qad = useMemo(() => qadText(selectedLang), [selectedLang]);
   const qadLesson = useMemo(() => {
     if (!active?.qad) return null;
+    if (active.qad === 'words') {
+      const c = CORE_WORDS[active.cat];
+      return {
+        id: `qad-words-${active.cat}-${active.set}`,
+        title: `Peyvên Sereke · ${c ? c.ku : ''} · ${qad.set_label.replace('{n}', String(active.set + 1))}`,
+        icon: '🔑',
+        exercises: coreWordExercises(active.cat, active.set, selectedLang)
+      };
+    }
     const u = units.find((x) => x.id === active.unitId);
     const head = QAD_HEADINGS.find((h) => h.id === active.qad);
     return {
@@ -3117,8 +3210,13 @@ export default function LearnPath({
       icon: '🧩',
       exercises: qadExercises(active.unitId, active.qad, selectedLang)
     };
-  }, [active, units, selectedLang, t.unit]);
+  }, [active, units, selectedLang, t.unit, qad]);
   const [qadOpen, setQadOpen] = useState(null);
+  const [coreCat, setCoreCat] = useState(null);
+  const startCore = (cat, set) => {
+    setHighlightId(null);
+    setActive({ qad: 'words', cat, set, unitId: CORE_UNIT_ID, practice: true });
+  };
   const startQad = (kind, unitId) => {
     setHighlightId(null);
     if (kind === 'race') {
@@ -3361,6 +3459,10 @@ export default function LearnPath({
         open={qadOpen}
         setOpen={setQadOpen}
         onStart={startQad}
+        progress={progress}
+        coreCat={coreCat}
+        setCoreCat={setCoreCat}
+        onStartCore={startCore}
       />
       {units.map((unit, unitIdx) => {
         const doneCount = unit.lessons.filter((l) => progress.done[l.id]).length;

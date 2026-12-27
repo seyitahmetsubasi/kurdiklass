@@ -12,12 +12,17 @@ export const QAD_HEADINGS = [
   { id: 'transform', ku: 'Hevokê veguherîne', ready: true },
   { id: 'race', ku: 'Pêşbirk', ready: true },
   { id: 'read', ku: 'Xwendin', ready: true },
-  { id: 'words', ku: 'Peyvên Sereke', ready: false }
+  { id: 'words', ku: 'Peyvên Sereke', ready: true }
 ];
 
 // Nivîsên navrûyê. AR, FA, CKB, ZZA bi makîneyê hatine nivîsîn.
 const QAD_TEXT = {
   KU: {
+    words_sub: 'Peyvên rojane li gor kategoriyan. Kategoriyekê hilbijêre, paşê setekê.',
+    words_n: '{n} peyv',
+    sets_n: '{n} set',
+    set_label: 'Set {n}',
+    words_tr_note: 'Wateyên peyvan niha bi tirkî ne.',
     sub: 'Meydana rahênanan: tiştên ku di dersan de hîn bûyî li vir biceribîne.',
     gloss: {},
     soon: 'Di demek nêzîk de',
@@ -27,6 +32,11 @@ const QAD_TEXT = {
     transform_hint: 'Hevoka nû binivîse.'
   },
   TR: {
+    words_sub: 'Günlük kelimeler kategorilere göre. Bir kategori, sonra bir set seç.',
+    words_n: '{n} kelime',
+    sets_n: '{n} set',
+    set_label: 'Set {n}',
+    words_tr_note: '',
     sub: 'Meydan: derslerde öğrendiklerini burada çalış.',
     gloss: { build: 'Cümle kur', transform: 'Cümleyi dönüştür', race: 'Yarışma', read: 'Okuma', words: 'Temel kelimeler' },
     soon: 'Yakında',
@@ -36,6 +46,11 @@ const QAD_TEXT = {
     transform_hint: 'Yeni cümleyi yaz.'
   },
   EN: {
+    words_sub: 'Everyday words by category. Pick a category, then a set.',
+    words_n: '{n} words',
+    sets_n: '{n} sets',
+    set_label: 'Set {n}',
+    words_tr_note: 'For now the meanings are in Turkish.',
     sub: 'The practice square: practise what you learned in the lessons.',
     gloss: { build: 'Build the sentence', transform: 'Change the sentence', race: 'Race', read: 'Reading', words: 'Key words' },
     soon: 'Coming soon',
@@ -45,6 +60,11 @@ const QAD_TEXT = {
     transform_hint: 'Write the new sentence.'
   },
   DE: {
+    words_sub: 'Alltagswörter nach Kategorien. Wähle eine Kategorie, dann ein Set.',
+    words_n: '{n} Wörter',
+    sets_n: '{n} Sets',
+    set_label: 'Set {n}',
+    words_tr_note: 'Die Bedeutungen sind vorerst auf Türkisch.',
     sub: 'Der Übungsplatz: übe hier, was du in den Lektionen gelernt hast.',
     gloss: { build: 'Satz bilden', transform: 'Satz umformen', race: 'Wettlauf', read: 'Lesen', words: 'Grundwörter' },
     soon: 'Bald',
@@ -54,6 +74,11 @@ const QAD_TEXT = {
     transform_hint: 'Schreibe den neuen Satz.'
   },
   FR: {
+    words_sub: 'Mots du quotidien par catégorie. Choisis une catégorie, puis une série.',
+    words_n: '{n} mots',
+    sets_n: '{n} séries',
+    set_label: 'Série {n}',
+    words_tr_note: 'Pour l’instant, les sens sont en turc.',
     sub: 'La place d’entraînement : pratique ici ce que tu as appris dans les leçons.',
     gloss: { build: 'Former la phrase', transform: 'Transformer la phrase', race: 'Course', read: 'Lecture', words: 'Mots de base' },
     soon: 'Bientôt',
@@ -63,6 +88,11 @@ const QAD_TEXT = {
     transform_hint: 'Écris la nouvelle phrase.'
   },
   IT: {
+    words_sub: 'Parole quotidiane per categoria. Scegli una categoria, poi un set.',
+    words_n: '{n} parole',
+    sets_n: '{n} set',
+    set_label: 'Set {n}',
+    words_tr_note: 'Per ora i significati sono in turco.',
     sub: 'La piazza degli esercizi: pratica qui quello che hai imparato nelle lezioni.',
     gloss: { build: 'Componi la frase', transform: 'Trasforma la frase', race: 'Gara', read: 'Lettura', words: 'Parole di base' },
     soon: 'Presto',
@@ -72,6 +102,11 @@ const QAD_TEXT = {
     transform_hint: 'Scrivi la nuova frase.'
   },
   AR: {
+    words_sub: 'كلمات يومية حسب الفئات. اختر فئة ثم مجموعة.',
+    words_n: '{n} كلمة',
+    sets_n: '{n} مجموعات',
+    set_label: 'المجموعة {n}',
+    words_tr_note: 'المعاني باللغة التركية حاليًا.',
     sub: 'ساحة التمرين: تدرّب هنا على ما تعلّمته في الدروس.',
     gloss: { build: 'كوّن الجملة', transform: 'حوّل الجملة', race: 'سباق', read: 'قراءة', words: 'كلمات أساسية' },
     soon: 'قريبًا',
@@ -81,6 +116,11 @@ const QAD_TEXT = {
     transform_hint: 'اكتب الجملة الجديدة.'
   },
   FA: {
+    words_sub: 'واژه\u200cهای روزمره بر اساس دسته. یک دسته و سپس یک مجموعه را انتخاب کن.',
+    words_n: '{n} واژه',
+    sets_n: '{n} مجموعه',
+    set_label: 'مجموعهٔ {n}',
+    words_tr_note: 'فعلاً معنی\u200cها به ترکی است.',
     sub: 'میدان تمرین: آنچه را در درس‌ها یاد گرفتی اینجا تمرین کن.',
     gloss: { build: 'جمله بساز', transform: 'جمله را تغییر بده', race: 'مسابقه', read: 'خواندن', words: 'واژه‌های پایه' },
     soon: 'به‌زودی',
@@ -90,6 +130,11 @@ const QAD_TEXT = {
     transform_hint: 'جملهٔ تازه را بنویس.'
   },
   CKB: {
+    words_sub: 'وشەی ڕۆژانە بەپێی پۆل. پۆلێک و پاشان کۆمەڵەیەک هەڵبژێرە.',
+    words_n: '{n} وشە',
+    sets_n: '{n} کۆمەڵە',
+    set_label: 'کۆمەڵەی {n}',
+    words_tr_note: 'بۆ ئێستا واتاکان بە تورکین.',
     sub: 'مەیدانی ڕاهێنان: ئەوەی لە وانەکاندا فێری بوویت لێرە ڕاهێنانی پێ بکە.',
     gloss: { build: 'ڕستە دروست بکە', transform: 'ڕستە بگۆڕە', race: 'پێشبڕکێ', read: 'خوێندنەوە', words: 'وشە سەرەکییەکان' },
     soon: 'بەم زووانە',
@@ -99,6 +144,11 @@ const QAD_TEXT = {
     transform_hint: 'ڕستە نوێیەکە بنووسە.'
   },
   ZZA: {
+    words_sub: 'Çekuyê rojane goreyê kategorîyan. Yew kategorî, dima yew set weçîne.',
+    words_n: '{n} çekuyî',
+    sets_n: '{n} setî',
+    set_label: 'Set {n}',
+    words_tr_note: 'Nika manayî bi tirkî yê.',
     sub: 'Meydanê hîrêdayîşî: çiyo ke dersan de musayo, tîya de bicerebne.',
     gloss: { build: 'Cumle virazî', transform: 'Cumle bivurne', race: 'Pêşbazî', read: 'Wendiş', words: 'Çekuyê bingeyî' },
     soon: 'Nêzde',
