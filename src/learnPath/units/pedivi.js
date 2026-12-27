@@ -61,7 +61,7 @@ const RAW = [
   // Duyem: "biha" wek nav (buha): "Bihayê vê sêvê çiqas e?"
   { id: 'biha2', ku: 'biha', icon: '🏷️', cat: KIR, alt: ['liste', 'sobe'], sentence: '___yê vê sêvê çiqas e?' },
   { id: 'pere', ku: 'pere', icon: '🪙', cat: KIR, sentence: '___yê min têr nake.' },
-  { id: 'firoskar', ku: 'firoşkar', icon: '🧑‍🌾', cat: KIR, picture: '/karupise/dikan.webp', sentence: '___ sêvan difiroşe.' },
+  { id: 'firoskar', ku: 'firoşkar', icon: '🧑‍🌾', cat: KIR, picture: '/pedivi/firoskar.webp', sentence: '___ sêvan difiroşe.' },
   { id: 'panot', ku: 'panot', icon: '💵', cat: KIR, who: 'firoskar', asker: 'barin', alt: ['sor', 'heri'], sentence: 'Bi deh ___an e.' },
   { id: 'kiloyek', ku: 'kîloyek', icon: '⚖️', cat: KIR, who: 'barin', asker: 'firoskar', alt: ['ciqas', 'erzan'], sentence: '___ sêv bide min.' },
   { id: 'ciqas', ku: 'çiqas', icon: '❓', cat: KIR, alt: ['dikirim', 'difirose'], sentence: 'Ev ___ e?' },
@@ -144,7 +144,7 @@ const L = (o) => K.lesson({ speakers: SPEAK, ...o });
 
 const sukStory = K.storyLessons({
   lines: SUK,
-  scene: { icon: '🧺', picture: '/karupise/dikan.webp', tone: 'day' },
+  scene: { icon: '🧺', picture: '/pedivi/firoskar.webp', tone: 'day' },
   at: [2, 4, 7],
   orders: [
     { type: 'order', word: 'ciqas', text: 'Hemû bi hev re çiqas dike?', t: 'd8b', extra: ['bide', 'panot'] },

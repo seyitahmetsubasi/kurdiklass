@@ -76,12 +76,13 @@ const CHARACTERS = {
     photo: '/karakter/delal.webp',
     look: { skin: '#e9bd98', hair: '#2a1a14', shirt: '#b5527a', longHair: true }
   },
-  // Firoşkar: firoşkarê sûkê (UNÎTE 7). Wêne tune ye: avatara SVG.
+  // Firoşkar: firoşkarê sûkê (UNÎTE 7). Wêneyê Seyit Ahmet (2026-12-27).
   firoskar: {
     name: 'Firoşkar',
     gender: 'm',
     side: 'left',
     bg: '#fef3c7',
+    photo: '/karakter/firoskar.webp',
     look: { skin: '#d9a47a', hair: '#2b211b', shirt: '#7c5a2b', longHair: false }
   },
   // Karakterên diyalogên destpêka dersan (2026-12-26). Wêneyên wan hê tune ne: avatara SVG.
