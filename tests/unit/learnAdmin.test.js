@@ -30,21 +30,21 @@ describe('Rêya Hînbûnê: rêveber', () => {
 describe('Rêya Hînbûnê: etîketên unîteyan', () => {
   test('ALFABE, SILAVDAN, UNÎTE 1 … UNÎTE 8', () => {
     const html = renderToString(React.createElement(LearnPath, { selectedLang: 'KU' }));
-    expect(html).toMatch(/ALFABE<!-- --> · <!-- -->0/);
-    expect(html).toMatch(/SILAVDAN<!-- --> · <!-- -->0/);
-    expect(html).toMatch(/UNÎTE 1<!-- --> · <!-- -->0/);
+    expect(html).toMatch(/ALFABE<span data-level-chip[^>]*><bdi>Berî A1<\/bdi><\/span>· <!-- -->0/);
+    expect(html).toMatch(/SILAVDAN<span data-level-chip[^>]*><bdi>Berî A1<\/bdi><\/span>· <!-- -->0/);
+    expect(html).toMatch(/UNÎTE 1<span data-level-chip[^>]*><bdi>A1.1<\/bdi><\/span>· <!-- -->0/);
     // Kar û pîşe piştî Hevnasîn UNÎTE 2 ye.
-    expect(html).toMatch(/UNÎTE 2<!-- --> · <!-- -->0/);
+    expect(html).toMatch(/UNÎTE 2<span data-level-chip[^>]*><bdi>A1.1<\/bdi><\/span>· <!-- -->0/);
     // Malbat piştî Kar û pîşe UNÎTE 3 ye.
-    expect(html).toMatch(/UNÎTE 3<!-- --> · <!-- -->0/);
+    expect(html).toMatch(/UNÎTE 3<span data-level-chip[^>]*><bdi>A1.1<\/bdi><\/span>· <!-- -->0/);
     // Jiyana rojane piştî Malbat UNÎTE 4 ye.
-    expect(html).toMatch(/UNÎTE 4<!-- --> · <!-- -->0/);
+    expect(html).toMatch(/UNÎTE 4<span data-level-chip[^>]*><bdi>A1.1<\/bdi><\/span>· <!-- -->0/);
     // Hobî, Hêvî û daxwaz û Pêdivî piştî Jiyana rojane UNÎTE 5, 6 û 7 ne.
-    expect(html).toMatch(/UNÎTE 5<!-- --> · <!-- -->0/);
-    expect(html).toMatch(/UNÎTE 6<!-- --> · <!-- -->0/);
-    expect(html).toMatch(/UNÎTE 7<!-- --> · <!-- -->0/);
+    expect(html).toMatch(/UNÎTE 5<span data-level-chip[^>]*><bdi>A1.2<\/bdi><\/span>· <!-- -->0/);
+    expect(html).toMatch(/UNÎTE 6<span data-level-chip[^>]*><bdi>A1.2<\/bdi><\/span>· <!-- -->0/);
+    expect(html).toMatch(/UNÎTE 7<span data-level-chip[^>]*><bdi>A1.2<\/bdi><\/span>· <!-- -->0/);
     // Lêvegerîn piştî Pêdivî UNÎTE 8 e (2026-12-26).
-    expect(html).toMatch(/UNÎTE 8<!-- --> · <!-- -->0/);
+    expect(html).toMatch(/UNÎTE 8<span data-level-chip[^>]*><bdi>A1.2<\/bdi><\/span>· <!-- -->0/);
     expect(html).not.toMatch(/UNÎTE 9/);
   });
 });

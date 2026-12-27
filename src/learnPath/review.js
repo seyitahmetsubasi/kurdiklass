@@ -79,7 +79,8 @@ export function seedFromDone(srs, rawUnits, done, today = localDay()) {
   rawUnits.forEach((unit) => {
     unit.lessons.forEach((lesson) => {
       const rec = done && done[lesson.id];
-      if (!rec) return;
+      // Dersên ku bi ceribandina astê hatine derbaskirin peyvan nadin dubarekirinê.
+      if (!rec || rec.placed) return;
       const at = rec.at ? localDay(new Date(rec.at)) : today;
       const box = rec.best > 0 ? 1 : 2;
       let due = addDays(at, intervalFor(box));

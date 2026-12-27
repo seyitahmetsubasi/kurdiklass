@@ -26,6 +26,8 @@ import {
 } from './lessonNav';
 import { characterName, getLearnTexts, localizeUnit } from './i18n';
 import { currentLessonIdsFor, focusAfterLesson } from './pathNav';
+import { applyPlacement, isLevelStart, placementText, RESULT_START, unitLevel } from './placement';
+import { LevelHead, PlacementCard, PlacementLink, PlacementTest } from './PlacementTest';
 import { streakText } from '../plural';
 import { wrongFeedback } from './explain';
 import { QAD_HEADINGS, qadCount, qadExercises, qadText } from './qad';
@@ -3375,8 +3377,43 @@ export default function LearnPath({
     });
   };
 
+  // ---------- Ceribandina astê ----------
+  const pt = useMemo(() => placementText(selectedLang), [selectedLang]);
+  const showPlacementCard = !progress.placement && Object.keys(progress.done || {}).length === 0;
+  const openPlacement = () => {
+    setHighlightId(null);
+    setActive({ placement: true });
+  };
+  const skipPlacement = () =>
+    setProgress((p) => ({ ...p, placement: { result: 0, at: new Date().toISOString(), skipped: true } }));
+  const finishPlacement = (result) => {
+    const next = applyPlacement(progress, LEARN_PATH_UNITS, result);
+    const startUnit = units.find((u) => u.id === RESULT_START[result]);
+    const open = currentLessonIdsFor(units, next.done);
+    const target =
+      (startUnit && startUnit.lessons.find((l) => open.has(l.id))) ||
+      units.flatMap((u) => u.lessons).find((l) => open.has(l.id));
+    setProgress(next);
+    if (target) {
+      focusLessonRef.current = target.id;
+      setHighlightId(target.id);
+    }
+    setActive(null);
+  };
+
   const lessonPlayerView =
-    raceUnit ? (
+    active?.placement ? (
+      <LessonScreen label={pt.intro_title}>
+        <PlacementTest
+          key={`placement-${selectedLang}`}
+          lang={selectedLang}
+          pt={pt}
+          exitLabel={t.exit}
+          onExit={() => setActive(null)}
+          onDone={finishPlacement}
+        />
+      </LessonScreen>
+    ) : raceUnit ? (
       <LessonScreen label={`Qad · Pêşbirk · ${unitLabel(raceUnit.id, raceUnit.title, t.unit)}`}>
         <RaceGame
           key={`race-${raceUnit.id}-${selectedLang}`}
@@ -3481,6 +3518,11 @@ export default function LearnPath({
           {t.no_hearts}
         </div>
       )}
+      {showPlacementCard ? (
+        <PlacementCard pt={pt} onTest={openPlacement} onScratch={skipPlacement} />
+      ) : (
+        <PlacementLink pt={pt} onTest={openPlacement} />
+      )}
       {!wide && goalCard()}
       {!wide && reviewCard()}
       {isAdmin && (
@@ -3510,12 +3552,21 @@ export default function LearnPath({
       {units.map((unit, unitIdx) => {
         const doneCount = unit.lessons.filter((l) => progress.done[l.id]).length;
         const unitDone = doneCount === unit.lessons.length;
+        const levelId = unitLevel(unit.id);
         return (
-          <div key={unit.id} data-unit-id={unit.id} className="space-y-6 scroll-mt-24">
+          <React.Fragment key={unit.id}>
+          {levelId && isLevelStart(unit.id) && <LevelHead levelId={levelId} pt={pt} />}
+          <div data-unit-id={unit.id} data-unit-level={levelId || undefined} className="space-y-6 scroll-mt-24">
             <div className="rounded-2xl bg-brand-700 text-white p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div className="text-[11px] font-extrabold uppercase tracking-wider text-brand-100">
-                  {unitLabel(unit.id, unit.title, t.unit)} · {doneCount}/{unit.lessons.length} {t.lesson_count}
+                  {unitLabel(unit.id, unit.title, t.unit)}
+                  {levelId && (
+                    <span data-level-chip className="mx-1.5 px-1.5 py-0.5 rounded-md bg-sun-400 text-slate-900 normal-case tracking-normal">
+                      <bdi>{pt[`level_${levelId}`]}</bdi>
+                    </span>
+                  )}
+                  · {doneCount}/{unit.lessons.length} {t.lesson_count}
                   {unitDone && (unitNumber(unit.id) == null ? ' · ✓' : ` · ✓ ${t.unit_done}`)}
                 </div>
                 <div className="text-2xl font-black">{unit.title}</div>
@@ -3623,7 +3674,7 @@ export default function LearnPath({
                       )}
                       {state === 'done' && (
                         <span className="absolute -top-1 -right-1 w-7 h-7 rounded-full bg-white border-2 border-emerald-500 flex items-center justify-center">
-                          {record?.best === 0 ? (
+                          {record?.best === 0 && !record?.placed ? (
                             <Star className="w-4 h-4 fill-amber-400 text-amber-500" />
                           ) : (
                             <Check className="w-4 h-4 text-emerald-600" />
@@ -3650,6 +3701,7 @@ export default function LearnPath({
               })}
             </div>
           </div>
+          </React.Fragment>
         );
       })}
       <p className="text-[11px] font-bold text-slate-400 text-center">{t.practice_note}</p>
