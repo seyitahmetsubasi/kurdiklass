@@ -85,12 +85,13 @@ const CHARACTERS = {
     look: { skin: '#d9a47a', hair: '#2b211b', shirt: '#7c5a2b', longHair: false }
   },
   // Karakterên diyalogên destpêka dersan (2026-12-26). Wêneyên wan hê tune ne: avatara SVG.
-  // Zerya: hevala malê ya Barînê, xwendekara mamostetiyê.
+  // Zerya: hevala malê ya Barînê, xwendekara mamostetiyê. Wêneyê Seyit Ahmet (2026-12-27).
   zerya: {
     name: 'Zerya',
     gender: 'f',
     side: 'right',
-    bg: '#e9f3e4',
+    bg: '#f6dcd2',
+    photo: '/karakter/zerya.webp',
     look: { skin: '#e7b892', hair: '#5a3a22', shirt: '#4f7d3a', longHair: true }
   },
   // Bapîr Xelîl: bapîrê Barînê.
