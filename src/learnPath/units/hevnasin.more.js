@@ -36,7 +36,7 @@ export const EXTRA = [
   {
     id: 'ew_mamoste',
     lesson: 'hevnasin-5',
-    scene: { icon: '👩‍👩‍👧', tone: 'day' },
+    scene: { icon: '👩‍👩‍👧', tone: 'day', picture: '/hevnasin/rojin-roza.webp' },
     ask: ['ciyager', 'Rojîn û Roza mamoste ne?', 'Rojîn ve Roza öğretmen mi?', 'Are Rojîn and Roza teachers?'],
     who: 'barin',
     answer: 'Na, ew ne mamoste ne.',
