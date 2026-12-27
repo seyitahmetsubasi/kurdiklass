@@ -49,6 +49,10 @@ describe('ceribandina astê', () => {
     const ku = placementQuestions('KU');
     expect(ku.find((q) => q.id === 'p3').prompt).toBe('Kesek diçe û wiha dibêje. Tu çi bersivê didî?');
     expect(ku.find((q) => q.id === 'p8').prompt).toBe('Birayê dayika te bi kurmancî çi ye?');
+    expect(ku.find((q) => q.id === 'p4').options[0]).toBe('Ajala ku di avê de dijî');
+    expect(ku.find((q) => q.id === 'p11').prompt).toBe('Kîjan hevok heman wateyê dide?');
+    // Di moda KU de tu vebijark bi Tirkî nîne.
+    ku.forEach((q) => q.options.forEach((o) => expect(o).not.toMatch(/[ğıöüİ]|Günaydın|Balık|Oturun/)));
   });
 
   it('peyvên qedexe tune ne (qelem, pencere, lîre)', () => {

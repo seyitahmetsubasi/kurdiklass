@@ -10,8 +10,8 @@
 // tên nîşankirin (placed: true) – Qad jî ji bo wan vedibe. Pêşveçûn tenê
 // pêş ve diçe, tiştekî jê nabe. Peyvên dersên derbaskirî nakevin dubarekirinê.
 //
-// Zimanê kêm → EN. Di moda KU de wateyên peyv/hevokan bi TR in (wek
-// beşên din ên malperê). AR/FA/CKB/ZZA bi makîneyê hatine nivîsîn.
+// Zimanê kêm → EN. Di moda KU de wate bi ravekirinên Kurmancî ne (bikarhêner
+// kontrol kir, 2026-12-27). AR/FA/CKB/ZZA bi makîneyê hatine nivîsîn.
 
 export const LEVELS = [
   { id: 'pre', units: ['alfabe', 'silavdan'] },
@@ -100,10 +100,10 @@ export const PLACEMENT_QUESTIONS = [
   {
     id: 'p1', block: 0, word: 'Beyanîbaş!', prompt: P.meaning,
     o: [
-      { KU: 'Günaydın', TR: 'Günaydın', EN: 'Good morning', DE: 'Guten Morgen', FR: 'Bonjour (le matin)', IT: 'Buongiorno', AR: 'صباح الخير', FA: 'صبح بخیر', CKB: 'بەیانیت باش', ZZA: 'Sibayê şima xeyr' },
-      { KU: 'İyi geceler', TR: 'İyi geceler', EN: 'Good night', DE: 'Gute Nacht', FR: 'Bonne nuit', IT: 'Buonanotte', AR: 'تصبح على خير', FA: 'شب بخیر', CKB: 'شەوت باش', ZZA: 'Şewa şima xeyr' },
-      { KU: 'Teşekkürler', TR: 'Teşekkürler', EN: 'Thank you', DE: 'Danke', FR: 'Merci', IT: 'Grazie', AR: 'شكرًا', FA: 'ممنون', CKB: 'سوپاس', ZZA: 'Berxudar be' },
-      { KU: 'Hoşça kal', TR: 'Hoşça kal', EN: 'Goodbye', DE: 'Auf Wiedersehen', FR: 'Au revoir', IT: 'Arrivederci', AR: 'مع السلامة', FA: 'خداحافظ', CKB: 'خوات لەگەڵ', ZZA: 'Xatirê to' }
+      { KU: 'Silava sibehê', TR: 'Günaydın', EN: 'Good morning', DE: 'Guten Morgen', FR: 'Bonjour (le matin)', IT: 'Buongiorno', AR: 'صباح الخير', FA: 'صبح بخیر', CKB: 'بەیانیت باش', ZZA: 'Sibayê şima xeyr' },
+      { KU: 'Silava şevê', TR: 'İyi geceler', EN: 'Good night', DE: 'Gute Nacht', FR: 'Bonne nuit', IT: 'Buonanotte', AR: 'تصبح على خير', FA: 'شب بخیر', CKB: 'شەوت باش', ZZA: 'Şewa şima xeyr' },
+      { KU: 'Gotina spasîyê', TR: 'Teşekkürler', EN: 'Thank you', DE: 'Danke', FR: 'Merci', IT: 'Grazie', AR: 'شكرًا', FA: 'ممنون', CKB: 'سوپاس', ZZA: 'Berxudar be' },
+      { KU: 'Gotina xatirxwestinê', TR: 'Hoşça kal', EN: 'Goodbye', DE: 'Auf Wiedersehen', FR: 'Au revoir', IT: 'Arrivederci', AR: 'مع السلامة', FA: 'خداحافظ', CKB: 'خوات لەگەڵ', ZZA: 'Xatirê to' }
     ]
   },
   {
@@ -131,10 +131,10 @@ export const PLACEMENT_QUESTIONS = [
   {
     id: 'p4', block: 0, word: 'Masî', prompt: P.meaning,
     o: [
-      { KU: 'Balık', TR: 'Balık', EN: 'fish', DE: 'Fisch', FR: 'poisson', IT: 'pesce', AR: 'سمكة', FA: 'ماهی', CKB: 'ماسی', ZZA: 'mase' },
-      { KU: 'Kedi', TR: 'Kedi', EN: 'cat', DE: 'Katze', FR: 'chat', IT: 'gatto', AR: 'قطة', FA: 'گربه', CKB: 'پشیلە', ZZA: 'pısınge' },
-      { KU: 'Ekmek', TR: 'Ekmek', EN: 'bread', DE: 'Brot', FR: 'pain', IT: 'pane', AR: 'خبز', FA: 'نان', CKB: 'نان', ZZA: 'nan' },
-      { KU: 'Ay', TR: 'Ay', EN: 'moon', DE: 'Mond', FR: 'lune', IT: 'luna', AR: 'قمر', FA: 'ماه', CKB: 'مانگ', ZZA: 'aşme' }
+      { KU: 'Ajala ku di avê de dijî', TR: 'Balık', EN: 'fish', DE: 'Fisch', FR: 'poisson', IT: 'pesce', AR: 'سمكة', FA: 'ماهی', CKB: 'ماسی', ZZA: 'mase' },
+      { KU: 'Ajala ku mişkan digire', TR: 'Kedi', EN: 'cat', DE: 'Katze', FR: 'chat', IT: 'gatto', AR: 'قطة', FA: 'گربه', CKB: 'پشیلە', ZZA: 'pısınge' },
+      { KU: 'Xwarinek ku ji ardê tê çêkirin', TR: 'Ekmek', EN: 'bread', DE: 'Brot', FR: 'pain', IT: 'pane', AR: 'خبز', FA: 'نان', CKB: 'نان', ZZA: 'nan' },
+      { KU: 'Ya ku bi şev li ezmên dibiriqe', TR: 'Ay', EN: 'moon', DE: 'Mond', FR: 'lune', IT: 'luna', AR: 'قمر', FA: 'ماه', CKB: 'مانگ', ZZA: 'aşme' }
     ]
   },
   { id: 'p5', block: 0, word: 'P_sîk', prompt: P.letter, o: ['i', 'î', 'ê', 'û'] },
@@ -176,15 +176,15 @@ export const PLACEMENT_QUESTIONS = [
   {
     id: 'p11', block: 2, word: 'Ez ji muzîkê hez dikim.',
     prompt: {
-      KU: 'Wateya vê hevokê çi ye?', TR: 'Bu cümle ne demek?', EN: 'What does this sentence mean?', DE: 'Was bedeutet dieser Satz?',
+      KU: 'Kîjan hevok heman wateyê dide?', TR: 'Bu cümle ne demek?', EN: 'What does this sentence mean?', DE: 'Was bedeutet dieser Satz?',
       FR: 'Que veut dire cette phrase ?', IT: 'Che cosa significa questa frase?', AR: 'ما معنى هذه الجملة؟', FA: 'این جمله یعنی چه؟',
       CKB: 'واتای ئەم ڕستەیە چییە؟', ZZA: 'Na cumle yanî çi?'
     },
     o: [
-      { KU: 'Müziği severim.', TR: 'Müziği severim.', EN: 'I like music.', DE: 'Ich mag Musik.', FR: 'J’aime la musique.', IT: 'Mi piace la musica.', AR: 'أحبّ الموسيقى.', FA: 'موسیقی را دوست دارم.', CKB: 'حەزم لە مۆسیقایە.', ZZA: 'Ez muzîk ra hes kena.' },
-      { KU: 'Müzik dinliyorum.', TR: 'Müzik dinliyorum.', EN: 'I am listening to music.', DE: 'Ich höre Musik.', FR: 'J’écoute de la musique.', IT: 'Ascolto la musica.', AR: 'أستمع إلى الموسيقى.', FA: 'به موسیقی گوش می‌دهم.', CKB: 'گوێ لە مۆسیقا دەگرم.', ZZA: 'Ez goşdarîya muzîkî kena.' },
-      { KU: 'Müziği sevmiyorum.', TR: 'Müziği sevmiyorum.', EN: 'I don’t like music.', DE: 'Ich mag keine Musik.', FR: 'Je n’aime pas la musique.', IT: 'Non mi piace la musica.', AR: 'لا أحبّ الموسيقى.', FA: 'موسیقی را دوست ندارم.', CKB: 'حەزم لە مۆسیقا نییە.', ZZA: 'Ez muzîk ra hes nêkena.' },
-      { KU: 'Müzik yapmak istiyorum.', TR: 'Müzik yapmak istiyorum.', EN: 'I want to make music.', DE: 'Ich möchte Musik machen.', FR: 'Je veux faire de la musique.', IT: 'Voglio fare musica.', AR: 'أريد أن أصنع الموسيقى.', FA: 'می‌خواهم موسیقی بسازم.', CKB: 'دەمەوێت مۆسیقا دروست بکەم.', ZZA: 'Ez wazena muzîk bikera.' }
+      { KU: 'Muzîk ji min re xweş e.', TR: 'Müziği severim.', EN: 'I like music.', DE: 'Ich mag Musik.', FR: 'J’aime la musique.', IT: 'Mi piace la musica.', AR: 'أحبّ الموسيقى.', FA: 'موسیقی را دوست دارم.', CKB: 'حەزم لە مۆسیقایە.', ZZA: 'Ez muzîk ra hes kena.' },
+      { KU: 'Ez niha guh didim muzîkê.', TR: 'Müzik dinliyorum.', EN: 'I am listening to music.', DE: 'Ich höre Musik.', FR: 'J’écoute de la musique.', IT: 'Ascolto la musica.', AR: 'أستمع إلى الموسيقى.', FA: 'به موسیقی گوش می‌دهم.', CKB: 'گوێ لە مۆسیقا دەگرم.', ZZA: 'Ez goşdarîya muzîkî kena.' },
+      { KU: 'Muzîk ji min re ne xweş e.', TR: 'Müziği sevmiyorum.', EN: 'I don’t like music.', DE: 'Ich mag keine Musik.', FR: 'Je n’aime pas la musique.', IT: 'Non mi piace la musica.', AR: 'لا أحبّ الموسيقى.', FA: 'موسیقی را دوست ندارم.', CKB: 'حەزم لە مۆسیقا نییە.', ZZA: 'Ez muzîk ra hes nêkena.' },
+      { KU: 'Ez dixwazim stranan çêkim.', TR: 'Müzik yapmak istiyorum.', EN: 'I want to make music.', DE: 'Ich möchte Musik machen.', FR: 'Je veux faire de la musique.', IT: 'Voglio fare musica.', AR: 'أريد أن أصنع الموسيقى.', FA: 'می‌خواهم موسیقی بسازم.', CKB: 'دەمەوێت مۆسیقا دروست بکەم.', ZZA: 'Ez wazena muzîk bikera.' }
     ]
   },
   { id: 'p12', block: 2, word: 'Na, ez jî naçim, ___ ez westiyayî me.', prompt: P.fill, o: ['ji ber ku', 'an', 'û', 'lê'] },
@@ -198,10 +198,10 @@ export const PLACEMENT_QUESTIONS = [
       CKB: 'مامۆستا لە پۆلدا ئەمە دەڵێت. واتای چییە؟', ZZA: 'Malim sinif de wina vana. Yanî çi?'
     },
     o: [
-      { KU: 'Oturun!', TR: 'Oturun!', EN: 'Sit down! (to several people)', DE: 'Setzt euch!', FR: 'Asseyez-vous !', IT: 'Sedetevi!', AR: 'اجلسوا!', FA: 'بنشینید!', CKB: 'دانیشن!', ZZA: 'Ronişên!' },
-      { KU: 'Kalkın!', TR: 'Kalkın!', EN: 'Stand up!', DE: 'Steht auf!', FR: 'Levez-vous !', IT: 'Alzatevi!', AR: 'قوموا!', FA: 'بلند شوید!', CKB: 'هەستن!', ZZA: 'Wirzên!' },
-      { KU: 'Gelin!', TR: 'Gelin!', EN: 'Come here!', DE: 'Kommt her!', FR: 'Venez !', IT: 'Venite!', AR: 'تعالوا!', FA: 'بیایید!', CKB: 'وەرن!', ZZA: 'Bêrê!' },
-      { KU: 'Susun!', TR: 'Susun!', EN: 'Be quiet!', DE: 'Seid still!', FR: 'Taisez-vous !', IT: 'Fate silenzio!', AR: 'اسكتوا!', FA: 'ساکت باشید!', CKB: 'بێدەنگ بن!', ZZA: 'Bêveng bên!' }
+      { KU: 'Ferman: li ser kursîyan rûniştin (ji bo çend kesan)', TR: 'Oturun!', EN: 'Sit down! (to several people)', DE: 'Setzt euch!', FR: 'Asseyez-vous !', IT: 'Sedetevi!', AR: 'اجلسوا!', FA: 'بنشینید!', CKB: 'دانیشن!', ZZA: 'Ronişên!' },
+      { KU: 'Ferman: ji cihê xwe rabûn (ji bo çend kesan)', TR: 'Kalkın!', EN: 'Stand up!', DE: 'Steht auf!', FR: 'Levez-vous !', IT: 'Alzatevi!', AR: 'قوموا!', FA: 'بلند شوید!', CKB: 'هەستن!', ZZA: 'Wirzên!' },
+      { KU: 'Ferman: ber bi vir ve hatin (ji bo çend kesan)', TR: 'Gelin!', EN: 'Come here!', DE: 'Kommt her!', FR: 'Venez !', IT: 'Venite!', AR: 'تعالوا!', FA: 'بیایید!', CKB: 'وەرن!', ZZA: 'Bêrê!' },
+      { KU: 'Ferman: deng nekirin (ji bo çend kesan)', TR: 'Susun!', EN: 'Be quiet!', DE: 'Seid still!', FR: 'Taisez-vous !', IT: 'Fate silenzio!', AR: 'اسكتوا!', FA: 'ساکت باشید!', CKB: 'بێدەنگ بن!', ZZA: 'Bêveng bên!' }
     ]
   },
   {
