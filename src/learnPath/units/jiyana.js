@@ -30,7 +30,27 @@ const PICTURE = {
   xwendekar: '/silavdan/pol-sibe.webp',
   dilizin: '/silavdan/hewse-niro.webp',
   sibeh: '/silavdan/taste.webp',
-  sev: '/silavdan/night.webp'
+  sev: '/silavdan/night.webp',
+  // Wêneyên nû (2026-12-27): yên Seyit Ahmet û kartên salnameyê/saetê (bi destê Claude).
+  cente: '/jiyana/cente.webp',
+  dusem: '/jiyana/dusem.webp',
+  sesem: '/jiyana/sesem.webp',
+  ini: '/jiyana/ini.webp',
+  duh: '/jiyana/duh.webp',
+  hefte: '/jiyana/hefte.webp',
+  meh: '/jiyana/meh.webp',
+  sal: '/jiyana/sal.webp',
+  pusper: '/jiyana/pusper.webp',
+  berfanbar: '/jiyana/berfanbar.webp',
+  rebendan: '/jiyana/rebendan.webp',
+  sibat: '/jiyana/sibat.webp',
+  cend: '/jiyana/cend.webp',
+  niv: '/jiyana/niv.webp',
+  caryek: '/jiyana/caryek.webp',
+  kem: '/jiyana/kem.webp',
+  heftan: '/jiyana/heftan.webp',
+  dozdehan: '/jiyana/dozdehan.webp',
+  deqe: '/jiyana/deqe.webp'
 };
 
 // [id, ku, parts, icon, sentence] — sentence: hevoka tabloyê bi valahî (___).
