@@ -67,12 +67,13 @@ const CHARACTERS = {
     photo: '/karakter/dayik.webp',
     look: { skin: '#e9b993', hair: '#3a2418', shirt: '#1f6b6b', longHair: true }
   },
-  // Delal: hevala Barînê ji beşeke din (UNÎTE 1, 2026-12-25). Wêne hê tune ye: avatara SVG.
+  // Delal: hevala Barînê ji beşeke din (UNÎTE 1, 2026-12-25). Wêneyê Seyit Ahmet (2026-12-27).
   delal: {
     name: 'Delal',
     gender: 'f',
     side: 'right',
-    bg: '#f6e7f0',
+    bg: '#e9e1f3',
+    photo: '/karakter/delal.webp',
     look: { skin: '#e9bd98', hair: '#2a1a14', shirt: '#b5527a', longHair: true }
   },
   // Firoşkar: firoşkarê sûkê (UNÎTE 7). Wêne tune ye: avatara SVG.
