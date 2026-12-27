@@ -350,8 +350,14 @@ export function createRaceDeck(questions, rng = Math.random) {
     if (!questions.length) return null;
     if (!queue.length) refill();
     const gap = Math.min(3, Math.max(0, new Set(questions.map((q) => q.key)).size - 1));
-    let idx = queue.findIndex((q) => !recent.slice(-gap).includes(q.key));
-    if (idx < 0) idx = 0;
+    const fresh = (q) => !recent.slice(-gap).includes(q.key);
+    let idx = queue.findIndex(fresh);
+    if (idx < 0) {
+      // Yên mayî hemû nû hatin pirsîn: rêzeke nû li dû wan zêde bike.
+      queue = queue.concat(shuffle(questions, rng));
+      idx = queue.findIndex(fresh);
+      if (idx < 0) idx = 0;
+    }
     const [q] = queue.splice(idx, 1);
     recent.push(q.key);
     if (recent.length > 3) recent.shift();
