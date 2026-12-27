@@ -1632,7 +1632,7 @@ const CORE_WORDS = [
      "beşik"
     ],
     [
-     "priz",
+     "prîz",
      "priz"
     ],
     [
@@ -3312,7 +3312,7 @@ const CORE_WORDS = [
      "bugün"
     ],
     [
-     "sibê",
+     "sibe",
      "yarın"
     ],
     [
@@ -3324,7 +3324,7 @@ const CORE_WORDS = [
      "önceki gün"
     ],
     [
-     "dusibê",
+     "dusibe",
      "öbür gün"
     ],
     [
