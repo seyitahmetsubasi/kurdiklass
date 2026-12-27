@@ -24,7 +24,7 @@ import { addMoreTexts, applyMore } from './moreKit';
 // Wêne: public/karupise/<id>.svg (bi destan hatine xêzkirin, li gorî stûna
 // "Wêneyên ku bên bikaranîn"). Heke wêne bar nebe, îkon (emoji) tê nîşandan.
 // Wêneyên ku bikarhêner şandine (2026-12-19): ev peyv wêneyên .webp bikar tînin.
-const PHOTO = new Set(['bijisk', 'karker', 'dibistan', 'nexwesxane', 'dikan', 'yek', 'du', 'se', 'heye', 'hene', 'tune', 'kolan', 'car', 'penc', 'ses', 'heft', 'hest', 'neh', 'deh',
+const PHOTO = new Set(['bijisk', 'endazyar', 'karker', 'dibistan', 'nexwesxane', 'dikan', 'yek', 'du', 'se', 'heye', 'hene', 'tune', 'kolan', 'car', 'penc', 'ses', 'heft', 'hest', 'neh', 'deh',
   'yazdeh', 'dozdeh', 'sezdeh', 'cardeh', 'panzdeh', 'sanzdeh', 'hivdeh', 'hejdeh', 'nozdeh',
   'bist', 'si', 'cil', 'penci', 'sest', 'hefte', 'heste', 'nod', 'sed']);
 const pic = (id) => `/karupise/${id}.${PHOTO.has(id) ? 'webp' : 'svg'}`;
