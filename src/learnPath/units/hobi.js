@@ -25,7 +25,7 @@ const GIH = 'gihanek';
 
 const RAW = [
   // Muzîk
-  { id: 'stran', ku: 'stran', icon: '🎵', cat: MUZ, alt: ['gog', 'ducerxe'], sentence: 'Ez ji ___ên kurdî hez dikim.' },
+  { id: 'stran', ku: 'stran', icon: '🎵', picture: '/hobi/stran.webp', cat: MUZ, alt: ['gog', 'ducerxe'], sentence: 'Ez ji ___ên kurdî hez dikim.' },
   { id: 'stranbej', ku: 'stranbêj', icon: '🎤', cat: MUZ, alt: ['rupel', 'ducerxe'], sentence: 'Ew ___eke navdar e.' },
   // Tabloyê: "Bapîrê min ___ e." Bapîr Xelîl endazyar e (lîsteya malbatê), lewma kalekî gund.
   { id: 'dengbej', ku: 'dengbêj', icon: '🎙️', cat: MUZ, sentence: 'Kalê gundê me ___ e.' },
