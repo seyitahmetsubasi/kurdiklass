@@ -124,7 +124,8 @@ const PICTURE = {
   adar: '/jiyana/adar.webp',
   nisan: '/jiyana/nisan.webp',
   gulan: '/jiyana/gulan.webp',
-  tirmeh: '/jiyana/tirmeh.webp'
+  tirmeh: '/jiyana/tirmeh.webp',
+  tebax: '/jiyana/tebax.webp'
 };
 
 // [id, ku, parts, icon, sentence] — sentence: hevoka tabloyê bi valahî (___).
@@ -230,7 +231,7 @@ const W = [
   ['havin', 'havîn', ['ha', 'vîn'], '🏖️', '___ê hewa pir germ e.'],
   ['pusper', 'Pûşper', ['Pûş', 'per'], '📅', '___ meha şeşem a salê ye.'],
   ['tirmeh', 'Tîrmeh', ['Tîr', 'meh'], '🏫', 'Di meha ___ê de dibistan girtî ne.'],
-  ['tebax', 'Tebax', ['Te', 'bax'], '🌊', 'Di meha ___ê de em diçin deryayê.'],
+  ['tebax', 'Tebax', ['Te', 'bax'], '🌊', 'Di meha ___ê de em diçin behrê.'],
   ['payiz', 'payîz', ['pa', 'yîz'], '🍂', '___ê pel zer dibin.'],
   ['ilon', 'Îlon', ['Î', 'lon'], '🎒', 'Di meha ___ê de dibistan vedibin.'],
   ['cotmeh', 'Cotmeh', ['Cot', 'meh'], '🌾', 'Di meha ___ê de cotkar genim diçînin.'],
