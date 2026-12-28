@@ -115,7 +115,8 @@ const PICTURE = {
   berbang: '/jiyana/berbang.webp',
   beyani: '/jiyana/beyani.webp',
   nivro: '/jiyana/nivro.webp',
-  berevar: '/jiyana/berevar.webp'
+  berevar: '/jiyana/berevar.webp',
+  evar: '/jiyana/evar.webp'
 };
 
 // [id, ku, parts, icon, sentence] — sentence: hevoka tabloyê bi valahî (___).
