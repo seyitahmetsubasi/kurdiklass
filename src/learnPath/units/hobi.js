@@ -29,7 +29,7 @@ const RAW = [
   { id: 'stranbej', ku: 'stranbêj', icon: '🎤', picture: '/hobi/stranbej.webp', cat: MUZ, alt: ['rupel', 'ducerxe'], sentence: 'Ew ___eke navdar e.' },
   // Tabloyê: "Bapîrê min ___ e." Bapîr Xelîl endazyar e (lîsteya malbatê), lewma kalekî gund.
   { id: 'dengbej', ku: 'dengbêj', icon: '🎙️', picture: '/hobi/dengbej.webp', cat: MUZ, sentence: 'Kalê gundê me ___ e.' },
-  { id: 'tembur', ku: 'tembûr', icon: '🪕', cat: MUZ, sentence: 'Çiyager li ___ê dide.' },
+  { id: 'tembur', ku: 'tembûr', icon: '🪕', picture: '/hobi/tembur.webp', cat: MUZ, sentence: 'Çiyager li ___ê dide.' },
   { id: 'gitar', ku: 'gîtar', icon: '🎸', cat: MUZ, alt: ['hez', 'rupel'], sentence: 'Roza li ___ê dide.' },
   { id: 'piyano', ku: 'piyano', icon: '🎹', cat: MUZ, sentence: 'Rojîn li ___yê dide.' },
   { id: 'bilur', ku: 'bilûr', icon: '🪈', cat: MUZ, sentence: 'Şivan li ___ê dixe.' },
