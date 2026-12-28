@@ -2229,9 +2229,9 @@ const BUILTIN_DICTIONARY = [
     meaning_ku: 'Demsala herî germ a salê',
     meaning_tr: 'yaz',
     meaning_en: 'summer',
-    example_sentence: 'Di havînê de hewa germ e.',
+    example_sentence: 'Havînê hewa germ e.',
     meanings_i18n: { KU: 'Demsala herî germ a salê', TR: 'yaz', EN: 'summer' },
-    examples_i18n: { KU: 'Di havînê de hewa germ e.' }
+    examples_i18n: { KU: 'Havînê hewa germ e.' }
   },
   {
     id: 'b-62',
@@ -2240,9 +2240,9 @@ const BUILTIN_DICTIONARY = [
     meaning_ku: 'Demsala weşandina pelan piştî havînê',
     meaning_tr: 'sonbahar',
     meaning_en: 'autumn',
-    example_sentence: 'Di payîzê de pel diweşin.',
+    example_sentence: 'Payîzê pel diweşin.',
     meanings_i18n: { KU: 'Demsala weşandina pelan piştî havînê', TR: 'sonbahar', EN: 'autumn' },
-    examples_i18n: { KU: 'Di payîzê de pel diweşin.' }
+    examples_i18n: { KU: 'Payîzê pel diweşin.' }
   },
   {
     id: 'b-63',
