@@ -100,7 +100,8 @@ const PICTURE = {
   naxwine: '/jiyana/naxwine.webp',
   nabine: '/jiyana/nabine.webp',
   ranabe: '/jiyana/ranabe.webp',
-  barine: '/jiyana/barine.webp'
+  barine: '/jiyana/barine.webp',
+  nani: '/jiyana/nani.webp'
 };
 
 // [id, ku, parts, icon, sentence] — sentence: hevoka tabloyê bi valahî (___).
