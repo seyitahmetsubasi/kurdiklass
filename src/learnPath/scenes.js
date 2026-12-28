@@ -376,14 +376,14 @@ const SCENES = {
     { who: "roza", text: "Îro bîst û yekê Adarê ye. Newroz pîroz be!" },
     { who: "barin", text: "Newroz li te jî pîroz be! Biharê kulîlk vedibin." },
     { who: "ciyager", text: "Adar, Nîsan û Gulan mehên biharê ne." },
-    { who: "roza", text: "Di havînê de em diçin Wanê?" },
+    { who: "roza", text: "Havînê em diçin Wanê?" },
     { who: "barin", text: "Erê, di Tîrmehê de. Havînê hewa germ e." },
     { who: "ciyager", text: "Tebax jî pir germ e!" }
   ],
   "jiyana-12": [
     { who: "barin", text: "Payîzê pel zer dibin. Îro baran dibare." },
     { who: "welat", text: "Îlon, Cotmeh û Mijdar mehên payîzê ne." },
-    { who: "nine", text: "Di zivistanê de hewa sar e. Ez ji we re cilên germ didirûm." },
+    { who: "nine", text: "Zivistanê hewa sar e. Ez ji we re cilên germ didirûm." },
     { who: "barin", text: "Di Rêbendanê de berf dibare?" },
     { who: "welat", text: "Erê, li Semsûrê carinan berf dibare." },
     { who: "nine", text: "Berfanbar, Rêbendan û Sibat mehên zivistanê ne." }

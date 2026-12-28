@@ -2251,9 +2251,9 @@ const BUILTIN_DICTIONARY = [
     meaning_ku: 'Demsala sar û berfîn a salê',
     meaning_tr: 'kış',
     meaning_en: 'winter',
-    example_sentence: 'Di zivistanê de berf dibare.',
+    example_sentence: 'Zivistanê berf dibare.',
     meanings_i18n: { KU: 'Demsala sar û berfîn a salê', TR: 'kış', EN: 'winter' },
-    examples_i18n: { KU: 'Di zivistanê de berf dibare.' }
+    examples_i18n: { KU: 'Zivistanê berf dibare.' }
   },
   {
     id: 'b-64',
