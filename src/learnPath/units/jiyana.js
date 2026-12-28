@@ -116,7 +116,8 @@ const PICTURE = {
   beyani: '/jiyana/beyani.webp',
   nivro: '/jiyana/nivro.webp',
   berevar: '/jiyana/berevar.webp',
-  evar: '/jiyana/evar.webp'
+  evar: '/jiyana/evar.webp',
+  bihar: '/jiyana/bihar.webp'
 };
 
 // [id, ku, parts, icon, sentence] — sentence: hevoka tabloyê bi valahî (___).
@@ -215,7 +216,7 @@ const W = [
   ['evar', 'êvar', ['ê', 'var'], '🌆', '___ê em şîvê dixwin.'],
   ['sev', 'şev', ['şev'], '🌙', 'Bi ___ stêrk xuya dikin.'],
   // Demsal û navên mehan
-  ['bihar', 'bihar', ['bi', 'har'], '🌸', 'Di ___ê de kulîlk vedibin.'],
+  ['bihar', 'bihar', ['bi', 'har'], '🌸', '___ê kulîlk vedibin.'],
   ['adar', 'Adar', ['A', 'dar'], '🔥', 'Newroz di meha ___ê de ye.'],
   ['nisan', 'Nîsan', ['Nî', 'san'], '🌧️', 'Di meha ___ê de baran zêde dibare.'],
   ['gulan', 'Gulan', ['Gu', 'lan'], '🌹', 'Di meha ___ê de gul vedibin.'],
