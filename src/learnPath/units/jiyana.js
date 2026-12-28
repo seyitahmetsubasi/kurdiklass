@@ -134,7 +134,7 @@ const W = [
   ['radibim', 'radibim', ['ra', 'di', 'bim'], '⏰', 'Ez her sibeh zû ___.'],
   ['diso', 'dişo', ['di', 'şo'], '🚿', 'Barîn serçavên xwe ___.'],
   ['dixwe', 'dixwe', ['di', 'xwe'], '🍳', 'Barîn taştê ___.'],
-  ['vedixwe', 'vedixwe', ['ve', 'di', 'xwe'], '🍵', 'Dapîr her sibeh çayê ___.'],
+  ['vedixwe', 'vedixwe', ['ve', 'di', 'xwe'], '🍵', 'Dapîr her sibehê çayê ___.'],
   ['dicin', 'diçin', ['di', 'çin'], '🛍️', 'Barîn û Rojîn bi hev re ___ sûkê.'],
   ['te', 'tê', ['tê'], '🏠', 'Çiyager êvarê ji zanîngehê ___ malê.'],
   // Tabloyê: "Bavê min li nexweşxaneyê ___." Li gorî karên malbatê yên Seyit Ahmet
