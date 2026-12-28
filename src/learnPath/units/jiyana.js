@@ -65,7 +65,8 @@ const PICTURE = {
   bun: '/jiyana/bun.webp',
   hebun: '/jiyana/hebun.webp',
   kirin: '/jiyana/kirin.webp',
-  cun: '/jiyana/cun.webp'
+  cun: '/jiyana/cun.webp',
+  hatin: '/jiyana/hatin.webp'
 };
 
 // [id, ku, parts, icon, sentence] — sentence: hevoka tabloyê bi valahî (___).
