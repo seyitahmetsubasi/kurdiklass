@@ -28,7 +28,7 @@ const PICTURE = {
   mase: '/karupise/heye.webp',
   pol: '/silavdan/pol-sibe.webp',
   xwendekar: '/silavdan/pol-sibe.webp',
-  dilizin: '/silavdan/hewse-niro.webp',
+  dilizin: '/jiyana/dilizin.webp',
   sibeh: '/silavdan/taste.webp',
   sev: '/silavdan/night.webp',
   // Wêneyên nû (2026-12-27): yên Seyit Ahmet û kartên salnameyê/saetê (bi destê Claude).
