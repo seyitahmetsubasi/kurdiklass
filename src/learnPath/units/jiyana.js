@@ -71,7 +71,8 @@ const PICTURE = {
   xwestin: '/jiyana/xwestin.webp',
   zanin: '/jiyana/zanin.webp',
   xwarin: '/jiyana/xwarin.webp',
-  vexwarin: '/jiyana/vexwarin.webp'
+  vexwarin: '/jiyana/vexwarin.webp',
+  radibim: '/jiyana/radibim.webp'
 };
 
 // [id, ku, parts, icon, sentence] — sentence: hevoka tabloyê bi valahî (___).
