@@ -120,7 +120,8 @@ const PICTURE = {
   bihar: '/jiyana/bihar.webp',
   havin: '/jiyana/havin.webp',
   payiz: '/jiyana/payiz.webp',
-  zivistan: '/jiyana/zivistan.webp'
+  zivistan: '/jiyana/zivistan.webp',
+  adar: '/jiyana/adar.webp'
 };
 
 // [id, ku, parts, icon, sentence] — sentence: hevoka tabloyê bi valahî (___).
