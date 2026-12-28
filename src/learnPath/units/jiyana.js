@@ -87,7 +87,8 @@ const PICTURE = {
   dipeje: '/jiyana/dipeje.webp',
   dikire: '/jiyana/dikire.webp',
   dide: '/jiyana/dide.webp',
-  vedike: '/jiyana/vedike.webp'
+  vedike: '/jiyana/vedike.webp',
+  dimese: '/jiyana/dimese.webp'
 };
 
 // [id, ku, parts, icon, sentence] — sentence: hevoka tabloyê bi valahî (___).
