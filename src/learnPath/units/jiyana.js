@@ -129,7 +129,8 @@ const PICTURE = {
   ilon: '/jiyana/ilon.webp',
   cotmeh: '/jiyana/cotmeh.webp',
   mijdar: '/jiyana/mijdar.webp',
-  dereng: '/jiyana/dereng.webp'
+  dereng: '/jiyana/dereng.webp',
+  zu: '/jiyana/zu.webp'
 };
 
 // [id, ku, parts, icon, sentence] — sentence: hevoka tabloyê bi valahî (___).
