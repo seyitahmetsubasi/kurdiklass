@@ -121,7 +121,8 @@ const PICTURE = {
   havin: '/jiyana/havin.webp',
   payiz: '/jiyana/payiz.webp',
   zivistan: '/jiyana/zivistan.webp',
-  adar: '/jiyana/adar.webp'
+  adar: '/jiyana/adar.webp',
+  nisan: '/jiyana/nisan.webp'
 };
 
 // [id, ku, parts, icon, sentence] — sentence: hevoka tabloyê bi valahî (___).
