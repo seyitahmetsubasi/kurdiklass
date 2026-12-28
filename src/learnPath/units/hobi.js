@@ -34,7 +34,7 @@ const RAW = [
   { id: 'piyano', ku: 'piyano', icon: '🎹', cat: MUZ, sentence: 'Rojîn li ___yê dide.' },
   { id: 'bilur', ku: 'bilûr', icon: '🪈', cat: MUZ, sentence: 'Şivan li ___ê dixe.' },
   { id: 'def', ku: 'def', icon: '🥁', cat: MUZ, sentence: 'Di dawetê de ___ û zirne hene.' },
-  { id: 'konser', ku: 'konser', icon: '🎶', cat: MUZ, sentence: 'Îşev ___a dengbêjan heye.' },
+  { id: 'konser', ku: 'konser', icon: '🎶', picture: '/hobi/konser.webp', cat: MUZ, sentence: 'Îşev ___a dengbêjan heye.' },
   { id: 'govend', ku: 'govend', icon: '🕺', cat: MUZ, sentence: 'Di dawetê de em ___ê digirin.' },
   { id: 'deng', ku: 'deng', icon: '🔊', picture: '/hobi/deng.webp', cat: MUZ, who: 'roza', sentence: '___ê wê pir xweş e.' },
   // Werziş
