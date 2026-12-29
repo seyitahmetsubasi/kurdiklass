@@ -51,7 +51,7 @@ const RAW = [
   { id: 'listikvan', ku: 'lîstikvan', icon: '👟', picture: '/hobi/listikvan.webp', cat: WER, sentence: 'Ew ___ê futbolê ye.' },
   { id: 'mac', ku: 'maç', icon: '🏟️', picture: '/hobi/mac.webp', cat: WER, who: 'ciyager', alt: ['hez', 'dibeze'], sentence: 'Îro ___a me heye.' },
   // Tabloyê: "Çiyager ___ e, her roj werzişê dike." Çiyager xwendekarê bijîşkiyê ye (lîsteya 2026-12-25).
-  { id: 'werzisvan', ku: 'werzişvan', icon: '🏋️', cat: WER, sentence: 'Ew ___ e, her roj werzişê dike.' },
+  { id: 'werzisvan', ku: 'werzişvan', icon: '🏋️', picture: '/hobi/werzisvan.webp', cat: WER, sentence: 'Ew ___ e, her roj werzişê dike.' },
   // Huner
   { id: 'sano', ku: 'şano', icon: '🎭', cat: HUN, sentence: 'Rojîn diçe ___yê.' },
   { id: 'sinema', ku: 'sînema', icon: '🎬', cat: HUN, sentence: 'Kêfa min ji ___yê re tê.' },
