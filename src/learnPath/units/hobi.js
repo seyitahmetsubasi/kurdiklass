@@ -65,7 +65,7 @@ const RAW = [
   // Wêje
   { id: 'helbest', ku: 'helbest', icon: '📜', picture: '/hobi/helbest.webp', cat: WEJ, sentence: 'Mamoste ___ekê dixwîne.' },
   { id: 'helbestvan', ku: 'helbestvan', icon: '✒️', picture: '/hobi/helbestvan.webp', cat: WEJ, sentence: 'Cegerxwîn ___ekî kurd e.' },
-  { id: 'cirok', ku: 'çîrok', icon: '📖', cat: WEJ, tone: 'evening', sentence: 'Dapîr ji me re ___an dibêje.' },
+  { id: 'cirok', ku: 'çîrok', icon: '📖', picture: '/hobi/cirok.webp', cat: WEJ, tone: 'evening', sentence: 'Dapîr ji me re ___an dibêje.' },
   { id: 'roman', ku: 'roman', icon: '📗', cat: WEJ, sentence: 'Roza ___eke kurdî dixwîne.' },
   { id: 'kovar', ku: 'kovar', icon: '📰', cat: WEJ, sentence: 'Bavê min ___ekê dixwîne.' },
   { id: 'pirtukxane', ku: 'pirtûkxane', icon: '📚', cat: WEJ, sentence: 'Ez diçim ___yê.' },
