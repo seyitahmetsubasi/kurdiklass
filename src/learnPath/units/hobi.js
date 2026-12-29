@@ -43,7 +43,7 @@ const RAW = [
   { id: 'voleybol', ku: 'voleybol', icon: '🏐', picture: '/hobi/voleybol.webp', cat: WER, sentence: 'Rojîn bi hevalên xwe re ___ê dilîze.' },
   // Tabloyê: "Barîn her yekşem ___ê dilîze." Di diyalogê de Barîn dibêje ku ji werzişê
   // zêde hez nake; lewma birayê wê Welat.
-  { id: 'tenis', ku: 'tenîs', icon: '🎾', cat: WER, sentence: 'Welat her yekşem ___ê dilîze.' },
+  { id: 'tenis', ku: 'tenîs', icon: '🎾', picture: '/hobi/tenis.webp', cat: WER, sentence: 'Welat her yekşem ___ê dilîze.' },
   { id: 'avjeni', ku: 'avjenî', icon: '🏊', cat: WER, sentence: 'Roza hefteyê carekê ___yê dike.' },
   { id: 'dibeze', ku: 'dibeze', icon: '🏃', cat: WER, tone: 'morning', sentence: 'Çiyager her sibeh li parkê ___.' },
   { id: 'ducerxe', ku: 'duçerxe', icon: '🚲', cat: WER, sentence: 'Roza bi ___yê diçe kar.' },
