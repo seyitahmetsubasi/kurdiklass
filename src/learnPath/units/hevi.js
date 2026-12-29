@@ -38,7 +38,7 @@ const RAW = [
   { id: 'guhdari', ku: 'guhdarî bike', icon: '👂', cat: FER, who: 'ciyager', asker: 'barin', picture: '/hevnasin/mamoste.webp', alt: ['bigire', 'dixwazim'], sentence: 'Li mamosteyê ___!' },
   { id: 'bide', ku: 'bide', icon: '🖊️', picture: '/hevi/bide.webp', cat: FER, alt: ['veke', 'nexwe'], sentence: 'Pênûsa xwe ___ min.' },
   { id: 'bine', ku: 'bîne', icon: '🥛', picture: '/hevi/bine.webp', cat: FER, alt: ['veke', 'rabe'], sentence: 'Avê ji min re ___.' },
-  { id: 'biso', ku: 'bişo', icon: '🍽️', cat: FER, alt: ['binivise', 'dikari'], sentence: 'Firaqan ___.' },
+  { id: 'biso', ku: 'bişo', icon: '🍽️', picture: '/hevi/biso.webp', cat: FER, alt: ['binivise', 'dikari'], sentence: 'Firaqan ___.' },
   { id: 'bisekine', ku: 'bisekine', icon: '🛑', cat: FER, alt: ['naxwazim', 'dizanin'], sentence: 'Li vir ___!' },
   { id: 'bixwinin', ku: 'bixwînin', icon: '📚', cat: FER, alt: ['bixwine', 'nizanim'], sentence: 'Hevalino, pirtûkên xwe ___.' },
   // Ferman (neyînî)
