@@ -44,7 +44,7 @@ const RAW = [
   // Ferman (neyînî)
   { id: 'neke', ku: 'neke', icon: '🤫', picture: '/hevi/neke.webp', cat: NEY, alt: ['nece', 'dixwazim'], sentence: 'Li polê deng ___!' },
   { id: 'nece', ku: 'neçe', icon: '🌃', picture: '/hevi/nece.webp', cat: NEY, tone: 'night', alt: ['neke', 'nexwe'], sentence: 'Bi şev bi tenê ___ derve!' },
-  { id: 'nexwe', ku: 'nexwe', icon: '🍬', cat: NEY, alt: ['nece', 'negiri'], sentence: 'Şîranîyê zêde ___!' },
+  { id: 'nexwe', ku: 'nexwe', icon: '🍬', picture: '/hevi/nexwe.webp', cat: NEY, alt: ['nece', 'negiri'], sentence: 'Şîranîyê zêde ___!' },
   { id: 'neaveje', ku: 'neavêje', icon: '🗑️', cat: NEY, alt: ['nexwe', 'negiri'], sentence: 'Çopê ___ erdê!' },
   { id: 'negiri', ku: 'negirî', icon: '🤗', cat: NEY, alt: ['nexwe', 'neaveje'], sentence: '___, her tişt baş e.' },
   // Daxwaz
