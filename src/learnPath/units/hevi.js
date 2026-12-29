@@ -42,7 +42,7 @@ const RAW = [
   { id: 'bisekine', ku: 'bisekine', icon: '🛑', picture: '/hevi/bisekine.webp', cat: FER, alt: ['naxwazim', 'dizanin'], sentence: 'Li vir ___!' },
   { id: 'bixwinin', ku: 'bixwînin', icon: '📚', picture: '/hevi/bixwinin.webp', cat: FER, who: 'barin', alt: ['bixwine', 'nizanim'], sentence: 'Hevalino, pirtûkên xwe ___.' },
   // Ferman (neyînî)
-  { id: 'neke', ku: 'neke', icon: '🤫', cat: NEY, alt: ['nece', 'dixwazim'], sentence: 'Li polê deng ___!' },
+  { id: 'neke', ku: 'neke', icon: '🤫', picture: '/hevi/neke.webp', cat: NEY, alt: ['nece', 'dixwazim'], sentence: 'Li polê deng ___!' },
   { id: 'nece', ku: 'neçe', icon: '🌃', cat: NEY, tone: 'night', alt: ['neke', 'nexwe'], sentence: 'Bi şev bi tenê ___ derve!' },
   { id: 'nexwe', ku: 'nexwe', icon: '🍬', cat: NEY, alt: ['nece', 'negiri'], sentence: 'Şîranîyê zêde ___!' },
   { id: 'neaveje', ku: 'neavêje', icon: '🗑️', cat: NEY, alt: ['nexwe', 'negiri'], sentence: 'Çopê ___ erdê!' },
