@@ -46,7 +46,7 @@ const RAW = [
   { id: 'nece', ku: 'neçe', icon: '🌃', picture: '/hevi/nece.webp', cat: NEY, tone: 'night', alt: ['neke', 'nexwe'], sentence: 'Bi şev bi tenê ___ derve!' },
   { id: 'nexwe', ku: 'nexwe', icon: '🍬', picture: '/hevi/nexwe.webp', cat: NEY, alt: ['nece', 'negiri'], sentence: 'Şîranîyê zêde ___!' },
   { id: 'neaveje', ku: 'neavêje', icon: '🗑️', picture: '/hevi/neaveje.webp', cat: NEY, alt: ['nexwe', 'negiri'], sentence: 'Çopê ___ erdê!' },
-  { id: 'negiri', ku: 'negirî', icon: '🤗', cat: NEY, alt: ['nexwe', 'neaveje'], sentence: '___, her tişt baş e.' },
+  { id: 'negiri', ku: 'negirî', icon: '🤗', picture: '/hevi/negiri.webp', cat: NEY, alt: ['nexwe', 'neaveje'], sentence: '___, her tişt baş e.' },
   // Daxwaz
   // Barîn û Çiyager xwendekarên bijîşkiyê ne (lîsteya 2026-12-25), lewma ev hevok ji devê Rojînê ye.
   { id: 'dixwazim', ku: 'dixwazim', icon: '🎓', cat: DAX, who: 'rojin', alt: ['dixwaze', 'dizanin'], sentence: 'Ez ___ li zanîngehê bixwînim.' },
