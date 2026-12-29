@@ -27,7 +27,7 @@ const RAW = [
   // Ferman
   { id: 'rune', ku: 'rûne', icon: '🪑', picture: '/hevi/rune.webp', cat: FER, alt: ['dixwaze', 'dizanin'], sentence: 'Barîn, li vir ___.' },
   { id: 'runin', ku: 'rûnin', icon: '🧑‍🏫', cat: FER, who: 'ogretmen', asker: 'barin', picture: '/silavdan/pol-sibe.webp', alt: ['rune', 'dixwazim'], sentence: 'Zarokno, ___!' },
-  { id: 'rabe', ku: 'rabe', icon: '⏰', cat: FER, tone: 'morning', alt: ['nizanim', 'bixwinin'], sentence: '___, dem dereng e!' },
+  { id: 'rabe', ku: 'rabe', icon: '⏰', picture: '/hevi/rabe.webp', cat: FER, tone: 'morning', alt: ['nizanim', 'bixwinin'], sentence: '___, dem dereng e!' },
   { id: 'were', ku: 'were', icon: '👋', cat: FER, alt: ['dixwaze', 'nikare'], sentence: 'Rojîn, ___ vir!' },
   { id: 'here', ku: 'here', icon: '🏪', cat: FER, alt: ['runin', 'dizanin'], sentence: 'Ji kerema xwe ___ dikanê.' },
   { id: 'bigire', ku: 'bigire', icon: '🚪', cat: FER, alt: ['dikarim', 'bixwine'], sentence: 'Ji kerema xwe derî ___.' },
