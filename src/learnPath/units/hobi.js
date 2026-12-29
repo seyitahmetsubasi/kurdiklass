@@ -58,7 +58,7 @@ const RAW = [
   { id: 'film', ku: 'fîlm', icon: '🎞️', picture: '/hobi/film.webp', cat: HUN, tone: 'evening', sentence: 'Em îşev ___ekî temaşe dikin.' },
   { id: 'wene', ku: 'wêne', icon: '🖼️', picture: '/hobi/wene.webp', cat: HUN, sentence: 'Barîn ___yekî xweşik xêz dike.' },
   // Tabloyê: "Barîn ___eke jêhatî ye." Barîn bijîşk e (lîsteya malbatê).
-  { id: 'wenesaz', ku: 'wênesaz', icon: '🎨', cat: HUN, sentence: 'Ew ___eke jêhatî ye.' },
+  { id: 'wenesaz', ku: 'wênesaz', icon: '🎨', picture: '/hobi/wenesaz.webp', cat: HUN, sentence: 'Ew ___eke jêhatî ye.' },
   { id: 'muze', ku: 'muze', icon: '🏛️', picture: '/hobi/muze.webp', cat: HUN, sentence: 'Em roja şemîyê diçin ___yê.' },
   { id: 'pesangeh', ku: 'pêşangeh', icon: '🧑‍🎨', picture: '/hobi/pesangeh.webp', cat: HUN, sentence: 'Îro ___eke wêneyan heye.' },
   { id: 'dans', ku: 'dans', icon: '🩰', picture: '/hobi/dans.webp', cat: HUN, sentence: 'Roza ji ___ê hez dike.' },
