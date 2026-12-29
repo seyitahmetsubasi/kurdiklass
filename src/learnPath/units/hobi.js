@@ -81,7 +81,7 @@ const RAW = [
   { id: 'u', ku: 'û', icon: '🤝', picture: '/hobi/u.webp', who: 'ciyager', asker: 'delal', cat: GIH, confuse: ['an', 'herwiha'], sentence: 'Barîn ___ Rojîn xwişk in.' },
   { id: 'an', ku: 'an', icon: '❓', picture: '/hobi/an.webp', cat: GIH, confuse: ['u'], sentence: 'Tu çayê ___ qehweyê dixwazî?' },
   { id: 'le', ku: 'lê', icon: '⏳', picture: '/hobi/le.webp', cat: GIH, confuse: ['lebele'], sentence: 'Ez dixwazim biçim, ___ wexta min tune ye.' },
-  { id: 'lebele', ku: 'lê belê', icon: '⚖️', cat: GIH, who: 'ciyager', confuse: ['le'], sentence: 'Ez ji futbolê hez dikim, ___ ez ji basketbolê hez nakim.' },
+  { id: 'lebele', ku: 'lê belê', icon: '⚖️', picture: '/hobi/lebele.webp', cat: GIH, who: 'ciyager', confuse: ['le'], sentence: 'Ez ji futbolê hez dikim, ___ ez ji basketbolê hez nakim.' },
   { id: 'jiberku', ku: 'ji ber ku', icon: '📝', cat: GIH, sentence: 'Çiyager îro naçe sînemayê, ___ ezmûna wî heye.' },
   { id: 'herwiha', ku: 'her wiha', icon: '➕', cat: GIH, confuse: ['u'], sentence: 'Avesta stranan dibêje, ___ li gîtarê jî dide.' },
   { id: 'lewmaji', ku: 'lewma jî', icon: '➡️', asker: 'ciyager', cat: GIH, confuse: ['jiberveyeke'], sentence: 'Rojîn ji xwendinê pir hez dike, ___ gelek pirtûkan dixwîne.' },
