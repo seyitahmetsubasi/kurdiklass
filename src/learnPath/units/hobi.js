@@ -47,7 +47,7 @@ const RAW = [
   { id: 'avjeni', ku: 'avjenî', icon: '🏊', cat: WER, sentence: 'Roza hefteyê carekê ___yê dike.' },
   { id: 'dibeze', ku: 'dibeze', icon: '🏃', cat: WER, tone: 'morning', sentence: 'Çiyager her sibeh li parkê ___.' },
   { id: 'ducerxe', ku: 'duçerxe', icon: '🚲', cat: WER, sentence: 'Roza bi ___yê diçe kar.' },
-  { id: 'gog', ku: 'gog', icon: '🥎', cat: WER, sentence: '___ê bavêje min!' },
+  { id: 'gog', ku: 'gog', icon: '🥎', picture: '/hobi/gog.webp', cat: WER, sentence: '___ê biavêje min.' },
   { id: 'listikvan', ku: 'lîstikvan', icon: '👟', cat: WER, sentence: 'Ew ___ê futbolê ye.' },
   { id: 'mac', ku: 'maç', icon: '🏟️', cat: WER, who: 'ciyager', alt: ['hez', 'dibeze'], sentence: 'Îro ___a me heye.' },
   // Tabloyê: "Çiyager ___ e, her roj werzişê dike." Çiyager xwendekarê bijîşkiyê ye (lîsteya 2026-12-25).
