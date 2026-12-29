@@ -36,7 +36,7 @@ const RAW = [
   { id: 'binivise', ku: 'binivîse', icon: '✍️', picture: '/hevi/binivise.webp', cat: FER, alt: ['runin', 'naxwazim'], sentence: 'Hevokê li ser texteyî ___.' },
   { id: 'binere', ku: 'binêre', icon: '👀', cat: FER, picture: '/hevnasin/kurs.webp', alt: ['bigire', 'dizane'], sentence: 'Li texteyî ___.' },
   { id: 'guhdari', ku: 'guhdarî bike', icon: '👂', cat: FER, who: 'ciyager', asker: 'barin', picture: '/hevnasin/mamoste.webp', alt: ['bigire', 'dixwazim'], sentence: 'Li mamosteyê ___!' },
-  { id: 'bide', ku: 'bide', icon: '🖊️', cat: FER, alt: ['veke', 'nexwe'], sentence: 'Pênûsa xwe ___ min.' },
+  { id: 'bide', ku: 'bide', icon: '🖊️', picture: '/hevi/bide.webp', cat: FER, alt: ['veke', 'nexwe'], sentence: 'Pênûsa xwe ___ min.' },
   { id: 'bine', ku: 'bîne', icon: '🥛', cat: FER, alt: ['veke', 'rabe'], sentence: 'Avê ji min re ___.' },
   { id: 'biso', ku: 'bişo', icon: '🍽️', cat: FER, alt: ['binivise', 'dikari'], sentence: 'Firaqan ___.' },
   { id: 'bisekine', ku: 'bisekine', icon: '🛑', cat: FER, alt: ['naxwazim', 'dizanin'], sentence: 'Li vir ___!' },
