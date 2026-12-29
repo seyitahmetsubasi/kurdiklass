@@ -61,7 +61,7 @@ const RAW = [
   { id: 'wenesaz', ku: 'wênesaz', icon: '🎨', cat: HUN, sentence: 'Ew ___eke jêhatî ye.' },
   { id: 'muze', ku: 'muze', icon: '🏛️', picture: '/hobi/muze.webp', cat: HUN, sentence: 'Em roja şemîyê diçin ___yê.' },
   { id: 'pesangeh', ku: 'pêşangeh', icon: '🧑‍🎨', picture: '/hobi/pesangeh.webp', cat: HUN, sentence: 'Îro ___eke wêneyan heye.' },
-  { id: 'dans', ku: 'dans', icon: '🩰', cat: HUN, sentence: 'Roza ji ___ê hez dike.' },
+  { id: 'dans', ku: 'dans', icon: '🩰', picture: '/hobi/dans.webp', cat: HUN, sentence: 'Roza ji ___ê hez dike.' },
   // Wêje
   { id: 'helbest', ku: 'helbest', icon: '📜', cat: WEJ, picture: '/hevnasin/mamoste.webp', sentence: 'Mamoste ___ekê dixwîne.' },
   { id: 'helbestvan', ku: 'helbestvan', icon: '✒️', cat: WEJ, sentence: 'Cegerxwîn ___ekî kurd e.' },
