@@ -125,7 +125,7 @@ const lessons = [
     icon: '🎬',
     exercises: K.storyLessons({
       lines: STORY,
-      scene: { icon: '🌳', picture: '/silavdan/park-niro.webp', tone: 'day' },
+      scene: { icon: '🌳', picture: '/hobi/park.webp', tone: 'day' },
       at: [0, 2, 5, 7],
       orders: [
         { type: 'order', word: 'hez', text: 'Ez ji werzişê pir hez dikim.', t: 'd3b', extra: ['nakim', 'stranan'] },
