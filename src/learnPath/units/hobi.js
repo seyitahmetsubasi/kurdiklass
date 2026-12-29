@@ -46,7 +46,7 @@ const RAW = [
   { id: 'tenis', ku: 'tenîs', icon: '🎾', picture: '/hobi/tenis.webp', cat: WER, sentence: 'Welat her yekşem ___ê dilîze.' },
   { id: 'avjeni', ku: 'avjenî', icon: '🏊', picture: '/hobi/avjeni.webp', cat: WER, sentence: 'Roza hefteyê carekê ___yê dike.' },
   { id: 'dibeze', ku: 'dibeze', icon: '🏃', picture: '/hobi/dibeze.webp', cat: WER, tone: 'morning', sentence: 'Çiyager her sibeh li parkê ___.' },
-  { id: 'ducerxe', ku: 'duçerxe', icon: '🚲', cat: WER, sentence: 'Roza bi ___yê diçe kar.' },
+  { id: 'ducerxe', ku: 'duçerxe', icon: '🚲', picture: '/hobi/ducerxe.webp', cat: WER, sentence: 'Roza bi ___yê diçe kar.' },
   { id: 'gog', ku: 'gog', icon: '🥎', picture: '/hobi/gog.webp', cat: WER, sentence: '___ê biavêje min.' },
   { id: 'listikvan', ku: 'lîstikvan', icon: '👟', cat: WER, sentence: 'Ew ___ê futbolê ye.' },
   { id: 'mac', ku: 'maç', icon: '🏟️', picture: '/hobi/mac.webp', cat: WER, who: 'ciyager', alt: ['hez', 'dibeze'], sentence: 'Îro ___a me heye.' },
