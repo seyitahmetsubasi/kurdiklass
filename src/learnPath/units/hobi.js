@@ -32,7 +32,7 @@ const RAW = [
   { id: 'tembur', ku: 'tembûr', icon: '🪕', picture: '/hobi/tembur.webp', cat: MUZ, sentence: 'Çiyager li ___ê dide.' },
   { id: 'gitar', ku: 'gîtar', icon: '🎸', picture: '/hobi/gitar.webp', cat: MUZ, alt: ['hez', 'rupel'], sentence: 'Roza li ___ê dide.' },
   { id: 'piyano', ku: 'piyano', icon: '🎹', picture: '/hobi/piyano.webp', cat: MUZ, sentence: 'Rojîn li ___yê dide.' },
-  { id: 'bilur', ku: 'bilûr', icon: '🪈', cat: MUZ, sentence: 'Şivan li ___ê dixe.' },
+  { id: 'bilur', ku: 'bilûr', icon: '🪈', picture: '/hobi/bilur.webp', cat: MUZ, sentence: 'Şivan li ___ê dixe.' },
   { id: 'def', ku: 'def', icon: '🥁', cat: MUZ, sentence: 'Di dawetê de ___ û zirne hene.' },
   { id: 'konser', ku: 'konser', icon: '🎶', picture: '/hobi/konser.webp', cat: MUZ, sentence: 'Îşev ___a dengbêjan heye.' },
   { id: 'govend', ku: 'govend', icon: '🕺', picture: '/hobi/govend.webp', cat: MUZ, sentence: 'Di dawetê de em ___ê digirin.' },
