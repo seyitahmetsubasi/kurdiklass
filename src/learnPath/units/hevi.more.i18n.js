@@ -33,7 +33,7 @@ const MORE_I18N = {
    "Nein, er soll das Buch nicht öffnen, er schreibt."
   ],
   "bixwine": [
-   "Soll Çiyager auch das Gedicht lesen?",
+   "Soll Çiyager auch den Text lesen?",
    "Nein, er soll nicht lesen, sein Hals tut weh."
   ],
   "binivise": [
@@ -271,7 +271,7 @@ const MORE_I18N = {
    "Non, il ne doit pas ouvrir le livre, il écrit."
   ],
   "bixwine": [
-   "Çiyager doit lire le poème aussi ?",
+   "Çiyager doit lire le texte aussi ?",
    "Non, il ne doit pas lire, il a mal à la gorge."
   ],
   "binivise": [
@@ -509,7 +509,7 @@ const MORE_I18N = {
    "No, non deve aprire il libro, sta scrivendo."
   ],
   "bixwine": [
-   "Anche Çiyager deve leggere la poesia?",
+   "Anche Çiyager deve leggere il testo?",
    "No, non deve leggere, gli fa male la gola."
   ],
   "binivise": [
@@ -747,7 +747,7 @@ const MORE_I18N = {
    "لا، لا ينبغي أن يفتح الكتاب، إنه يكتب."
   ],
   "bixwine": [
-   "هل يقرأ چياگر القصيدة أيضًا؟",
+   "هل يقرأ چياگر النص أيضًا؟",
    "لا، لا ينبغي أن يقرأ، حلقه يؤلمه."
   ],
   "binivise": [
@@ -985,7 +985,7 @@ const MORE_I18N = {
    "نه، کتاب را باز نکند، دارد می‌نویسد."
   ],
   "bixwine": [
-   "چیاگر هم شعر را بخواند؟",
+   "چیاگر هم متن را بخواند؟",
    "نه، نخواند، گلویش درد می‌کند."
   ],
   "binivise": [
@@ -1223,7 +1223,7 @@ const MORE_I18N = {
    "نا، با کتێبەکە نەکاتەوە، ئەو دەنووسێت."
   ],
   "bixwine": [
-   "با چیاگەریش شیعرەکە بخوێنێتەوە؟",
+   "با چیاگەریش نووسینەکە بخوێنێتەوە؟",
    "نا، با نەیخوێنێتەوە، گەرووی دێشێت."
   ],
   "binivise": [
@@ -1461,7 +1461,7 @@ const MORE_I18N = {
    "Nê, wa o kitabî amekero, o nuseno."
   ],
   "bixwine": [
-   "Wa Çiyager zî şîîr biwano?",
+   "Wa Çiyager zî nuşteyî biwano?",
    "Nê, wa o mewano, qirika ey dejena."
   ],
   "binivise": [

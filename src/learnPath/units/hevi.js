@@ -32,7 +32,7 @@ const RAW = [
   { id: 'here', ku: 'here', icon: '🏪', cat: FER, alt: ['runin', 'dizanin'], sentence: 'Ji kerema xwe ___ dikanê.' },
   { id: 'bigire', ku: 'bigire', icon: '🚪', cat: FER, alt: ['dikarim', 'bixwine'], sentence: 'Ji kerema xwe derî ___.' },
   { id: 'veke', ku: 'veke', icon: '📖', cat: FER, who: 'ogretmen', asker: 'barin', alt: ['dixwaze', 'runin'], sentence: 'Pirtûka xwe ___.' },
-  { id: 'bixwine', ku: 'bixwîne', icon: '📜', cat: FER, who: 'ogretmen', asker: 'barin', alt: ['binere', 'neaveje'], sentence: 'Helbestê bi dengekî bilind ___.' },
+  { id: 'bixwine', ku: 'bixwîne', icon: '📜', cat: FER, who: 'ogretmen', asker: 'barin', alt: ['binere', 'neaveje'], sentence: 'Nivîsê bi dengekî bilind ___.' },
   { id: 'binivise', ku: 'binivîse', icon: '✍️', cat: FER, alt: ['runin', 'naxwazim'], sentence: 'Hevokê li ser texteyî ___.' },
   { id: 'binere', ku: 'binêre', icon: '👀', cat: FER, picture: '/hevnasin/kurs.webp', alt: ['bigire', 'dizane'], sentence: 'Li texteyî ___.' },
   { id: 'guhdari', ku: 'guhdarî bike', icon: '👂', cat: FER, who: 'ciyager', asker: 'barin', picture: '/hevnasin/mamoste.webp', alt: ['bigire', 'dixwazim'], sentence: 'Li mamosteyê ___!' },
@@ -75,7 +75,7 @@ const RAW = [
   { id: 'werin', ku: 'werin', icon: '👫', cat: PES, alt: ['were', 'bigire'], sentence: 'Bila hemû heval ___.' },
   { id: 'bine2', ku: 'bîne', icon: '🪕', cat: PES, alt: ['bixwim', 'here'], sentence: 'Bila Çiyager tembûra xwe ___.' },
   // Zanîn (zanîn, karîn)
-  { id: 'dizane', ku: 'dizane', icon: '🪕', cat: ZAN, alt: ['dizani', 'dizanin'], sentence: 'Çiyager ___ li tembûrê bide.' },
+  { id: 'dizane', ku: 'dizane', icon: '🪕', picture: '/hobi/tembur.webp', cat: ZAN, alt: ['dizani', 'dizanin'], sentence: 'Çiyager ___ li tembûrê bide.' },
   { id: 'dizani', ku: 'dizanî', icon: '📓', cat: ZAN, alt: ['dizane', 'dikarim'], sentence: 'Tu ___ bi îspanyolî binivîsî?' },
   { id: 'nizanim', ku: 'nizanim', icon: '🏊', asker: 'ciyager', cat: ZAN, alt: ['nikare', 'dizane'], sentence: 'Ez ___ avjenîyê bikim.' },
   { id: 'dizanin', ku: 'dizanin', icon: '🔢', cat: ZAN, alt: ['dikarim', 'nizanim'], sentence: 'Zarok ___ heta dehan bijmêrin.' },
