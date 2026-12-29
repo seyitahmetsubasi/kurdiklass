@@ -85,7 +85,7 @@ const RAW = [
   { id: 'jiberku', ku: 'ji ber ku', icon: '📝', picture: '/hobi/jiberku.webp', cat: GIH, sentence: 'Çiyager îro naçe sînemayê, ___ ezmûna wî heye.' },
   { id: 'herwiha', ku: 'her wiha', icon: '➕', picture: '/hobi/herwiha.webp', cat: GIH, confuse: ['u'], sentence: 'Avesta stranan dibêje, ___ li gîtarê jî dide.' },
   { id: 'lewmaji', ku: 'lewma jî', icon: '➡️', picture: '/hobi/lewmaji.webp', asker: 'ciyager', cat: GIH, confuse: ['jiberveyeke'], sentence: 'Rojîn ji xwendinê pir hez dike, ___ gelek pirtûkan dixwîne.' },
-  { id: 'jiberveyeke', ku: 'ji ber vê yekê', icon: '🌧️', cat: GIH, confuse: ['lewmaji'], sentence: 'Baran dibare, ___ em naçin parkê.' }
+  { id: 'jiberveyeke', ku: 'ji ber vê yekê', icon: '🌧️', picture: '/hobi/jiberveyeke.webp', cat: GIH, confuse: ['lewmaji'], sentence: 'Baran dibare, ___ em naçin parkê.' }
 ];
 
 const K = makeKit(RAW);
