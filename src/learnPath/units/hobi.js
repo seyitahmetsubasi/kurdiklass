@@ -56,7 +56,7 @@ const RAW = [
   { id: 'sano', ku: 'şano', icon: '🎭', picture: '/hobi/sano.webp', cat: HUN, sentence: 'Rojîn diçe ___yê.' },
   { id: 'sinema', ku: 'sînema', icon: '🎬', picture: '/hobi/sinema.webp', cat: HUN, sentence: 'Kêfa min ji ___yê re tê.' },
   { id: 'film', ku: 'fîlm', icon: '🎞️', picture: '/hobi/film.webp', cat: HUN, tone: 'evening', sentence: 'Em îşev ___ekî temaşe dikin.' },
-  { id: 'wene', ku: 'wêne', icon: '🖼️', cat: HUN, sentence: 'Barîn ___yekî xweşik dikişîne.' },
+  { id: 'wene', ku: 'wêne', icon: '🖼️', picture: '/hobi/wene.webp', cat: HUN, sentence: 'Barîn ___yekî xweşik xêz dike.' },
   // Tabloyê: "Barîn ___eke jêhatî ye." Barîn bijîşk e (lîsteya malbatê).
   { id: 'wenesaz', ku: 'wênesaz', icon: '🎨', cat: HUN, sentence: 'Ew ___eke jêhatî ye.' },
   { id: 'muze', ku: 'muze', icon: '🏛️', picture: '/hobi/muze.webp', cat: HUN, sentence: 'Em roja şemîyê diçin ___yê.' },
