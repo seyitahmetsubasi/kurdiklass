@@ -68,7 +68,7 @@ const RAW = [
   { id: 'cirok', ku: 'çîrok', icon: '📖', picture: '/hobi/cirok.webp', cat: WEJ, tone: 'evening', sentence: 'Dapîr ji me re ___an dibêje.' },
   { id: 'roman', ku: 'roman', icon: '📗', picture: '/hobi/roman.webp', cat: WEJ, sentence: 'Roza ___ê dixwîne.' },
   { id: 'kovar', ku: 'kovar', icon: '📰', picture: '/hobi/kovar.webp', cat: WEJ, sentence: 'Bavê min ___ekê dixwîne.' },
-  { id: 'pirtukxane', ku: 'pirtûkxane', icon: '📚', cat: WEJ, sentence: 'Ez diçim ___yê.' },
+  { id: 'pirtukxane', ku: 'pirtûkxane', icon: '📚', picture: '/hobi/pirtukxane.webp', cat: WEJ, sentence: 'Ez diçim ___yê.' },
   { id: 'rupel', ku: 'rûpel', icon: '📄', cat: WEJ, sentence: 'Ev pirtûk sed ___ e.' },
   // Hez kirin
   { id: 'hez', ku: 'hez', icon: '🎧', cat: HEZ, sentence: 'Ez ji muzîkê ___ dikim.' },
