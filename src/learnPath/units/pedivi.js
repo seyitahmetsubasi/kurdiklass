@@ -29,7 +29,7 @@ const RAW = [
   { id: 'sev', ku: 'sêv', icon: '🍎', cat: XW, picture: '/pedivi/sev.webp', sentence: 'Kîloya ___an bi çiqasî ye?' },
   { id: 'hirmi', ku: 'hirmî', icon: '🍐', picture: '/pedivi/hirmi.webp', cat: XW, sentence: '___ zer û şîrîn e.' },
   { id: 'tiri', ku: 'tirî', icon: '🍇', picture: '/pedivi/tiri.webp', cat: XW, sentence: 'Ez kîloyek ___ dikirim.' },
-  { id: 'muz', ku: 'mûz', icon: '🍌', cat: XW, alt: ['heri', 'ciqas'], sentence: '___ zer in.' },
+  { id: 'muz', ku: 'mûz', icon: '🍌', picture: '/pedivi/muz.webp', cat: XW, alt: ['heri', 'ciqas'], sentence: '___ zer in.' },
   { id: 'porteqal', ku: 'porteqal', icon: '🍊', cat: XW, sentence: 'Ez ava ___ê vedixwim.' },
   { id: 'hinar', ku: 'hinar', icon: '🔴', cat: XW, sentence: 'Dendikên ___ê sor in.' },
   { id: 'xox', ku: 'xox', icon: '🍑', cat: XW, sentence: '___ nerm û şîrîn e.' },
