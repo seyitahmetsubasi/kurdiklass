@@ -40,7 +40,7 @@ const RAW = [
   { id: 'kartol', ku: 'kartol', icon: '🥔', picture: '/pedivi/kartol.webp', cat: XW, sentence: 'Divê em du kîlo ___ jî bikirin.' },
   { id: 'firingi', ku: 'firingî', icon: '🍅', picture: '/pedivi/firingi.webp', cat: XW, sentence: 'Ez ji ___yan seleteyê çêdikim.' },
   { id: 'xiyar', ku: 'xiyar', icon: '🥒', picture: '/pedivi/xiyar.webp', cat: XW, alt: ['ciqas', 'heri'], sentence: '___ kesk e.' },
-  { id: 'pivaz', ku: 'pîvaz', icon: '🧅', cat: XW, alt: ['pere', 'erzan'], sentence: '___ çavên min diêşîne.' },
+  { id: 'pivaz', ku: 'pîvaz', icon: '🧅', picture: '/pedivi/pivaz.webp', cat: XW, alt: ['pere', 'erzan'], sentence: '___ çavên min diêşîne.' },
   { id: 'sir', ku: 'sîr', icon: '🧄', cat: XW, alt: ['ciqas', 'germtir'], sentence: '___ spî ye.' },
   { id: 'gizer', ku: 'gizêr', icon: '🥕', cat: XW, sentence: 'Kîvroşk ___an dixwe.' },
   { id: 'isot', ku: 'îsot', icon: '🌶️', cat: XW, sentence: 'Ev ___ pir tûj e.' },
