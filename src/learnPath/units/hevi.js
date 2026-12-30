@@ -53,7 +53,7 @@ const RAW = [
   // Tabloyê: "Rojîn ___ bibe stranbêj." Li gorî lîsteya malbatê stranbêj Roza ye (Rojîn karker e):
   // Roza stranbêj e û dixwaze bibe stranbêjeke navdar.
   { id: 'dixwaze', ku: 'dixwaze', icon: '🖋️', picture: '/hevi/dixwaze.webp', cat: DAX, alt: ['dixwazim', 'dizani'], sentence: 'Roza ___ bibe nivîskareke navdar.' },
-  { id: 'naxwazim', ku: 'naxwazim', icon: '🛋️', cat: DAX, alt: ['dixwaze', 'nikarin'], sentence: 'Ez ___ îro bixebitim.' },
+  { id: 'naxwazim', ku: 'naxwazim', icon: '🛋️', picture: '/hevi/naxwazim.webp', cat: DAX, alt: ['dixwaze', 'nikarin'], sentence: 'Ez ___ îro bixebitim.' },
   { id: 'bice', ku: 'biçe', icon: '🌳', cat: DAX, alt: ['here', 'bixwini'], sentence: 'Rojîn dixwaze ___ parkê.' },
   { id: 'bixwini', ku: 'bixwînî', icon: '📚', cat: DAX, alt: ['bixwim', 'bimine'], sentence: 'Tu dixwazî kîjan pirtûkê ___?' },
   { id: 'bibinim', ku: 'bibînim', icon: '👵', cat: DAX, who: 'barin', alt: ['bixwini', 'bice'], sentence: 'Ez dixwazim Dapîrê ___.' },
