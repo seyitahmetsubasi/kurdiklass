@@ -62,7 +62,7 @@ const RAW = [
   { id: 'biha2', ku: 'biha', icon: '🏷️', picture: '/pedivi/biha2.webp', cat: KIR, alt: ['liste', 'sobe'], sentence: '___yê vê sêvê çiqas e?' },
   { id: 'pere', ku: 'pere', icon: '🪙', picture: '/pedivi/pere.webp', cat: KIR, sentence: '___yê min têr nake.' },
   { id: 'firoskar', ku: 'firoşkar', icon: '🧑‍🌾', cat: KIR, picture: '/pedivi/firoskar.webp', sentence: '___ sêvan difiroşe.' },
-  { id: 'panot', ku: 'panot', icon: '💵', cat: KIR, who: 'firoskar', asker: 'barin', alt: ['sor', 'heri'], sentence: 'Bi deh ___an e.' },
+  { id: 'panot', ku: 'panot', icon: '💵', picture: '/pedivi/panot.webp', cat: KIR, who: 'firoskar', asker: 'barin', alt: ['sor', 'heri'], sentence: 'Bi deh ___an e.' },
   { id: 'kiloyek', ku: 'kîloyek', icon: '⚖️', cat: KIR, who: 'barin', asker: 'firoskar', alt: ['ciqas', 'erzan'], sentence: '___ sêv bide min.' },
   { id: 'ciqas', ku: 'çiqas', icon: '❓', cat: KIR, alt: ['dikirim', 'difirose'], sentence: 'Ev ___ e?' },
   { id: 'dikirim', ku: 'dikirim', icon: '🛍️', cat: KIR, who: 'barin', alt: ['difirose', 'kiloyek'], sentence: 'Ez ji sûkê nan ___.' },
