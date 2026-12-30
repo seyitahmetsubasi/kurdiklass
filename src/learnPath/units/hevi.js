@@ -70,7 +70,7 @@ const RAW = [
   { id: 'ka', ku: 'ka', icon: '🚪', picture: '/hevi/ka.webp', cat: PES, alt: ['hevi', 'nabe'], sentence: '___ em biçin!' },
   { id: 'bilizin', ku: 'bilîzin', icon: '⚽', picture: '/hevi/bilizin.webp', cat: PES, who: 'rojin', asker: 'ciyager', alt: ['bixwin', 'bice'], sentence: 'Em futbolê ___?' },
   { id: 'temasebikin', ku: 'temaşe bikin', icon: '📺', picture: '/hevi/temasebikin.webp', cat: PES, tone: 'evening', alt: ['bixwin', 'bimine'], sentence: 'Em fîlmekî ___?' },
-  { id: 'bixwin', ku: 'bixwin', icon: '🍽️', cat: PES, alt: ['vexwim', 'bice'], sentence: 'Ez birçî me. Em tiştekî ___?' },
+  { id: 'bixwin', ku: 'bixwin', icon: '🍽️', picture: '/hevi/bixwin.webp', cat: PES, alt: ['vexwim', 'bice'], sentence: 'Ez birçî me. Em tiştekî ___?' },
   { id: 'bila', ku: 'bila', icon: '🙋', cat: PES, alt: ['hevi', 'nizanim'], sentence: '___ Roza jî were.' },
   { id: 'werin', ku: 'werin', icon: '👫', cat: PES, alt: ['were', 'bigire'], sentence: 'Bila hemû heval ___.' },
   { id: 'bine2', ku: 'bîne', icon: '🪕', cat: PES, alt: ['bixwim', 'here'], sentence: 'Bila Çiyager tembûra xwe ___.' },
