@@ -89,7 +89,7 @@ const RAW = [
   { id: 'bixwi', ku: 'bixwî', icon: '💊', picture: '/hevi/bixwi.webp', cat: DIV, who: 'nine', asker: 'welat', alt: ['bixwim', 'bigerin'], sentence: 'Tu nexweş î, divê tu dermanê xwe ___.' },
   { id: 'rakevi', ku: 'rakevî', icon: '🛏️', picture: '/hevi/rakevi.webp', cat: DIV, tone: 'night', alt: ['bixwim', 'biaxivin'], sentence: 'Divê tu zû ___.' },
   { id: 'biaxivin', ku: 'biaxivin', icon: '💬', picture: '/hevi/biaxivin.webp', cat: DIV, alt: ['bixebite', 'rakevi'], sentence: 'Divê em xweşik ___.' },
-  { id: 'bixebite', ku: 'bixebite', icon: '📚', cat: DIV, alt: ['biaxivin', 'bixwi'], sentence: 'Divê Rojîn zêdetir ___.' },
+  { id: 'bixebite', ku: 'bixebite', icon: '📚', picture: '/hevi/bixebite.webp', cat: DIV, alt: ['biaxivin', 'bixwi'], sentence: 'Divê Rojîn zêdetir ___.' },
   { id: 'pewist', ku: 'pêwîst', icon: '🍞', cat: DIV, alt: ['dive', 'dibe'], sentence: 'Ji me re nan ___ e.' },
   { id: 'nabe', ku: 'nabe', icon: '🚭', cat: DIV, alt: ['dive', 'hevi'], sentence: 'Li vir cixare kişandin ___.' },
   { id: 'dibe', ku: 'dibe', icon: '🪑', cat: DIV, alt: ['pewist', 'nizanim'], sentence: '___ ez li vir rûnim?' }
