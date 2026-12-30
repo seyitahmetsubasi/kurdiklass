@@ -57,7 +57,7 @@ const RAW = [
   { id: 'zeytun', ku: 'zeytûn', icon: '🫒', picture: '/pedivi/zeytun.webp', cat: XW, alt: ['erzan', 'heri'], sentence: '___ên reş û kesk hene.' },
   // Kirîn
   { id: 'biha', ku: 'biha', icon: '💰', picture: '/pedivi/biha.webp', cat: KIR, alt: ['liste', 'sobe'], sentence: 'Ev zebeş mezin e, lê pir ___ ye.' },
-  { id: 'erzan', ku: 'erzan', icon: '🏷️', cat: KIR, alt: ['pere', 'firin'], sentence: 'Îro xiyar pir ___ in.' },
+  { id: 'erzan', ku: 'erzan', icon: '🏷️', picture: '/pedivi/erzan.webp', cat: KIR, alt: ['pere', 'firin'], sentence: 'Îro xiyar pir ___ in.' },
   // Duyem: "biha" wek nav (buha): "Bihayê vê sêvê çiqas e?"
   { id: 'biha2', ku: 'biha', icon: '🏷️', cat: KIR, alt: ['liste', 'sobe'], sentence: '___yê vê sêvê çiqas e?' },
   { id: 'pere', ku: 'pere', icon: '🪙', cat: KIR, sentence: '___yê min têr nake.' },
