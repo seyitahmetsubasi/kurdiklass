@@ -47,7 +47,7 @@ const RAW = [
   // Xwarin
   { id: 'nan', ku: 'nan', icon: '🍞', picture: '/pedivi/nan.webp', cat: XW, sentence: 'Em ji firinê ___ dikirin.' },
   { id: 'shir', ku: 'şîr', icon: '🥛', picture: '/pedivi/shir.webp', cat: XW, sentence: 'Pisîk ___ vedixwe.' },
-  { id: 'pener', ku: 'penêr', icon: '🧀', cat: XW, sentence: 'Ez nan û ___ dixwim.' },
+  { id: 'pener', ku: 'penêr', icon: '🧀', picture: '/pedivi/pener.webp', cat: XW, sentence: 'Ez nan û ___ dixwim.' },
   { id: 'hek', ku: 'hêk', icon: '🥚', cat: XW, sentence: 'Dayik ___an dikelîne.' },
   { id: 'gost', ku: 'goşt', icon: '🥩', cat: XW, who: 'barin', asker: 'firoskar', sentence: 'Kîloyek ___ bide min.' },
   { id: 'mast', ku: 'mast', icon: '🥣', cat: XW, sentence: 'Ez ___ û birinc dixwim.' },
