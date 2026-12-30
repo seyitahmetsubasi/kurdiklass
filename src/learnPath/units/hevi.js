@@ -134,7 +134,7 @@ const lessons = [
     icon: '🎬',
     exercises: K.storyLessons({
       lines: STORY,
-      scene: { icon: '🏠', tone: 'evening' },
+      scene: { icon: '🏠', picture: '/hevi/mal.webp', tone: 'evening' },
       at: [0, 4, 6, 9],
       orders: [
         { type: 'order', word: 'dive', text: 'Divê hûn sibê zû rabin.', t: 'd7b', extra: ['dikarim', 'şev'] },
