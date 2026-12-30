@@ -79,7 +79,7 @@ const RAW = [
   { id: 'dizani', ku: 'dizanî', icon: '📓', picture: '/hevi/dizani.webp', cat: ZAN, alt: ['dizane', 'dikarim'], sentence: 'Tu ___ bi îspanyolî binivîsî?' },
   { id: 'nizanim', ku: 'nizanim', icon: '🏊', picture: '/hevi/nizanim.webp', asker: 'ciyager', cat: ZAN, alt: ['nikare', 'dizane'], sentence: 'Ez ___ avjenîyê bikim.' },
   { id: 'dizanin', ku: 'dizanin', icon: '🔢', picture: '/hevi/dizanin.webp', cat: ZAN, alt: ['dikarim', 'nizanim'], sentence: 'Zarok ___ heta dehan bijmêrin.' },
-  { id: 'biajom', ku: 'biajom', icon: '🚗', cat: ZAN, alt: ['bixwim', 'bigerin'], sentence: 'Ez dizanim erebeyê ___.' },
+  { id: 'biajom', ku: 'biajom', icon: '🚗', picture: '/hevi/biajom.webp', cat: ZAN, alt: ['bixwim', 'bigerin'], sentence: 'Ez dizanim erebeyê ___.' },
   { id: 'dikarim', ku: 'dikarim', icon: '🤝', cat: ZAN, who: 'ciyager', alt: ['dikari', 'nikare'], sentence: 'Ez ___ alîkarîya te bikim.' },
   { id: 'dikari', ku: 'dikarî', icon: '📦', cat: ZAN, alt: ['dikarim', 'nikarin'], sentence: 'Tu ___ alîkarîya min bikî?' },
   { id: 'nikare', ku: 'nikare', icon: '🐢', cat: ZAN, alt: ['nikarin', 'dikarim'], sentence: 'Dapîr ___ zû bimeşe.' },
