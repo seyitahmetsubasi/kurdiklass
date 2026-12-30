@@ -53,7 +53,7 @@ const RAW = [
   { id: 'mast', ku: 'mast', icon: '🥣', picture: '/pedivi/mast.webp', cat: XW, sentence: 'Ez ___ û birinc dixwim.' },
   { id: 'birinc', ku: 'birinc', icon: '🍚', picture: '/pedivi/birinc.webp', cat: XW, alt: ['zer', 'ciqas'], sentence: 'Dayik ___ê çêdike.' },
   { id: 'sekir', ku: 'şekir', icon: '🍬', picture: '/pedivi/sekir.webp', cat: XW, sentence: 'Ez çayê bê ___ vedixwim.' },
-  { id: 'xwe', ku: 'xwê', icon: '🧂', cat: XW, sentence: 'Xwarin bê ___ ye.' },
+  { id: 'xwe', ku: 'xwê', icon: '🧂', picture: '/pedivi/xwe.webp', cat: XW, sentence: 'Xwarin bê ___ ye.' },
   { id: 'zeytun', ku: 'zeytûn', icon: '🫒', cat: XW, alt: ['erzan', 'heri'], sentence: '___ên reş û kesk hene.' },
   // Kirîn
   { id: 'biha', ku: 'biha', icon: '💰', cat: KIR, alt: ['liste', 'sobe'], sentence: 'Ev zebeş mezin e, lê pir ___ ye.' },
