@@ -82,7 +82,7 @@ const RAW = [
   { id: 'biajom', ku: 'biajom', icon: '🚗', picture: '/hevi/biajom.webp', cat: ZAN, alt: ['bixwim', 'bigerin'], sentence: 'Ez dizanim erebeyê ___.' },
   { id: 'dikarim', ku: 'dikarim', icon: '🤝', picture: '/hevi/dikarim.webp', cat: ZAN, who: 'ciyager', alt: ['dikari', 'nikare'], sentence: 'Ez ___ alîkarîya te bikim.' },
   { id: 'dikari', ku: 'dikarî', icon: '📦', picture: '/hevi/dikari.webp', cat: ZAN, alt: ['dikarim', 'nikarin'], sentence: 'Tu ___ alîkarîya min bikî?' },
-  { id: 'nikare', ku: 'nikare', icon: '🐢', cat: ZAN, alt: ['nikarin', 'dikarim'], sentence: 'Dapîr ___ zû bimeşe.' },
+  { id: 'nikare', ku: 'nikare', icon: '🐢', picture: '/hevi/nikare.webp', cat: ZAN, alt: ['nikarin', 'dikarim'], sentence: 'Dapîr ___ zû bimeşe.' },
   { id: 'nikarin', ku: 'nikarin', icon: '☔', cat: ZAN, alt: ['nikare', 'dikari'], sentence: 'Em îro ___ werin.' },
   // Divêtî
   { id: 'dive', ku: 'divê', icon: '📝', cat: DIV, alt: ['pewist', 'dikari'], sentence: 'Sibê ezmûna min heye, ___ ez bixebitim.' },
