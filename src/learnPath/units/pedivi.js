@@ -65,7 +65,7 @@ const RAW = [
   { id: 'panot', ku: 'panot', icon: '💵', picture: '/pedivi/panot.webp', cat: KIR, who: 'firoskar', asker: 'barin', alt: ['sor', 'heri'], sentence: 'Bi deh ___an e.' },
   { id: 'kiloyek', ku: 'kîloyek', icon: '⚖️', picture: '/pedivi/kiloyek.webp', cat: KIR, who: 'barin', asker: 'firoskar', alt: ['ciqas', 'erzan'], sentence: '___ sêv bide min.' },
   { id: 'ciqas', ku: 'çiqas', icon: '❓', picture: '/pedivi/ciqas.webp', cat: KIR, alt: ['dikirim', 'difirose'], sentence: 'Ev ___ e?' },
-  { id: 'dikirim', ku: 'dikirim', icon: '🛍️', cat: KIR, who: 'barin', alt: ['difirose', 'kiloyek'], sentence: 'Ez ji sûkê nan ___.' },
+  { id: 'dikirim', ku: 'dikirim', icon: '🛍️', picture: '/pedivi/dikirim.webp', cat: KIR, who: 'barin', alt: ['difirose', 'kiloyek'], sentence: 'Ez ji sûkê nan ___.' },
   { id: 'difirose', ku: 'difiroşe', icon: '🥬', cat: KIR, alt: ['dikirim', 'pere'], sentence: 'Ew li sûkê sebzeyan ___.' },
   { id: 'liste', ku: 'lîste', icon: '📝', cat: KIR, sentence: '___ya kirînê li cem min e.' },
   // Têkberên malê
