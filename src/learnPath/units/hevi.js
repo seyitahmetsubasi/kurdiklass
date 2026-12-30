@@ -59,7 +59,7 @@ const RAW = [
   { id: 'bibinim', ku: 'bibînim', icon: '👵', picture: '/hevi/bibinim.webp', cat: DAX, who: 'barin', alt: ['bixwini', 'bice'], sentence: 'Ez dixwazim Dapîrê ___.' },
   { id: 'bixwim', ku: 'bixwim', icon: '🍎', picture: '/hevi/bixwim.webp', cat: DAX, alt: ['vexwim', 'bice'], sentence: 'Ez dixwazim sêvekê ___.' },
   { id: 'vexwim', ku: 'vexwim', icon: '🥛', picture: '/hevi/vexwim.webp', cat: DAX, alt: ['bixwim', 'bigerin'], sentence: 'Ez dixwazim avê ___.' },
-  { id: 'bikirim', ku: 'bikirim', icon: '🛍️', cat: DAX, alt: ['vexwim', 'bimine'], sentence: 'Ez dixwazim pirtûkeke nû ___.' },
+  { id: 'bikirim', ku: 'bikirim', icon: '🛍️', picture: '/hevi/bikirim.webp', cat: DAX, alt: ['vexwim', 'bimine'], sentence: 'Ez dixwazim pirtûkeke nû ___.' },
   { id: 'hinbibim', ku: 'hîn bibim', icon: '📘', cat: DAX, who: 'ciyager', alt: ['bigerin', 'bixwim'], sentence: 'Ez dixwazim îspanyolî baş ___.' },
   { id: 'bimine', ku: 'bimîne', icon: '🏠', who: 'barin', asker: 'ciyager', cat: DAX, alt: ['bigerin', 'bibinim'], sentence: 'Dayik dixwaze Rojîn li malê ___.' },
   { id: 'bigerin', ku: 'bigerin', icon: '🚶‍♀️', cat: DAX, alt: ['bimine', 'bixwim'], sentence: 'Em dixwazin li bajêr ___.' },
