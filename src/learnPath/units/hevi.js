@@ -86,7 +86,7 @@ const RAW = [
   { id: 'nikarin', ku: 'nikarin', icon: '☔', picture: '/hevi/nikarin.webp', cat: ZAN, alt: ['nikare', 'dikari'], sentence: 'Em îro ___ werin.' },
   // Divêtî
   { id: 'dive', ku: 'divê', icon: '📝', picture: '/hevi/dive.webp', cat: DIV, alt: ['pewist', 'dikari'], sentence: 'Sibê ezmûna min heye, ___ ez bixebitim.' },
-  { id: 'bixwi', ku: 'bixwî', icon: '💊', cat: DIV, alt: ['bixwim', 'bigerin'], sentence: 'Tu nexweş î, divê tu dermanê xwe ___.' },
+  { id: 'bixwi', ku: 'bixwî', icon: '💊', picture: '/hevi/bixwi.webp', cat: DIV, who: 'nine', asker: 'welat', alt: ['bixwim', 'bigerin'], sentence: 'Tu nexweş î, divê tu dermanê xwe ___.' },
   { id: 'rakevi', ku: 'rakevî', icon: '🛏️', cat: DIV, tone: 'night', alt: ['bixwim', 'biaxivin'], sentence: 'Divê tu zû ___.' },
   { id: 'biaxivin', ku: 'biaxivin', icon: '💬', cat: DIV, alt: ['bixebite', 'rakevi'], sentence: 'Divê em xweşik ___.' },
   { id: 'bixebite', ku: 'bixebite', icon: '📚', cat: DIV, alt: ['biaxivin', 'bixwi'], sentence: 'Divê Rojîn zêdetir ___.' },
