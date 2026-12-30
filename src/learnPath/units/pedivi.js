@@ -70,7 +70,7 @@ const RAW = [
   { id: 'liste', ku: 'lîste', icon: '📝', picture: '/pedivi/liste.webp', cat: KIR, sentence: '___ya kirînê li cem min e.' },
   // Têkberên malê
   { id: 'sarinc', ku: 'sarinc', icon: '🧊', picture: '/pedivi/sarinc.webp', cat: TEK, sentence: 'Şîr û penêr di ___ê de ne.' },
-  { id: 'cilso', ku: 'cilşo', icon: '🫧', cat: TEK, sentence: 'Dayik cilan di ___yê de dişo.' },
+  { id: 'cilso', ku: 'cilşo', icon: '🫧', picture: '/pedivi/cilso.webp', cat: TEK, sentence: 'Dayik cilan di ___yê de dişo.' },
   { id: 'firaqso', ku: 'firaqşo', icon: '🍽️', cat: TEK, sentence: 'Firaqên qirêj têxe ___yê.' },
   { id: 'firin', ku: 'firin', icon: '🔥', cat: TEK, sentence: 'Dayik nan di ___ê de dipêje.' },
   { id: 'tozmij', ku: 'tozmij', icon: '🧹', cat: TEK, sentence: 'Rojîn bi ___ê malê paqij dike.' },
