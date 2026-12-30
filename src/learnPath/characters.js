@@ -103,12 +103,13 @@ const CHARACTERS = {
     bg: '#eef0f3',
     look: { skin: '#e5b48c', hair: '#cfcfd4', shirt: '#4b5563', longHair: false }
   },
-  // Bav Emîn: bavê Barînê.
+  // Bav Emîn: bavê Barînê. Wêneyê Seyit Ahmet (2026-12-31).
   bav: {
     name: 'Bav',
     gender: 'm',
     side: 'left',
     bg: '#e5eef6',
+    photo: '/karakter/bav.webp',
     look: { skin: '#e2b088', hair: '#2b211b', shirt: '#1e4e79', longHair: false }
   },
   // Welat: birayê Barînê yê mezin (23), mîmar. Wêneyê Seyit Ahmet (2026-12-27).
