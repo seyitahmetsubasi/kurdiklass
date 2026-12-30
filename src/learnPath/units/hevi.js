@@ -61,7 +61,7 @@ const RAW = [
   { id: 'vexwim', ku: 'vexwim', icon: '🥛', picture: '/hevi/vexwim.webp', cat: DAX, alt: ['bixwim', 'bigerin'], sentence: 'Ez dixwazim avê ___.' },
   { id: 'bikirim', ku: 'bikirim', icon: '🛍️', picture: '/hevi/bikirim.webp', cat: DAX, alt: ['vexwim', 'bimine'], sentence: 'Ez dixwazim pirtûkeke nû ___.' },
   { id: 'hinbibim', ku: 'hîn bibim', icon: '📘', picture: '/hevi/hinbibim.webp', cat: DAX, who: 'ciyager', alt: ['bigerin', 'bixwim'], sentence: 'Ez dixwazim îspanyolî baş ___.' },
-  { id: 'bimine', ku: 'bimîne', icon: '🏠', who: 'barin', asker: 'ciyager', cat: DAX, alt: ['bigerin', 'bibinim'], sentence: 'Dayik dixwaze Rojîn li malê ___.' },
+  { id: 'bimine', ku: 'bimîne', icon: '🏠', picture: '/hevi/bimine.webp', who: 'barin', asker: 'ciyager', cat: DAX, alt: ['bigerin', 'bibinim'], sentence: 'Dayik dixwaze Rojîn li malê ___.' },
   { id: 'bigerin', ku: 'bigerin', icon: '🚶‍♀️', cat: DAX, alt: ['bimine', 'bixwim'], sentence: 'Em dixwazin li bajêr ___.' },
   // Tabloyê "Hêvî" bi tîpa mezin e; peyv bi tîpa biçûk e, destpêka hevokê mezin dimîne.
   { id: 'hevi', ku: 'hêvî', icon: '💐', cat: DAX, alt: ['ka', 'dive'], sentence: '___ dikim tu zû baş bibî.' },
