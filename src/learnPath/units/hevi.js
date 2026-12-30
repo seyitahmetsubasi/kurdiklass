@@ -64,7 +64,7 @@ const RAW = [
   { id: 'bimine', ku: 'bimîne', icon: '🏠', picture: '/hevi/bimine.webp', who: 'barin', asker: 'ciyager', cat: DAX, alt: ['bigerin', 'bibinim'], sentence: 'Dayik dixwaze Rojîn li malê ___.' },
   { id: 'bigerin', ku: 'bigerin', icon: '🚶‍♀️', picture: '/hevi/bigerin.webp', cat: DAX, alt: ['bimine', 'bixwim'], sentence: 'Em dixwazin li bajêr ___.' },
   // Tabloyê "Hêvî" bi tîpa mezin e; peyv bi tîpa biçûk e, destpêka hevokê mezin dimîne.
-  { id: 'hevi', ku: 'hêvî', icon: '💐', cat: DAX, alt: ['ka', 'dive'], sentence: '___ dikim tu zû baş bibî.' },
+  { id: 'hevi', ku: 'hêvî', icon: '💐', picture: '/hevi/hevi.webp', cat: DAX, alt: ['ka', 'dive'], sentence: '___ dikim tu zû baş bibî.' },
   // Pêşniyar
   { id: 'bicin', ku: 'biçin', icon: '☀️', cat: PES, alt: ['bice', 'here'], sentence: 'Îro hewa xweş e. Em ___ parkê?' },
   { id: 'ka', ku: 'ka', icon: '🚪', cat: PES, alt: ['hevi', 'nabe'], sentence: '___ em biçin!' },
