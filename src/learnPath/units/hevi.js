@@ -77,7 +77,7 @@ const RAW = [
   // Zanîn (zanîn, karîn)
   { id: 'dizane', ku: 'dizane', icon: '🪕', picture: '/hobi/tembur.webp', cat: ZAN, alt: ['dizani', 'dizanin'], sentence: 'Çiyager ___ li tembûrê bide.' },
   { id: 'dizani', ku: 'dizanî', icon: '📓', picture: '/hevi/dizani.webp', cat: ZAN, alt: ['dizane', 'dikarim'], sentence: 'Tu ___ bi îspanyolî binivîsî?' },
-  { id: 'nizanim', ku: 'nizanim', icon: '🏊', asker: 'ciyager', cat: ZAN, alt: ['nikare', 'dizane'], sentence: 'Ez ___ avjenîyê bikim.' },
+  { id: 'nizanim', ku: 'nizanim', icon: '🏊', picture: '/hevi/nizanim.webp', asker: 'ciyager', cat: ZAN, alt: ['nikare', 'dizane'], sentence: 'Ez ___ avjenîyê bikim.' },
   { id: 'dizanin', ku: 'dizanin', icon: '🔢', cat: ZAN, alt: ['dikarim', 'nizanim'], sentence: 'Zarok ___ heta dehan bijmêrin.' },
   { id: 'biajom', ku: 'biajom', icon: '🚗', cat: ZAN, alt: ['bixwim', 'bigerin'], sentence: 'Ez dizanim erebeyê ___.' },
   { id: 'dikarim', ku: 'dikarim', icon: '🤝', cat: ZAN, who: 'ciyager', alt: ['dikari', 'nikare'], sentence: 'Ez ___ alîkarîya te bikim.' },
