@@ -91,7 +91,7 @@ const RAW = [
   { id: 'biaxivin', ku: 'biaxivin', icon: '💬', picture: '/hevi/biaxivin.webp', cat: DIV, alt: ['bixebite', 'rakevi'], sentence: 'Divê em xweşik ___.' },
   { id: 'bixebite', ku: 'bixebite', icon: '📚', picture: '/hevi/bixebite.webp', cat: DIV, alt: ['biaxivin', 'bixwi'], sentence: 'Divê Rojîn zêdetir ___.' },
   { id: 'pewist', ku: 'pêwîst', icon: '🍞', picture: '/hevi/pewist.webp', cat: DIV, alt: ['dive', 'dibe'], sentence: 'Ji me re nan ___ e.' },
-  { id: 'nabe', ku: 'nabe', icon: '🚭', cat: DIV, alt: ['dive', 'hevi'], sentence: 'Li vir cixare kişandin ___.' },
+  { id: 'nabe', ku: 'nabe', icon: '🚭', picture: '/hevi/nabe.webp', cat: DIV, alt: ['dive', 'hevi'], sentence: 'Li vir cixare kişandin ___.' },
   { id: 'dibe', ku: 'dibe', icon: '🪑', cat: DIV, alt: ['pewist', 'nizanim'], sentence: '___ ez li vir rûnim?' }
 ];
 
