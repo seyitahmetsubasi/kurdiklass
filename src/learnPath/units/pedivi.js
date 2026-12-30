@@ -59,7 +59,7 @@ const RAW = [
   { id: 'biha', ku: 'biha', icon: '💰', picture: '/pedivi/biha.webp', cat: KIR, alt: ['liste', 'sobe'], sentence: 'Ev zebeş mezin e, lê pir ___ ye.' },
   { id: 'erzan', ku: 'erzan', icon: '🏷️', picture: '/pedivi/erzan.webp', cat: KIR, alt: ['pere', 'firin'], sentence: 'Îro xiyar pir ___ in.' },
   // Duyem: "biha" wek nav (buha): "Bihayê vê sêvê çiqas e?"
-  { id: 'biha2', ku: 'biha', icon: '🏷️', cat: KIR, alt: ['liste', 'sobe'], sentence: '___yê vê sêvê çiqas e?' },
+  { id: 'biha2', ku: 'biha', icon: '🏷️', picture: '/pedivi/biha2.webp', cat: KIR, alt: ['liste', 'sobe'], sentence: '___yê vê sêvê çiqas e?' },
   { id: 'pere', ku: 'pere', icon: '🪙', cat: KIR, sentence: '___yê min têr nake.' },
   { id: 'firoskar', ku: 'firoşkar', icon: '🧑‍🌾', cat: KIR, picture: '/pedivi/firoskar.webp', sentence: '___ sêvan difiroşe.' },
   { id: 'panot', ku: 'panot', icon: '💵', cat: KIR, who: 'firoskar', asker: 'barin', alt: ['sor', 'heri'], sentence: 'Bi deh ___an e.' },
