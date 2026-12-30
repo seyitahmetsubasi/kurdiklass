@@ -35,7 +35,7 @@ const RAW = [
   { id: 'xox', ku: 'xox', icon: '🍑', picture: '/pedivi/xox.webp', cat: XW, sentence: '___ nerm û şîrîn e.' },
   { id: 'mismis', ku: 'mişmiş', icon: '🟠', picture: '/pedivi/mismis.webp', cat: XW, sentence: '___ havînan digihîjin.' },
   { id: 'hejir', ku: 'hêjîr', icon: '🟣', picture: '/pedivi/hejir.webp', cat: XW, alt: ['zer', 'kintir'], sentence: 'Dapîr ji ___an hez dike.' },
-  { id: 'zebes', ku: 'zebeş', icon: '🍉', cat: XW, sentence: 'Havînan em ___ dixwin.' },
+  { id: 'zebes', ku: 'zebeş', icon: '🍉', picture: '/pedivi/zebes.webp', cat: XW, sentence: 'Havînan em ___ dixwin.' },
   // Sebze
   { id: 'kartol', ku: 'kartol', icon: '🥔', cat: XW, sentence: 'Divê em du kîlo ___ jî bikirin.' },
   { id: 'firingi', ku: 'firingî', icon: '🍅', cat: XW, sentence: 'Ez ji ___yan seleteyê çêdikim.' },
