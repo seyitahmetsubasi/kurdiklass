@@ -57,7 +57,7 @@ const RAW = [
   { id: 'bice', ku: 'biçe', icon: '🌳', picture: '/hevi/bice.webp', cat: DAX, alt: ['here', 'bixwini'], sentence: 'Rojîn dixwaze ___ parkê.' },
   { id: 'bixwini', ku: 'bixwînî', icon: '📚', picture: '/hevi/bixwini.webp', cat: DAX, alt: ['bixwim', 'bimine'], sentence: 'Tu dixwazî kîjan pirtûkê ___?' },
   { id: 'bibinim', ku: 'bibînim', icon: '👵', picture: '/hevi/bibinim.webp', cat: DAX, who: 'barin', alt: ['bixwini', 'bice'], sentence: 'Ez dixwazim Dapîrê ___.' },
-  { id: 'bixwim', ku: 'bixwim', icon: '🍎', cat: DAX, alt: ['vexwim', 'bice'], sentence: 'Ez dixwazim sêvekê ___.' },
+  { id: 'bixwim', ku: 'bixwim', icon: '🍎', picture: '/hevi/bixwim.webp', cat: DAX, alt: ['vexwim', 'bice'], sentence: 'Ez dixwazim sêvekê ___.' },
   { id: 'vexwim', ku: 'vexwim', icon: '🥛', cat: DAX, alt: ['bixwim', 'bigerin'], sentence: 'Ez dixwazim avê ___.' },
   { id: 'bikirim', ku: 'bikirim', icon: '🛍️', cat: DAX, alt: ['vexwim', 'bimine'], sentence: 'Ez dixwazim pirtûkeke nû ___.' },
   { id: 'hinbibim', ku: 'hîn bibim', icon: '📘', cat: DAX, who: 'ciyager', alt: ['bigerin', 'bixwim'], sentence: 'Ez dixwazim îspanyolî baş ___.' },
