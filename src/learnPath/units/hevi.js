@@ -72,7 +72,7 @@ const RAW = [
   { id: 'temasebikin', ku: 'temaşe bikin', icon: '📺', picture: '/hevi/temasebikin.webp', cat: PES, tone: 'evening', alt: ['bixwin', 'bimine'], sentence: 'Em fîlmekî ___?' },
   { id: 'bixwin', ku: 'bixwin', icon: '🍽️', picture: '/hevi/bixwin.webp', cat: PES, alt: ['vexwim', 'bice'], sentence: 'Ez birçî me. Em tiştekî ___?' },
   { id: 'bila', ku: 'bila', icon: '🙋', picture: '/hevi/bila.webp', cat: PES, alt: ['hevi', 'nizanim'], sentence: '___ Roza jî were.' },
-  { id: 'werin', ku: 'werin', icon: '👫', cat: PES, alt: ['were', 'bigire'], sentence: 'Bila hemû heval ___.' },
+  { id: 'werin', ku: 'werin', icon: '👫', picture: '/hevi/werin.webp', cat: PES, alt: ['were', 'bigire'], sentence: 'Bila hemû heval ___.' },
   { id: 'bine2', ku: 'bîne', icon: '🪕', cat: PES, alt: ['bixwim', 'here'], sentence: 'Bila Çiyager tembûra xwe ___.' },
   // Zanîn (zanîn, karîn)
   { id: 'dizane', ku: 'dizane', icon: '🪕', picture: '/hobi/tembur.webp', cat: ZAN, alt: ['dizani', 'dizanin'], sentence: 'Çiyager ___ li tembûrê bide.' },
