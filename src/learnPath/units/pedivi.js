@@ -54,7 +54,7 @@ const RAW = [
   { id: 'birinc', ku: 'birinc', icon: '🍚', picture: '/pedivi/birinc.webp', cat: XW, alt: ['zer', 'ciqas'], sentence: 'Dayik ___ê çêdike.' },
   { id: 'sekir', ku: 'şekir', icon: '🍬', picture: '/pedivi/sekir.webp', cat: XW, sentence: 'Ez çayê bê ___ vedixwim.' },
   { id: 'xwe', ku: 'xwê', icon: '🧂', picture: '/pedivi/xwe.webp', cat: XW, sentence: 'Xwarin bê ___ ye.' },
-  { id: 'zeytun', ku: 'zeytûn', icon: '🫒', cat: XW, alt: ['erzan', 'heri'], sentence: '___ên reş û kesk hene.' },
+  { id: 'zeytun', ku: 'zeytûn', icon: '🫒', picture: '/pedivi/zeytun.webp', cat: XW, alt: ['erzan', 'heri'], sentence: '___ên reş û kesk hene.' },
   // Kirîn
   { id: 'biha', ku: 'biha', icon: '💰', cat: KIR, alt: ['liste', 'sobe'], sentence: 'Ev zebeş mezin e, lê pir ___ ye.' },
   { id: 'erzan', ku: 'erzan', icon: '🏷️', cat: KIR, alt: ['pere', 'firin'], sentence: 'Îro xiyar pir ___ in.' },
