@@ -92,7 +92,7 @@ const RAW = [
   { id: 'bixebite', ku: 'bixebite', icon: '📚', picture: '/hevi/bixebite.webp', cat: DIV, alt: ['biaxivin', 'bixwi'], sentence: 'Divê Rojîn zêdetir ___.' },
   { id: 'pewist', ku: 'pêwîst', icon: '🍞', picture: '/hevi/pewist.webp', cat: DIV, alt: ['dive', 'dibe'], sentence: 'Ji me re nan ___ e.' },
   { id: 'nabe', ku: 'nabe', icon: '🚭', picture: '/hevi/nabe.webp', cat: DIV, alt: ['dive', 'hevi'], sentence: 'Li vir cixare kişandin ___.' },
-  { id: 'dibe', ku: 'dibe', icon: '🪑', cat: DIV, alt: ['pewist', 'nizanim'], sentence: '___ ez li vir rûnim?' }
+  { id: 'dibe', ku: 'dibe', icon: '🪑', picture: '/hevi/dibe.webp', cat: DIV, alt: ['pewist', 'nizanim'], sentence: '___ ez li vir rûnim?' }
 ];
 
 const K = makeKit(RAW);
