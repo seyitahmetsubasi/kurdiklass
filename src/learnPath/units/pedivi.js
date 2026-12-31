@@ -92,7 +92,7 @@ const RAW = [
   { id: 'lepik', ku: 'lepik', icon: '🧤', picture: '/pedivi/lepik.webp', cat: CIL, alt: ['zer', 'germtir'], sentence: 'Destên min sar in, ___ên min li ku ne?' },
   { id: 'kum', ku: 'kum', icon: '🧢', picture: '/pedivi/kum.webp', cat: CIL, sentence: '___ê xwe li serê xwe bike.' },
   { id: 'gore', ku: 'gore', icon: '🧦', picture: '/pedivi/gore.webp', cat: CIL, alt: ['erzan', 'zer'], sentence: '___yên min şil in.' },
-  { id: 'sol', ku: 'sol', icon: '👟', cat: CIL, alt: ['zer', 'heri'], sentence: 'Ev ___ ji min re biçûk e.' },
+  { id: 'sol', ku: 'sol', icon: '👟', picture: '/pedivi/sol.webp', cat: CIL, alt: ['zer', 'heri'], sentence: 'Ev ___ ji min re biçûk e.' },
   { id: 'simik', ku: 'şimik', icon: '🩴', cat: CIL, sentence: 'Li malê ez ___an li xwe dikim.' },
   // Reng
   { id: 'sor', ku: 'sor', icon: '🔴', cat: RNG, picture: '/pedivi/sev.webp', alt: ['telefon', 'sol'], sentence: 'Sêv ___ e.' },
