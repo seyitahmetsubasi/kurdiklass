@@ -99,7 +99,7 @@ const RAW = [
   { id: 'sin', ku: 'şîn', icon: '🔵', picture: '/pedivi/sin.webp', cat: RNG, alt: ['firin', 'gore'], sentence: 'Asîman ___ e.' },
   { id: 'kesk', ku: 'kesk', icon: '🟢', picture: '/pedivi/kesk.webp', cat: RNG, alt: ['radyo', 'kum'], sentence: 'Pelên daran ___ in.' },
   { id: 'zer', ku: 'zer', icon: '🟡', picture: '/pedivi/zer.webp', cat: RNG, alt: ['tozmij', 'sako'], sentence: 'Mûz ___ e.' },
-  { id: 'res', ku: 'reş', icon: '⚫', cat: RNG, tone: 'night', alt: ['lembe', 'pantol'], sentence: 'Şev ___ e.' },
+  { id: 'res', ku: 'reş', icon: '⚫', picture: '/pedivi/res.webp', cat: RNG, tone: 'night', alt: ['lembe', 'pantol'], sentence: 'Şev ___ e.' },
   { id: 'spi', ku: 'spî', icon: '⚪', cat: RNG, alt: ['televizyon', 'lepik'], sentence: 'Berf ___ e.' },
   // Payeya rengdêran (-tir, -tirîn, herî)
   { id: 'mezintir', ku: 'mezintir', icon: '🏙️', cat: PAY, sentence: 'Bajar ji gund ___ e.' },
