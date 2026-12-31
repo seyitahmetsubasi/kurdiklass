@@ -79,7 +79,7 @@ const RAW = [
   { id: 'telefon', ku: 'telefon', icon: '📱', picture: '/pedivi/telefon.webp', cat: TEK, alt: ['erzan', 'mezintir'], sentence: '___a min li ku ye?' },
   { id: 'lembe', ku: 'lembe', icon: '💡', picture: '/pedivi/lembe.webp', cat: TEK, sentence: '___ vêketî ye.' },
   { id: 'sobe', ku: 'sobe', icon: '♨️', picture: '/pedivi/sobe.webp', cat: TEK, sentence: 'Zivistanê em ___yê vêdixin.' },
-  { id: 'radyo', ku: 'radyo', icon: '📻', cat: TEK, sentence: 'Dapîr li ___yê guhdarî dike.' },
+  { id: 'radyo', ku: 'radyo', icon: '📻', picture: '/pedivi/radyo.webp', cat: TEK, sentence: 'Dapîr li ___yê guhdarî dike.' },
   // Cil û berg
   { id: 'fistan', ku: 'fîstan', icon: '👗', cat: CIL, sentence: 'Barîn ___ekî şîn li xwe dike.' },
   { id: 'kurtek', ku: 'kurtek', icon: '👔', cat: CIL, sentence: 'Bavê min ___ekî spî li xwe dike.' },
