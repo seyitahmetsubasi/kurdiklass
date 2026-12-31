@@ -82,7 +82,7 @@ const RAW = [
   { id: 'radyo', ku: 'radyo', icon: '📻', picture: '/pedivi/radyo.webp', cat: TEK, sentence: 'Dapîr li ___yê guhdarî dike.' },
   // Cil û berg
   { id: 'fistan', ku: 'fîstan', icon: '👗', picture: '/pedivi/fistan.webp', cat: CIL, sentence: 'Barîn ___ekî şîn li xwe dike.' },
-  { id: 'kurtek', ku: 'kurtek', icon: '👔', cat: CIL, sentence: 'Bavê min ___ekî spî li xwe dike.' },
+  { id: 'kurtek', ku: 'kurtek', icon: '👔', picture: '/pedivi/kurtek.webp', cat: CIL, sentence: 'Bavê min ___ekî spî li xwe dike.' },
   { id: 'pantol', ku: 'pantol', icon: '👖', cat: CIL, alt: ['kesk', 'germtir'], sentence: 'Ev ___ dirêj e.' },
   { id: 'tisort', ku: 'tîşort', icon: '👕', cat: CIL, sentence: 'Havînê ez ___an li xwe dikim.' },
   { id: 'qazax', ku: 'qazax', icon: '🧶', cat: CIL, alt: ['zer', 'erzantirin'], sentence: 'Ev ___ germ e.' },
