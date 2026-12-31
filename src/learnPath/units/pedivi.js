@@ -77,7 +77,7 @@ const RAW = [
   { id: 'televizyon', ku: 'televîzyon', icon: '📺', picture: '/pedivi/televizyon.webp', cat: TEK, tone: 'evening', sentence: 'Em êvaran li ___ê temaşe dikin.' },
   { id: 'komputur', ku: 'kompîtur', icon: '💻', picture: '/pedivi/komputur.webp', cat: TEK, sentence: 'Çiyager li ser ___ê dixebite.' },
   { id: 'telefon', ku: 'telefon', icon: '📱', picture: '/pedivi/telefon.webp', cat: TEK, alt: ['erzan', 'mezintir'], sentence: '___a min li ku ye?' },
-  { id: 'lembe', ku: 'lembe', icon: '💡', cat: TEK, sentence: '___ vêketî ye.' },
+  { id: 'lembe', ku: 'lembe', icon: '💡', picture: '/pedivi/lembe.webp', cat: TEK, sentence: '___ vêketî ye.' },
   { id: 'sobe', ku: 'sobe', icon: '♨️', picture: '/pedivi/sobe.webp', cat: TEK, sentence: 'Zivistanê em ___yê vêdixin.' },
   { id: 'radyo', ku: 'radyo', icon: '📻', cat: TEK, sentence: 'Dapîr li ___yê guhdarî dike.' },
   // Cil û berg
