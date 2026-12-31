@@ -73,7 +73,7 @@ const RAW = [
   { id: 'cilso', ku: 'cilşo', icon: '🫧', picture: '/pedivi/cilso.webp', cat: TEK, sentence: 'Dayik cilan di ___yê de dişo.' },
   { id: 'firaqso', ku: 'firaqşo', icon: '🍽️', picture: '/pedivi/firaqso.webp', cat: TEK, sentence: 'Firaqên qirêj têxe ___yê.' },
   { id: 'firin', ku: 'firin', icon: '🔥', picture: '/pedivi/firin.webp', cat: TEK, sentence: 'Dayik nan di ___ê de dipêje.' },
-  { id: 'tozmij', ku: 'tozmij', icon: '🧹', cat: TEK, sentence: 'Rojîn bi ___ê malê paqij dike.' },
+  { id: 'tozmij', ku: 'tozmij', icon: '🧹', picture: '/pedivi/tozmij.webp', cat: TEK, sentence: 'Rojîn bi ___ê malê paqij dike.' },
   { id: 'televizyon', ku: 'televîzyon', icon: '📺', cat: TEK, tone: 'evening', sentence: 'Em êvaran li ___ê temaşe dikin.' },
   { id: 'komputur', ku: 'kompîtur', icon: '💻', cat: TEK, sentence: 'Çiyager li ser ___ê dixebite.' },
   { id: 'telefon', ku: 'telefon', icon: '📱', cat: TEK, alt: ['erzan', 'mezintir'], sentence: '___a min li ku ye?' },
