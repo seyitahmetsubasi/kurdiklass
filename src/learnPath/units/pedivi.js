@@ -96,7 +96,7 @@ const RAW = [
   { id: 'simik', ku: 'şimik', icon: '🩴', picture: '/pedivi/simik.webp', cat: CIL, sentence: 'Li malê ez ___an li xwe dikim.' },
   // Reng
   { id: 'sor', ku: 'sor', icon: '🔴', cat: RNG, picture: '/pedivi/sev.webp', alt: ['telefon', 'sol'], sentence: 'Sêv ___ e.' },
-  { id: 'sin', ku: 'şîn', icon: '🔵', cat: RNG, alt: ['firin', 'gore'], sentence: 'Asîman ___ e.' },
+  { id: 'sin', ku: 'şîn', icon: '🔵', picture: '/pedivi/sin.webp', cat: RNG, alt: ['firin', 'gore'], sentence: 'Asîman ___ e.' },
   { id: 'kesk', ku: 'kesk', icon: '🟢', cat: RNG, alt: ['radyo', 'kum'], sentence: 'Pelên daran ___ in.' },
   { id: 'zer', ku: 'zer', icon: '🟡', cat: RNG, alt: ['tozmij', 'sako'], sentence: 'Mûz ___ e.' },
   { id: 'res', ku: 'reş', icon: '⚫', cat: RNG, tone: 'night', alt: ['lembe', 'pantol'], sentence: 'Şev ___ e.' },
