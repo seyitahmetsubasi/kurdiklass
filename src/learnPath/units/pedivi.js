@@ -102,7 +102,7 @@ const RAW = [
   { id: 'res', ku: 'reş', icon: '⚫', picture: '/pedivi/res.webp', cat: RNG, tone: 'night', alt: ['lembe', 'pantol'], sentence: 'Şev ___ e.' },
   { id: 'spi', ku: 'spî', icon: '⚪', picture: '/pedivi/spi.webp', cat: RNG, alt: ['televizyon', 'lepik'], sentence: 'Berf ___ e.' },
   // Payeya rengdêran (-tir, -tirîn, herî)
-  { id: 'mezintir', ku: 'mezintir', icon: '🏙️', cat: PAY, sentence: 'Bajar ji gund ___ e.' },
+  { id: 'mezintir', ku: 'mezintir', icon: '🏙️', picture: '/pedivi/mezintir.webp', cat: PAY, sentence: 'Bajar ji gund ___ e.' },
   { id: 'bicuktir', ku: 'biçûktir', icon: '👧', cat: PAY, who: 'barin', asker: 'ciyager', sentence: 'Ez ji Rojînê ___ im.' },
   { id: 'direjtir', ku: 'dirêjtir', icon: '📏', cat: PAY, sentence: 'Çiyager ji Barînê ___ e.' },
   { id: 'kintir', ku: 'kintir', icon: '👚', cat: PAY, sentence: 'Ev kurtek ji yê din ___ e.' },
