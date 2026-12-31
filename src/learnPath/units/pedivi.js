@@ -88,7 +88,7 @@ const RAW = [
   { id: 'qazax', ku: 'qazax', icon: '🧶', picture: '/pedivi/qazax.webp', cat: CIL, alt: ['zer', 'erzantirin'], sentence: 'Ev ___ germ e.' },
   { id: 'sako', ku: 'sako', icon: '🧥', picture: '/pedivi/sako.webp', cat: CIL, sentence: 'Çiyager bi ___yî diçe zanîngehê.' },
   { id: 'palto', ku: 'palto', icon: '🧥', picture: '/pedivi/palto.webp', cat: CIL, tone: 'evening', sentence: 'Zivistan e, ___yê xwe li xwe bike!' },
-  { id: 'sal', ku: 'şal', icon: '🧣', cat: CIL, sentence: 'Zivistanê ez ___ û lepikan li xwe dikim.' },
+  { id: 'sal', ku: 'şal', icon: '🧣', picture: '/pedivi/sal.webp', cat: CIL, sentence: 'Zivistanê ez ___ û lepikan li xwe dikim.' },
   { id: 'lepik', ku: 'lepik', icon: '🧤', cat: CIL, alt: ['zer', 'germtir'], sentence: 'Destên min sar in, ___ên min li ku ne?' },
   { id: 'kum', ku: 'kum', icon: '🧢', cat: CIL, sentence: '___ê xwe li serê xwe bike.' },
   { id: 'gore', ku: 'gore', icon: '🧦', cat: CIL, alt: ['erzan', 'zer'], sentence: '___yên min şil in.' },
