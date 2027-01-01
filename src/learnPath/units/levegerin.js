@@ -56,8 +56,8 @@ const RAW = [
   { id: 'lebele', ku: 'lê belê', icon: '⚖️', picture: '/levegerin/lebele.webp', cat: DUB, who: 'barin', sentence: 'Ez ji şanoyê hez dikim, ___ ez naçim sînemayê.' },
   { id: 'bibersivine', ku: 'bibersivîne', icon: '❓', picture: '/levegerin/bibersivine.webp', cat: DUB, who: 'zerya', sentence: 'Pirsan ___.' },
   { id: 'bila', ku: 'bila', icon: '👋', picture: '/levegerin/bila.webp', cat: DUB, who: 'barin', sentence: '___ ew jî bên.' },
-  { id: 'dixwazim', ku: 'dixwazim', icon: '🗣️', cat: DUB, who: 'ciyager', sentence: 'Ez ___ bi kurdî baş biaxivim.' },
-  { id: 'dikarim', ku: 'dikarim', icon: '🎤', cat: DUB, who: 'roza', sentence: 'Ez ___ helbestekê bixwînim.' },
+  { id: 'dixwazim', ku: 'dixwazim', icon: '🗣️', picture: '/levegerin/dixwazim.webp', cat: DUB, who: 'ciyager', sentence: 'Ez ___ bi îspanyolî baş biaxivim.' },
+  { id: 'dikarim', ku: 'dikarim', icon: '🎤', picture: '/levegerin/dikarim.webp', cat: DUB, who: 'roza', sentence: 'Ez ___ helbestekê bixwînim.' },
   { id: 'dive', ku: 'divê', icon: '📅', cat: DUB, who: 'zerya', sentence: '___ em her roj bixwînin.' },
   { id: 'bastir', ku: 'baştir', icon: '📈', cat: DUB, who: 'barin', sentence: 'Kurdîya min îro ji duh ___ e.' },
   { id: 'heri', ku: 'herî', icon: '⭐', cat: DUB, who: 'ciyager', sentence: 'Kurdî ji bo min zimanê ___ xweş e.' }
