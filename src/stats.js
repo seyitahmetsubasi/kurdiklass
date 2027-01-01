@@ -4,7 +4,6 @@
 // Tenê li malpera rastîn û pêşdîtinan dişîne; li localhost, di testan de, ji botan
 // û ji rêveber (cîhaza ku rêveber lê ketiye) naşîne.
 
-import { supabase } from './supabaseClient';
 
 export const STAT_OFF_KEY = 'kurdiklass_stat_off';
 const LIVE_HOSTS = ['kurdiklass1.vercel.app'];
@@ -112,12 +111,11 @@ function send(kind, fields = {}) {
     p_device: device(),
     p_live: live
   };
-  // Ti carî xeletiyê nîşanî mêvan nade.
-  try {
-    Promise.resolve(supabase.rpc('stat_track', args)).catch(() => {});
-  } catch {
-    /* tiştek */
-  }
+  // Ti carî xeletiyê nîşanî mêvan nade. Supabase tenê dema şandinê tê barkirin
+  // (wisa ev pel di testan de bê Supabase tê xwendin).
+  import('./supabaseClient')
+    .then(({ supabase }) => supabase.rpc('stat_track', args))
+    .catch(() => {});
 }
 
 // Rûpelek hat dîtin. page: home, learn, ferheng, ferheng-word, ders, ebook, teacher, civat.
