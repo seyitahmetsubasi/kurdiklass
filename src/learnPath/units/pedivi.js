@@ -109,7 +109,7 @@ const RAW = [
   { id: 'germtir', ku: 'germtir', icon: '🌡️', picture: '/pedivi/germtir.webp', cat: PAY, sentence: 'Havîn ji biharê ___ e.' },
   { id: 'sartir', ku: 'sartir', icon: '❄️', picture: '/pedivi/sartir.webp', cat: PAY, sentence: 'Zivistan ji payîzê ___ e.' },
   { id: 'bihatir', ku: 'bihatir', icon: '💸', cat: PAY, sentence: 'Palto ji kurtekî ___ e.' },
-  { id: 'heri', ku: 'herî', icon: '🥇', cat: PAY, sentence: 'Welat di nav xwişk û birayan de ___ mezin e.' },
+  { id: 'heri', ku: 'herî', icon: '🥇', picture: '/pedivi/heri.webp', cat: PAY, sentence: 'Welat di nav xwişk û birayan de ___ mezin e.' },
   { id: 'erzantirin', ku: 'erzantirîn', icon: '🏷️', cat: PAY, sentence: 'Ev ___ fîstan e.' },
   { id: 'xwestirin', ku: 'xweştirîn', icon: '🎶', cat: PAY, sentence: 'Ev ___ stran e.' },
   { id: 'bastirin', ku: 'baştirîn', icon: '🤗', cat: PAY, sentence: 'Ew ___ hevalê min e.' }
