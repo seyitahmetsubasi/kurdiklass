@@ -51,7 +51,7 @@ const RAW = [
   // Dubarekirin (dema niha, tewang, gihanek, ferman, daxwaz, divê, paye)
   { id: 'radibe', ku: 'radibe', icon: '⏰', picture: '/levegerin/radibe.webp', cat: DUB, who: 'zerya', tone: 'morning', sentence: 'Barîn saet di şeşan de ___.' },
   { id: 'nace', ku: 'naçe', icon: '🏡', picture: '/levegerin/nace.webp', cat: DUB, who: 'barin', sentence: 'Rojîn îro ___ kargehê.' },
-  { id: 'dinivise', ku: 'dinivîse', icon: '🖊️', cat: DUB, who: 'barin', tone: 'evening', sentence: 'Roza her êvar çîrokekê ___.' },
+  { id: 'dinivise', ku: 'dinivîse', icon: '🖊️', picture: '/levegerin/dinivise.webp', cat: DUB, who: 'barin', tone: 'evening', sentence: 'Roza her êvar çîrokekê ___.' },
   { id: 'barine', ku: 'Barînê', icon: '🤝', cat: DUB, who: 'ciyager', sentence: 'Ez ___ nas dikim.' },
   { id: 'lebele', ku: 'lê belê', icon: '⚖️', cat: DUB, who: 'barin', sentence: 'Ez ji şanoyê hez dikim, ___ ez naçim sînemayê.' },
   { id: 'bibersivine', ku: 'bibersivîne', icon: '❓', cat: DUB, who: 'zerya', sentence: 'Pirsan ___.' },
