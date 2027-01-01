@@ -42,7 +42,7 @@ const RAW = [
   { id: 'telefon', ku: 'telefon', icon: '📞', picture: '/levegerin/telefon.webp', cat: NAS, who: 'xal', sentence: 'Hejmara ___a min ev e.' },
   // Kawa û Dehaq – Destana Newrozê
   { id: 'destan', ku: 'destan', icon: '📜', picture: '/levegerin/destan.webp', cat: KAW, who: 'rojin', tone: 'night', sentence: 'Dapîr ji me re ___a Kawayî û Dehaqî dibêje.' },
-  { id: 'dehaq', ku: 'Dehaq', icon: '👑', cat: KAW, who: 'nine', tone: 'night', sentence: '___ padîşahekî zalim e.' },
+  { id: 'dehaq', ku: 'Dehaq', icon: '👑', picture: '/levegerin/dehaq.webp', cat: KAW, who: 'nine', tone: 'night', sentence: '___ padîşahekî zalim e.' },
   { id: 'mar', ku: 'mar', icon: '🐍', cat: KAW, who: 'nine', tone: 'night', sentence: 'Li ser milên Dehaqî du ___ hene.' },
   { id: 'hesinkar', ku: 'hesinkar', icon: '🔨', cat: KAW, who: 'nine', tone: 'night', sentence: 'Kawa ___ e.' },
   { id: 'gel', ku: 'gel', icon: '👥', cat: KAW, who: 'nine', tone: 'night', sentence: 'Kawa û ___ li dijî Dehaqî radibin.' },
