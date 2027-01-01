@@ -20,7 +20,7 @@ const DUB = 'dubare';
 
 const RAW = [
   // Xwendin
-  { id: 'rojname', ku: 'rojname', icon: '🗞️', cat: XWE, who: 'barin', sentence: 'Bavê min her sibeh ___yê dixwîne.' },
+  { id: 'rojname', ku: 'rojname', icon: '🗞️', picture: '/levegerin/rojname.webp', cat: XWE, who: 'barin', sentence: 'Bavê min her sibeh ___yê dixwîne.' },
   { id: 'niviskar', ku: 'nivîskar', icon: '✍️', cat: XWE, who: 'barin', sentence: 'Ew ___eke kurd e.' },
   { id: 'name', ku: 'name', icon: '✉️', cat: XWE, who: 'roza', sentence: 'Barîn ji Dapîrê re ___yekê dinivîse.' },
   { id: 'nivis', ku: 'nivîs', icon: '📝', cat: XWE, who: 'bav', sentence: 'Ev ___ kurt e.' },
