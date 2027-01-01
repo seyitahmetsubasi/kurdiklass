@@ -26,7 +26,7 @@ const RAW = [
   { id: 'nivis', ku: 'nivîs', icon: '📝', picture: '/levegerin/nivis.webp', cat: XWE, who: 'bav', sentence: 'Ev ___ kurt e.' },
   { id: 'tip', ku: 'tîp', icon: '🔤', picture: '/levegerin/tip.webp', cat: XWE, who: 'barin', sentence: 'Alfabeya kurdî sî û yek ___ e.' },
   { id: 'peyv', ku: 'peyv', icon: '🆕', picture: '/levegerin/peyv.webp', cat: XWE, who: 'zerya', sentence: 'Ev ___ nû ye.' },
-  { id: 'hevok', ku: 'hevok', icon: '📖', cat: XWE, who: 'zerya', sentence: 'Vê ___ê bixwîne.' },
+  { id: 'hevok', ku: 'hevok', icon: '📖', picture: '/levegerin/hevok.webp', cat: XWE, who: 'zerya', sentence: 'Vê ___ê bixwîne.' },
   // Bikaranîna zimên (xwe nasandin)
   { id: 'xwe', ku: 'xwe', icon: '🙋', cat: NAS, who: 'xal', sentence: 'Ji kerema xwe, ___ bide nasîn.' },
   { id: 'nav', ku: 'nav', icon: '🪪', cat: NAS, who: 'roza', sentence: '___ê min Roza ye.' },
