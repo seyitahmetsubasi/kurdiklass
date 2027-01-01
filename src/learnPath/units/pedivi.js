@@ -153,7 +153,7 @@ const sukStory = K.storyLessons({
 });
 const cilStory = K.storyLessons({
   lines: CIL_LINES,
-  scene: { icon: '👗', tone: 'day' },
+  scene: { icon: '👗', picture: '/pedivi/cil.webp', tone: 'day' },
   at: [0, 3],
   orders: [
     { type: 'order', word: 'heri', text: 'Ji bo min ev fîstanê herî xweşik e.', t: 'd15b', extra: ['bihatir', 'sor'] },
