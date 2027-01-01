@@ -53,7 +53,7 @@ const RAW = [
   { id: 'nace', ku: 'naçe', icon: '🏡', picture: '/levegerin/nace.webp', cat: DUB, who: 'barin', sentence: 'Rojîn îro ___ kargehê.' },
   { id: 'dinivise', ku: 'dinivîse', icon: '🖊️', picture: '/levegerin/dinivise.webp', cat: DUB, who: 'barin', tone: 'evening', sentence: 'Roza her êvar çîrokekê ___.' },
   { id: 'barine', ku: 'Barînê', icon: '🤝', picture: '/levegerin/barine.webp', cat: DUB, who: 'ciyager', sentence: 'Ez ___ nas dikim.' },
-  { id: 'lebele', ku: 'lê belê', icon: '⚖️', cat: DUB, who: 'barin', sentence: 'Ez ji şanoyê hez dikim, ___ ez naçim sînemayê.' },
+  { id: 'lebele', ku: 'lê belê', icon: '⚖️', picture: '/levegerin/lebele.webp', cat: DUB, who: 'barin', sentence: 'Ez ji şanoyê hez dikim, ___ ez naçim sînemayê.' },
   { id: 'bibersivine', ku: 'bibersivîne', icon: '❓', cat: DUB, who: 'zerya', sentence: 'Pirsan ___.' },
   { id: 'bila', ku: 'bila', icon: '👋', cat: DUB, who: 'barin', sentence: '___ ew jî bên.' },
   { id: 'dixwazim', ku: 'dixwazim', icon: '🗣️', cat: DUB, who: 'ciyager', sentence: 'Ez ___ bi kurdî baş biaxivim.' },
