@@ -152,7 +152,7 @@ const text = {
       "dixwazim": "Ez wazena bi îspanyolkî rind qisey bikerî.",
       "dikarim": "Ez eşkena yew şîîr biwanî.",
       "dive": "Gerek ma her roj biwanîme.",
-      "bastir": "Kurdkîya mi ewro vizêrî ra hîna rind a.",
+      "bastir": "Îspanyolkîya mi ewro vizêrî ra hîna rind a.",
       "heri": "Kurdkî mi rê ziwano tewr weş o.",
     },
     lines: {
@@ -263,7 +263,7 @@ const text = {
       "dixwazim": "دەمەوێت بە باشی بە ئیسپانی قسە بکەم.",
       "dikarim": "دەتوانم شیعرێک بخوێنمەوە.",
       "dive": "دەبێت هەموو ڕۆژێک بخوێنین.",
-      "bastir": "کوردییەکەم ئەمڕۆ لە دوێنێ باشترە.",
+      "bastir": "ئیسپانییەکەم ئەمڕۆ لە دوێنێ باشترە.",
       "heri": "کوردی بۆ من جوانترین زمانە.",
     },
     lines: {
@@ -374,7 +374,7 @@ const text = {
       "dixwazim": "İspanyolcayı iyi konuşmak istiyorum.",
       "dikarim": "Bir şiir okuyabilirim.",
       "dive": "Her gün okumalıyız.",
-      "bastir": "Kürtçem bugün dünden daha iyi.",
+      "bastir": "İspanyolcam bugün dünden daha iyi.",
       "heri": "Kürtçe benim için en güzel dil.",
     },
     lines: {
@@ -485,7 +485,7 @@ const text = {
       "dixwazim": "I want to speak Spanish well.",
       "dikarim": "I can read a poem.",
       "dive": "We must read every day.",
-      "bastir": "My Kurdish is better today than yesterday.",
+      "bastir": "My Spanish is better today than yesterday.",
       "heri": "For me, Kurdish is the most beautiful language.",
     },
     lines: {
@@ -596,7 +596,7 @@ const text = {
       "dixwazim": "Ich möchte gut Spanisch sprechen.",
       "dikarim": "Ich kann ein Gedicht lesen.",
       "dive": "Wir müssen jeden Tag lesen.",
-      "bastir": "Mein Kurdisch ist heute besser als gestern.",
+      "bastir": "Mein Spanisch ist heute besser als gestern.",
       "heri": "Für mich ist Kurdisch die schönste Sprache.",
     },
     lines: {
@@ -707,7 +707,7 @@ const text = {
       "dixwazim": "Je veux bien parler espagnol.",
       "dikarim": "Je peux lire un poème.",
       "dive": "Nous devons lire chaque jour.",
-      "bastir": "Mon kurde est meilleur aujourd'hui qu'hier.",
+      "bastir": "Mon espagnol est meilleur aujourd'hui qu'hier.",
       "heri": "Pour moi, le kurde est la plus belle langue.",
     },
     lines: {
@@ -818,7 +818,7 @@ const text = {
       "dixwazim": "Voglio parlare bene lo spagnolo.",
       "dikarim": "Posso leggere una poesia.",
       "dive": "Dobbiamo leggere ogni giorno.",
-      "bastir": "Oggi il mio curdo è migliore di ieri.",
+      "bastir": "Oggi il mio spagnolo è migliore di ieri.",
       "heri": "Per me il curdo è la lingua più bella.",
     },
     lines: {
@@ -929,7 +929,7 @@ const text = {
       "dixwazim": "أريد أن أتحدّث الإسبانية جيدًا.",
       "dikarim": "أستطيع أن أقرأ قصيدة.",
       "dive": "يجب أن نقرأ كلّ يوم.",
-      "bastir": "كرديّتي اليوم أفضل من الأمس.",
+      "bastir": "إسبانيّتي اليوم أفضل من الأمس.",
       "heri": "الكردية بالنسبة لي أجمل لغة.",
     },
     lines: {
@@ -1040,7 +1040,7 @@ const text = {
       "dixwazim": "می‌خواهم اسپانیایی را خوب صحبت کنم.",
       "dikarim": "می‌توانم یک شعر بخوانم.",
       "dive": "باید هر روز مطالعه کنیم.",
-      "bastir": "کردیِ من امروز از دیروز بهتر است.",
+      "bastir": "اسپانیاییِ من امروز از دیروز بهتر است.",
       "heri": "کردی برای من زیباترین زبان است.",
     },
     lines: {

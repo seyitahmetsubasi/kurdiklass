@@ -59,8 +59,8 @@ const RAW = [
   { id: 'dixwazim', ku: 'dixwazim', icon: '🗣️', picture: '/levegerin/dixwazim.webp', cat: DUB, who: 'ciyager', sentence: 'Ez ___ bi îspanyolî baş biaxivim.' },
   { id: 'dikarim', ku: 'dikarim', icon: '🎤', picture: '/levegerin/dikarim.webp', cat: DUB, who: 'roza', sentence: 'Ez ___ helbestekê bixwînim.' },
   { id: 'dive', ku: 'divê', icon: '📅', picture: '/levegerin/dive.webp', cat: DUB, who: 'zerya', sentence: '___ em her roj bixwînin.' },
-  { id: 'bastir', ku: 'baştir', icon: '📈', cat: DUB, who: 'barin', sentence: 'Kurdîya min îro ji duh ___ e.' },
-  { id: 'heri', ku: 'herî', icon: '⭐', cat: DUB, who: 'ciyager', sentence: 'Kurdî ji bo min zimanê ___ xweş e.' }
+  { id: 'bastir', ku: 'baştir', icon: '📈', picture: '/levegerin/bastir.webp', cat: DUB, who: 'barin', sentence: 'Îspanyolîya min îro ji duh ___ e.' },
+  { id: 'heri', ku: 'herî', icon: '⭐', picture: '/levegerin/heri.webp', cat: DUB, who: 'ciyager', sentence: 'Kurdî ji bo min zimanê ___ xweş e.' }
 ];
 
 const K = makeKit(RAW);
