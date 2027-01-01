@@ -111,7 +111,7 @@ const RAW = [
   { id: 'bihatir', ku: 'bihatir', icon: '💸', cat: PAY, sentence: 'Palto ji kurtekî ___ e.' },
   { id: 'heri', ku: 'herî', icon: '🥇', picture: '/pedivi/heri.webp', cat: PAY, sentence: 'Welat di nav xwişk û birayan de ___ mezin e.' },
   { id: 'erzantirin', ku: 'erzantirîn', icon: '🏷️', picture: '/pedivi/erzantirin.webp', cat: PAY, sentence: 'Ev ___ fîstan e.' },
-  { id: 'xwestirin', ku: 'xweştirîn', icon: '🎶', cat: PAY, sentence: 'Ev ___ stran e.' },
+  { id: 'xwestirin', ku: 'xweştirîn', icon: '🎶', picture: '/pedivi/xwestirin.webp', cat: PAY, sentence: 'Ev ___ stran e.' },
   { id: 'bastirin', ku: 'baştirîn', icon: '🤗', cat: PAY, sentence: 'Ew ___ hevalê min e.' }
 ];
 
