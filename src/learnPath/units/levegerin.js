@@ -103,7 +103,7 @@ const lessons = [
     icon: '🎓',
     exercises: K.storyLessons({
       lines: STORY,
-      scene: { icon: '🏫', tone: 'day' },
+      scene: { icon: '🏫', picture: '/levegerin/kurs.webp', tone: 'day' },
       at: [0, 2, 6, 8],
       orders: [
         { type: 'order', word: 'nav', text: 'Navê min Barîn e.', t: 'd2b', extra: ['Roza', 'ji'] },
@@ -115,7 +115,7 @@ const lessons = [
 
 const levegerin = {
   id: 'levegerin',
-  title: 'Lêvegerîn',
+  title: 'Dubarekirin',
   text,
   guide,
   words: K.words,

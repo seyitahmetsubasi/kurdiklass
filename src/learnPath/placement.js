@@ -265,7 +265,7 @@ const T = {
       'Tu dikarî ji ALFABEyê dest pê bikî.',
       'Tu dikarî ji UNÎTE 1 Hevnasînê dest pê bikî.',
       'Tu dikarî ji UNÎTE 5 Hobîyê dest pê bikî.',
-      'Te asta A1 temam kir. Tu dikarî ji UNÎTE 8 Lêvegerînê û ji Qadê dest pê bikî.'
+      'Te asta A1 temam kir. Tu dikarî ji UNÎTE 8 Dubarekirinê û ji Qadê dest pê bikî.'
     ],
     result_kept: 'Dersên ku te berê qedandine wek xwe dimînin.',
     result_btn: 'Ji vir dest pê bike',
@@ -288,7 +288,7 @@ const T = {
       'ALFABE\'den başlayabilirsin.',
       'UNÎTE 1 Hevnasîn\'den başlayabilirsin.',
       'UNÎTE 5 Hobî\'den başlayabilirsin.',
-      'A1 seviyesini tamamladın. UNÎTE 8 Lêvegerîn\'den ve Qad\'dan devam edebilirsin.'
+      'A1 seviyesini tamamladın. UNÎTE 8 Dubarekirin\'den ve Qad\'dan devam edebilirsin.'
     ],
     result_kept: 'Daha önce bitirdiğin dersler olduğu gibi kalır.',
     result_btn: 'Buradan başla',
@@ -311,7 +311,7 @@ const T = {
       'You can start with ALFABE.',
       'You can start with UNÎTE 1 Hevnasîn.',
       'You can start with UNÎTE 5 Hobî.',
-      'You have completed level A1. You can go on with UNÎTE 8 Lêvegerîn and Qad.'
+      'You have completed level A1. You can go on with UNÎTE 8 Dubarekirin and Qad.'
     ],
     result_kept: 'Lessons you have already finished stay as they are.',
     result_btn: 'Start here',
@@ -334,7 +334,7 @@ const T = {
       'Du kannst mit ALFABE beginnen.',
       'Du kannst mit UNÎTE 1 Hevnasîn beginnen.',
       'Du kannst mit UNÎTE 5 Hobî beginnen.',
-      'Du hast Niveau A1 abgeschlossen. Mach mit UNÎTE 8 Lêvegerîn und Qad weiter.'
+      'Du hast Niveau A1 abgeschlossen. Mach mit UNÎTE 8 Dubarekirin und Qad weiter.'
     ],
     result_kept: 'Lektionen, die du schon abgeschlossen hast, bleiben, wie sie sind.',
     result_btn: 'Hier beginnen',
@@ -357,7 +357,7 @@ const T = {
       'Tu peux commencer par ALFABE.',
       'Tu peux commencer par UNÎTE 1 Hevnasîn.',
       'Tu peux commencer par UNÎTE 5 Hobî.',
-      'Tu as terminé le niveau A1. Continue avec UNÎTE 8 Lêvegerîn et Qad.'
+      'Tu as terminé le niveau A1. Continue avec UNÎTE 8 Dubarekirin et Qad.'
     ],
     result_kept: 'Les leçons que tu as déjà terminées restent comme elles sont.',
     result_btn: 'Commencer ici',
@@ -380,7 +380,7 @@ const T = {
       'Puoi iniziare da ALFABE.',
       'Puoi iniziare da UNÎTE 1 Hevnasîn.',
       'Puoi iniziare da UNÎTE 5 Hobî.',
-      'Hai completato il livello A1. Continua con UNÎTE 8 Lêvegerîn e con Qad.'
+      'Hai completato il livello A1. Continua con UNÎTE 8 Dubarekirin e con Qad.'
     ],
     result_kept: 'Le lezioni che hai già finito restano come sono.',
     result_btn: 'Inizia da qui',
@@ -403,7 +403,7 @@ const T = {
       'يمكنك أن تبدأ من ALFABE.',
       'يمكنك أن تبدأ من UNÎTE 1 Hevnasîn.',
       'يمكنك أن تبدأ من UNÎTE 5 Hobî.',
-      'أكملت المستوى A1. تابع مع UNÎTE 8 Lêvegerîn ومع Qad.'
+      'أكملت المستوى A1. تابع مع UNÎTE 8 Dubarekirin ومع Qad.'
     ],
     result_kept: 'الدروس التي أنهيتها من قبل تبقى كما هي.',
     result_btn: 'ابدأ من هنا',
@@ -426,7 +426,7 @@ const T = {
       'می‌توانی از ALFABE شروع کنی.',
       'می‌توانی از UNÎTE 1 Hevnasîn شروع کنی.',
       'می‌توانی از UNÎTE 5 Hobî شروع کنی.',
-      'سطح A1 را تمام کردی. با UNÎTE 8 Lêvegerîn و Qad ادامه بده.'
+      'سطح A1 را تمام کردی. با UNÎTE 8 Dubarekirin و Qad ادامه بده.'
     ],
     result_kept: 'درس‌هایی که قبلاً تمام کرده‌ای همان‌طور می‌مانند.',
     result_btn: 'از اینجا شروع کن',
@@ -449,7 +449,7 @@ const T = {
       'دەتوانیت لە ALFABE دەست پێبکەیت.',
       'دەتوانیت لە UNÎTE 1 Hevnasîn دەست پێبکەیت.',
       'دەتوانیت لە UNÎTE 5 Hobî دەست پێبکەیت.',
-      'ئاستی A1ت تەواو کرد. بە UNÎTE 8 Lêvegerîn و Qad بەردەوام بە.'
+      'ئاستی A1ت تەواو کرد. بە UNÎTE 8 Dubarekirin و Qad بەردەوام بە.'
     ],
     result_kept: 'ئەو وانانەی پێشتر تەواوت کردوون وەک خۆیان دەمێننەوە.',
     result_btn: 'لێرەوە دەست پێبکە',
@@ -472,7 +472,7 @@ const T = {
       'Ti eşkenê ALFABE ra dest pêkerê.',
       'Ti eşkenê UNÎTE 1 Hevnasîn ra dest pêkerê.',
       'Ti eşkenê UNÎTE 5 Hobî ra dest pêkerê.',
-      'To seviyeya A1 temam kerde. UNÎTE 8 Lêvegerîn û Qad de dewam bike.'
+      'To seviyeya A1 temam kerde. UNÎTE 8 Dubarekirin û Qad de dewam bike.'
     ],
     result_kept: 'Dersê ke to verê temam kerdê, sey xo manenê.',
     result_btn: 'Tîya ra dest pêke',
