@@ -47,9 +47,9 @@ const RAW = [
   { id: 'hesinkar', ku: 'hesinkar', icon: '🔨', picture: '/levegerin/hesinkar.webp', cat: KAW, who: 'nine', tone: 'night', sentence: 'Kawa ___ e.' },
   { id: 'gel', ku: 'gel', icon: '👥', picture: '/levegerin/gel.webp', cat: KAW, who: 'nine', tone: 'night', sentence: 'Kawa û ___ li dijî Dehaqî radibin.' },
   { id: 'agir', ku: 'agir', icon: '🔥', picture: '/levegerin/agir.webp', cat: KAW, who: 'welat', tone: 'night', sentence: 'Li ser çiyayan ___ vêdikeve.' },
-  { id: 'newroz', ku: 'Newroz', icon: '🌸', cat: KAW, who: 'rojin', sentence: '___ di 21ê Adarê de ye.' },
+  { id: 'newroz', ku: 'Newroz', icon: '🌸', picture: '/levegerin/newroz.webp', cat: KAW, who: 'rojin', sentence: '___ di 21ê Adarê de ye.' },
   // Dubarekirin (dema niha, tewang, gihanek, ferman, daxwaz, divê, paye)
-  { id: 'radibe', ku: 'radibe', icon: '⏰', cat: DUB, who: 'zerya', tone: 'morning', sentence: 'Barîn saet di şeşan de ___.' },
+  { id: 'radibe', ku: 'radibe', icon: '⏰', picture: '/levegerin/radibe.webp', cat: DUB, who: 'zerya', tone: 'morning', sentence: 'Barîn saet di şeşan de ___.' },
   { id: 'nace', ku: 'naçe', icon: '🏡', cat: DUB, who: 'barin', sentence: 'Rojîn îro ___ kargehê.' },
   { id: 'dinivise', ku: 'dinivîse', icon: '🖊️', cat: DUB, who: 'barin', tone: 'evening', sentence: 'Roza her êvar çîrokekê ___.' },
   { id: 'barine', ku: 'Barînê', icon: '🤝', cat: DUB, who: 'ciyager', sentence: 'Ez ___ nas dikim.' },
