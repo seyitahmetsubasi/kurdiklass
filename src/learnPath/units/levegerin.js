@@ -29,7 +29,7 @@ const RAW = [
   { id: 'hevok', ku: 'hevok', icon: '📖', picture: '/levegerin/hevok.webp', cat: XWE, who: 'zerya', sentence: 'Vê ___ê bixwîne.' },
   // Bikaranîna zimên (xwe nasandin)
   { id: 'xwe', ku: 'xwe', icon: '🙋', picture: '/levegerin/xwe.webp', cat: NAS, who: 'xal', sentence: 'Ji kerema xwe, ___ bide nasîn.' },
-  { id: 'nav', ku: 'nav', icon: '🪪', cat: NAS, who: 'roza', sentence: '___ê min Roza ye.' },
+  { id: 'nav', ku: 'nav', icon: '🪪', picture: '/levegerin/nav.webp', cat: NAS, who: 'roza', sentence: '___ê min Roza ye.' },
   { id: 'ji', ku: 'ji', icon: '🏙️', cat: NAS, who: 'roza', sentence: 'Ez ___ Semsûrê me.' },
   { id: 'dijim', ku: 'dijîm', icon: '🏠', cat: NAS, who: 'roza', sentence: 'Ez li Dîlokê ___.' },
   { id: 'sali', ku: 'salî', icon: '🎂', cat: NAS, who: 'roza', sentence: 'Ez bîst û pênc ___ me.' },
