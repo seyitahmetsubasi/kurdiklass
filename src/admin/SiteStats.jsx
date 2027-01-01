@@ -4,7 +4,7 @@ import { supabase } from '../supabaseClient';
 import LEARN_PATH_UNITS, { unitLabel } from '../learnPath/units/index.js';
 import { localizeUnit } from '../learnPath/i18n';
 import { hostKind } from '../stats';
-import { lessonRows, unitTotals } from './siteStatsLogic';
+import { countryName, lessonRows, placeLabel, regionName, unitTotals } from './siteStatsLogic';
 
 // Qutiya "Hejmarên malperê" li /reveber: çend kes hatin, kîjan rûpel hatin dîtin,
 // kîjan ders hatin destpêkirin û qedandin, xwendekar li ku dersê dihêlin.
@@ -99,13 +99,16 @@ export default function SiteStats() {
   const load = useCallback(async () => {
     setLoading(true);
     setError('');
-    const { data: res, error: err } = await supabase.rpc('stat_summary', { p_days: days, p_live: live });
+    const [main, places] = await Promise.all([
+      supabase.rpc('stat_summary', { p_days: days, p_live: live }),
+      supabase.rpc('stat_places_summary', { p_days: days, p_live: live })
+    ]);
     setLoading(false);
-    if (err) {
+    if (main.error) {
       setError('Sayılar okunamadı. Sayfayı yenileyip tekrar dene.');
       return;
     }
-    setData(res);
+    setData({ ...main.data, places: places.error ? null : places.data });
   }, [days, live]);
 
   useEffect(() => {
@@ -253,11 +256,35 @@ export default function SiteStats() {
             <List title="Ferheng: en çok bakılan kelimeler" rows={data.words || []} valueKey="views" nameOf={(r) => r.word} />
             <List title="Site dili" rows={data.langs || []} valueKey="visitors" nameOf={(r) => r.lang} />
             <List title="Cihaz" rows={data.devices || []} valueKey="visitors" nameOf={(r) => DEVICE_NAMES[r.device] || r.device} />
-            <List title="Ülke" rows={data.countries || []} valueKey="visitors" nameOf={(r) => r.country} empty="Ülke bilgisi gelmiyor" />
+          </div>
+
+          <div className="space-y-2" data-stat-places>
+            <h3 className="text-xs font-black text-slate-800">Nereden giriyorlar</h3>
+            <p className="text-[11px] text-slate-600">
+              Ülke güvenilir; il ve şehir internet bağlantısından tahmin edilir, yaklaşıktır (bazen yakındaki büyük şehir görünür).
+            </p>
+            <div className="grid sm:grid-cols-3 gap-4">
+              <List
+                title="Ülke"
+                rows={data.places?.countries || []}
+                valueKey="visitors"
+                nameOf={(r) => countryName(r.country)}
+                empty="Henüz yok"
+              />
+              <List
+                title="İl / bölge"
+                rows={data.places?.regions || []}
+                valueKey="visitors"
+                nameOf={(r) => `${regionName(r.country, r.region)}, ${countryName(r.country)}`}
+                empty="Henüz yok"
+              />
+              <List title="Şehir" rows={data.places?.cities || []} valueKey="visitors" nameOf={placeLabel} empty="Henüz yok" />
+            </div>
           </div>
 
           <p className="text-[11px] text-slate-500">
             Çerez yok, kişisel bilgi yok: IP adresi kaydedilmez, aynı kişiyi bir günden fazla tanımak mümkün değil.
+            Konum yalnızca toplam sayı olarak tutulur ("Diyarbakır: 12 ziyaretçi"), kimseyle eşleştirilmez.
             Senin (yönetici) ziyaretlerin ve botlar sayılmaz. Ayrıntılı kayıtlar 180 gün tutulur, günlük toplamlar kalır.
           </p>
         </>

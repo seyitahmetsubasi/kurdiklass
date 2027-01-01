@@ -23,6 +23,12 @@ const SUMMARY = {
   lessons: [{ unit: 'alfabe', lesson: 'alfabe-1', starts: 20, done: 8, exits: 6, fails: 2, exit_pct: 30, replays: 3 }]
 };
 
+const PLACES = {
+  countries: [{ country: 'TR', visitors: 30, views: 90 }, { country: 'DE', visitors: 8, views: 20 }],
+  regions: [{ country: 'TR', region: '21', visitors: 12, views: 40 }],
+  cities: [{ country: 'TR', region: '21', city: 'Diyarbakır', visitors: 12, views: 40 }]
+};
+
 function mockAdmin(page, calls) {
   const now = Math.floor(Date.now() / 1000);
   const user = {
@@ -49,7 +55,8 @@ function mockAdmin(page, calls) {
     const path = new URL(req.url()).pathname;
     if (path.startsWith('/rest/v1/rpc/stat_')) {
       calls.push(path);
-      if (path.endsWith('stat_summary')) return json(route, SUMMARY);
+      if (path.endsWith('stat_places_summary')) return json(route, PLACES);
+      if (path.endsWith('/stat_summary')) return json(route, SUMMARY);
       return route.fulfill({ status: 204, body: '' });
     }
     if (path === '/auth/v1/token') return json(route, session);
@@ -79,8 +86,12 @@ test('/reveber: hejmarên malperê tên nîşandan', async ({ page }) => {
   const row = box.locator('[data-stat-lesson="alfabe-1"]');
   await expect(row).toContainText('20');
   await expect(row).toContainText('%40');
+  const places = box.locator('[data-stat-places]');
+  await expect(places).toContainText('Türkiye');
+  await expect(places).toContainText('Diyarbakır, Türkiye');
+  await expect(places).toContainText('Almanya');
   await box.getByRole('button', { name: 'Son 7 gün' }).click();
-  await expect.poll(() => calls.filter((c) => c.endsWith('stat_summary')).length).toBeGreaterThan(1);
+  await expect.poll(() => calls.filter((c) => c.endsWith('/stat_summary')).length).toBeGreaterThan(1);
   expect(calls.some((c) => c.endsWith('stat_track'))).toBe(false);
 });
 

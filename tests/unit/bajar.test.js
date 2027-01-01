@@ -21,9 +21,12 @@ function files(dir) {
   });
 }
 
+// Ne naverok: lîsteya parêzgehan a ku /reveber pê dibêje ziyaretvan ji ku ne (hejmarên malperê).
+const NOT_CONTENT = ['admin/siteStatsLogic.js'];
+
 describe('navên bajaran', () => {
   const root = new URL('../../src/', import.meta.url).pathname;
-  const all = files(root);
+  const all = files(root).filter((f) => !NOT_CONTENT.some((n) => f.endsWith(n)));
 
   it('di naverokê de bajarekî derveyî Kurdistanê tune ye', () => {
     const hits = [];

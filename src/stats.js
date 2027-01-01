@@ -91,6 +91,18 @@ function device() {
   }
 }
 
+// Cihê nêzîk (welat, herêm, bajar) carekê ji /api/geo (Vercel ji IP dizane; IP nayê hilanîn).
+let geoPromise = null;
+function loadGeo() {
+  if (!geoPromise) {
+    geoPromise = fetch('/api/geo', { credentials: 'same-origin', cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((g) => (g && typeof g === 'object' ? g : {}))
+      .catch(() => ({}));
+  }
+  return geoPromise;
+}
+
 let firstView = true;
 let lastView = '';
 
@@ -113,7 +125,16 @@ function send(kind, fields = {}) {
   };
   // Ti carî xeletiyê nîşanî mêvan nade. Supabase tenê dema şandinê tê barkirin
   // (wisa ev pel di testan de bê Supabase tê xwendin).
-  import('./supabaseClient')
+  const geo = kind === 'view' ? loadGeo() : Promise.resolve({});
+  geo
+    .then((g) => {
+      if (kind === 'view') {
+        args.p_country = typeof g.country === 'string' ? g.country : null;
+        args.p_region = typeof g.region === 'string' ? g.region : null;
+        args.p_city = typeof g.city === 'string' ? g.city : null;
+      }
+      return import('./supabaseClient');
+    })
     .then(({ supabase }) => supabase.rpc('stat_track', args))
     .catch(() => {});
 }

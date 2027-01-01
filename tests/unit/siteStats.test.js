@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { hostKind, referrerHost, statsAllowed, storedAdminSession } from '../../src/stats.js';
-import { lessonRows, unitTotals } from '../../src/admin/siteStatsLogic.js';
+import { countryName, lessonRows, placeLabel, regionName, unitTotals } from '../../src/admin/siteStatsLogic.js';
+import geoHandler, { geoFromHeaders } from '../../api/geo.js';
 import LEARN_PATH_UNITS from '../../src/learnPath/units/index.js';
 
 const root = new URL('../../', import.meta.url);
@@ -104,5 +105,37 @@ describe('veritabanı: daneyên kesane tune', () => {
     }
     expect(sql).toMatch(/revoke all on function public\.stat_summary\(integer, boolean\) from public, anon;/);
     expect(sql).toMatch(/kk_admin_aal_ok/);
+  });
+});
+
+describe('welat, il û bajar', () => {
+  it('/api/geo tenê welat, herêm û bajar dide, bê IP', () => {
+    const req = { headers: { 'x-vercel-ip-country': 'tr', 'x-vercel-ip-country-region': '21', 'x-vercel-ip-city': 'Diyarbak%C4%B1r', 'x-forwarded-for': '1.2.3.4' } };
+    expect(geoFromHeaders(req)).toEqual({ country: 'TR', region: '21', city: 'Diyarbakır' });
+    expect(geoFromHeaders({ headers: {} })).toEqual({ country: null, region: null, city: null });
+    let body = '';
+    const headers = {};
+    geoHandler(req, { setHeader: (k, v) => { headers[k] = v; }, end: (b) => { body = b; } });
+    expect(body).not.toContain('1.2.3.4');
+    expect(headers['Cache-Control']).toMatch(/no-store/);
+  });
+
+  it('navên il û welatan', () => {
+    expect(regionName('TR', '21')).toBe('Diyarbakır');
+    expect(regionName('TR', '02')).toBe('Adıyaman');
+    expect(regionName('TR', '81')).toBe('Düzce');
+    expect(regionName('DE', 'BE')).toBe('DE-BE');
+    expect(countryName('TR')).toBe('Türkiye');
+    expect(placeLabel({ country: 'TR', region: '21', city: 'Diyarbakır' })).toBe('Diyarbakır, Türkiye');
+    expect(placeLabel({ country: 'TR', region: '21', city: 'Bağlar' })).toBe('Bağlar, Diyarbakır, Türkiye');
+  });
+
+  it('cih tenê wek hejmara giştî tê tomarkirin', () => {
+    const sql = read('supabase/migrations/20270101130000_site_stats_places.sql');
+    const table = sql.slice(sql.indexOf('create table if not exists public.stat_places'), sql.indexOf('alter table public.stat_places'));
+    expect(table).not.toMatch(/visitor_d|visitor_w|\bip\b/);
+    expect(sql).toContain('alter table public.stat_places enable row level security;');
+    expect(sql).toMatch(/revoke all on function public\.stat_places_summary\(integer, boolean\) from public, anon;/);
+    expect(read('src/stats.js')).toContain("fetch('/api/geo'");
   });
 });
