@@ -3,6 +3,7 @@ import { Edit3, LayoutDashboard, Lock, LogOut, Trash2, Upload } from 'lucide-rea
 import AdminInbox from '../chat/AdminInbox';
 import AdminCivat from '../civat/AdminCivat';
 import LessonAudioAdmin from './LessonAudioAdmin';
+import SiteStats from './SiteStats';
 import { MfaCodeStep, MfaEnrollStep, MfaSecurityCard } from './AdminMfa';
 import { TextEditorPanel } from './TextEditing';
 import {
@@ -285,6 +286,8 @@ export default function AdminPanel(props) {
           <AdminInbox t={siteText} lang={selectedLang} onUnreadChange={refreshChatUnread} />
 
           <AdminCivat t={siteText} lang={selectedLang} onOpenRoom={onOpenCivat} />
+
+          <SiteStats />
 
           <LessonAudioAdmin />
 

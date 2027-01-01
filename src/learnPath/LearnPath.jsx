@@ -29,6 +29,7 @@ import { currentLessonIdsFor, focusAfterLesson } from './pathNav';
 import { applyPlacement, isLevelStart, placementText, RESULT_START, unitLevel } from './placement';
 import { LevelHead, PlacementCard, PlacementLink, PlacementTest } from './PlacementTest';
 import { streakText } from '../plural';
+import { trackLesson } from '../stats';
 import { wrongFeedback } from './explain';
 import { QAD_HEADINGS, qadCount, qadExercises, qadText } from './qad';
 import { CORE_WORDS, CORE_UNIT_ID, coreCategoryName, coreSetDone, coreWordExercises, loadCoreI18n, markCoreSetDone } from './coreWords';
@@ -1158,7 +1159,7 @@ function StartBubble({ label, onStart, disabled }) {
   );
 }
 
-function LessonPlayer({ unit, lesson, practice, review = false, hearts, daily = null, t, onLoseHeart, onExit, onFinish }) {
+function LessonPlayer({ unit, lesson, practice, review = false, hearts, daily = null, t, onLoseHeart, onExit, onFinish, statRef = null }) {
   const [nav, setNav] = useState(() => createLessonNav(lesson.exercises.length));
   const [value, setValue] = useState(null);
   const [status, setStatus] = useState('answering'); // answering | correct | wrong
@@ -1233,6 +1234,8 @@ function LessonPlayer({ unit, lesson, practice, review = false, hearts, daily = 
   };
 
   const progressPct = progressPercent(nav);
+  // Ji bo hejmarên malperê: xwendekar heta ku derê hat (dema derdikeve).
+  if (statRef) statRef.current = { pct: progressPct, failed: Boolean(result?.failed) };
   const canCheck =
     ex &&
     !PASSIVE_TYPES.has(ex.type) &&
@@ -3151,6 +3154,8 @@ export default function LearnPath({
     return next.hearts;
   };
 
+  // Hejmarên malperê: pêşveçûna dersa vekirî (LessonPlayer tijî dike).
+  const lessonStatRef = useRef(null);
   const startLesson = (unit, lesson) => {
     const state = lessonState(lesson.id);
     if (state === 'locked' && !isAdmin) return;
@@ -3158,11 +3163,21 @@ export default function LearnPath({
     const practice = state === 'done' || state === 'locked' || (isAdmin && progress.hearts <= 0);
     if (!practice && progress.hearts <= 0) return;
     setHighlightId(null);
+    lessonStatRef.current = { pct: 0, failed: false };
+    trackLesson('lesson_start', { unit: unit.id, lesson: lesson.id, practice, lang: selectedLang });
     setActive({ unitId: unit.id, lessonId: lesson.id, practice });
   };
 
   const handleFinish = ({ mistakes, xp, missed = [] }) => {
     if (!active) return;
+    if (!active.review && !active.qad) {
+      trackLesson('lesson_done', {
+        unit: active.unitId,
+        lesson: active.lessonId,
+        practice: active.practice,
+        lang: selectedLang
+      });
+    }
     const exercises = (active.review ? reviewLesson : activeLesson)?.exercises || [];
     const results = lessonWordResults(exercises, new Set(missed));
     const day = localDay();
@@ -3195,7 +3210,18 @@ export default function LearnPath({
 
   // Derketina ji dersê: vegere rêyê li ber heman dersê.
   const exitLesson = () => {
-    if (active && !active.review && !active.qad) focusLessonRef.current = active.lessonId;
+    if (active && !active.review && !active.qad) {
+      focusLessonRef.current = active.lessonId;
+      const st = lessonStatRef.current || {};
+      trackLesson('lesson_exit', {
+        unit: active.unitId,
+        lesson: active.lessonId,
+        practice: active.practice,
+        pct: st.pct ?? 0,
+        failed: Boolean(st.failed),
+        lang: selectedLang
+      });
+    }
     setActive(null);
   };
 
@@ -3492,6 +3518,7 @@ export default function LearnPath({
         onLoseHeart={handleLoseHeart}
         onExit={exitLesson}
         onFinish={handleFinish}
+        statRef={lessonStatRef}
       />
       </LessonScreen>
     ) : null;

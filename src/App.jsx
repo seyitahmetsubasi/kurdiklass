@@ -60,6 +60,7 @@ import { adminStep, jwtClaims, verifiedTotp } from './admin/mfa';
 import ChatWidget, { useAdminChatUnread } from './chat/ChatWidget';
 import { ErrorBoundary } from './ErrorScreens';
 import { materialsCountText, streakText } from './plural';
+import { markAdminDevice, trackView } from './stats';
 import {
   SUPABASE_MAX_UPLOAD_BYTES,
   callMigration,
@@ -4466,6 +4467,8 @@ export default function App() {
       setAdminMfa(null);
       return;
     }
+    // Cîhaza rêveber di hejmarên ziyaretvanan de nayê jimartin.
+    markAdminDevice();
     // Asta niha ji tokenê danişînê; amûrên piştrastkirî ji bikarhênerê teze (getUser), ne ji kopiya kevn.
     const { data: { session } } = await supabase.auth.getSession();
     if (stale()) return;
@@ -5386,6 +5389,16 @@ export default function App() {
       ? 'KurdiKlass | Kurdî hîn bibe'
       : `${label} · KurdiKlass`;
   }, [activeView, siteText, dictWord]);
+
+  // Hejmarên malperê: her rûpelekê carekê (bê cookie; bkz. src/stats.js).
+  useEffect(() => {
+    if (activeView === 'admin') return;
+    const wordPage = activeView === 'ferheng' && dictWord;
+    trackView(wordPage ? 'ferheng-word' : activeView, {
+      detail: wordPage ? String(dictWord).slice(0, 120) : null,
+      lang: selectedLang
+    });
+  }, [activeView, dictWord, selectedLang]);
 
   useEffect(() => {
     const onPop = () => {
