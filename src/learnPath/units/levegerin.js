@@ -24,7 +24,7 @@ const RAW = [
   { id: 'niviskar', ku: 'nivîskar', icon: '✍️', picture: '/levegerin/niviskar.webp', cat: XWE, who: 'barin', sentence: 'Ew ___eke kurd e.' },
   { id: 'name', ku: 'name', icon: '✉️', picture: '/levegerin/name.webp', cat: XWE, who: 'roza', sentence: 'Barîn ji Dapîrê re ___yekê dinivîse.' },
   { id: 'nivis', ku: 'nivîs', icon: '📝', picture: '/levegerin/nivis.webp', cat: XWE, who: 'bav', sentence: 'Ev ___ kurt e.' },
-  { id: 'tip', ku: 'tîp', icon: '🔤', cat: XWE, who: 'barin', sentence: 'Alfabeya kurdî sî û yek ___ e.' },
+  { id: 'tip', ku: 'tîp', icon: '🔤', picture: '/levegerin/tip.webp', cat: XWE, who: 'barin', sentence: 'Alfabeya kurdî sî û yek ___ e.' },
   { id: 'peyv', ku: 'peyv', icon: '🆕', cat: XWE, who: 'zerya', sentence: 'Ev ___ nû ye.' },
   { id: 'hevok', ku: 'hevok', icon: '📖', cat: XWE, who: 'zerya', sentence: 'Vê ___ê bixwîne.' },
   // Bikaranîna zimên (xwe nasandin)
