@@ -33,7 +33,7 @@ const RAW = [
   { id: 'ji', ku: 'ji', icon: '🏙️', picture: '/levegerin/ji.webp', cat: NAS, who: 'roza', sentence: 'Ez ___ Semsûrê me.' },
   { id: 'dijim', ku: 'dijîm', icon: '🏠', picture: '/levegerin/dijim.webp', cat: NAS, who: 'roza', sentence: 'Ez li Dîlokê ___.' },
   { id: 'sali', ku: 'salî', icon: '🎂', picture: '/levegerin/sali.webp', cat: NAS, who: 'roza', sentence: 'Ez bîst û pênc ___ me.' },
-  { id: 'kar', ku: 'kar', icon: '💼', cat: NAS, who: 'roza', sentence: 'Ez ___ê nivîskarîyê dikim.' },
+  { id: 'kar', ku: 'kar', icon: '💼', picture: '/levegerin/kar.webp', cat: NAS, who: 'roza', sentence: 'Ez ___ê nivîskarîyê dikim.' },
   { id: 'kurdi', ku: 'kurdî', icon: '💬', cat: NAS, who: 'xalti', sentence: 'Ez dikarim bi ___ biaxivim.' },
   { id: 'zimanan', ku: 'zimanan', icon: '🌍', cat: NAS, who: 'xalti', sentence: 'Ez bi sê ___ dizanim.' },
   { id: 'zewici', ku: 'zewicî', icon: '💍', cat: NAS, who: 'xalti', sentence: 'Ez ___ me.' },
