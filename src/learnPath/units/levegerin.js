@@ -45,7 +45,7 @@ const RAW = [
   { id: 'dehaq', ku: 'Dehaq', icon: '👑', picture: '/levegerin/dehaq.webp', cat: KAW, who: 'nine', tone: 'night', sentence: '___ padîşahekî zalim e.' },
   { id: 'mar', ku: 'mar', icon: '🐍', picture: '/levegerin/mar.webp', cat: KAW, who: 'nine', tone: 'night', sentence: 'Li ser milên Dehaqî du ___ hene.' },
   { id: 'hesinkar', ku: 'hesinkar', icon: '🔨', picture: '/levegerin/hesinkar.webp', cat: KAW, who: 'nine', tone: 'night', sentence: 'Kawa ___ e.' },
-  { id: 'gel', ku: 'gel', icon: '👥', cat: KAW, who: 'nine', tone: 'night', sentence: 'Kawa û ___ li dijî Dehaqî radibin.' },
+  { id: 'gel', ku: 'gel', icon: '👥', picture: '/levegerin/gel.webp', cat: KAW, who: 'nine', tone: 'night', sentence: 'Kawa û ___ li dijî Dehaqî radibin.' },
   { id: 'agir', ku: 'agir', icon: '🔥', cat: KAW, who: 'welat', tone: 'night', sentence: 'Li ser çiyayan ___ vêdikeve.' },
   { id: 'newroz', ku: 'Newroz', icon: '🌸', cat: KAW, who: 'rojin', sentence: '___ di 21ê Adarê de ye.' },
   // Dubarekirin (dema niha, tewang, gihanek, ferman, daxwaz, divê, paye)
