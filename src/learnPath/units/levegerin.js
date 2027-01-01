@@ -38,7 +38,7 @@ const RAW = [
   { id: 'zimanan', ku: 'zimanan', icon: '🌍', picture: '/levegerin/zimanan.webp', cat: NAS, who: 'xalti', sentence: 'Ez bi sê ___ dizanim.' },
   { id: 'zewici', ku: 'zewicî', icon: '💍', picture: '/levegerin/zewici.webp', cat: NAS, who: 'xalti', sentence: 'Ez ___ me.' },
   { id: 'zarok', ku: 'zarok', icon: '👧', cat: NAS, who: 'xalti', sentence: 'Du ___ên min hene.' },
-  { id: 'hobi', ku: 'hobî', icon: '📚', cat: NAS, who: 'xalti', sentence: '___ya min xwendin e.' },
+  { id: 'hobi', ku: 'hobî', icon: '📚', picture: '/levegerin/hobi.webp', cat: NAS, who: 'xalti', sentence: '___ya min xwendin e.' },
   { id: 'telefon', ku: 'telefon', icon: '📞', cat: NAS, who: 'xal', sentence: 'Hejmara ___a min ev e.' },
   // Kawa û Dehaq – Destana Newrozê
   { id: 'cirok', ku: 'çîrok', icon: '📜', cat: KAW, who: 'rojin', tone: 'night', sentence: 'Dapîr ji me re ___a Kawayî û Dehaqî dibêje.' },
