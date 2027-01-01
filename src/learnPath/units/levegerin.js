@@ -41,7 +41,7 @@ const RAW = [
   { id: 'hobi', ku: 'hobî', icon: '📚', picture: '/levegerin/hobi.webp', cat: NAS, who: 'xalti', sentence: '___ya min xwendin e.' },
   { id: 'telefon', ku: 'telefon', icon: '📞', picture: '/levegerin/telefon.webp', cat: NAS, who: 'xal', sentence: 'Hejmara ___a min ev e.' },
   // Kawa û Dehaq – Destana Newrozê
-  { id: 'cirok', ku: 'çîrok', icon: '📜', cat: KAW, who: 'rojin', tone: 'night', sentence: 'Dapîr ji me re ___a Kawayî û Dehaqî dibêje.' },
+  { id: 'destan', ku: 'destan', icon: '📜', picture: '/levegerin/destan.webp', cat: KAW, who: 'rojin', tone: 'night', sentence: 'Dapîr ji me re ___a Kawayî û Dehaqî dibêje.' },
   { id: 'dehaq', ku: 'Dehaq', icon: '👑', cat: KAW, who: 'nine', tone: 'night', sentence: '___ padîşahekî zalim e.' },
   { id: 'mar', ku: 'mar', icon: '🐍', cat: KAW, who: 'nine', tone: 'night', sentence: 'Li ser milên Dehaqî du ___ hene.' },
   { id: 'hesinkar', ku: 'hesinkar', icon: '🔨', cat: KAW, who: 'nine', tone: 'night', sentence: 'Kawa ___ e.' },
@@ -88,13 +88,13 @@ const lessons = [
   L({ id: 'levegerin-2', title: 'Xwendin: tîp, peyv, hevok', icon: '🔤', ids: ['tip', 'peyv', 'hevok'], prev: ['rojname', 'name', 'nivis'], typed: 'peyv' }),
   L({ id: 'levegerin-3', title: 'Xwe nasandin: nav, bajar, temen, kar', icon: '🙋', ids: ['xwe', 'nav', 'ji', 'dijim', 'sali', 'kar'], prev: ['niviskar', 'hevok', 'tip'] }),
   L({ id: 'levegerin-4', title: 'Xwe nasandin: ziman, malbat, hobî', icon: '💬', ids: ['ispanyoli', 'zimanan', 'zewici', 'zarok', 'hobi', 'telefon'], prev: ['nav', 'sali', 'kar'], typed: 'telefon' }),
-  L({ id: 'levegerin-5', title: 'Kawa û Dehaq', icon: '🔥', tone: 'night', ids: ['cirok', 'dehaq', 'mar', 'hesinkar', 'gel', 'agir', 'newroz'], prev: ['ispanyoli', 'zarok', 'hobi'], typed: 'agir' }),
+  L({ id: 'levegerin-5', title: 'Kawa û Dehaq', icon: '🔥', tone: 'night', ids: ['destan', 'dehaq', 'mar', 'hesinkar', 'gel', 'agir', 'newroz'], prev: ['ispanyoli', 'zarok', 'hobi'], typed: 'agir' }),
   L({
     id: 'levegerin-6',
     title: 'Dubarekirin',
     icon: '⭐',
     ids: ['radibe', 'nace', 'dinivise', 'barine', 'lebele', 'bibersivine', 'bila', 'dixwazim', 'dikarim', 'dive', 'bastir', 'heri'],
-    prev: ['cirok', 'agir', 'newroz', 'nav'],
+    prev: ['destan', 'agir', 'newroz', 'nav'],
     typed: 'dinivise'
   }),
   {
